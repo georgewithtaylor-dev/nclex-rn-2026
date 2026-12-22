@@ -1,0 +1,1612 @@
+[
+  {
+    "code": "Q-PA-001",
+    "item_type": "bowtie",
+    "scoring_rule": "zero_one_partial",
+    "client_needs_code": "PA",
+    "specialty": "Critical Care / Renal",
+    "cjmm_step": "generate_solutions",
+    "tags_2026_json": [],
+    "difficulty": 0.7,
+    "max_score": 5,
+    "stem_en": "Complete the Bow-Tie diagram for this client admitted with missed hemodialysis sessions. Choose 1 Condition Most Likely, 2 Actions to Take, and 2 Parameters to Monitor.",
+    "ehr_tabs_json": [
+      {
+        "tab_name": "Labs & Telemetry",
+        "content": "Serum Potassium: 6.8 mEq/L (Ref: 3.5–5.0)\nSerum Creatinine: 7.1 mg/dL\nBUN: 88 mg/dL\nTelemetry: Widened QRS complex with tall, peaked T waves; HR 52 beats/min"
+      }
+    ],
+    "content_json": {
+      "condition_prompt": "Condition Most Likely (Select 1)",
+      "actions_prompt": "Actions to Take (Select 2)",
+      "parameters_prompt": "Parameters to Monitor (Select 2)",
+      "conditions": [
+        {
+          "id": "hyperk",
+          "text": "Acute severe hyperkalemia"
+        },
+        {
+          "id": "hypok",
+          "text": "Acute hypokalemia"
+        },
+        {
+          "id": "hyperca",
+          "text": "Severe hypercalcemia"
+        },
+        {
+          "id": "hypogly",
+          "text": "Acute hypoglycemia"
+        }
+      ],
+      "actions": [
+        {
+          "id": "ca_gluco",
+          "text": "Administer IV calcium gluconate as prescribed to stabilize myocardium"
+        },
+        {
+          "id": "insulin_d50",
+          "text": "Administer regular IV insulin with 50% dextrose (D50W)"
+        },
+        {
+          "id": "spirono",
+          "text": "Administer oral spironolactone"
+        },
+        {
+          "id": "kcl_iv",
+          "text": "Infuse potassium chloride 20 mEq IV piggyback"
+        }
+      ],
+      "parameters": [
+        {
+          "id": "ecg",
+          "text": "Continuous cardiac telemetry (QRS width & T-wave height)"
+        },
+        {
+          "id": "glucose",
+          "text": "Serial capillary blood glucose levels"
+        },
+        {
+          "id": "pupils",
+          "text": "Hourly bilateral pupil size"
+        },
+        {
+          "id": "weight_weekly",
+          "text": "Weekly home weight log"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "condition_id": "hyperk",
+      "action_ids": [
+        "ca_gluco",
+        "insulin_d50"
+      ],
+      "parameter_ids": [
+        "ecg",
+        "glucose"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Severe hyperkalemia (K+ 6.8 mEq/L) with peaked T waves and widened QRS requires immediate myocardial stabilization (IV calcium gluconate) followed by shifting potassium intracellularly (IV regular insulin + dextrose). Monitor continuous telemetry for arrhythmia reversal and blood glucose for insulin-induced hypoglycemia.",
+        "option_rationales": {
+          "condition": "K+ 6.8 + missed dialysis + widened QRS/peaked T waves = acute severe hyperkalemia.",
+          "actions": "Calcium gluconate protects the heart within minutes (does not lower K+); regular insulin drives K+ into cells (with D50W to prevent hypoglycemia). Spironolactone and KCl worsen fatal hyperkalemia!",
+          "parameters": "Telemetry tracks lethal arrhythmia reversal; serial glucose detects delayed hypoglycemia after IV insulin."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Anchor the middle condition first (hyperkalemia).",
+          "Step 2: Pick emergency heart protection + acute K+ shift on the left.",
+          "Step 3: Pair each action with its monitoring parameter on the right (Calcium/K+ → ECG; Insulin → Blood glucose)."
+        ],
+        "archer_high_yield": "Hyperkalemia 1-2-3: 1) Calcium gluconate protects heart; 2) Insulin + D50W shifts K+; 3) Dialysis/binders remove K+."
+      },
+      "zh": {
+        "summary": "漏做血透后血钾飙升至 6.8 mEq/L 并伴 T 波高尖和 QRS 增宽，属危重急性高钾血症。急救先用静脉葡萄糖酸钙“护心”（稳定心肌膜电位），再用普通胰岛素 + D50W 将钾转移入细胞内；监测重点是持续心电监护和指尖血糖。",
+        "option_rationales": {
+          "condition": "漏透 + K+ 6.8 + T 波高尖/QRS 增宽 = 急性重度高钾血症。",
+          "actions": "葡萄糖酸钙数分钟内稳定心肌（不直接降钾）；普通胰岛素推动钾进细胞（配 D50W 防低血糖）。螺内酯是保钾药，氯化钾更是致命禁忌！",
+          "parameters": "持续心电监测看 QRS/T 波是否恢复；连续监测血糖防范胰岛素引发的低血糖。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：先锁死中间核心诊断（高钾血症）。",
+          "第 2 步：左侧挑两大急救动作（护心 + 转钾）。",
+          "第 3 步：右侧一一配对监测（高钾看心电、胰岛素看血糖）。"
+        ],
+        "archer_high_yield": "高钾急救三部曲：①葡萄糖酸钙护心 ②胰岛素+高糖转钾 ③排钾（血透/利尿/结合剂）。"
+      }
+    },
+    "status": "published"
+  },
+  {
+    "code": "Q-PA-002",
+    "item_type": "trend",
+    "scoring_rule": "plus_minus",
+    "client_needs_code": "PA",
+    "specialty": "Med-Surg",
+    "cjmm_step": "analyze_cues",
+    "tags_2026_json": [
+      "clinical_trend"
+    ],
+    "difficulty": 0.3,
+    "max_score": 4,
+    "stem_en": "Review the 4-hour post-operative Vital Signs Trend below for a client who underwent abdominal surgery. Which actions should the nurse take NOW? Select all that apply.",
+    "ehr_tabs_json": [
+      {
+        "tab_name": "Vital Signs Trend",
+        "content": "1200: BP 122/76 | HR 82  | RR 16 | SpO2 98% RA | Urine 45 mL/hr | Drain: 20 mL serosanguinous\n1300: BP 114/70 | HR 94  | RR 18 | SpO2 97% RA | Urine 38 mL/hr | Drain: 45 mL sanguineous\n1400: BP 102/62 | HR 108 | RR 22 | SpO2 94% RA | Urine 25 mL/hr | Drain: 90 mL bright red\n1500: BP 88/54  | HR 126 | RR 26 | SpO2 91% RA | Urine 12 mL/hr | Drain: 140 mL bright red"
+      }
+    ],
+    "content_json": {
+      "sub_type": "sata",
+      "options": [
+        {
+          "id": "a",
+          "text": "Notify the surgeon immediately with SBAR findings"
+        },
+        {
+          "id": "b",
+          "text": "Place the client flat or in a modified Trendelenburg position (legs elevated) as tolerated"
+        },
+        {
+          "id": "c",
+          "text": "Verify patency of IV access and prepare for isotonic fluid bolus and blood transfusion"
+        },
+        {
+          "id": "d",
+          "text": "Reassess the surgical dressing and abdominal girth immediately"
+        },
+        {
+          "id": "e",
+          "text": "Administer scheduled oral oxycodone and recheck vital signs in 4 hours"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_ids": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "The classic trend—falling BP, rising HR (tachycardia precedes severe hypotension), rising RR, plummeting urine output, and rapidly increasing bright red drain output—screams acute post-operative hemorrhage progressing into hypovolemic shock.",
+        "option_rationales": {
+          "a": "Correct: Rapid surgical escalation is essential for active post-op hemorrhage.",
+          "b": "Correct: Leg elevation/flat supine positioning supports venous return and cerebral perfusion.",
+          "c": "Correct: Patent large-bore IV access enables immediate volume resuscitation and blood products.",
+          "d": "Correct: Checking the dressing/girth detects occult intra-abdominal bleeding and dressing saturation.",
+          "e": "Incorrect: Giving opioids masks worsening symptoms and waiting 4 hours is fatal."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Read across time vertically! Look at direction of change (BP ↓, HR ↑, Urine ↓, Bright red drain ↑).",
+          "Step 2: Treat this as an active hemorrhage emergency—escalate, position, secure IV/blood, inspect site."
+        ],
+        "archer_high_yield": "Trend alert: HR ↑ + BP ↓ + Urine ↓ + Bright red drain ↑ = Hypovolemic/Hemorrhagic Shock! Never wait for next routine check."
+      },
+      "zh": {
+        "summary": "观察 4 小时连续趋势：血压持续下跌（122→88）、心率一路飙升（82→126）、呼吸加快、尿量锐减（45→12 mL/hr）且引流液鲜红量猛增（20→140 mL），是典型的术后急性大出血并发展为低血容量性休克！",
+        "option_rationales": {
+          "a": "正确：必须立刻用 SBAR 格式紧急汇报主刀医生。",
+          "b": "正确：去枕平卧或抬高下肢（改良 Trendelenburg 位）增加回心血量。",
+          "c": "正确：确认大口径静脉通路通畅，准备快速补液与输血。",
+          "d": "正确：立即检查切口敷料渗血和腹围变化，评估内出血。",
+          "e": "错误：口服止痛药并等 4 小时复查会延误抢救致命。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：趋势题竖着看变化方向（血压↓、心率↑、尿量↓、鲜红引流↑）。",
+          "第 2 步：锁定术后出血休克，立刻汇报 + 扩容体位 + 保通路 + 查伤口。"
+        ],
+        "archer_high_yield": "休克趋势黄金公式：心率↑最早出现，随后血压↓、尿量↓、鲜血↑。立即行动绝不等待！"
+      }
+    },
+    "status": "published"
+  },
+  {
+    "code": "Q-PA-003",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "PA",
+    "specialty": "Cardiovascular / Emergency",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": [],
+    "difficulty": -0.5,
+    "max_score": 1,
+    "stem_en": "A 58-year-old client arrives in the emergency department 30 minutes after developing crushing substernal chest pain radiating to the left jaw, accompanied by diaphoresis and nausea. A 12-lead ECG obtained immediately shows ST-segment elevation in leads II, III, and aVF. Vital signs are BP 86/52 mm Hg, HR 104 beats/min, RR 22 breaths/min, and SpO2 97% on room air. The client has no medication allergies and no history of active bleeding. Which prescribed intervention should the nurse administer FIRST?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Sublingual nitroglycerin 0.4 mg"
+        },
+        {
+          "id": "b",
+          "text": "Chewable non-enteric-coated aspirin 325 mg"
+        },
+        {
+          "id": "c",
+          "text": "Supplemental oxygen 6 L/min via simple face mask"
+        },
+        {
+          "id": "d",
+          "text": "Metoprolol 5 mg IV push over 2 minutes"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "b"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "This client is experiencing an acute inferior wall ST-elevation myocardial infarction (STEMI) in leads II, III, and aVF, complicated by hypotension (possibly right ventricular involvement). Immediate chewable non-enteric-coated aspirin (162–325 mg) inhibits platelet aggregation and reduces mortality. Nitroglycerin and IV beta-blockers are contraindicated in hypotension, and routine supplemental oxygen is withheld when SpO2 is adequate (>= 90% per AHA STEMI guidelines).",
+        "option_rationales": {
+          "a": "Incorrect: Nitrates reduce preload via venodilation. In an inferior wall STEMI (often affecting the right ventricle) with BP 86/52 mm Hg, nitroglycerin can trigger severe cardiovascular collapse and is contraindicated (avoid if SBP < 90 mm Hg or PDE-5 inhibitor use).",
+          "b": "Correct: Chewable non-enteric-coated aspirin provides rapid buccal/gastric absorption, halts platelet clot progression, and carries the strongest immediate mortality benefit in suspected STEMI.",
+          "c": "Incorrect: Current AHA guidelines recommend supplemental oxygen only for hypoxia (SpO2 < 90%), heart failure, or respiratory distress. With SpO2 97% on room air, excess oxygen can cause coronary vasoconstriction.",
+          "d": "Incorrect: IV beta-blockers decrease myocardial contractility and heart rate, worsening cardiogenic shock and hypotension (contraindicated when SBP < 100 mm Hg or signs of shock/heart failure are present)."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Identify the ECG location (II, III, aVF = inferior STEMI) and abnormal vital signs (BP 86/52, SpO2 97%).",
+          "Step 2: Screen MONA-B components for contraindications—hypotension rules out Nitroglycerin and Beta-blockers; normal SpO2 rules out routine Oxygen.",
+          "Step 3: Select Chewable Aspirin 325 mg as the safe, mortality-saving immediate intervention."
+        ],
+        "archer_high_yield": "Modern STEMI MONA-B trap: Give Aspirin immediately; skip routine O2 if SpO2 >= 90%; hold Nitrates & Beta-blockers in hypotension or inferior/RV STEMI."
+      },
+      "zh": {
+        "summary": "患者 II、III、aVF 导联 ST 段抬高提示急性下壁 STEMI（常累及右心室），且伴低血压（86/52 mm Hg）。嚼服非肠溶阿司匹林 325 mg 可迅速抗血小板聚集并显著降低死亡率。低血压时禁用硝酸甘油与静脉 β 阻滞剂；SpO2 为 97%（AHA 建议仅 < 90% 时给氧）不需常规吸氧。",
+        "option_rationales": {
+          "a": "错误：硝酸甘油扩张静脉降低前负荷，下壁/右室心梗伴低血压（SBP < 90 mm Hg）时使用可致致命性循环衰竭。",
+          "b": "正确：嚼服非肠溶阿司匹林起效最快，能立即抑制血小板聚集、阻止血栓扩大，是降死亡率的首选急救药。",
+          "c": "错误：SpO2 97% 属正常范围，AHA 指南不推荐常规吸氧，以免高氧引起冠状动脉收缩反而加重心肌缺血。",
+          "d": "错误：静脉美托洛尔减弱心肌收缩力并减慢心率，低血压或疑似心源性休克时严禁使用。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：识别导联（II、III、aVF = 下壁心梗）与生命体征（BP 86/52 偏低、SpO2 97% 正常）。",
+          "第 2 步：逐项排查 MONA-B 禁忌证——低血压淘汰硝酸甘油和 β 阻滞剂，血氧正常淘汰吸氧。",
+          "第 3 步：锁定安全且直接降低死亡率的嚼服阿司匹林 325 mg。"
+        ],
+        "archer_high_yield": "STEMI 口诀别死背 MONA-B：阿司匹林最优先；血氧够不吸氧；低血压/下壁右室心梗禁用硝酸甘油和 β 阻滞剂。"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-PA-004",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "PA",
+    "specialty": "Critical Care / Trauma",
+    "cjmm_step": "prioritize_hypotheses",
+    "tags_2026_json": [
+      "clinical_trend"
+    ],
+    "difficulty": 0.5,
+    "max_score": 1,
+    "stem_en": "Two hours after admission for blunt chest trauma from a motor vehicle crash, a client suddenly develops severe dyspnea and restlessness. Review the EHR assessment trend below. Which intervention should the nurse anticipate FIRST?",
+    "ehr_tabs_json": [
+      {
+        "tab_name": "Assessment & Vitals",
+        "content": "1000: BP 118/74 mm Hg | HR 96 beats/min | RR 20 breaths/min | SpO2 95% on 4 L/min NC | Breath sounds slightly diminished on right.\n1200: BP 78/46 mm Hg | HR 138 beats/min | RR 34 breaths/min | SpO2 82% on 4 L/min NC | Right chest: absent breath sounds and hyperresonance to percussion. Marked jugular venous distention (JVD). Trachea visibly deviated to the LEFT."
+      }
+    ],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Obtain a STAT portable chest X-ray to confirm the diagnosis before any procedure"
+        },
+        {
+          "id": "b",
+          "text": "Assist with immediate large-bore needle decompression of the right chest"
+        },
+        {
+          "id": "c",
+          "text": "Deliver forceful positive-pressure breaths via bag-valve-mask (BVM)"
+        },
+        {
+          "id": "d",
+          "text": "Tape wide adhesive strips tightly over the right rib cage to stabilize paradoxical motion"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "b"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Absent breath sounds and hyperresonance on the right side, tracheal deviation to the LEFT (away from the affected side), JVD, and acute obstructive shock (BP 78/46, HR 138, SpO2 82%) define a life-threatening right-sided tension pneumothorax. It is a CLINICAL diagnosis—immediate needle decompression (followed by chest tube insertion) must NEVER wait for a chest X-ray.",
+        "option_rationales": {
+          "a": "Incorrect: Delaying decompression for imaging is often fatal because trapped intrathoracic air compresses the vena cava and heart, causing cardiac arrest.",
+          "b": "Correct: Immediate needle thoracostomy releases trapped pleural air under pressure, restoring venous return and lung re-expansion; a chest tube follows immediately afterward.",
+          "c": "Incorrect: Forceful positive-pressure ventilation before decompression pushes more air into the pleural space, accelerating obstructive shock and cardiovascular collapse.",
+          "d": "Incorrect: Taping the chest wall is contraindicated even for flail chest (which causes paradoxical inward movement during inspiration, not tracheal deviation and JVD) because it restricts ventilation."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Compare 1000 vs 1200 cues: abrupt obstructive shock + unilateral absent breath sounds + hyperresonance + contralateral tracheal shift.",
+          "Step 2: Confirm tension pneumothorax (vs flail chest, which presents with paradoxical chest wall motion and multiple adjacent rib fractures).",
+          "Step 3: Treat immediately at the bedside with needle decompression—never delay for X-ray or force BVM air in."
+        ],
+        "archer_high_yield": "Tension pneumothorax = tracheal shift AWAY + JVD + hypotension + absent breath sounds. Treat clinically FIRST with needle decompression, then chest tube; X-ray waits!"
+      },
+      "zh": {
+        "summary": "右侧呼吸音消失伴叩诊鼓音、气管向健侧（左侧）移位、颈静脉怒张（JVD）以及急性梗阻性休克表现（血压骤降至 78/46、心率飙升至 138、SpO2 82%），是典型危及生命的右侧张力性气胸。张力性气胸属临床紧急诊断，必须立即行粗针穿刺排气减压（随后置入胸腔闭式引流管），绝不能等待拍片。",
+        "option_rationales": {
+          "a": "错误：等待床旁胸片会延误抢救，胸腔高压气体压迫腔静脉与心脏可迅速导致心跳骤停。",
+          "b": "正确：立即行右侧胸腔穿刺减压可迅速排出高压气体、恢复静脉回流，随后再行胸管闭式引流。",
+          "c": "错误：减压前强行球囊正压通气会将更多气体压入胸膜腔，瞬间加重休克与心搏骤停风险。",
+          "d": "错误：宽胶带加压包扎固定胸壁即使在连枷胸（吸气时反常内陷、无气管移位及 JVD）中也属禁忌，会严重限制通气导致肺不张。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：对比 1000 与 1200 趋势，锁定突发休克 + 单侧呼吸音消失 + 鼓音 + 气管向健侧移位。",
+          "第 2 步：区分张力性气胸与连枷胸（后者特征是多根多处肋骨骨折伴反常呼吸运动）。",
+          "第 3 步：立刻床旁粗针穿刺减压，严禁等拍片或先正压通气。"
+        ],
+        "archer_high_yield": "张力性气胸 = 气管偏健侧 + JVD + 低血压 + 患侧无呼吸音。临床确诊立即穿刺减压，绝不等 X 线！"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-PA-005",
+    "item_type": "rationale_cloze",
+    "scoring_rule": "rationale_dyad_triad",
+    "client_needs_code": "PA",
+    "specialty": "Critical Care / Respiratory",
+    "cjmm_step": "analyze_cues",
+    "tags_2026_json": [
+      "clinical_trend"
+    ],
+    "difficulty": 0.6,
+    "max_score": 2,
+    "stem_en": "A client admitted 36 hours ago with severe gram-negative sepsis develops worsening dyspnea despite escalating oxygen therapy. Review the diagnostic data and complete the statement below (Triad rationale scoring: root cause must be correct to earn credit for supporting findings).",
+    "ehr_tabs_json": [
+      {
+        "tab_name": "Diagnostics & ABG",
+        "content": "Oxygen Delivery: High-flow nasal cannula at FiO2 0.80, SpO2 84%\nABG: pH 7.31 | PaCO2 48 mm Hg | PaO2 54 mm Hg | HCO3- 23 mEq/L\nChest X-Ray: Diffuse bilateral alveolar infiltrates ('ground-glass' appearance)\nBNP: 82 pg/mL (Ref: < 100 pg/mL) | CVP: 6 mm Hg (Ref: 2–8 mm Hg)"
+      }
+    ],
+    "content_json": {
+      "mode": "triad",
+      "template": "The client is most likely experiencing {root}, as supported by {supp_1} and {supp_2}.",
+      "blanks": [
+        {
+          "id": "root",
+          "options": [
+            {
+              "id": "ards",
+              "text": "acute respiratory distress syndrome (ARDS)"
+            },
+            {
+              "id": "cardiogenic",
+              "text": "cardiogenic pulmonary edema from acute heart failure"
+            },
+            {
+              "id": "copd",
+              "text": "chronic obstructive pulmonary disease (COPD) exacerbation"
+            },
+            {
+              "id": "asthma",
+              "text": "status asthmaticus"
+            }
+          ]
+        },
+        {
+          "id": "supp_1",
+          "options": [
+            {
+              "id": "pf_ratio",
+              "text": "PaO2/FiO2 ratio of approximately 68 mm Hg refractory to oxygen"
+            },
+            {
+              "id": "bilat_bnp",
+              "text": "diffuse bilateral infiltrates with a normal BNP of 82 pg/mL"
+            },
+            {
+              "id": "high_bnp",
+              "text": "severely elevated BNP above 1,200 pg/mL with an S3 gallop"
+            },
+            {
+              "id": "chronic_hco3",
+              "text": "compensated respiratory acidosis with HCO3- of 36 mEq/L"
+            },
+            {
+              "id": "wheeze",
+              "text": "expiratory wheezing that resolves immediately after albuterol"
+            }
+          ]
+        },
+        {
+          "id": "supp_2",
+          "options": [
+            {
+              "id": "pf_ratio",
+              "text": "PaO2/FiO2 ratio of approximately 68 mm Hg refractory to oxygen"
+            },
+            {
+              "id": "bilat_bnp",
+              "text": "diffuse bilateral infiltrates with a normal BNP of 82 pg/mL"
+            },
+            {
+              "id": "high_bnp",
+              "text": "severely elevated BNP above 1,200 pg/mL with an S3 gallop"
+            },
+            {
+              "id": "chronic_hco3",
+              "text": "compensated respiratory acidosis with HCO3- of 36 mEq/L"
+            },
+            {
+              "id": "wheeze",
+              "text": "expiratory wheezing that resolves immediately after albuterol"
+            }
+          ]
+        }
+      ]
+    },
+    "answer_key_json": {
+      "mode": "triad",
+      "root_blank_id": "root",
+      "root_correct_id": "ards",
+      "order_independent_supporting": true,
+      "supporting_blank_ids": [
+        "supp_1",
+        "supp_2"
+      ],
+      "supporting_correct_ids": [
+        "pf_ratio",
+        "bilat_bnp"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Sepsis is the leading cause of ARDS. Calculating the PaO2/FiO2 ratio yields 54 / 0.80 = 67.5 mm Hg (<= 100 mm Hg defines SEVERE ARDS per Berlin criteria), showing refractory hypoxemia. Diffuse bilateral alveolar infiltrates combined with a normal BNP (82 pg/mL) and normal CVP (6 mm Hg) confirm non-cardiogenic pulmonary edema rather than heart failure. Management uses low tidal volume (6 mL/kg predicted body weight), high PEEP, permissive hypercapnia, and prone positioning if severe.",
+        "option_rationales": {
+          "root": "ARDS presents within 1 week of an insult (such as sepsis) with bilateral infiltrates, refractory hypoxemia, and absence of primary cardiac fluid overload.",
+          "supp_1": "Both supporting slots accept the same 2 correct findings in either order: PaO2/FiO2 = 67.5 (~68) mm Hg proves severe refractory hypoxemia, and bilateral infiltrates with normal BNP rule out cardiogenic edema.",
+          "supp_2": "High BNP/S3 indicates heart failure; elevated HCO3- of 36 mEq/L indicates chronic COPD compensation; bronchodilator-responsive wheezing indicates asthma."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Compute PaO2/FiO2 ratio (54 / 0.80 = 67.5 mm Hg, far below 300 and even <= 100).",
+          "Step 2: Check BNP and CVP to distinguish non-cardiogenic ARDS (normal BNP) from cardiogenic HF (high BNP).",
+          "Step 3: Lock ARDS as the root hypothesis, then pair both Berlin-criteria supporting findings (order does not matter)."
+        ],
+        "archer_high_yield": "Severe ARDS = PaO2/FiO2 <= 100 + bilateral 'white-out' + normal BNP. Ventilator rule: low tidal volume (6 mL/kg), high PEEP, prone early!"
+      },
+      "zh": {
+        "summary": "脓毒症是急性呼吸窘迫综合征（ARDS）最常见诱因。计算氧合指数 PaO2/FiO2 = 54 / 0.80 = 67.5 mm Hg（柏林标准 <= 100 mm Hg 属重度 ARDS），提示顽固性低氧血症。双肺弥漫性肺泡浸润伴正常 BNP（82 pg/mL）及正常 CVP（6 mm Hg），证实为非心源性肺水肿而非心衰。机械通气原则：小潮气量（6 mL/kg 理想体重）、高 PEEP、必要时俯卧位通气。",
+        "option_rationales": {
+          "root": "ARDS 在严重脓毒症等诱因后 1 周内急性起病，表现为双肺浸润、顽固性低氧且非心衰所致。",
+          "supp_1": "两个支持槽位顺序无关，正确答案为：PaO2/FiO2 约 68 mm Hg（重度顽固低氧）与双肺弥漫浸润伴正常 BNP 82 pg/mL（排除心源性肺水肿）。",
+          "supp_2": "BNP > 1,200 伴 S3 奔马律提示心衰；HCO3- 36 提示慢性呼酸代偿（COPD）；沙丁胺醇迅速缓解喘鸣提示哮喘。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：先算 PaO2/FiO2（54 ÷ 0.80 = 67.5，重度低氧）。",
+          "第 2 步：看 BNP 和 CVP 区分非心源性 ARDS（BNP 正常）与心源性肺水肿（BNP 高）。",
+          "第 3 步：锁死主因 ARDS（Triad 题主因错则全 0 分），再填入两项无顺序要求的关键客观依据。"
+        ],
+        "archer_high_yield": "重度 ARDS：PaO2/FiO2 <= 100 + 双肺“白肺” + 正常 BNP。呼吸机策略：小潮气量 6 mL/kg + 高 PEEP + 尽早俯卧位！"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-PA-006",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "PA",
+    "specialty": "Med-Surg / Respiratory",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": [],
+    "difficulty": -0.4,
+    "max_score": 1,
+    "stem_en": "On postoperative day 3 following total hip arthroplasty, a client reports sudden sharp pleuritic chest pain, severe anxiety, and shortness of breath with blood-tinged sputum. Vital signs are BP 106/68 mm Hg, HR 128 beats/min, RR 30 breaths/min, and SpO2 85% on room air. The nurse suspects an acute pulmonary embolism. Which action should the nurse perform FIRST?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Raise the head of the bed to high Fowler's position and apply supplemental oxygen"
+        },
+        {
+          "id": "b",
+          "text": "Draw a STAT D-dimer blood specimen and send it to the laboratory"
+        },
+        {
+          "id": "c",
+          "text": "Transport the client immediately to radiology for a CT pulmonary angiogram"
+        },
+        {
+          "id": "d",
+          "text": "Administer the client's scheduled oral warfarin 5 mg dose"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "a"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Sudden pleuritic chest pain, dyspnea, tachycardia, hemoptysis, and severe hypoxia (SpO2 85%) after major orthopedic surgery indicate a suspected acute pulmonary embolism (PE). Using the ABCs framework, the nurse's FIRST independent action is to optimize ventilation and oxygenation by elevating the head of the bed (high Fowler's) and applying supplemental oxygen.",
+        "option_rationales": {
+          "a": "Correct: High Fowler's position lowers the diaphragm to ease breathing, and supplemental oxygen immediately addresses life-threatening hypoxemia (SpO2 85%).",
+          "b": "Incorrect: A D-dimer is routinely elevated after recent surgery anyway (low specificity) and drawing labs delays immediate oxygenation.",
+          "c": "Incorrect: Transporting an unstabilized, hypoxic client out of the unit before applying oxygen and monitoring is unsafe.",
+          "d": "Incorrect: Oral warfarin takes 3–5 days to reach therapeutic INR and cannot treat acute PE immediately (parenteral heparin/enoxaparin is used acutely after stabilization/orders)."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Apply ABCs—SpO2 is 85% on room air (acute breathing/oxygenation emergency).",
+          "Step 2: Choose the immediate bedside nursing action that restores oxygenation BEFORE labs, imaging, or oral meds."
+        ],
+        "archer_high_yield": "Acute PE after ortho surgery: First action = High Fowler's + Oxygen (ABCs), THEN notify provider, IV access, CTPA, and heparin/anticoagulation."
+      },
+      "zh": {
+        "summary": "髋关节置换术后第 3 天突发胸膜炎性胸痛、呼吸困难、心动过速、咯血丝痰伴重度低氧（SpO2 85%），高度怀疑急性肺栓塞（PE）。遵循 ABC 急救原则，护士第一步应立即抬高床头至半坐/端坐位并给予吸氧改善缺氧。",
+        "option_rationales": {
+          "a": "正确：端坐位（High Fowler's）促进肺扩张，吸氧立即纠正危及生命的低氧血症（SpO2 85%）。",
+          "b": "错误：大手术后 D-二聚体本身常假性升高，且先抽血会延误急救吸氧。",
+          "c": "错误：未吸氧稳定患者就转运外出做 CTPA 极易在途中发生呼吸心跳骤停。",
+          "d": "错误：口服华法林起效需 3–5 天，无法急救急性肺栓塞（急性期确诊后通常用肝素/低分子肝素）。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：紧扣 ABC——SpO2 85% 属于紧急氧合危机。",
+          "第 2 步：优先执行可立刻改善缺氧的床旁独立护理措施，再做检查或抗凝。"
+        ],
+        "archer_high_yield": "术后突发肺栓塞：第一步永远是端坐位 + 吸氧，随后通知医生、建通路、CTPA 与抗凝。"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-PA-007",
+    "item_type": "sata",
+    "scoring_rule": "zero_one_partial",
+    "client_needs_code": "PA",
+    "specialty": "Neurology / Emergency",
+    "cjmm_step": "generate_solutions",
+    "tags_2026_json": [],
+    "difficulty": 0.7,
+    "max_score": 3,
+    "stem_en": "A 64-year-old client arrives at the emergency department with right-sided facial droop, aphasia, and right arm drift. Review the EHR findings. The provider plans IV alteplase (tPA) reperfusion therapy. Select the 3 nursing actions that are APPROPRIATE for this client.",
+    "ehr_tabs_json": [
+      {
+        "tab_name": "Stroke Intake & CT",
+        "content": "Last Known Well (LKW): 90 minutes prior to arrival\nBP: 198/108 mm Hg | HR: 84 beats/min | SpO2: 96% RA\nNon-contrast Head CT: No intracranial hemorrhage identified (consistent with acute ischemic stroke)\nLabs: Blood Glucose 112 mg/dL | Platelets 220 × 10³/µL | INR 1.0\nHistory: Controlled hypertension; no prior stroke, recent surgery, or active bleeding."
+      }
+    ],
+    "content_json": {
+      "select_count": 3,
+      "options": [
+        {
+          "id": "a",
+          "text": "Administer prescribed IV labetalol or nicardipine to lower BP below 185/110 mm Hg BEFORE starting alteplase"
+        },
+        {
+          "id": "b",
+          "text": "Confirm eligibility within the 4.5-hour window and maintain BP below 180/105 mm Hg for 24 hours after infusion"
+        },
+        {
+          "id": "c",
+          "text": "Establish dedicated patent peripheral IV access and avoid IM injections or arterial punctures for 24 hours"
+        },
+        {
+          "id": "d",
+          "text": "Administer chewable aspirin 325 mg concurrently with the alteplase infusion"
+        },
+        {
+          "id": "e",
+          "text": "Lower blood pressure aggressively below 120/80 mm Hg prior to starting alteplase"
+        },
+        {
+          "id": "f",
+          "text": "Insert an indwelling urinary catheter and nasogastric tube routinely right before starting alteplase"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_ids": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Non-contrast head CT rules out hemorrhagic stroke, and the client's Last Known Well time (90 min) is well within the 3–4.5-hour IV alteplase (tPA) window with normal glucose, platelets, and INR. Before tPA, BP must be lowered to < 185/110 mm Hg (then maintained < 180/105 mm Hg for 24 hours) to reduce hemorrhagic transformation without starving the ischemic penumbra. Strict bleeding precautions apply for 24 hours.",
+        "option_rationales": {
+          "a": "Correct: For tPA candidates, pre-infusion BP must be < 185/110 mm Hg using titratable IV antihypertensives (labetalol, nicardipine, or clevidipine).",
+          "b": "Correct: IV alteplase is given within 3 hours (up to 4.5 hours in eligible clients without exclusion criteria), and post-tPA BP must remain < 180/105 mm Hg for 24 hours.",
+          "c": "Correct: Patent IV access (ideally 2 lines before tPA) ensures uninterrupted infusion; avoiding IM/arterial sticks reduces severe hemorrhage risk.",
+          "d": "Incorrect: Antiplatelets (aspirin) and anticoagulants (heparin/warfarin) must be HELD for 24 hours after tPA and until a repeat head CT excludes bleeding.",
+          "e": "Incorrect: Dropping BP below 120/80 mm Hg excessively reduces perfusion to viable brain tissue around the infarct (ischemic penumbra). (Permissive hypertension up to 220/120 mm Hg applies only if NOT receiving tPA.)",
+          "f": "Incorrect: Invasive procedures such as Foley catheters and NG tubes increase bleeding risk and should be avoided/delayed for at least 24 hours unless strictly unavoidable."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Verify stroke type (non-contrast CT negative = ischemic, NOT hemorrhagic) and time window (90 min <= 4.5 hr).",
+          "Step 2: Recall the two exact tPA BP limits: < 185/110 BEFORE, < 180/105 AFTER.",
+          "Step 3: Eliminate options causing bleeding (aspirin, invasive tubes) or penumbra hypoperfusion (BP < 120/80)."
+        ],
+        "archer_high_yield": "Ischemic stroke tPA rules: CT first (no bleed!), window 3–4.5 hr, BP < 185/110 pre-tPA & < 180/105 post-tPA, NO aspirin/anticoagulants/invasive sticks × 24 hr."
+      },
+      "zh": {
+        "summary": "头颅平扫 CT 排除出血性卒中，且发病距今（LKW）仅 90 分钟（在 3–4.5 小时溶栓时间窗内），血糖、血小板及 INR 均正常，符合静脉阿替普酶（tPA）溶栓指征。溶栓前血压必须降至 < 185/110 mm Hg，溶栓后 24 小时内维持 < 180/105 mm Hg，并严格执行 24 小时防出血措施。",
+        "option_rationales": {
+          "a": "正确：拟行 tPA 溶栓者，给药前需用静脉拉贝洛尔或尼卡地平将血压降至 < 185/110 mm Hg。",
+          "b": "正确：静脉 tPA 时间窗为 3 小时（符合扩展标准可达 4.5 小时），溶栓后 24 小时 BP 需保持 < 180/105 mm Hg。",
+          "c": "正确：建立通畅外周静脉通路（通常溶栓前备妥两条），24 小时内避免肌注及动脉穿刺以防大出血。",
+          "d": "错误：溶栓后 24 小时内禁用阿司匹林及任何抗凝药，需复查头颅 CT 排除出血后才可启用。",
+          "e": "错误：把血压骤降至 < 120/80 会严重降低缺血半暗带灌注，加重脑梗死（未溶栓的缺血性卒中甚至允许 BP 最高至 220/120）。",
+          "f": "错误：溶栓前应避免常规留置导尿管和胃管等有创操作，减少出血风险。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：确认卒中类型（平扫 CT 无出血 = 缺血性）和时间窗（90 分钟 <= 4.5 小时）。",
+          "第 2 步：锁定溶栓两大血压红线：溶栓前 < 185/110，溶栓后 < 180/105。",
+          "第 3 步：排除增加出血的措施（合用阿司匹林、有创插管）与过度降压。"
+        ],
+        "archer_high_yield": "tPA 溶栓死记：先 CT 排出血；窗 3–4.5 hr；血压前 < 185/110 后 < 180/105；24 hr 内禁抗栓/肌注/有创操作。"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-PA-008",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "PA",
+    "specialty": "Neurology / Critical Care",
+    "cjmm_step": "recognize_cues",
+    "tags_2026_json": [
+      "clinical_trend"
+    ],
+    "difficulty": 0.0,
+    "max_score": 1,
+    "stem_en": "Review the 2-hour neurological and vital signs trend for a client hospitalized with a severe traumatic brain injury. The nurse immediately notifies the neurosurgeon of suspected impending cerebral herniation. Which prescribed intervention and nursing precaution should the nurse anticipate?",
+    "ehr_tabs_json": [
+      {
+        "tab_name": "Neuro Trend",
+        "content": "1400: BP 132/78 mm Hg | HR 78 beats/min | RR 16 breaths/min (regular) | GCS 12 | Pupils 3 mm equal/brisk\n1500: BP 156/72 mm Hg | HR 62 beats/min | RR 12 breaths/min (irregular) | GCS 9 | Left pupil 4 mm sluggish\n1600: BP 184/64 mm Hg | HR 46 beats/min | RR 8 breaths/min (irregular) | GCS 6 | Left pupil 6 mm sluggish"
+      }
+    ],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Administer IV mannitol using an in-line filter while monitoring serum osmolality and hourly urine output"
+        },
+        {
+          "id": "b",
+          "text": "Place the head of the bed flat and flex the client's neck forward to improve cerebral blood flow"
+        },
+        {
+          "id": "c",
+          "text": "Infuse 0.45% sodium chloride (hypotonic saline) rapidly to restore cerebral perfusion"
+        },
+        {
+          "id": "d",
+          "text": "Perform endotracheal suctioning continuously for 30 seconds every 15 minutes to prevent hypercapnia"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "a"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Rising systolic blood pressure with widening pulse pressure (54 → 84 → 120 mm Hg), bradycardia (78 → 46/min), and irregular decreasing respirations (16 → 8/min) represent Cushing triad—a late, ominous indicator of severely increased ICP and impending brainstem herniation. IV mannitol (an osmotic diuretic) shifts water out of brain tissue to reduce ICP rapidly.",
+        "option_rationales": {
+          "a": "Correct: Mannitol crystallizes easily at room temperature, so it MUST be infused through a micron in-line filter. Monitor serum osmolality (notify provider if > 320 mOsm/kg), electrolytes, and strict I&O for AKI/dehydration or fluid overload.",
+          "b": "Incorrect: Positioning must maintain the head of bed at 30° with the head neutral midline (no neck or hip flexion > 90°) to facilitate cerebral venous drainage.",
+          "c": "Incorrect: Hypotonic IV fluids (0.45% NaCl, D5W) drive free water into brain cells and dangerously worsen cerebral edema/ICP. Isotonic or hypertonic saline is used instead.",
+          "d": "Incorrect: Prolonged suctioning spikes ICP and causes hypoxia; suction ONLY as needed, pre-oxygenate, and limit passes to <= 10–15 seconds."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Spot Cushing triad across the trend (widening pulse pressure + bradycardia + irregular respirations) plus dropping GCS and unilateral blown pupil.",
+          "Step 2: Select osmotic therapy (mannitol) with its signature safety check (in-line filter + serum osmolality <= 320 mOsm/kg).",
+          "Step 3: Eliminate maneuvers that worsen ICP (flat bed, neck flexion, hypotonic fluid, prolonged suctioning)."
+        ],
+        "archer_high_yield": "Cushing triad (LATE ICP sign) = Wide pulse pressure + Bradycardia + Irregular breathing (exact opposite of shock!). Give Mannitol through a FILTER; watch osmolality <= 320."
+      },
+      "zh": {
+        "summary": "收缩压飙升且脉压差显著拉宽（54→84→120 mm Hg）、心率进行性减慢（78→46 次/分）、呼吸变慢且不规则（16→8 次/分），伴 GCS 骤降及左侧瞳孔散大对光迟钝，属于典型的库欣三联征（Cushing Triad）——提示颅内压急剧升高、脑疝即将发生。甘露醇（渗透性利尿剂）可迅速脱水降低颅内压。",
+        "option_rationales": {
+          "a": "正确：甘露醇极易结晶，静脉输注必须使用精密过滤输液器（in-line filter），同时监测血浆渗透压（> 320 mOsm/kg 须汇报停药）及每小时尿量。",
+          "b": "错误：床头平放及屈颈会阻碍脑静脉回流并加重颅高压；正确体位为床头抬高 30°、头颈保持中立位。",
+          "c": "错误：0.45% 低渗盐水会使水分进入脑细胞，急剧加重脑水肿。",
+          "d": "错误：持续吸痰 30 秒会剧烈升高颅内压并诱发缺氧；仅在必要时吸痰，每次 <= 10–15 秒并提前充分给氧。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：趋势中识别库欣三联征（脉压差增宽 + 心动过缓 + 呼吸不规则），与休克表现恰恰相反。",
+          "第 2 步：选择降颅压核心药物甘露醇及其安全要点（过滤器 + 渗透压 <= 320）。",
+          "第 3 步：排除加重颅高压的操作（平卧、屈颈、低渗液、长时吸痰）。"
+        ],
+        "archer_high_yield": "库欣三联征（脑疝晚期）= 脉压增宽 + 慢心率 + 不规则呼吸。甘露醇必须挂过滤器，警惕渗透压 > 320！"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-PA-009",
+    "item_type": "bowtie",
+    "scoring_rule": "zero_one_partial",
+    "client_needs_code": "PA",
+    "specialty": "Neurology / Rehabilitation",
+    "cjmm_step": "generate_solutions",
+    "tags_2026_json": [],
+    "difficulty": 0.2,
+    "max_score": 5,
+    "stem_en": "Complete the Bow-Tie diagram for this client with a history of T4 spinal cord injury. Select 1 Condition Most Likely, 2 Actions to Take, and 2 Parameters to Monitor.",
+    "ehr_tabs_json": [
+      {
+        "tab_name": "Nurses' Notes & Vitals",
+        "content": "Client has a chronic complete T4 spinal cord injury (6 months post-injury). Suddenly reports a severe, pounding headache and nasal congestion.\nBP: 216/118 mm Hg (baseline: 104/64 mm Hg) | HR: 48 beats/min | RR: 20 breaths/min | SpO2: 97% RA\nSkin: Flushed, warm, and profusely diaphoretic ABOVE the chest; pale, cool, with piloerection BELOW the chest.\nGU: Suprapubic fullness palpated; indwelling urinary catheter tubing is kinked beneath the wheelchair wheel."
+      }
+    ],
+    "content_json": {
+      "condition_prompt": "Condition Most Likely (Select 1)",
+      "actions_prompt": "Actions to Take (Select 2)",
+      "parameters_prompt": "Parameters to Monitor (Select 2)",
+      "conditions": [
+        {
+          "id": "ad",
+          "text": "Autonomic dysreflexia"
+        },
+        {
+          "id": "neuro_shock",
+          "text": "Neurogenic shock"
+        },
+        {
+          "id": "spinal_shock",
+          "text": "Spinal shock"
+        },
+        {
+          "id": "tension_ha",
+          "text": "Migraine headache"
+        }
+      ],
+      "actions": [
+        {
+          "id": "hob_90",
+          "text": "Elevate the head of the bed to 90° (high Fowler's) and loosen tight clothing"
+        },
+        {
+          "id": "fix_trigger",
+          "text": "Unkink the urinary catheter tubing and assess for bladder distention or fecal impaction"
+        },
+        {
+          "id": "supine_legs",
+          "text": "Place the client flat supine and elevate the legs to promote venous return"
+        },
+        {
+          "id": "tylenol_wait",
+          "text": "Administer oral acetaminophen and recheck blood pressure in 1 hour"
+        }
+      ],
+      "parameters": [
+        {
+          "id": "bp_q2_5",
+          "text": "Blood pressure every 2–5 minutes until returned near baseline"
+        },
+        {
+          "id": "cath_output",
+          "text": "Urinary catheter patency and ongoing urine output"
+        },
+        {
+          "id": "hba1c",
+          "text": "Quarterly hemoglobin A1c level"
+        },
+        {
+          "id": "dexa",
+          "text": "Annual DEXA bone density scan"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "condition_id": "ad",
+      "action_ids": [
+        "hob_90",
+        "fix_trigger"
+      ],
+      "parameter_ids": [
+        "bp_q2_5",
+        "cath_output"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Autonomic dysreflexia is a hypertensive emergency occurring in clients with spinal cord injuries at or above T6. A noxious stimulus below the lesion (most commonly bladder distention from a kinked catheter, followed by fecal impaction or tight clothing) triggers massive sympathetic vasoconstriction (BP 216/118, pale/cool skin below T4) and baroreceptor-mediated bradycardia with vasodilation (flushed/diaphoretic face, pounding headache) above T4. Unchecked, it causes hemorrhagic stroke.",
+        "option_rationales": {
+          "condition": "T4 SCI (above T6) + severe hypertension + bradycardia + flushing above/pallor below + kinked catheter = autonomic dysreflexia (neurogenic shock presents with hypotension and bradycardia).",
+          "actions": "FIRST sit the client upright (90° high Fowler's) to use orthostatic hypotension to lower cerebral BP, then remove the noxious stimulus (unkink catheter/check bladder & bowel). Lying flat worsens hypertension; waiting 1 hour risks stroke.",
+          "parameters": "Recheck BP every 2–5 minutes (give rapid antihypertensives like nifedipine/nitroglycerin if BP stays elevated after removing trigger) and confirm catheter patency/urine drainage."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Anchor the middle diagnosis (T6 or above + HTN + bradycardia + noxious trigger = autonomic dysreflexia).",
+          "Step 2: Pick the two immediate life-saving actions: SIT UP 90° first, then REMOVE TRIGGER (bladder before bowel).",
+          "Step 3: Pair actions with acute monitoring: frequent BP q2–5 min and catheter/urine flow."
+        ],
+        "archer_high_yield": "Autonomic dysreflexia (SCI >= T6): 1) Sit upright 90° & loosen clothing; 2) Find trigger (Bladder → Bowel → Skin); 3) BP q2–5 min; Antihypertensive if persistent!"
+      },
+      "zh": {
+        "summary": "自主神经反射异常（Autonomic Dysreflexia）常见于 T6 及以上脊髓损伤患者，属于致命性高血压急症。损伤平面以下的有害刺激（最常见为导尿管扭曲致膀胱充盈，其次为粪便嵌塞或衣物过紧）触发剧烈交感神经反射：平面以下苍白发冷（血管收缩、BP 216/118），平面以上潮红大汗、剧烈搏动性头痛伴反射性心动过缓（48 次/分）。",
+        "option_rationales": {
+          "condition": "T4 脊损 + 极度高血压 + 慢心率 + 损伤平面上红汗下苍冷 + 尿管打折 = 自主神经反射异常（注意：神经源性休克表现为低血压 + 慢心率）。",
+          "actions": "首先立即摇高床头至 90° 端坐位并松开紧身衣物（借直立效应快速降脑压），随即解除诱因（理顺尿管/排查膀胱与肠道）；平卧抬腿会诱发脑出血，口服止痛药等待 1 小时极度危险。",
+          "parameters": "每 2–5 分钟复测血压（解除诱因后仍高则按医嘱用快速降压药），并确认导尿管通畅及尿液排出量。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：锁定诊断（T6 以上脊损 + 高血压 + 慢心率 + 尿管打折 = 自主神经反射异常）。",
+          "第 2 步：左侧挑两大急救动作：先坐直 90° 降压，再排诱因（先膀胱、后肠道、再皮肤）。",
+          "第 3 步：右侧配对高频血压监测（q2–5 min）和尿管通畅性监测。"
+        ],
+        "archer_high_yield": "T6 及以上脊损高血压急症：先坐直 90°、松衣物，再查“尿→便→皮”，BP q2–5 min！绝不平卧！"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-PA-010",
+    "item_type": "calculation",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "PA",
+    "specialty": "Critical Care / Burns",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": [],
+    "difficulty": 0.4,
+    "max_score": 1,
+    "stem_en": "An 80-kg adult male arrives at the burn center with thermal burns that occurred EXACTLY 2 hours ago (no IV fluids were infused prior to arrival). Using the Rule of Nines, injuries include: deep partial-thickness burns to the entire anterior trunk, full-thickness burns to the entire right arm (anterior and posterior), deep partial-thickness burns to the anterior left leg only, and superficial (first-degree) erythema to the face. The provider prescribes lactated Ringer's fluid resuscitation using the Parkland formula (4 mL/kg/%TBSA). Calculate the IV pump rate in mL/hr required for the REMAINING first 8-hour period starting NOW. Round to the nearest whole number.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "unit": "mL/hr",
+      "placeholder": "Enter whole number"
+    },
+    "answer_key_json": {
+      "correct_value": 960,
+      "tolerance": 1
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "First, calculate TBSA using only deep partial-thickness (2nd-degree) and full-thickness (3rd-degree) burns—EXCLUDE superficial (1st-degree) erythema of the face: 18% (anterior trunk) + 9% (entire right arm) + 9% (anterior left leg) = 36% TBSA. Next, Parkland 24-hour total = 4 mL × 80 kg × 36 = 11,520 mL. Half is given in the first 8 hours FROM THE TIME OF BURN: 11,520 ÷ 2 = 5,760 mL. Because 2 hours have already elapsed since the burn, 5,760 mL must infuse over the remaining 6 hours: 5,760 ÷ 6 = 960 mL/hr. (The remaining 5,760 mL infuses over the next 16 hours at 360 mL/hr.)",
+        "option_rationales": {
+          "rule_of_nines": "Anterior trunk = 18%; entire right arm = 9%; anterior left leg = 9% (whole leg = 18%, half = 9%); superficial facial burn = 0% (never counted in Parkland TBSA!). Total = 36%.",
+          "formula": "4 mL × 80 kg × 36 = 11,520 mL/24 hr → First half = 5,760 mL → Remaining time = 8 − 2 = 6 hr → 5,760 ÷ 6 = 960 mL/hr.",
+          "delay_trap": "Dividing 5,760 by 8 hours gives 720 mL/hr, which is a classic NCLEX error—the 8-hour clock ALWAYS starts at the TIME OF INJURY, not ED arrival!",
+          "clinical_update": "Always titrate IV fluids to urine output (adult thermal burn goal >= 0.5 mL/kg/hr = >= 40 mL/hr here). Note: American Burn Association consensus guidelines also cite a 2 mL/kg/%TBSA modified calculation for adult thermal burns to limit over-resuscitation, so follow the ordered formula."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Sum ONLY partial- and full-thickness burns (18 + 9 + 9 = 36%); throw out 1st-degree erythema!",
+          "Step 2: Apply ordered Parkland formula: 4 × 80 × 36 = 11,520 mL → take half (5,760 mL) for first 8 hr.",
+          "Step 3: Subtract elapsed time since injury (8 − 2 = 6 hr) → 5,760 ÷ 6 = 960 mL/hr."
+        ],
+        "archer_high_yield": "Parkland traps: 1) Exclude 1st-degree burns! 2) Clock starts at TIME OF BURN, not hospital arrival! 3) Adjust rate to urine output (0.5 mL/kg/hr adult)."
+      },
+      "zh": {
+        "summary": "第 1 步算烧伤面积（仅计深二度及三度，绝不计入一度/表浅红斑）：前躯干 18% + 整条右臂 9% + 左腿前侧 9% = 36% TBSA。第 2 步套用帕克兰公式（4 mL × 体重 kg × %TBSA）：4 × 80 × 36 = 11,520 mL（24 小时总量）。第 3 步算前 8 小时（给一半）：11,520 ÷ 2 = 5,760 mL。第 4 步扣除受伤至入院已过去的 2 小时：剩余时间 = 8 − 2 = 6 小时 → 5,760 ÷ 6 = 960 mL/hr。",
+        "option_rationales": {
+          "rule_of_nines": "成人九分法：前躯干 18%、整只右上肢 9%、左下肢前侧 9%（整条腿 18% 的一半）、面部一度红斑计 0%。合计 36%。",
+          "formula": "4 × 80 × 36 = 11,520 mL → 前 8 小时输一半 5,760 mL → 剩 6 小时 → 5,760 ÷ 6 = 960 mL/hr（后 16 小时为 360 mL/hr）。",
+          "delay_trap": "常见陷阱：若忘记减去已过去的 2 小时而直接 ÷ 8，会错算成 720 mL/hr。帕克兰 8 小时计时永远从烧伤发生时刻起算！",
+          "clinical_update": "临床实际输速须依据尿量动态滴定（成人热力烧伤目标 >= 0.5 mL/kg/hr，本例 >= 40 mL/hr）。美国烧伤协会亦建议成人热力烧伤可按 2 mL/kg/%TBSA 起始以防液体过负荷，考题按医嘱公式计算。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：只加二度/三度面积（18 + 9 + 9 = 36%），划掉一度红斑！",
+          "第 2 步：算总量取一半（4 × 80 × 36 = 11,520 → 一半 = 5,760 mL）。",
+          "第 3 步：前 8 小时减去已过去 2 小时（剩 6 hr）→ 5,760 ÷ 6 = 960 mL/hr。"
+        ],
+        "archer_high_yield": "帕克兰补液三大坑：①不计一度红斑 ②从受伤时刻起算 8 小时 ③按成人尿量 >= 0.5 mL/kg/hr 滴定！"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-PA-011",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "PA",
+    "specialty": "Emergency / Immunology",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": [],
+    "difficulty": -0.7,
+    "max_score": 1,
+    "stem_en": "Five minutes after starting an IV piggyback infusion of ceftriaxone, a 26-year-old client develops hoarseness, inspiratory stridor, lip swelling, generalized urticaria, diffuse wheezing, and hypotension (BP 82/46 mm Hg, HR 132 beats/min, SpO2 88%). After stopping the antibiotic infusion immediately, which medication should the nurse administer FIRST?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Diphenhydramine 50 mg IV push"
+        },
+        {
+          "id": "b",
+          "text": "Epinephrine 0.3 mg intramuscularly into the mid-outer thigh (vastus lateralis)"
+        },
+        {
+          "id": "c",
+          "text": "Methylprednisolone 125 mg IV push"
+        },
+        {
+          "id": "d",
+          "text": "Epinephrine 0.3 mg subcutaneously into the posterior upper arm"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "b"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Rapid-onset airway edema (hoarseness, stridor), bronchospasm (wheezing), mucocutaneous urticaria, and distributive shock (BP 82/46) confirm severe anaphylaxis. After stopping the offending infusion, intramuscular epinephrine injected into the vastus lateralis (anterolateral mid-outer thigh) is the FIRST-line, life-saving treatment to reverse airway edema, bronchospasm, and vasodilation immediately.",
+        "option_rationales": {
+          "a": "Incorrect: H1 antihistamines (diphenhydramine) relieve itching/hives as adjunct therapy, NOT airway swelling or shock—never delay epinephrine to give them first.",
+          "b": "Correct: IM epinephrine (1 mg/mL = 1:1,000, adult dose 0.3–0.5 mg) into the vastus lateralis reaches peak plasma concentration faster and more reliably than any subcutaneous or deltoid injection.",
+          "c": "Incorrect: Corticosteroids have a delayed onset (hours) and are adjuncts used to help prevent biphasic anaphylactic reactions, not first-line rescue.",
+          "d": "Incorrect: Subcutaneous administration causes slower, erratic absorption because of peripheral vasoconstriction in shock; IM anterolateral thigh is the guideline standard."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Recognize multisystem anaphylaxis (airway + breathing + circulation collapse + skin).",
+          "Step 2: Stop trigger (done in stem), then immediately give FIRST-line Epinephrine.",
+          "Step 3: Double-check route and site (IM vastus lateralis > SubQ)."
+        ],
+        "archer_high_yield": "Anaphylaxis rescue order: Stop trigger → IM Epinephrine in outer thigh (repeat q5–15 min as needed) → Airway/O2 + IV fluids → Antihistamines & steroids LAST."
+      },
+      "zh": {
+        "summary": "输注头孢曲松 5 分钟内出现声音嘶哑、吸气性喉鸣、口唇水肿、全身荨麻疹、喘鸣及低血压（82/46 mm Hg），属于典型重度过敏性休克。立即停输致敏药物后，首选一线救命药是经大腿外侧肌（股外侧肌）肌内注射肾上腺素。",
+        "option_rationales": {
+          "a": "错误：苯海拉明等抗组胺药仅缓解瘙痒/荨麻疹，不能快速解除喉头水肿与休克，属二线辅助药。",
+          "b": "正确：肌注肾上腺素（1 mg/mL，成人 0.3–0.5 mg）于股外侧肌吸收最快最稳定，可迅速收缩血管、舒张支气管并减轻喉头水肿。",
+          "c": "错误：糖皮质激素起效慢（需数小时），仅作辅助用药预防双相过敏反应。",
+          "d": "错误：休克状态下外周血管收缩，皮下注射（上臂）吸收缓慢且不稳定，指南首选大腿前外侧肌注。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：识别多系统过敏性休克（气道水肿 + 喘鸣 + 低血压 + 皮疹）。",
+          "第 2 步：停用致敏药后立刻选用一线救命药肾上腺素。",
+          "第 3 步：核对给药途径与部位：肌注大腿前外侧肌 > 皮下注射。"
+        ],
+        "archer_high_yield": "过敏性休克急救顺序：停药 → 股外侧肌注肾上腺素（可每 5–15 min 重复）→ 气道/吸氧与补液 → 抗组胺/激素。"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-PA-012",
+    "item_type": "matrix_multiple_response",
+    "scoring_rule": "plus_minus",
+    "client_needs_code": "PA",
+    "specialty": "Critical Care",
+    "cjmm_step": "analyze_cues",
+    "tags_2026_json": [],
+    "difficulty": 0.8,
+    "max_score": 8,
+    "stem_en": "For each hemodynamic or physical assessment finding, select the shock type(s) with which it is CLASSICALLY associated. A single finding may apply to more than one column.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "rows": [
+        {
+          "id": "r1",
+          "label": "Hypotension with compensatory tachycardia"
+        },
+        {
+          "id": "r2",
+          "label": "Bradycardia with warm, dry skin below the level of injury"
+        },
+        {
+          "id": "r3",
+          "label": "Elevated CVP, pulmonary crackles, and jugular venous distention (JVD)"
+        },
+        {
+          "id": "r4",
+          "label": "Cool, clammy skin with increased systemic vascular resistance (SVR)"
+        },
+        {
+          "id": "r5",
+          "label": "Decreased cardiac preload (low CVP)"
+        }
+      ],
+      "columns": [
+        {
+          "id": "hypovolemic",
+          "label": "Hypovolemic Shock"
+        },
+        {
+          "id": "cardiogenic",
+          "label": "Cardiogenic Shock"
+        },
+        {
+          "id": "neurogenic",
+          "label": "Neurogenic Shock"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_cells": [
+        "r1:hypovolemic",
+        "r1:cardiogenic",
+        "r2:neurogenic",
+        "r3:cardiogenic",
+        "r4:hypovolemic",
+        "r4:cardiogenic",
+        "r5:hypovolemic",
+        "r5:neurogenic"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Differentiating shock states hinges on preload (CVP), afterload (SVR), and sympathetic tone. Both hypovolemic and cardiogenic shock trigger sympathetic compensation (tachycardia, cool/clammy skin, high SVR), but hypovolemic shock has LOW preload (empty tank) whereas cardiogenic shock has HIGH preload with congestion (broken pump: high CVP, JVD, crackles). Neurogenic shock loses sympathetic tone (distributive: wide/dilated pipes), causing LOW CVP, LOW SVR, warm/dry skin, and signature BRADYCARDIA.",
+        "option_rationales": {
+          "r1": "Hypovolemic and Cardiogenic: Intact sympathetic baroreceptor reflex accelerates heart rate to compensate for low cardiac output. Neurogenic shock classically causes bradycardia.",
+          "r2": "Neurogenic only: Loss of sympathetic innervation (usually SCI above T6) causes unopposed parasympathetic (vagal) tone → bradycardia and cutaneous vasodilation (warm, dry skin).",
+          "r3": "Cardiogenic only: Forward pump failure causes blood to back up into the lungs (crackles) and right heart/systemic veins (high CVP, JVD).",
+          "r4": "Hypovolemic and Cardiogenic: Intense sympathetic vasoconstriction raises SVR and shunts blood away from skin (cool, clammy, pale). Neurogenic shock vasodilates (SVR decreases).",
+          "r5": "Hypovolemic and Neurogenic: Hypovolemic shock drops preload from actual blood/fluid loss; neurogenic shock drops preload from massive venous pooling inside dilated vessels."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Visualize the triad analogy—Hypovolemic = empty tank (low CVP, high SVR); Cardiogenic = broken pump (high CVP, high SVR); Neurogenic = dilated pipes (low CVP, low SVR, NO sympathetic tone).",
+          "Step 2: Test each row independently across all three shock states before moving to the next row."
+        ],
+        "archer_high_yield": "Unique shock signature: Bradycardia + warm/dry skin = Neurogenic! High CVP + crackles + JVD = Cardiogenic! Empty tank + high SVR + tachycardia = Hypovolemic!"
+      },
+      "zh": {
+        "summary": "区分三大休克的关键在于前负荷（CVP）、后负荷（SVR）与交感神经张力：低血容量性（水箱空了）与心源性（水泵坏了）均保留交感代偿（快心率、湿冷皮肤、高 SVR），但前者 CVP 低、后者 CVP 高伴肺水肿/JVD；神经源性（管道松弛）因丧失交感神经张力（迷走相对亢进），出现独有的低血压 + 慢心率 + 温干皮肤 + 低 CVP + 低 SVR。",
+        "option_rationales": {
+          "r1": "低血容量性与心源性：交感反射完好，代偿性心动过速。神经源性休克反而表现为心动过缓。",
+          "r2": "仅神经源性：T6 以上脊损导致交感神经中断、迷走占优，出现慢心率及血管扩张所致温干皮肤。",
+          "r3": "仅心源性：泵衰竭使血液淤滞于肺循环（湿啰音）与右心系统（CVP 升高、JVD）。",
+          "r4": "低血容量性与心源性：交感强烈收缩血管导致 SVR 升高、皮肤湿冷苍白；神经源性则血管扩张（SVR 下降）。",
+          "r5": "低血容量性与神经源性：前者因液体真实丢失致前负荷（CVP）降低；后者因血管床大幅扩张静脉淤血致回心血量/CVP 降低。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：用“水箱—水泵—水管”模型秒记：低血容量=空水箱，心源性=坏水泵，神经源性=松水管。",
+          "第 2 步：逐行横向对照三类休克各自勾选，矩阵多选遵循 +/- 记分切忌瞎蒙。"
+        ],
+        "archer_high_yield": "休克一眼辨真伪：慢心率+温干皮肤 = 神经源性；高 CVP+肺啰音+JVD = 心源性；低 CVP+湿冷+快心率 = 低血容量！"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-PA-013",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "PA",
+    "specialty": "Endocrine / Med-Surg",
+    "cjmm_step": "analyze_cues",
+    "tags_2026_json": [],
+    "difficulty": -0.2,
+    "max_score": 1,
+    "stem_en": "A client with small-cell lung cancer develops lethargy, nausea, and new confusion. There is no peripheral edema. Laboratory findings show serum Na+ 118 mEq/L, serum osmolality 252 mOsm/kg (low), urine specific gravity 1.032 (high), and urine output 25 mL/hr. Which condition and priority plan of care should the nurse anticipate?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Diabetes insipidus — administer IV desmopressin (DDAVP) and 0.45% NaCl"
+        },
+        {
+          "id": "b",
+          "text": "SIADH — implement strict fluid restriction, seizure precautions, and anticipated slow 3% hypertonic saline"
+        },
+        {
+          "id": "c",
+          "text": "Diabetes insipidus — restrict oral fluids and administer IV furosemide"
+        },
+        {
+          "id": "d",
+          "text": "SIADH — infuse 0.9% NaCl at 250 mL/hr and encourage free water intake"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "b"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Small-cell lung cancer ectopically secretes antidiuretic hormone (ADH), causing Syndrome of Inappropriate ADH (SIADH). Excess water retention dilutes serum sodium (118 mEq/L) and serum osmolality (252 mOsm/kg) while making urine scanty and highly concentrated (SG 1.032). Acute confusion signals symptomatic hyponatremia with cerebral edema risk—treat with strict fluid restriction (800–1,000 mL/day), seizure precautions, and cautious slow 3% NaCl (raise Na+ <= 8–10 mEq/L in 24 hours to avoid osmotic demyelination syndrome).",
+        "option_rationales": {
+          "a": "Incorrect: Diabetes insipidus (DI) is deficient ADH—it causes massive dilute polyuria (low urine SG < 1.005), hypernatremia, and high serum osmolality.",
+          "b": "Correct: Matches SIADH ('Soaked Inside') with euvolemic severe symptomatic hyponatremia requiring fluid restriction, seizure safety, and slow hypertonic saline.",
+          "c": "Incorrect: Restricting fluids and giving loop diuretics to a client with DI triggers catastrophic hypernatremic dehydration and shock.",
+          "d": "Incorrect: Giving large volumes of free water or rapid fluids worsens dilutional hyponatremia and cerebral edema in SIADH."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Look at the inverse serum-vs-urine pattern: serum Na+/osmolality LOW + urine SG HIGH = SIADH (too much ADH).",
+          "Step 2: Check severity: Na+ 118 + confusion = symptomatic hyponatremia → seizure precautions + fluid restriction + slow 3% NaCl."
+        ],
+        "archer_high_yield": "SIADH ('Soaked Inside'): Na+ LOW, Serum Osm LOW, Urine SG HIGH, UO LOW → Restrict fluids! DI ('Dry Inside'): Na+ HIGH, Urine SG LOW, Polyuria → Desmopressin!"
+      },
+      "zh": {
+        "summary": "小细胞肺癌易异位分泌抗利尿激素（ADH），导致抗利尿激素分泌不当综合征（SIADH）。体内水潴留使血清被稀释（Na+ 118、血浆渗透压 252 均偏低），尿液极度浓缩减少（尿比重 1.032、尿量 25 mL/hr）。出现意识模糊提示症状性重度低钠血症与脑水肿风险，需严格限水（800–1,000 mL/d）、防抽搐，并谨慎缓慢输注 3% 高渗盐水（24 hr 升钠 <= 8–10 mEq/L，防渗透性脱髓鞘综合征）。",
+        "option_rationales": {
+          "a": "错误：尿崩症（DI）是缺乏 ADH，表现为大量低比重尿（SG < 1.005）、高钠血症和高血浆渗透压。",
+          "b": "正确：精准匹配 SIADH 及重度低钠症状急救措施（限水 + 防抽搐 + 缓慢 3% 高渗盐水）。",
+          "c": "错误：对尿崩症患者限水加利尿会引发致命性高渗性脱水与休克。",
+          "d": "错误：大量补液及鼓励喝水会加重稀释性低钠血症与脑水肿。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：对比血与尿的方向：血低（Na+/血渗低）+ 尿浓（尿比重高）= SIADH。",
+          "第 2 步：评估危重度：Na+ 118 + 意识模糊 = 防抽搐 + 限水 + 缓慢 3% NaCl。"
+        ],
+        "archer_high_yield": "SIADH（水太多）：低血钠、低血渗、高尿比重、少尿 → 限水；DI（水太干）：高血钠、低尿比重、多尿 → 去氨加压素！"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-PA-014",
+    "item_type": "sata",
+    "scoring_rule": "plus_minus",
+    "client_needs_code": "PA",
+    "specialty": "Endocrine / Critical Care",
+    "cjmm_step": "generate_solutions",
+    "tags_2026_json": [],
+    "difficulty": 0.2,
+    "max_score": 4,
+    "stem_en": "A client with untreated Graves disease develops thyroid storm 12 hours after emergency appendectomy: T 40.4 °C (104.7 °F), HR 162 beats/min (atrial fibrillation), BP 178/70 mm Hg, severe agitation/delirium, and profuse diaphoresis. Which interventions should the nurse anticipate implementing? Select all that apply.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Administer propylthiouracil (PTU) or methimazole to block new thyroid hormone synthesis"
+        },
+        {
+          "id": "b",
+          "text": "Administer saturated solution of potassium iodide (SSKI) at least 1 hour AFTER the antithyroid drug"
+        },
+        {
+          "id": "c",
+          "text": "Administer IV propranolol (or esmolol) to blunt tachycardia and sympathetic overdrive"
+        },
+        {
+          "id": "d",
+          "text": "Administer acetaminophen and apply a cooling blanket for severe hyperthermia"
+        },
+        {
+          "id": "e",
+          "text": "Administer aspirin 650 mg PO to reduce fever and prevent thrombus formation"
+        },
+        {
+          "id": "f",
+          "text": "Administer IV levothyroxine immediately to suppress thyroid-stimulating hormone (TSH)"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_ids": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Thyroid storm is a life-threatening hypermetabolic crisis (fever, extreme tachycardia/A-fib, hypertension, delirium). Treatment blocks synthesis (PTU/methimazole), blocks release (iodine given >= 1 hour AFTER thionamide), blunts adrenergic effects (beta-blocker, avoiding in acute decompensated heart failure/asthma), and cools safely (acetaminophen + cooling blanket). By contrast, myxedema coma (severe hypothyroidism) presents with hypothermia, bradycardia, hypoventilation, and requires IV levothyroxine, IV hydrocortisone, and passive rewarming.",
+        "option_rationales": {
+          "a": "Correct: PTU is classically favored in acute storm because it inhibits both hormone synthesis and peripheral T4-to-T3 conversion.",
+          "b": "Correct: Iodine blocks hormone release from the gland, but giving iodine BEFORE antithyroid medication supplies substrate that fuels even more hormone synthesis!",
+          "c": "Correct: IV propranolol/esmolol controls dangerous heart rates and helps inhibit peripheral T4-to-T3 conversion.",
+          "d": "Correct: Acetaminophen + external cooling safely reduce life-threatening hyperthermia.",
+          "e": "Incorrect: Aspirin (salicylates) displaces T4 and T3 from thyroid-binding globulin, acutely increasing free active hormone and worsening thyroid storm!",
+          "f": "Incorrect: IV levothyroxine treats myxedema coma (severe hypothyroidism), NOT thyroid storm—giving it here can be fatal."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Confirm extreme hypermetabolism (40.4 °C, HR 162, delirium = thyroid storm, opposite of myxedema coma).",
+          "Step 2: Apply the 4 pillars: 1) Antithyroid (PTU) first, 2) Iodine >= 1 hr later, 3) Beta-blocker, 4) Safe cooling (acetaminophen + blanket).",
+          "Step 3: Reject fatal look-alike traps (aspirin, levothyroxine)."
+        ],
+        "archer_high_yield": "Thyroid storm 4-B/C rule: Block synthesis (PTU) → 1 hr later Block release (Iodine) → Beta-block → Cool with Acetaminophen (NO Aspirin!). Myxedema coma = opposite (IV levothyroxine + steroids)."
+      },
+      "zh": {
+        "summary": "甲状腺危象（Thyroid Storm）是危及生命的高代谢急症（高热、极速房颤、高血压、谵妄）。核心治疗为：先阻断合成（PTU/甲巯咪唑）、间隔 >= 1 小时再阻断释放（碘剂）、β 阻滞剂控心率以及对乙酰氨基酚 + 降温毯降温。相反，黏液性水肿昏迷（重度甲减）表现为低温、心动过缓、低通气，需静脉左甲状腺素 + 氢化可的松 + 缓慢被动复温。",
+        "option_rationales": {
+          "a": "正确：PTU 可同时抑制甲状腺素合成及外周 T4 向活性 T3 转化，是甲状腺危象经典首选。",
+          "b": "正确：碘剂必须在抗甲状腺药使用至少 1 小时后再给，否则提前给碘会成为合成原料，反而加重危象。",
+          "c": "正确：静脉普萘洛尔或艾司洛尔可迅速控制危险心率并抑制交感风暴（注意哮喘/急性心衰慎用）。",
+          "d": "正确：对乙酰氨基酚配合降温毯是安全有效的降温方案。",
+          "e": "错误：阿司匹林会将甲状腺素从结合蛋白上置换出来，使游离激素飙升，急剧加重甲状腺危象！",
+          "f": "错误：静脉左甲状腺素用于治疗黏液性水肿昏迷，用于甲状腺危象会致命。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：锁定极端高代谢状态（40.4 °C + HR 162 + 谵妄 = 甲状腺危象）。",
+          "第 2 步：对照四大支柱（先 PTU → 1 hr 后碘剂 → β 阻滞剂 → 对乙酰氨基酚降温）。",
+          "第 3 步：坚决排除阿司匹林与左甲状腺素。"
+        ],
+        "archer_high_yield": "甲状腺危象严禁阿司匹林！顺序：PTU 先上 → 1 小时后上碘剂 → β 阻滞剂 → 降温（对乙酰氨基酚）。"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-PA-015",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "PA",
+    "specialty": "Endocrine / Emergency",
+    "cjmm_step": "recognize_cues",
+    "tags_2026_json": [],
+    "difficulty": -0.6,
+    "max_score": 1,
+    "stem_en": "A client with chronic Addison disease stopped taking oral hydrocortisone 3 days ago due to viral gastroenteritis with vomiting. On arrival in the emergency department, the client is lethargic with abdominal pain, BP 74/42 mm Hg, HR 128 beats/min, serum Na+ 126 mEq/L, K+ 6.2 mEq/L, and blood glucose 48 mg/dL. Which immediate set of prescriptions should the nurse prioritize?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "IV hydrocortisone sodium succinate, rapid 0.9% NaCl infusion, and IV dextrose"
+        },
+        {
+          "id": "b",
+          "text": "Oral spironolactone, fluid restriction, and regular IV insulin alone"
+        },
+        {
+          "id": "c",
+          "text": "IV furosemide, 0.45% NaCl infusion, and IV levothyroxine"
+        },
+        {
+          "id": "d",
+          "text": "Hold steroids until vomiting stops tomorrow morning and start a low-sodium diet"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "a"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Abruptly stopping glucocorticoids during physiologic stress (infection/vomiting) precipitates life-threatening Addisonian crisis (acute adrenal insufficiency). Classic labs follow '3 Lows, 1 High': low BP (shock), low Na+ (126), low glucose (48), and HIGH K+ (6.2). Immediate IV hydrocortisone, rapid isotonic 0.9% NaCl volume resuscitation, and IV dextrose reverse shock and metabolic collapse.",
+        "option_rationales": {
+          "a": "Correct: High-dose IV hydrocortisone replaces missing cortisol/aldosterone activity, 0.9% NaCl restores BP and Na+, and dextrose corrects dangerous hypoglycemia.",
+          "b": "Incorrect: Spironolactone is potassium-sparing (worsens K+ 6.2!), fluid restriction deepens shock, and insulin alone plunges glucose 48 mg/dL into fatal neuroglycopenia.",
+          "c": "Incorrect: Loop diuretics and hypotonic saline worsen shock and hyponatremia; levothyroxine does not treat adrenal crisis.",
+          "d": "Incorrect: Delaying IV steroid replacement and restricting sodium in Addisonian crisis is rapidly fatal (clients require stress-dose increases during illness!)."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Link missed steroids + GI illness + BP 74/42 + Na+ 126/Glu 48/K+ 6.2 = Addisonian crisis (exact opposite of Cushing syndrome: high BP, high Na+, high Glu, low K+).",
+          "Step 2: Replace ALL three missing elements immediately via IV: Steroids + 0.9% NaCl + Dextrose."
+        ],
+        "archer_high_yield": "Addisonian crisis = 3 Lows (BP, Na+, Glucose) & 1 High (K+). Rescue = IV Hydrocortisone + 0.9% NaCl + Dextrose! (Cushing = exact opposite!)"
+      },
+      "zh": {
+        "summary": "艾迪生病（Addison）患者在感染/呕吐应激期擅自停用激素 3 天，诱发致命性肾上腺危象（Addisonian Crisis）。典型实验室“三低一高”：低血压（74/42）、低钠（126）、低血糖（48）、高钾（6.2）。抢救三件套：立即静脉大剂量氢化可的松 + 快速输注 0.9% 生理盐水 + 静脉高糖/葡萄糖！",
+        "option_rationales": {
+          "a": "正确：氢化可的松替代缺乏的皮质醇与醛固酮作用，0.9% NaCl 纠正休克与低钠，葡萄糖纠正危重低血糖。",
+          "b": "错误：螺内酯保钾会加重高钾（K+ 6.2），限水加重休克，单用胰岛素会让血糖 48 跌入致命性低血糖昏迷。",
+          "c": "错误：呋塞米与低渗盐水加重休克和低钠，左甲状腺素不对症。",
+          "d": "错误：肾上腺危象绝不可等待明天恢复口服，应激期反而需遵医嘱增加激素剂量（stress-dose）。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：停激素 + 感染应激 + “三低一高” = 肾上腺危象（与库欣综合征高血压/高钠/高血糖/低钾恰恰相反）。",
+          "第 2 步：静脉“三补齐”——补激素（氢化可的松）+ 补盐水（0.9% NaCl）+ 补糖。"
+        ],
+        "archer_high_yield": "Addison 危象：三低（BP/Na+/Glu）一高（K+），立刻静脉氢化可的松 + 0.9% NaCl + 葡萄糖！库欣综合征全部反过来。"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-PA-016",
+    "item_type": "sata",
+    "scoring_rule": "plus_minus",
+    "client_needs_code": "PA",
+    "specialty": "Gastrointestinal / Med-Surg",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": [],
+    "difficulty": -0.1,
+    "max_score": 4,
+    "stem_en": "A client is admitted with severe, boring epigastric pain radiating to the back and persistent vomiting. Serum lipase is 1,420 U/L (Ref: 13–60), amylase is 680 U/L (Ref: 30–110), WBC is 16.5 × 10³/µL, and serum calcium is 7.4 mg/dL (Ref: 9.0–10.5). Which nursing interventions are INDICATED during the acute phase? Select all that apply.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Maintain strict NPO status initially to rest the pancreas and suppress enzyme release"
+        },
+        {
+          "id": "b",
+          "text": "Infuse aggressive prescribed isotonic crystalloids (such as lactated Ringer's) and monitor hourly urine output"
+        },
+        {
+          "id": "c",
+          "text": "Administer prescribed IV opioid analgesia (e.g., hydromorphone or fentanyl) for severe pain control"
+        },
+        {
+          "id": "d",
+          "text": "Assist the client to a side-lying knee-chest position and assess for Trousseau/Chvostek signs"
+        },
+        {
+          "id": "e",
+          "text": "Advance immediately to a high-fat, high-protein soft diet to prevent catabolism"
+        },
+        {
+          "id": "f",
+          "text": "Withhold calcium assessment until serum calcium exceeds 10.5 mg/dL"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_ids": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Markedly elevated lipase (more specific than amylase) and boring epigastric pain radiating to the back confirm acute pancreatitis. Early pillars include pancreatic rest (NPO initially), aggressive isotonic IV fluid resuscitation (lactated Ringer's preferred to prevent third-spacing shock and AKI), effective IV pain control, comfort positioning (side-lying fetal/leaning forward), and close surveillance for hypocalcemia (fat saponification binds calcium → Ca2+ 7.4 mg/dL → tetany/QT prolongation) and hemorrhagic signs (Cullen = periumbilical ecchymosis; Grey Turner = flank ecchymosis).",
+        "option_rationales": {
+          "a": "Correct: NPO suppresses cholecystokinin and pancreatic enzyme stimulation during acute inflammation.",
+          "b": "Correct: Massive third-spacing causes hypovolemia and pancreatic necrosis; early lactated Ringer's resuscitation lowers mortality.",
+          "c": "Correct: Severe pain increases stress/metabolic demand; IV hydromorphone or fentanyl provides safe, effective analgesia.",
+          "d": "Correct: Side-lying knee-chest/fetal positioning relieves tension on the retroperitoneal area; Ca2+ 7.4 mg/dL places the client at high risk for tetany, seizures, and arrhythmias.",
+          "e": "Incorrect: Fat strongly stimulates pancreatic enzyme secretion and worsens autodigestion. Once pain/nausea resolve, advance cautiously to a low-fat diet.",
+          "f": "Incorrect: Ca2+ 7.4 mg/dL is significant hypocalcemia requiring immediate neuromuscular/cardiac monitoring and likely IV calcium replacement—NOT waiting for hypercalcemia."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Confirm acute pancreatitis (lipase 1,420 + back pain) and spot the hidden complication (hypocalcemia 7.4 mg/dL).",
+          "Step 2: Apply the classic triad: Rest pancreas (NPO) + Fluids (LR) + Pain (IV opioids) + Monitor complications (Ca2+, Cullen/Grey Turner)."
+        ],
+        "archer_high_yield": "Acute pancreatitis: Lipase is most specific; treat with NPO + aggressive LR + IV pain meds + side-lying fetal position. Watch for low Ca2+ (tetany) & Cullen/Grey Turner (bleeding)!"
+      },
+      "zh": {
+        "summary": "上腹部持续刀割/钻顶样剧痛向背部放射伴脂肪酶显著飙升（1,420 U/L，特异性优于淀粉酶），确诊急性胰腺炎。急性期治疗核心：禁食让胰腺休息（NPO）、早期积极输注等渗晶体液（首选乳酸林格液 LR 防第三间隙休克与肾衰）、有效静脉镇痛、舒适屈曲卧位，并重点监测低钙血症（脂肪皂化消耗钙，Ca2+ 7.4 mg/dL 易诱发抽搐/QT 延长）及出血征象（Cullen 征：脐周淤斑；Grey Turner 征：腰胁部淤斑）。",
+        "option_rationales": {
+          "a": "正确：禁食可抑制胆囊收缩素释放，减少胰酶分泌与胰腺自身消化。",
+          "b": "正确：胰腺炎易发生严重第三间隙液体外渗，积极 LR 补液并监测尿量可降低坏死与死亡率。",
+          "c": "正确：及时给予静脉阿片类止痛药（氢吗啡酮、芬太尼等）安全有效。",
+          "d": "正确：侧卧屈膝（胎儿体位）减轻腹膜后牵拉痛；血钙 7.4 mg/dL 必须监测 Trousseau/Chvostek 征等低钙表现。",
+          "e": "错误：高脂饮食会强烈刺激胰酶分泌加重病情，缓解后应逐步过渡为低脂饮食。",
+          "f": "错误：当前 7.4 mg/dL 已经是危险的低钙血症，须立即评估监测而非等血钙 > 10.5 mg/dL。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：确诊急性胰腺炎（脂肪酶 1,420 + 放射痛），并抓住隐藏低钙血症（7.4 mg/dL）。",
+          "第 2 步：围绕四大原则选择：禁食休胰 + 大量 LR 补液 + 静脉止痛 + 防低钙/出血征象。"
+        ],
+        "archer_high_yield": "急性胰腺炎三件套：NPO + LR 大量补液 + 静脉镇痛。警惕低血钙（Trousseau/Chvostek）及脐周/腰部淤斑！"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-PA-017",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "PA",
+    "specialty": "Hematology / Med-Surg",
+    "cjmm_step": "generate_solutions",
+    "tags_2026_json": [
+      "unbiased_care"
+    ],
+    "difficulty": -0.4,
+    "max_score": 1,
+    "stem_en": "A 24-year-old Black client with sickle cell disease is admitted in vaso-occlusive crisis reporting 9/10 bilateral femur and lower back pain unrelieved by home oral oxycodone. Vital signs are T 37.3 °C, HR 88 beats/min, RR 18 breaths/min, BP 122/76 mm Hg, and SpO2 95% on room air. While waiting in the room, the client is quietly scrolling on a phone. A colleague comments, 'They do not look like they are in 9/10 pain, so we should probably hold the IV opioid.' Which response and plan of care demonstrates the MOST appropriate nursing care?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Apply ice packs to the painful thighs and administer IM meperidine to reduce inflammation"
+        },
+        {
+          "id": "b",
+          "text": "Administer a normal saline placebo IV push first to evaluate whether the pain is genuine"
+        },
+        {
+          "id": "c",
+          "text": "Advocate for prompt IV opioid analgesia (avoiding meperidine), initiate prescribed IV hydration, apply warm compresses, and monitor SpO2 for acute chest syndrome"
+        },
+        {
+          "id": "d",
+          "text": "Delay IV analgesia until the client displays tachycardia, grimacing, or elevated blood pressure"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "c"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Pain is strictly subjective, and distraction behaviors (such as scrolling on a phone) or normal vital signs are common coping mechanisms in chronic sickle cell disease—they NEVER justify withholding pain therapy or perpetuating racial/implicit bias. Core vaso-occlusive crisis management follows 'HOP' (Hydration, Oxygen for hypoxia, Prompt Pain control) plus warmth to promote vasodilation.",
+        "option_rationales": {
+          "a": "Incorrect: Cold/ice packs cause vasoconstriction, worsening sickling and ischemia! Meperidine (Demerol) is strictly avoided due to neurotoxic normeperidine accumulation causing seizures.",
+          "b": "Incorrect: Administering placebos for pain violates nursing ethics, destroys trust, and constitutes negligent, biased care.",
+          "c": "Correct: Validates the client's self-reported pain without bias, delivers prompt safe IV opioids (e.g., morphine or hydromorphone via PCA/scheduled dosing), uses IV hydration to reduce blood viscosity, applies warmth, and screens for acute chest syndrome (fever, chest pain, falling SpO2).",
+          "d": "Incorrect: Absence of vital-sign elevation does NOT disprove severe chronic-on-acute pain."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Reject biased assumptions (pain = whatever the experiencing person says it is; phone use = coping).",
+          "Step 2: Apply Sickle Cell Crisis 'HOP' + Warmth (Hydration, O2 if hypoxic, Pain via non-meperidine opioid, Warm compresses)."
+        ],
+        "archer_high_yield": "Sickle cell VOC = Hydration + Oxygen (if hypoxic) + Pain (scheduled/PCA opioid; NO meperidine, NO ice, NO bias!). Watch for acute chest syndrome!"
+      },
+      "zh": {
+        "summary": "疼痛是高度主观的体验。镰状细胞病患者在长期慢性疼痛中常通过刷手机等转移注意力来应对，生命体征也可完全正常——绝不能因隐性偏见（unbiased care 2026 核心考点）而质疑或扣押止痛药！镰状细胞血管闭塞危象（VOC）核心原则为 “HOP”：补液水化（Hydration）、缺氧时吸氧（Oxygen）、及时充分镇痛（Pain）加局部热敷扩张血管。",
+        "option_rationales": {
+          "a": "错误：冰敷会诱发血管收缩加重镰变缺血；哌替啶（meperidine）代谢产物去甲哌替啶有神经毒性可致癫痫，严禁使用。",
+          "b": "错误：使用安慰剂测试疼痛是否真实严重违背护理伦理与平等照护原则。",
+          "c": "正确：无偏见地相信患者主诉，及时给予安全静脉阿片镇痛（禁用哌替啶）、静脉补液稀释血液黏稠度、热敷并警惕急性胸部综合征（胸痛、发热、SpO2 下降）。",
+          "d": "错误：缺乏心率加快、血压升高或痛苦表情绝不能否定重度疼痛的存在。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：消除偏见——患者自述疼痛即真实存在，刷手机是常见分散注意力方式。",
+          "第 2 步：套用 VOC 抢救法则：补液 + 缺氧给氧 + 及时阿片止痛（禁哌替啶）+ 热敷（禁冰敷）。"
+        ],
+        "archer_high_yield": "镰状细胞危象：无偏见快速止痛 + 补液 + 缺氧给氧 + 热敷；两大禁忌 = 冰敷与哌替啶！"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-PA-018",
+    "item_type": "sata",
+    "scoring_rule": "plus_minus",
+    "client_needs_code": "PA",
+    "specialty": "Oncology / Critical Care",
+    "cjmm_step": "generate_solutions",
+    "tags_2026_json": [],
+    "difficulty": 0.1,
+    "max_score": 4,
+    "stem_en": "A client develops acute oliguria and muscle cramping 36 hours after initiating chemotherapy for high-grade Burkitt lymphoma. Review the EHR laboratory results. Which nursing interventions should the nurse implement? Select all that apply.",
+    "ehr_tabs_json": [
+      {
+        "tab_name": "Oncology Labs",
+        "content": "Serum Potassium: 6.4 mEq/L (Ref: 3.5–5.0)\nSerum Phosphate: 7.8 mg/dL (Ref: 2.5–4.5)\nSerum Uric Acid: 13.8 mg/dL (Ref: 3.5–7.2)\nSerum Calcium: 6.9 mg/dL (Ref: 9.0–10.5)\nSerum Creatinine: 2.4 mg/dL (Baseline: 0.8 mg/dL)\nCoagulation Panel: Platelets 210 × 10³/µL | PT/INR 1.0 | Fibrinogen 310 mg/dL (normal)\nUrine Output: 20 mL/hr over past 2 hours"
+      }
+    ],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Administer aggressive prescribed isotonic IV fluids (0.9% NaCl) to flush uric acid and phosphate crystals"
+        },
+        {
+          "id": "b",
+          "text": "Administer prescribed rasburicase or allopurinol to reduce serum uric acid levels"
+        },
+        {
+          "id": "c",
+          "text": "Initiate continuous cardiac telemetry to monitor for hyperkalemia and hypocalcemia-related arrhythmias"
+        },
+        {
+          "id": "d",
+          "text": "Monitor hourly urine output, serial electrolytes, and prepare for dialysis if refractory abnormalities persist"
+        },
+        {
+          "id": "e",
+          "text": "Administer oral potassium supplements and IV sodium phosphate immediately"
+        },
+        {
+          "id": "f",
+          "text": "Restrict all intravenous and oral fluids to 500 mL/day to prevent fluid overload"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_ids": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Rapid chemotherapy-induced destruction of tumor cells dumps intracellular contents into the bloodstream, causing tumor lysis syndrome (TLS)—classic tetrad of HIGH potassium (6.4), HIGH phosphate (7.8), HIGH uric acid (13.8), and LOW calcium (6.9), complicated by acute kidney injury (Cr 2.4, oliguria). Normal platelets, INR, and fibrinogen distinguish TLS from disseminated intravascular coagulation (DIC), which instead shows LOW platelets, LOW fibrinogen, prolonged PT/aPTT, and elevated D-dimer with simultaneous microvascular clotting and bleeding.",
+        "option_rationales": {
+          "a": "Correct: Aggressive isotonic IV hydration promotes renal clearance of uric acid and calcium-phosphate crystals to prevent worsening acute kidney injury.",
+          "b": "Correct: Allopurinol prevents new uric acid formation, while rasburicase rapidly breaks down existing uric acid into soluble allantoin (avoid rasburicase in G6PD deficiency!).",
+          "c": "Correct: Hyperkalemia risks peaked T waves/widened QRS/ventricular fibrillation, while hypocalcemia prolongs QT interval and triggers tetany.",
+          "d": "Correct: Strict I&O, repeat labs q4–6 hr, and readiness for hemodialysis are essential if hyperkalemia, hyperphosphatemia, or oliguria become refractory.",
+          "e": "Incorrect: Giving potassium and phosphate to a client with K+ 6.4 and PO4 7.8 is fatal!",
+          "f": "Incorrect: Fluid restriction precipitates uric acid nephropathy and complete renal failure."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Spot the post-chemo TLS signature: 3 Highs (K+, PO4, Uric Acid) + 1 Low (Ca2+) + normal coags (excludes DIC).",
+          "Step 2: Select aggressive hydration, uric-acid lowering agents, cardiac telemetry, and renal/dialysis surveillance."
+        ],
+        "archer_high_yield": "Tumor Lysis = 3 Highs (K+, PO4, Uric acid) + 1 Low (Ca2+) → Hydrate + Allopurinol/Rasburicase + ECG! Contrast DIC = Low platelets/fibrinogen + High PT/aPTT/D-dimer (clots AND bleeds!)."
+      },
+      "zh": {
+        "summary": "高侵袭性淋巴瘤化疗后大量肿瘤细胞迅速崩解，细胞内成分涌入血液，引起肿瘤溶解综合征（TLS）经典“三高一低”：高钾（6.4）、高磷（7.8）、高尿酸（13.8）、低钙（6.9），并致急性肾损伤（Cr 2.4、少尿）。注意凝血指标正常可排除弥散性血管内凝血（DIC）——DIC 的特征是血小板/纤维蛋白原降低、PT/aPTT/D-二聚体升高，同时发生微血栓与出血。",
+        "option_rationales": {
+          "a": "正确：积极输注等渗 0.9% 生理盐水充分水化，冲刷排出尿酸和磷酸钙结晶，保护肾功能。",
+          "b": "正确：别嘌醇阻止新尿酸生成；拉布立酶（rasburicase）直接分解已有尿酸（注意 G6PD 缺乏者禁用拉布立酶）。",
+          "c": "正确：持续心电监护防范高钾所致室颤及低钙所致 QT 延长/心律失常。",
+          "d": "正确：严密监测每小时尿量及复查电解质，出现难治性高钾/少尿时准备血液透析。",
+          "e": "错误：当前血钾 6.4、血磷 7.8 已危急升高，额外补钾补磷将致命！",
+          "f": "错误：限水会令尿酸迅速结晶堵塞肾小管，导致急性肾衰恶化。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：识别化疗后 TLS（三高一低 + 少尿肌酐升），用正常凝血功能排除 DIC。",
+          "第 2 步：锁定四大干预：水化补液 + 降尿酸（别嘌醇/拉布立酶）+ 心电监护 + 监测肾功/备血透。"
+        ],
+        "archer_high_yield": "TLS 口诀：三高（K+/PO4/尿酸）一低（Ca2+）→ 水化+降尿酸+监心电！对比 DIC：低血小板/低纤原 + 高 PT/aPTT/D-二聚体（又栓又出血）。"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-PA-019",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "PA",
+    "specialty": "Pediatrics / Emergency",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": [],
+    "difficulty": -0.5,
+    "max_score": 1,
+    "stem_en": "An unvaccinated 4-year-old child is brought to the emergency department with abrupt onset of high fever (39.6 °C / 103.3 °F), muffled voice, difficulty swallowing, inspiratory stridor, and copious drooling. The child is anxious and sitting upright leaning forward on outstretched hands (tripod position). Which nursing action is the PRIORITY?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Inspect the posterior pharynx with a tongue depressor and obtain a throat swab culture"
+        },
+        {
+          "id": "b",
+          "text": "Keep the child calm in the upright tripod position and immediately alert anesthesia/ENT with emergency airway equipment at bedside"
+        },
+        {
+          "id": "c",
+          "text": "Place the child supine on the stretcher for a STAT portable chest X-ray"
+        },
+        {
+          "id": "d",
+          "text": "Administer a single dose of oral dexamethasone and advise cool-mist home care"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "b"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Sudden high fever, unvaccinated status (risk for Haemophilus influenzae type b), tripod posture, and the '4 Ds' (Drooling, Dysphagia, Dysphonia/muffled voice, Distress) are classic hallmarks of acute epiglottitis—a true pediatric airway emergency. Any agitation or throat stimulation can trigger fatal complete laryngospasm. Keep the child calm and upright, prepare emergency intubation/tracheostomy equipment, and summon airway specialists immediately. Contrast this with viral croup (laryngotracheobronchitis), which develops gradually with a barking 'seal-like' cough, low-grade fever, and steeple sign, treated with cool mist, dexamethasone, and nebulized racemic epinephrine.",
+        "option_rationales": {
+          "a": "Incorrect: NEVER insert a tongue blade, swab, or finger into the throat of a child with suspected epiglottitis—direct stimulation causes sudden complete airway occlusion!",
+          "b": "Correct: Preserving a calm, upright airway position (often on the parent's lap) while mobilizing anesthesia/ENT and emergency airway gear is the top life-saving priority.",
+          "c": "Incorrect: Forcing the child supine causes the edematous epiglottis to fall backward and completely block the airway; if a lateral neck X-ray ('thumbprint sign') is obtained later, wait until airway control is assured.",
+          "d": "Incorrect: Cool mist and single-dose oral dexamethasone describe mild viral croup management—sending an epiglottitis child home is fatal."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Distinguish Epiglottitis (bacterial, sudden, HIGH fever, drooling, tripod, muffled voice) from Croup (viral, gradual, barky cough, NO drooling).",
+          "Step 2: Apply Airway safety rule—zero throat manipulation, keep child calm & upright, summon anesthesia/ENT airway team immediately."
+        ],
+        "archer_high_yield": "Epiglottitis = 4 Ds + High fever + Tripod + Thumbprint sign → NO tongue blade, keep calm/upright, secure airway! Croup = Barky cough + Steeple sign → Cool mist + Dexamethasone + Racemic Epi."
+      },
+      "zh": {
+        "summary": "未接种疫苗的 4 岁幼儿突发高热（39.6 °C）、三脚架前倾端坐位及经典“4D”表现（流涎 Drooling、吞咽困难 Dysphagia、声音低闷含糊 Dysphonia、呼吸窘迫 Distress），高度提示急性会厌炎（常由 b 型流感嗜血杆菌 Hib 引起）——属儿科极危气道急症！任何哭闹刺激或压舌板触碰都可瞬间诱发致命性喉痉挛窒息。对比病毒性哮吼（Croup）：起病缓、犬吠样咳嗽、无流涎、X 线见“尖塔征”，治疗用冷雾、地塞米松及雾化消旋肾上腺素。",
+        "option_rationales": {
+          "a": "错误：严禁使用压舌板、咽拭子检查喉部！任何咽喉刺激都可触发完全性气道痉挛窒息。",
+          "b": "正确：让患儿保持安静直立（如坐于父母怀中），立刻呼叫麻醉科/耳鼻喉科携带急救气管插管/切开装备床旁待命。",
+          "c": "错误：强迫平卧会让肿胀的会厌向后倒塌彻底堵死气道；“拇指征”侧位颈片绝不能以平卧窒息为代价去拍。",
+          "d": "错误：口服地塞米松 + 冷雾居家观察用于轻度病毒性哮吼（Croup），对急性会厌炎患者放回家会致命。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：秒辨会厌炎（细菌性、突发起病、高热、流涎、三脚架位）vs 哮吼（病毒性、渐进、犬吠样咳、不流涎）。",
+          "第 2 步：严守会厌炎气道铁律：禁压舌板、防哭闹、保端坐、立即叫气道抢救团队。"
+        ],
+        "archer_high_yield": "急性会厌炎 = 4D + 高热 + 三脚架 + 拇指征 → 严禁压舌板！哮吼 = 犬吠咳 + 尖塔征 → 冷雾 + 地塞米松 + 消旋肾上腺素。"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  }
+]

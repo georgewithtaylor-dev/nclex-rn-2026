@@ -1,0 +1,481 @@
+{
+  "case_study": {
+    "code": "CASE-CHF-04",
+    "title": "Acute Decompensated Heart Failure, Hypokalemia, and Digoxin Toxicity",
+    "client_needs_code": "RRP",
+    "specialty": "Med-Surg / Cardiac",
+    "scenario_summary": "A 76-year-old female with chronic heart failure with reduced ejection fraction (HFrEF) receiving aggressive IV loop diuretic therapy develops hypokalemia, hypomagnesemia, and acute kidney injury precipitating life-threatening digoxin toxicity.",
+    "progressive_ehr_json": {
+      "tabs": [
+        {
+          "tab_name": "Trend Table & Vitals",
+          "entries": [
+            {
+              "step": 1,
+              "content": "30-Hour Clinical Trend Table:\nTime        | BP (mm Hg) | HR (/min) | Rhythm             | K+ (mEq/L) | Digoxin (ng/mL) | Cr (mg/dL) | Weight | Net I/O         | Clinical Notes\nDay 1 0800  | 146/88     | 88        | Atrial fib         | 4.2        | 1.1             | 1.1        | 72.4 kg| +1,400 mL (24h) | Orthopnea, crackles, 3+ edema\nDay 1 2000  | 132/80     | 76        | Atrial fib         | 3.7        | 1.5             | 1.3        | 70.6 kg| -1,800 mL (12h) | Less dyspnea, trace crackles\nDay 2 0800  | 118/72     | 58        | Slow AFib          | 3.1        | 2.3             | 1.6        | 68.5 kg| -2,100 mL (12h) | Nausea, anorexia, mild fatigue\nDay 2 1400  | 104/62     | 44        | Slow AFib + PVCs   | 2.7        | 3.2             | 1.9        | 67.8 kg| -700 mL (6h)    | Vomiting, yellow-green halos, confusion"
+            },
+            {
+              "step": 6,
+              "content": "Day 3 0900 Reassessment:\nBP 124/74 mm Hg | HR 72 beats/min (Atrial fibrillation, no PVCs) | K+ 4.1 mEq/L | Mg2+ 2.0 mg/dL | Cr 1.2 mg/dL | Weight 68.2 kg | Alert & oriented x 3, no nausea, clear vision, lungs clear at bases, trace ankle edema."
+            }
+          ]
+        },
+        {
+          "tab_name": "Nurses' Notes",
+          "entries": [
+            {
+              "step": 1,
+              "content": "Day 2 1400: 76-year-old female admitted 30 hours ago for acute decompensated HFrEF (EF 30%), chronic atrial fibrillation, and stage 2 CKD. Managed with furosemide 60 mg IV q12h and home digoxin 0.25 mg PO daily (no potassium supplement ordered). She now reports persistent nausea, vomiting x 2, complete anorexia, and seeing 'yellow-green halos around the ceiling lights.' She is mildly confused (knows name and hospital, disoriented to date). Apical pulse is 44 beats/min, irregular with bigeminy PVCs. Oral mucosa is dry; lungs are clear bilaterally at bases; BNP fell from 1,680 pg/mL (Day 1) to 410 pg/mL."
+            },
+            {
+              "step": 4,
+              "content": "Day 2 1415: Telemetry shows slow atrial fibrillation (42-46 beats/min) with frequent bigeminy PVCs and intermittent 2.4-second pauses. Scheduled evening digoxin and IV furosemide are currently held pending provider review."
+            },
+            {
+              "step": 6,
+              "content": "Day 3 0900: Following digoxin immune Fab administration and cautious potassium/magnesium repletion, heart rhythm stabilized without ectopy. The daughter is at the bedside, embarrassed about her mother's earlier confusion; the client asks that staff close the room door and discuss discharge medications privately with her and her daughter rather than in the hallway."
+            }
+          ]
+        },
+        {
+          "tab_name": "Laboratory Results",
+          "entries": [
+            {
+              "step": 2,
+              "content": "Day 2 1400 Labs:\n- Serum Potassium (K+): 2.7 mEq/L (Ref: 3.5-5.0) [CRITICAL LOW]\n- Serum Magnesium (Mg2+): 1.5 mg/dL (Ref: 1.7-2.2)\n- Serum Digoxin: 3.2 ng/mL (Therapeutic HF: 0.5-0.9 ng/mL; Upper standard: 2.0 ng/mL)\n- Serum Creatinine: 1.9 mg/dL (Baseline: 1.1; Ref: 0.6-1.1)\n- BUN: 46 mg/dL (Ref: 7-20) | eGFR: 26 mL/min/1.73 m^2 (Baseline: 50)\n- BNP: 410 pg/mL (Day 1 Admission: 1,680 pg/mL)"
+            },
+            {
+              "step": 6,
+              "content": "Day 3 0900 Repeat Labs:\n- Serum Potassium: 4.1 mEq/L | Serum Magnesium: 2.0 mg/dL\n- Serum Creatinine: 1.2 mg/dL | BUN: 24 mg/dL\n- Free Digoxin: < 0.5 ng/mL (total serum digoxin level intentionally NOT ordered due to post-Fab assay interference)"
+            }
+          ]
+        },
+        {
+          "tab_name": "Medications",
+          "entries": [
+            {
+              "step": 3,
+              "content": "Active Orders Through Day 2 1400:\n- Digoxin 0.25 mg PO daily\n- Furosemide 60 mg IV q12h\n- Lisinopril 10 mg PO daily\n- Carvedilol 6.25 mg PO BID\n- No potassium chloride supplement ordered"
+            }
+          ]
+        }
+      ]
+    },
+    "status": "published"
+  },
+  "questions": [
+    {
+      "code": "CASE-CHF-Q1",
+      "case_study_code": "CASE-CHF-04",
+      "case_step": 1,
+      "item_type": "trend",
+      "scoring_rule": "plus_minus",
+      "client_needs_code": "RRP",
+      "specialty": "Med-Surg / Cardiac",
+      "cjmm_step": "recognize_cues",
+      "tags_2026_json": ["clinical_trend"],
+      "difficulty": -0.1,
+      "max_score": 4,
+      "source_style": "hybrid_uworld_kaplan_archer",
+      "stem_en": "Review the 30-hour Trend Table and Day 2 1400 Nurses' Notes. Which findings indicate worsening digoxin toxicity and high risk for lethal dysrhythmias? Select all that apply.",
+      "ehr_tabs_json": [],
+      "content_json": {
+        "sub_type": "sata",
+        "options": [
+          {"id": "a", "text": "Serum potassium declined steadily from 4.2 to 2.7 mEq/L."},
+          {"id": "b", "text": "Serum digoxin rose from 1.1 to 3.2 ng/mL as creatinine increased from 1.1 to 1.9 mg/dL."},
+          {"id": "c", "text": "Heart rate dropped from 88 to 44 beats/min with new bigeminy PVCs."},
+          {"id": "d", "text": "New nausea, vomiting, confusion, and yellow-green visual halos developed."},
+          {"id": "e", "text": "Body weight decreased from 72.4 kg to 67.8 kg with clearing of bibasilar crackles."},
+          {"id": "f", "text": "BNP decreased from 1,680 pg/mL on Day 1 to 410 pg/mL on Day 2."}
+        ]
+      },
+      "answer_key_json": {
+        "correct_ids": ["a", "b", "c", "d"]
+      },
+      "rationale_json": {
+        "en": {
+          "summary": "Aggressive loop diuresis caused progressive hypokalemia (4.2 -> 2.7 mEq/L) and prerenal kidney injury (Cr 1.1 -> 1.9 mg/dL), impairing renal digoxin clearance and sensitizing myocardium to digoxin binding. Rising digoxin (3.2 ng/mL), bradycardia with PVCs, GI distress, confusion, and yellow-green halos (xanthopsia) confirm acute digoxin toxicity. Falling BNP and cleared lung crackles reflect improved heart failure congestion, not toxicity.",
+          "option_rationales": {
+            "a": "Correct: Hypokalemia allows digoxin to bind more avidly to myocardial Na+/K+-ATPase, triggering severe toxicity even at lower levels.",
+            "b": "Correct: Rising creatinine delays renal excretion of digoxin, pushing serum levels into the toxic range (>2.0 ng/mL).",
+            "c": "Correct: Bradycardia (<60/min) with frequent PVCs/bigeminy signals severe cardiotoxicity.",
+            "d": "Correct: Anorexia, nausea/vomiting, acute confusion, and yellow-green halos are classic early/classic digoxin toxicity symptoms.",
+            "e": "Incorrect: Weight loss and cleared crackles reflect fluid overload resolution from heart failure therapy.",
+            "f": "Incorrect: Falling BNP signals reduced ventricular wall stretch (improved heart failure), not digoxin toxicity."
+          },
+          "kaplan_decision_tree": [
+            "Step 1: Read the Trend Table vertically—K+ plunging down, Cr & Digoxin climbing up, HR plunging down.",
+            "Step 2: Exclude heart-failure improvement markers (clear lungs, falling BNP)."
+          ],
+          "archer_high_yield": "Loop diuretics + Digoxin = Classic NCLEX trap! Low K+ (<3.5) and high Cr dramatically trigger digoxin toxicity (>2.0 ng/mL). Watch for halos, nausea, and HR <60!"
+        },
+        "zh": {
+          "summary": "强效袢利尿剂导致血钾持续下降（4.2->2.7）及肾前性肾损伤（Cr 1.1->1.9），不仅减慢地高辛经肾排泄，还增加地高辛与心肌结合敏感性。地高辛升至 3.2 ng/mL、心动过缓伴室早二联律、呕吐/意识模糊及黄绿视幻觉确诊急性中毒；BNP 下降与肺部啰音消失则反映心衰改善。",
+          "option_rationales": {
+            "a": "正确：低血钾使地高辛更易结合心肌钠钾泵，诱发严重毒性。",
+            "b": "正确：肌酐升高减慢肾脏清除地高辛，导致血药浓度远超 2.0 ng/mL 中毒线。",
+            "c": "正确：心率骤降至 44 次/分伴室早二联律是致命心脏毒性的警报。",
+            "d": "正确：厌食、恶心呕吐、意识模糊与黄绿视圈是地高辛中毒经典表现。",
+            "e": "错误：体重减轻与啰音消失体现心衰水肿好转，并非中毒表现。",
+            "f": "错误：BNP 明显回落说明心室容量负荷缓解，并非中毒症状。"
+          },
+          "kaplan_decision_tree": [
+            "第 1 步：趋势表竖看方向——血钾↓、肌酐↑、地高辛↑、心率↓。",
+            "第 2 步：剔除心衰好转指标（肺啰音消失、BNP 下降）。"
+          ],
+          "archer_high_yield": "速尿 + 地高辛 = 高频考场陷阱！低钾（<3.5）配肾衰直接引爆地高辛中毒（>2.0 ng/mL）：黄绿视、恶心、心率 <60！"
+        }
+      },
+      "status": "published"
+    },
+    {
+      "code": "CASE-CHF-Q2",
+      "case_study_code": "CASE-CHF-04",
+      "case_step": 2,
+      "item_type": "matrix_multiple_response",
+      "scoring_rule": "plus_minus",
+      "client_needs_code": "PA",
+      "specialty": "Med-Surg / Cardiac",
+      "cjmm_step": "analyze_cues",
+      "tags_2026_json": [],
+      "difficulty": 0.3,
+      "max_score": 6,
+      "source_style": "hybrid_uworld_kaplan_archer",
+      "stem_en": "Review the Day 1-2 labs and clinical cues. For each finding, select whether it is associated with Decompensated Heart Failure, Over-Diuresis / Electrolyte Depletion, and/or Digoxin Toxicity. A row may apply to more than one column.",
+      "ehr_tabs_json": [],
+      "content_json": {
+        "rows": [
+          {"id": "r1", "label": "Day 1 orthopnea, bibasilar crackles, 3+ edema, and BNP 1,680 pg/mL"},
+          {"id": "r2", "label": "K+ 2.7 mEq/L, Mg2+ 1.5 mg/dL, BUN 46 mg/dL, and dry oral mucosa"},
+          {"id": "r3", "label": "Anorexia, vomiting, and yellow-green halos around lights"},
+          {"id": "r4", "label": "Slow atrial fibrillation (HR 44 beats/min) with 2.4-second pauses"},
+          {"id": "r5", "label": "Frequent premature ventricular contractions (PVCs)"}
+        ],
+        "columns": [
+          {"id": "decompensated_hf", "label": "Decompensated Heart Failure"},
+          {"id": "diuretic_effect", "label": "Over-Diuresis / Electrolyte Depletion"},
+          {"id": "digoxin_toxicity", "label": "Digoxin Toxicity"}
+        ]
+      },
+      "answer_key_json": {
+        "correct_cells": [
+          "r1:decompensated_hf",
+          "r2:diuretic_effect",
+          "r3:digoxin_toxicity",
+          "r4:digoxin_toxicity",
+          "r5:diuretic_effect",
+          "r5:digoxin_toxicity"
+        ]
+      },
+      "rationale_json": {
+        "en": {
+          "summary": "Distinguishing the underlying fluid-overload syndrome from therapy complications prevents dangerous treatment errors. Day 1 congestion and high BNP reflect decompensated HF. Hypokalemia, hypomagnesemia, elevated BUN, and dry mucosa result from aggressive loop diuresis. Yellow-green halos, GI symptoms, and bradycardic pauses stem from digoxin toxicity. Frequent PVCs can be triggered by BOTH severe electrolyte depletion (hypokalemia/hypomagnesemia) AND digoxin toxicity.",
+          "option_rationales": {
+            "r1": "Decompensated heart failure: Pulmonary congestion, pitting edema, and BNP 1,680 pg/mL signal left/right volume overload.",
+            "r2": "Over-diuresis / electrolyte depletion: Furosemide wastes K+ and Mg2+ and drives prerenal dehydration (high BUN, dry mucosa).",
+            "r3": "Digoxin toxicity: Xanthopsia (yellow-green halos) plus GI upset are classic non-cardiac toxicity indicators.",
+            "r4": "Digoxin toxicity: Enhanced vagal tone and AV nodal blockade produce slow atrial fibrillation and significant pauses.",
+            "r5": "Both Over-diuresis/electrolyte depletion AND Digoxin toxicity: Hypokalemia, hypomagnesemia, and toxic digoxin levels all heighten ventricular ectopy and VT/VF risk."
+          },
+          "kaplan_decision_tree": [
+            "Step 1: Separate admission HF overload cues from hospital-acquired diuretic and drug-toxicity cues.",
+            "Step 2: Look for shared overlap: PVCs arise from BOTH K+/Mg2+ depletion AND digoxin toxicity."
+          ],
+          "archer_high_yield": "Hypokalemia + Hypomagnesemia + Digoxin toxicity = synergistic ventricular arrhythmia storm (PVCs -> VT/Torsades/VF)!"
+        },
+        "zh": {
+          "summary": "准确区分心衰本身与治疗并发症是安全护理的关键：入院端坐呼吸、啰音、高 BNP 属失代偿心衰；低钾低镁、高 BUN 与口干属过度利尿；黄绿视及心动过缓停搏属地高辛中毒；而频发室早（PVCs）同时由电解质紊乱与地高辛中毒共同诱发。",
+          "option_rationales": {
+            "r1": "失代偿心衰：肺淤血、凹陷性水肿与高 BNP 反映心衰容量超负荷。",
+            "r2": "过度利尿/电解质丢失：呋塞米排钾排镁并造成肾前性脱水。",
+            "r3": "地高辛中毒：黄绿视圈及胃肠道症状是经典非心脏中毒征象。",
+            "r4": "地高辛中毒：迷走神经张力增强及房室阻滞引起慢房颤和长间歇。",
+            "r5": "两者兼选：低钾/低镁与地高辛中毒都会显著提高心室异位搏动（室早）及室颤风险。"
+          },
+          "kaplan_decision_tree": [
+            "第 1 步：把入院淤血表现与住院后利尿/药物毒性表现分开。",
+            "第 2 步：找出交叉项——室早（PVCs）同时关联低钾低镁与地高辛中毒。"
+          ],
+          "archer_high_yield": "低钾 + 低镁 + 地高辛中毒 = 致命室性心律失常协同引爆器！"
+        }
+      },
+      "status": "published"
+    },
+    {
+      "code": "CASE-CHF-Q3",
+      "case_study_code": "CASE-CHF-04",
+      "case_step": 3,
+      "item_type": "single_choice",
+      "scoring_rule": "dichotomous",
+      "client_needs_code": "MOC",
+      "specialty": "Med-Surg / Cardiac",
+      "cjmm_step": "prioritize_hypotheses",
+      "tags_2026_json": ["multi_client_prioritization"],
+      "difficulty": 0.4,
+      "max_score": 1,
+      "source_style": "hybrid_uworld_kaplan_archer",
+      "stem_en": "You are the charge nurse triaging four assigned telemetry clients at 1405. Which client should you assess and manage FIRST?",
+      "ehr_tabs_json": [],
+      "content_json": {
+        "options": [
+          {"id": "a", "text": "The 76-year-old client with heart failure whose potassium is 2.7 mEq/L, digoxin is 3.2 ng/mL, HR is 44 beats/min with bigeminy PVCs, and new confusion."},
+          {"id": "b", "text": "A 62-year-old client with stable angina requesting discharge education on storing sublingual nitroglycerin."},
+          {"id": "c", "text": "A 58-year-old client 2 days post-cardiac catheterization whose radial puncture site is clean, dry, and intact with a 2+ pulse."},
+          {"id": "d", "text": "A 70-year-old client with chronic atrial fibrillation on warfarin whose INR is 2.4 and who denies any bleeding."}
+        ]
+      },
+      "answer_key_json": {
+        "correct_id": "a"
+      },
+      "rationale_json": {
+        "en": {
+          "summary": "The client with severe hypokalemia (2.7 mEq/L), toxic digoxin (3.2 ng/mL), symptomatic bradycardia (44/min), bigeminy PVCs, and acute confusion is hemodynamically unstable and at imminent risk for cardiac arrest (complete heart block or VT/VF). All other clients are stable or have expected therapeutic findings.",
+          "option_rationales": {
+            "a": "Correct: Acute unstable dysrhythmia risk, critical K+ 2.7 mEq/L, toxic digoxin, and cerebral hypoperfusion (confusion) demand immediate RN action.",
+            "b": "Incorrect: Discharge teaching for a stable angina client can wait safely.",
+            "c": "Incorrect: A clean, intact radial access site with 2+ pulse represents expected post-procedure healing.",
+            "d": "Incorrect: An INR of 2.4 is right inside the therapeutic warfarin goal (2.0-3.0) for atrial fibrillation."
+          },
+          "kaplan_decision_tree": [
+            "Step 1: Compare all four clients using ABCs and Unstable vs. Stable frameworks.",
+            "Step 2: Eliminate expected findings (INR 2.4, intact radial site) and routine teaching; rescue the unstable client first."
+          ],
+          "archer_high_yield": "Multi-client prioritization rule: Acute change + abnormal vitals/ECG + critical lab (K+ 2.7, digoxin 3.2) ALWAYS beats stable teaching or therapeutic labs (INR 2.0-3.0)!"
+        },
+        "zh": {
+          "summary": "血钾危急偏低（2.7 mEq/L）、地高辛中毒（3.2 ng/mL）、心率 44 次/分伴室早二联律及新发意识模糊的患者处于极不稳定状态，随时可能发生心跳骤停（完全性房室阻滞或室颤），必须第一位处理。其余患者均稳定或化验达标。",
+          "option_rationales": {
+            "a": "正确：不稳定心律失常 + 危急低钾 + 地高辛中毒 + 脑灌注不足，属最高急救优先级。",
+            "b": "错误：稳定性心绞痛出院宣教属于非紧急事项。",
+            "c": "错误：心导管术后 2 天穿刺点干燥完整、脉搏 2+ 属正常恢复。",
+            "d": "错误：房颤华法林 INR 2.4 恰好在理想治疗目标（2.0-3.0）内且无出血。"
+          },
+          "kaplan_decision_tree": [
+            "第 1 步：用 ABC 及“不稳定优先于稳定”原则横评 4 位患者。",
+            "第 2 步：排除正常预期结果（INR 2.4、穿刺点良好）及常规宣教，直奔最危急患者。"
+          ],
+          "archer_high_yield": "多患者排序铁律：急性恶化 + 异常心电 + 危急值（K+ 2.7/地高辛 3.2）永远排在宣教和达标化验前面！"
+        }
+      },
+      "status": "published"
+    },
+    {
+      "code": "CASE-CHF-Q4",
+      "case_study_code": "CASE-CHF-04",
+      "case_step": 4,
+      "item_type": "cloze_dropdown",
+      "scoring_rule": "zero_one_partial",
+      "client_needs_code": "PPT",
+      "specialty": "Med-Surg / Cardiac",
+      "cjmm_step": "generate_solutions",
+      "tags_2026_json": [],
+      "difficulty": 0.3,
+      "max_score": 3,
+      "source_style": "hybrid_uworld_kaplan_archer",
+      "stem_en": "Complete the collaborative treatment plan for chronic digoxin toxicity triggered by loop diuretic-induced hypokalemia using the drop-down menus.",
+      "ehr_tabs_json": [],
+      "content_json": {
+        "template": "The nurse anticipates holding {hold_med}, preparing to administer {antidote} IV for life-threatening toxicity, and cautiously replacing {electrolyte} with continuous cardiac telemetry.",
+        "blanks": [
+          {
+            "id": "hold_med",
+            "options": [
+              {"id": "digoxin_furosemide", "text": "both digoxin and furosemide"},
+              {"id": "statin_only", "text": "atorvastatin only"},
+              {"id": "aspirin_only", "text": "low-dose aspirin only"},
+              {"id": "stool_softener", "text": "docusate sodium only"}
+            ]
+          },
+          {
+            "id": "antidote",
+            "options": [
+              {"id": "digi_fab", "text": "digoxin immune Fab"},
+              {"id": "vitamin_k", "text": "phytonadione (vitamin K)"},
+              {"id": "nac", "text": "N-acetylcysteine"},
+              {"id": "ca_push", "text": "IV calcium chloride push"}
+            ]
+          },
+          {
+            "id": "electrolyte",
+            "options": [
+              {"id": "k_mg", "text": "potassium and magnesium"},
+              {"id": "bicarb_only", "text": "sodium bicarbonate push"},
+              {"id": "high_ca", "text": "high-dose calcium gluconate"},
+              {"id": "phosphate", "text": "oral sodium phosphate"}
+            ]
+          }
+        ]
+      },
+      "answer_key_json": {
+        "correct_map": {
+          "hold_med": "digoxin_furosemide",
+          "antidote": "digi_fab",
+          "electrolyte": "k_mg"
+        }
+      },
+      "rationale_json": {
+        "en": {
+          "summary": "Treating symptomatic chronic digoxin toxicity with hypokalemia (K+ 2.7) and arrhythmias requires halting both digoxin and the potassium-wasting furosemide, administering the specific antidote digoxin immune Fab, and cautiously repleting potassium and magnesium (remember: only avoid K+ during acute massive digoxin overdose accompanied by hyperkalemia!). IV calcium is traditionally avoided because of the risk of myocardial calcium overload and fatal arrhythmia.",
+          "option_rationales": {
+            "hold_med": "Stop both digoxin (toxic source) and furosemide (worsening hypokalemia and prerenal AKI).",
+            "antidote": "Digoxin immune Fab binds free digoxin rapidly. Vitamin K reverses warfarin; N-acetylcysteine reverses acetaminophen; IV calcium risks severe myocardial toxicity in digoxin overdose.",
+            "electrolyte": "In chronic toxicity with hypokalemia (2.7 mEq/L) and hypomagnesemia (1.5 mg/dL), cautious K+ and Mg2+ repletion stabilizes the myocardium alongside telemetry (avoid K+ only if hyperkalemic!)."
+          },
+          "kaplan_decision_tree": [
+            "Step 1: Stop the toxin AND its trigger (digoxin + furosemide).",
+            "Step 2: Pair the specific antidote (digoxin immune Fab); reject calcium trap.",
+            "Step 3: Correct the actual documented deficits (K+ 2.7 and Mg2+ 1.5)."
+          ],
+          "archer_high_yield": "Digoxin antidote = Digoxin immune Fab (DigiFab). Acute overdose causes HYPERkalemia; chronic diuretic-induced toxicity causes HYPOkalemia. Avoid routine IV calcium!"
+        },
+        "zh": {
+          "summary": "对于由利尿剂低钾诱发的慢性有症状地高辛中毒，需同时停用地高辛和排钾利尿剂呋塞米，给予特异性解毒剂地高辛免疫 Fab，并在心电监护下谨慎补充钾和镁（注意：仅在急性大剂量中毒伴高钾时禁补钾！）。常规静脉补钙易诱发心肌钙超载致命风险。",
+          "option_rationales": {
+            "hold_med": "同时停地高辛（毒素）和呋塞米（持续排钾加重肾损伤的元凶）。",
+            "antidote": "地高辛免疫 Fab 快速结合游离地高辛；维 K 解华法林，乙酰半胱氨酸解对乙酰氨基酚，静脉推钙在地高辛中毒中存在严重心肌毒性陷阱。",
+            "electrolyte": "本例伴明确低钾（2.7）和低镁（1.5），需谨慎纠钾纠镁以稳定心肌。"
+          },
+          "kaplan_decision_tree": [
+            "第 1 步：切断毒药及诱因（停地高辛 + 停呋塞米）。",
+            "第 2 步：精准匹配解毒药（地高辛免疫 Fab），避开钙剂陷阱。",
+            "第 3 步：针对实测低值补充（K+ 与 Mg2+）。"
+          ],
+          "archer_high_yield": "地高辛解毒药 = Digoxin immune Fab！区分：急性过量常高钾，慢性利尿诱发常低钾；避免常规静推钙剂！"
+        }
+      },
+      "status": "published"
+    },
+    {
+      "code": "CASE-CHF-Q5",
+      "case_study_code": "CASE-CHF-04",
+      "case_step": 5,
+      "item_type": "ordered_response",
+      "scoring_rule": "dichotomous",
+      "client_needs_code": "PPT",
+      "specialty": "Med-Surg / Cardiac",
+      "cjmm_step": "take_actions",
+      "tags_2026_json": [],
+      "difficulty": 0.5,
+      "max_score": 1,
+      "source_style": "hybrid_uworld_kaplan_archer",
+      "stem_en": "Place the following nursing actions in the correct priority order from FIRST (1) to LAST (5) upon recognizing symptomatic digoxin toxicity (HR 44 beats/min with bigeminy PVCs, K+ 2.7 mEq/L, digoxin 3.2 ng/mL).",
+      "ehr_tabs_json": [],
+      "content_json": {
+        "options": [
+          {"id": "notify_sbar", "text": "Notify the provider immediately using SBAR with trended vitals, ECG rhythm, K+, Cr, and digoxin level."},
+          {"id": "assess_abc", "text": "Confirm continuous cardiac telemetry, assess BP/SpO2, check apical pulse for 1 full minute, and verify mental status."},
+          {"id": "document_teach", "text": "Document findings and clinical response, and later teach the client to check radial pulse and recognize toxicity symptoms."},
+          {"id": "hold_meds", "text": "Hold scheduled digoxin and furosemide and verify patent IV access for emergency infusions."},
+          {"id": "admin_fab_k", "text": "Administer prescribed digoxin immune Fab and cautious IV potassium/magnesium replacement via infusion pump."}
+        ]
+      },
+      "answer_key_json": {
+        "correct_order": [
+          "assess_abc",
+          "hold_meds",
+          "notify_sbar",
+          "admin_fab_k",
+          "document_teach"
+        ]
+      },
+      "rationale_json": {
+        "en": {
+          "summary": "Following the Nursing Process and ABCs: (1) first assess the client's immediate stability/telemetry/apical pulse, (2) hold the offending drugs and verify IV access, (3) notify the provider promptly via SBAR with complete trend data, (4) administer prescribed antidote and electrolyte replacements safely by pump, and (5) document and provide recovery teaching once stabilized.",
+          "option_rationales": {
+            "assess_abc": "Step 1: Assess immediate airway/circulation/ECG and full 1-minute apical pulse before calling or intervening.",
+            "hold_meds": "Step 2: Immediately prevent further harm by holding digoxin/furosemide and securing IV access before escalation.",
+            "notify_sbar": "Step 3: Escalate to the provider with actionable SBAR data to obtain emergency orders.",
+            "admin_fab_k": "Step 4: Execute prescribed rescue therapy safely via infusion pump.",
+            "document_teach": "Step 5: Complete documentation and non-urgent client education once the client is stable."
+          },
+          "kaplan_decision_tree": [
+            "Step 1: Apply ADPIE (Assess -> Safety/Hold -> Call for Orders -> Treat -> Document/Teach).",
+            "Step 2: Client teaching NEVER comes before urgent cardiac stabilization!"
+          ],
+          "archer_high_yield": "Priority sequence: Assess ABCs/Apical pulse 1 min -> Hold offending meds -> SBAR Notify -> Give Fab/K+ -> Document & Teach."
+        },
+        "zh": {
+          "summary": "遵循护理程序（ADPIE）与 ABC 原则：①先评估患者即时循环状态、心电监护与完整 1 分钟心尖搏动；②立即暂扣地高辛/呋塞米并确认静脉通路通畅；③用 SBAR 紧急汇报趋势数据获取医嘱；④泵控安全给予免疫 Fab 及纠钾纠镁；⑤稳定后完成记录和出院宣教。",
+          "option_rationales": {
+            "assess_abc": "第 1 步：评估即时生命体征、心电和 1 分钟心尖搏动是所有行动的前提。",
+            "hold_meds": "第 2 步：暂扣致病药物并确保通路，立刻阻断进一步伤害。",
+            "notify_sbar": "第 3 步：携带完整化验趋势通过 SBAR 迅速通知医生下达抢救医嘱。",
+            "admin_fab_k": "第 4 步：遵医嘱输注泵安全执行解毒药与电解质补充。",
+            "document_teach": "第 5 步：记录与出院脉搏自测宣教必须在病情彻底稳定后进行。"
+          },
+          "kaplan_decision_tree": [
+            "第 1 步：严格套用 ADPIE（评估 -> 暂扣保安全 -> 汇报 -> 给药 -> 记录宣教）。",
+            "第 2 步：宣教永远排在紧急抢救之后！"
+          ],
+          "archer_high_yield": "顺序口诀：评 ABC/听 1 分钟心尖搏动 -> 扣药保通路 -> SBAR 汇报 -> 给 Fab/补钾 -> 记录宣教。"
+        }
+      },
+      "status": "published"
+    },
+    {
+      "code": "CASE-CHF-Q6",
+      "case_study_code": "CASE-CHF-04",
+      "case_step": 6,
+      "item_type": "sata",
+      "scoring_rule": "plus_minus",
+      "client_needs_code": "BCC",
+      "specialty": "Med-Surg / Cardiac",
+      "cjmm_step": "evaluate_outcomes",
+      "tags_2026_json": ["dignity_privacy"],
+      "difficulty": 0.0,
+      "max_score": 4,
+      "source_style": "hybrid_uworld_kaplan_archer",
+      "stem_en": "Review the Day 3 0900 reassessment and privacy request. Which findings and nursing actions demonstrate effective recovery, comfort, dignity/privacy, and accurate post-Fab evaluation? Select all that apply.",
+      "ehr_tabs_json": [],
+      "content_json": {
+        "options": [
+          {"id": "a", "text": "Closing the private room door and conducting discharge medication counseling with the daughter present only as requested by the client."},
+          {"id": "b", "text": "Client tolerates small, bland, potassium-rich meals comfortably with no nausea or yellow-green halos."},
+          {"id": "c", "text": "Providing warm oral hygiene for dry mucosa and asking permission before adjusting bedside lighting for comfort."},
+          {"id": "d", "text": "Evaluating toxicity resolution via HR 72 beats/min, absence of PVCs, K+ 4.1 mEq/L, and free digoxin rather than total serum digoxin after Fab."},
+          {"id": "e", "text": "Reviewing the client's digoxin overdose and confusion loudly at the hallway desk so visiting family friends stay informed."},
+          {"id": "f", "text": "Advising the client to take an extra digoxin tablet anytime she feels mildly fatigued or loses her appetite."}
+        ]
+      },
+      "answer_key_json": {
+        "correct_ids": ["a", "b", "c", "d"]
+      },
+      "rationale_json": {
+        "en": {
+          "summary": "Safe evaluation integrates physiological stabilization, comfort, and HIPAA-compliant dignity/privacy. Crucially, after digoxin immune Fab administration, routine TOTAL serum digoxin assays become falsely elevated for days because they measure Fab-bound drug; nurses rely on clinical/ECG resolution, electrolytes, and FREE digoxin if ordered. Hallway disclosures violate privacy, and extra digoxin causes fatal re-toxicity.",
+          "option_rationales": {
+            "a": "Correct: Respects HIPAA confidentiality, client autonomy, and dignity while involving the authorized family member.",
+            "b": "Correct: Tolerance of bland food without GI/visual symptoms confirms symptomatic recovery and comfort.",
+            "c": "Correct: Oral care and permission-based environmental adjustments uphold basic care, comfort, and respect.",
+            "d": "Correct: Total digoxin assays measure bound Fab-digoxin complexes and stay falsely elevated; track ECG, symptoms, K+, and free digoxin.",
+            "e": "Incorrect: Loud hallway disclosure breaches patient privacy and dignity.",
+            "f": "Incorrect: Fatigue and anorexia are early digoxin toxicity warnings; taking extra tablets is life-threatening."
+          },
+          "kaplan_decision_tree": [
+            "Step 1: Verify privacy/HIPAA + comfort behaviors (private room, client permission, oral care).",
+            "Step 2: Catch the pharmacology pearl (post-Fab = track ECG & FREE digoxin, NOT total digoxin!)."
+          ],
+          "archer_high_yield": "After Digoxin immune Fab: DO NOT trust total serum digoxin levels (falsely sky-high for days)! Monitor ECG rhythm, K+, symptoms, and FREE digoxin."
+        },
+        "zh": {
+          "summary": "出院评估兼顾生理恢复、基础舒适与尊严隐私保护。特别关键的考点是：使用地高辛免疫 Fab 后，常规总地高辛化验会把已结合的无毒复合物一并测出而假性飙高数天，因此必须依据心电、症状、血钾及游离地高辛来评估疗效。",
+          "option_rationales": {
+            "a": "正确：关门在病房内仅按患者意愿邀女儿参与，体现 HIPAA 隐私保护与自主权。",
+            "b": "正确：耐受清淡饮食且无恶心/黄绿视说明症状缓解、舒适度提升。",
+            "c": "正确：温水口腔护理与征询许可再调灯光体现基础护理与尊重。",
+            "d": "正确：Fab 治疗后总地高辛假性升高，应盯心率 72、无室早、K+ 4.1 及游离地高辛。",
+            "e": "错误：在走廊护士站大声讨论病情严重侵犯隐私与尊严。",
+            "f": "错误：乏力和厌食正是地高辛中毒早期表现，加服极度危险。"
+          },
+          "kaplan_decision_tree": [
+            "第 1 步：核对尊严隐私及舒适护理（私密空间、征求同意、口腔护理）。",
+            "第 2 步：牢记药理高频陷阱（用完 Fab 看心电和游离地高辛，不看总地高辛！）。"
+          ],
+          "archer_high_yield": "用完 Digoxin immune Fab 后：别信总地高辛浓度（会假性爆表好几天）！看心电、症状、血钾与游离地高辛！"
+        }
+      },
+      "status": "published"
+    }
+  ]
+}

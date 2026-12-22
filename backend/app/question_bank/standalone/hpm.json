@@ -1,0 +1,1075 @@
+[
+  {
+    "code": "Q-HPM-001",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "HPM",
+    "specialty": "Maternal-Newborn (OB)",
+    "cjmm_step": "analyze_cues",
+    "tags_2026_json": [],
+    "difficulty": 0.1,
+    "max_score": 1,
+    "stem_en": "A postpartum client with blood type O negative delivers a healthy newborn whose blood type is A positive. The client's indirect Coombs test (antibody screen) is negative. Which nursing action is most appropriate?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Reassure the client that no medication is needed because the antibody screen is negative"
+        },
+        {
+          "id": "b",
+          "text": "Administer Rho(D) immune globulin (RhoGAM) IM within 72 hours of delivery"
+        },
+        {
+          "id": "c",
+          "text": "Administer RhoGAM to the newborn IM within 24 hours of birth"
+        },
+        {
+          "id": "d",
+          "text": "Withhold breastfeeding until the newborn's direct Coombs test is completely negative"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "b"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "An unsensitized Rh-negative mother (negative indirect Coombs) delivering an Rh-positive infant requires Rho(D) immune globulin (RhoGAM) intramuscularly within 72 hours of birth to prevent maternal antibody formation in future pregnancies.",
+        "option_rationales": {
+          "a": "Incorrect: A negative antibody screen means she is NOT yet sensitized—which is precisely why RhoGAM works to protect future pregnancies.",
+          "b": "Correct: Standard prophylaxis is IM RhoGAM to the mother within 72 hours postpartum.",
+          "c": "Incorrect: RhoGAM is ALWAYS given to the mother, never to the newborn.",
+          "d": "Incorrect: Rh incompatibility does not contraindicate breastfeeding."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Check maternal Rh (-) + infant Rh (+) + maternal indirect Coombs (-).",
+          "Step 2: Apply preventive health maintenance timing rule (≤ 72 hours postpartum)."
+        ],
+        "archer_high_yield": "RhoGAM: Given to MOM only (IM), at 28 weeks gestation AND within 72 hrs postpartum if baby is Rh+."
+      },
+      "zh": {
+        "summary": "Rh 阴性且尚未致敏（间接 Coombs 阴性）的产妇分娩 Rh 阳性新生儿后，必须在产后 **72 小时内**肌肉注射 Rho(D) 免疫球蛋白（RhoGAM），防止母体产生抗 Rh 抗体影响下一胎。",
+        "option_rationales": {
+          "a": "错误：抗体筛查阴性正说明尚未致敏，恰恰是需要注射 RhoGAM 的指征。",
+          "b": "正确：产后 72 小时内给产妇肌注 RhoGAM 是标准预防措施。",
+          "c": "错误：RhoGAM 永远只打给母亲，绝不打给新生儿。",
+          "d": "错误：Rh 血型不合不影响母乳喂养。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：核对三要素：母 Rh 阴 + 儿 Rh 阳 + 母抗体阴性。",
+          "第 2 步：锁定预防时间窗：产后 72 小时内肌注。"
+        ],
+        "archer_high_yield": "RhoGAM 口诀：只给妈妈不给娃；孕 28 周一针，产后 72 小时内（若娃 Rh+）再一针。"
+      }
+    },
+    "status": "published"
+  },
+  {
+    "code": "Q-HPM-002",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "HPM",
+    "specialty": "Maternal-Newborn (OB)",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": [],
+    "difficulty": -0.5,
+    "max_score": 1,
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "stem_en": "A client with regular 28-day menstrual cycles presents for her first prenatal visit. The first day of her last menstrual period (LMP) was October 14, 2025. Using Naegele's rule, which estimated date of birth (EDB) should the nurse document?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "July 7, 2026"
+        },
+        {
+          "id": "b",
+          "text": "July 21, 2026"
+        },
+        {
+          "id": "c",
+          "text": "August 21, 2026"
+        },
+        {
+          "id": "d",
+          "text": "June 21, 2026"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "b"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Naegele's rule estimates the due date (40 weeks/280 days from LMP) for clients with regular 28-day cycles by subtracting 3 months from the first day of the LMP, adding 7 days, and adding 1 year: October 14, 2025 -> July 14, 2025 -> July 21, 2025 -> July 21, 2026.",
+        "option_rationales": {
+          "a": "Incorrect: Subtracts 7 days from October 14 instead of adding 7 days.",
+          "b": "Correct: October 14, 2025 minus 3 months (July 14), plus 7 days (July 21), plus 1 year = July 21, 2026 (exactly 280 days).",
+          "c": "Incorrect: Subtracts only 2 months instead of 3 months.",
+          "d": "Incorrect: Subtracts 4 months instead of 3 months."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Confirm the LMP date represents the FIRST day of bleeding and cycles are regular.",
+          "Step 2: Apply Naegele's rule sequentially: LMP - 3 months + 7 days + 1 year."
+        ],
+        "archer_high_yield": "Naegele's Rule = First day of LMP - 3 months + 7 days + 1 year (valid for regular 28-day cycles)."
+      },
+      "zh": {
+        "summary": "对于月经周期规律（28天）的孕妇，Naegele 法则从末次月经（LMP）第 1 天算起：减 3 个月、加 7 天、加 1 年。2025 年 10 月 14 日减 3 个月为 7 月 14 日，加 7 天为 7 月 21 日，加 1 年即 2026 年 7 月 21 日（恰好 280 天）。",
+        "option_rationales": {
+          "a": "错误：将 14 日误减了 7 天，而非加 7 天。",
+          "b": "正确：10 月减 3 个月得 7 月，14 日加 7 天得 21 日，年份加 1 得 2026 年 7 月 21 日。",
+          "c": "错误：只减了 2 个月，而非 3 个月。",
+          "d": "错误：减了 4 个月，少算了 1 个月。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：确认使用末次月经第 1 天且月经周期规律（28天）。",
+          "第 2 步：按公式顺序计算：月-3、日+7、年+1。"
+        ],
+        "archer_high_yield": "Naegele 预产期口诀：末次月经第 1 天，月减 3、日加 7、年加 1（注意 1–3 月不用加年）。"
+      }
+    },
+    "status": "published"
+  },
+  {
+    "code": "Q-HPM-003",
+    "item_type": "sata",
+    "scoring_rule": "plus_minus",
+    "client_needs_code": "HPM",
+    "specialty": "Maternal-Newborn (OB)",
+    "cjmm_step": "recognize_cues",
+    "tags_2026_json": [
+      "clinical_trend"
+    ],
+    "difficulty": -0.2,
+    "max_score": 4,
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "stem_en": "A nurse is teaching a 28-week pregnant client about danger signs during the third trimester that require immediate contact with the health care provider. Which findings should the nurse instruct the client to report immediately? Select all that apply.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Sudden, painless bright red vaginal bleeding"
+        },
+        {
+          "id": "b",
+          "text": "Persistent severe headache with visual spots unrelieved by acetaminophen"
+        },
+        {
+          "id": "c",
+          "text": "Mild bilateral ankle swelling at the end of a long day of standing"
+        },
+        {
+          "id": "d",
+          "text": "Sudden gush of clear fluid from the vagina before 37 weeks gestation"
+        },
+        {
+          "id": "e",
+          "text": "Fewer than 10 fetal movements counted over a 2-hour period"
+        },
+        {
+          "id": "f",
+          "text": "Occasional painless, irregular uterine tightening that stops after resting and drinking water"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_ids": [
+        "a",
+        "b",
+        "d",
+        "e"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Critical third-trimester danger signs include vaginal bleeding (placenta previa/abruption), persistent headache with visual disturbances (preeclampsia with severe features), preterm rupture of membranes (PPROM), and decreased fetal movement (uteroplacental insufficiency/fetal compromise).",
+        "option_rationales": {
+          "a": "Correct: Painless bright red bleeding suggests placenta previa and requires urgent evaluation (no digital vaginal exam!).",
+          "b": "Correct: Unrelieved severe headache and scotomas signal preeclampsia with severe features/CNS irritation.",
+          "c": "Incorrect: Mild dependent ankle edema relieved by leg elevation is a normal physiological change in late pregnancy.",
+          "d": "Correct: Preterm premature rupture of membranes (PPROM) increases risks for infection, cord prolapse, and preterm birth.",
+          "e": "Correct: Fewer than 10 kicks in 2 hours indicates possible fetal distress and requires immediate nonstress testing.",
+          "f": "Incorrect: Irregular painless contractions relieved by hydration and rest are normal Braxton Hicks contractions."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Separate expected late-pregnancy discomforts from acute maternal/fetal threats.",
+          "Step 2: Select bleeding, severe preeclampsia CNS symptoms, ruptured membranes, and reduced fetal kicks."
+        ],
+        "archer_high_yield": "OB red flags to report NOW: bleeding, fluid gush, decreased fetal movement (<10/2 hrs), severe headache/vision changes/epigastric pain."
+      },
+      "zh": {
+        "summary": "孕晚期四大危险信号包括：无痛性阴道出血（前置胎盘/胎盘早剥）、服药不缓解的剧烈头痛伴视物异常（重度子痫前期）、孕 37 周前突然阴道流液（未足月胎膜早破）以及胎动减少（胎儿宫内窘迫风险）。",
+        "option_rationales": {
+          "a": "正确：无痛性鲜红出血高度提示前置胎盘，需立即就医（严禁指检阴道）。",
+          "b": "正确：持续剧烈头痛伴眼前黑点/闪光提示重度子痫前期中枢受累。",
+          "c": "错误：久站后轻度双踝对称水肿、抬高下肢可缓解属于孕晚期正常生理现象。",
+          "d": "正确：孕 37 周前羊水突然涌出属于未足月胎膜早破，有脐带脱垂与感染风险。",
+          "e": "正确：2 小时内胎动少于 10 次提示胎儿可能缺氧，需立即进行胎心监护评估。",
+          "f": "错误：不规律、无痛、休息补水后消失的宫缩属于正常的 Braxton Hicks 假性宫缩。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：区分“孕晚期预期生理不适”与“急性母婴危象”。",
+          "第 2 步：锁定出血、流液、胎动减少及子痫前期神经系统症状。"
+        ],
+        "archer_high_yield": "产科必报危急信号：出血、破水、胎动少（<10 次/2 小时）、剧烈头痛伴视力改变或右上腹痛。"
+      }
+    },
+    "status": "published"
+  },
+  {
+    "code": "Q-HPM-004",
+    "item_type": "calculation",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "HPM",
+    "specialty": "Pediatrics",
+    "cjmm_step": "analyze_cues",
+    "tags_2026_json": [],
+    "difficulty": 0.5,
+    "max_score": 1,
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "stem_en": "A healthy 6-year-old child weighs 48.4 lb. Using the Holliday-Segar 100-50-20 daily maintenance fluid method (100 mL/kg for the first 10 kg, 50 mL/kg for the next 10 kg, and 20 mL/kg for each kg above 20 kg), what is the child's total 24-hour maintenance fluid requirement? Record your answer as a whole number.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "unit": "mL/day",
+      "placeholder": "Enter whole number"
+    },
+    "answer_key_json": {
+      "correct_value": 1540,
+      "tolerance": 0.1
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "First convert pounds to kilograms: 48.4 lb / 2.2 lb/kg = 22 kg. Apply the Holliday-Segar 100-50-20 formula: first 10 kg (1,000 mL) + second 10 kg (500 mL) + remaining 2 kg (40 mL) = 1,540 mL/day.",
+        "option_rationales": {
+          "conversion": "48.4 lb / 2.2 = 22 kg (exact).",
+          "step1": "First 10 kg: 10 kg x 100 mL/kg = 1,000 mL.",
+          "step2": "Next 10 kg (kg 11 to 20): 10 kg x 50 mL/kg = 500 mL.",
+          "step3": "Weight above 20 kg (22 - 20 = 2 kg): 2 kg x 20 mL/kg = 40 mL.",
+          "total": "1,000 + 500 + 40 = 1,540 mL/day."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Always convert lb to kg before applying pediatric weight-based formulas.",
+          "Step 2: Break weight into tiers (10 kg + 10 kg + remainder) and verify addition twice."
+        ],
+        "archer_high_yield": "Holliday-Segar daily fluid rule: 100 mL/kg (first 10 kg) + 50 mL/kg (next 10 kg) + 20 mL/kg (>20 kg). Double-check lb-to-kg!"
+      },
+      "zh": {
+        "summary": "首先将磅换算为公斤：48.4 ÷ 2.2 = 22 kg。再套用 Holliday-Segar 100-50-20 每日维持补液公式：前 10 kg 为 1,000 mL + 次 10 kg 为 500 mL + 超过 20 kg 的 2 kg 为 40 mL，总计 1,540 mL/天。",
+        "option_rationales": {
+          "conversion": "48.4 lb ÷ 2.2 = 22 kg（整除无余数）。",
+          "step1": "前 10 kg：10 × 100 = 1,000 mL。",
+          "step2": "第 11–20 kg（10 kg）：10 × 50 = 500 mL。",
+          "step3": "超过 20 kg 部分（22 - 20 = 2 kg）：2 × 20 = 40 mL。",
+          "total": "合计：1,000 + 500 + 40 = 1,540 mL/day。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：儿科计算必先将 lb（磅）除以 2.2 转换为 kg。",
+          "第 2 步：分段计算 10 + 10 + 剩余公斤数，并复核一遍加法。"
+        ],
+        "archer_high_yield": "儿科每日维持液量 100-50-20 法则：前 10 kg×100，次 10 kg×50，>20 kg 部分×20。"
+      }
+    },
+    "status": "published"
+  },
+  {
+    "code": "Q-HPM-005",
+    "item_type": "matrix_multiple_choice",
+    "scoring_rule": "zero_one_partial",
+    "client_needs_code": "HPM",
+    "specialty": "Maternal-Newborn (OB)",
+    "cjmm_step": "analyze_cues",
+    "tags_2026_json": [],
+    "difficulty": 0.2,
+    "max_score": 5,
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "stem_en": "A nurse is reviewing newborn APGAR scoring criteria with a newly licensed nurse. For each individual assessment finding below, select the correct APGAR score (0, 1, or 2 points).",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "rows": [
+        {
+          "id": "r1",
+          "label": "Appearance: Pink trunk with bluish hands and feet (acrocyanosis)"
+        },
+        {
+          "id": "r2",
+          "label": "Pulse: Heart rate of 88 beats/min"
+        },
+        {
+          "id": "r3",
+          "label": "Activity: Limp, flaccid muscle tone with no extremity flexion"
+        },
+        {
+          "id": "r4",
+          "label": "Grimace: Sneezes and pulls away actively during bulb suctioning"
+        },
+        {
+          "id": "r5",
+          "label": "Respiration: Strong, vigorous cry"
+        }
+      ],
+      "columns": [
+        {
+          "id": "p0",
+          "label": "0 points"
+        },
+        {
+          "id": "p1",
+          "label": "1 point"
+        },
+        {
+          "id": "p2",
+          "label": "2 points"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_map": {
+        "r1": "p1",
+        "r2": "p1",
+        "r3": "p0",
+        "r4": "p2",
+        "r5": "p2"
+      }
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "APGAR evaluates newborn transition at 1 and 5 minutes across 5 parameters (Appearance, Pulse, Grimace, Activity, Respiration), each scored 0, 1, or 2 (maximum 10). Scores of 7-10 indicate normal transition; 4-6 indicate moderate distress needing stimulation/oxygen; 0-3 indicate severe distress requiring immediate resuscitation.",
+        "option_rationales": {
+          "r1": "1 point: Acrocyanosis (pink body, blue extremities) is common and scores 1; completely blue/pale = 0; completely pink = 2.",
+          "r2": "1 point: Heart rate < 100 beats/min scores 1; absent = 0; >= 100 beats/min scores 2.",
+          "r3": "0 points: Limp/flaccid muscle tone scores 0; some flexion = 1; active motion = 2.",
+          "r4": "2 points: Vigorous reflex irritability (cough, sneeze, cry, pull away) scores 2; grimace only = 1; no response = 0.",
+          "r5": "2 points: Strong, lusty cry scores 2; slow/irregular/weak cry = 1; absent = 0."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Score each A-P-G-A-R criterion independently (absent/limp/all blue = 0; partial = 1; vigorous/HR>=100/all pink = 2).",
+          "Step 2: Remember acrocyanosis at 1 minute is normal and scores 1, never 0."
+        ],
+        "archer_high_yield": "APGAR classic traps: acrocyanosis = 1 pt (very common); HR < 100 = 1 pt; sneeze/cough/pull away = 2 pts!"
+      },
+      "zh": {
+        "summary": "APGAR 评分在出生后 1 分钟和 5 分钟评估新生儿 5 项指标（肤色、心率、对刺激反应、肌张力、呼吸），每项 0–2 分，满分 10 分。7–10 分良好，4–6 分轻中度窒息需刺激或吸氧，0–3 分重度窒息需立即复苏。",
+        "option_rationales": {
+          "r1": "1 分：躯干红润而四肢末梢发绀（肢端发绀）很常见，得 1 分；全身青紫或苍白为 0 分；全身红润为 2 分。",
+          "r2": "1 分：心率 < 100 次/分得 1 分；无心率 0 分；≥ 100 次/分 2 分。",
+          "r3": "0 分：四肢松弛无肌张力得 0 分；略有屈曲 1 分；主动活动良好 2 分。",
+          "r4": "2 分：吸痰刺激时打喷嚏并主动躲避属于反应灵敏，得 2 分；仅皱眉 1 分；无反应 0 分。",
+          "r5": "2 分：哭声响亮有力得 2 分；呼吸慢而不规则或哭声弱 1 分；无呼吸 0 分。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：独立核对 A-P-G-A-R 五项：完全缺如/松弛 = 0；部分存在 = 1；强壮有力/HR≥100/全红 = 2。",
+          "第 2 步：牢记“肢端发绀是 1 分而不是 0 分”。"
+        ],
+        "archer_high_yield": "APGAR 易错点：肢端发绀 = 1 分，心率 < 100 = 1 分，打喷嚏/缩脚/大哭 = 2 分！"
+      }
+    },
+    "status": "published"
+  },
+  {
+    "code": "Q-HPM-006",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "HPM",
+    "specialty": "Maternal-Newborn (OB)",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": [],
+    "difficulty": -0.4,
+    "max_score": 1,
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "stem_en": "A newborn delivered vaginally 45 minutes ago is scheduled to receive routine phytonadione (vitamin K) intramuscularly and erythromycin 0.5% ophthalmic ointment. Which nursing action is most appropriate?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Withhold erythromycin ointment if the mother had a negative prenatal culture"
+        },
+        {
+          "id": "b",
+          "text": "Administer phytonadione into the vastus lateralis muscle using the middle third of the anterolateral thigh"
+        },
+        {
+          "id": "c",
+          "text": "Administer phytonadione into the dorsogluteal muscle to reduce injection discomfort"
+        },
+        {
+          "id": "d",
+          "text": "Flush excess erythromycin ointment out of the newborn's eyes with sterile water after 1 minute"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "b"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Newborns have sterile gastrointestinal tracts lacking normal flora to synthesize vitamin K, placing them at risk for hemorrhagic disease of the newborn. Phytonadione is administered IM into the vastus lateralis (middle third of the anterolateral thigh), while erythromycin 0.5% ointment is placed in the lower conjunctival sac (inner to outer canthus) to prevent ophthalmia neonatorum regardless of delivery route or maternal testing.",
+        "option_rationales": {
+          "a": "Incorrect: Erythromycin prophylaxis is routinely mandated regardless of prenatal screening results or cesarean delivery.",
+          "b": "Correct: The vastus lateralis is the safest, best-developed IM injection site for newborns and infants.",
+          "c": "Incorrect: The dorsogluteal muscle is underdeveloped in infants and risks sciatic nerve injury.",
+          "d": "Incorrect: Do NOT flush erythromycin away; wipe only excess ointment from the outer eyelid skin if needed."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Recall newborn IM injection site rule (vastus lateralis only).",
+          "Step 2: Recall mandatory universal prophylaxis (both vitamin K and erythromycin)."
+        ],
+        "archer_high_yield": "Newborn prophylaxis: Vitamin K IM in vastus lateralis (sterile gut!) + erythromycin in lower conjunctival sac (DO NOT rinse out)."
+      },
+      "zh": {
+        "summary": "新生儿肠道无菌，无法自行合成维生素 K，易发生新生儿出血症。肌注维生素 K 必须选择大腿前外侧中 1/3 的股外侧肌（vastus lateralis）；0.5% 红霉素眼膏涂于下结膜囊以预防新生儿淋菌性眼炎，无论分娩方式或产前筛查结果如何均常规执行。",
+        "option_rationales": {
+          "a": "错误：即使母亲产前筛查阴性或行剖宫产，红霉素眼膏仍属常规法定预防用药。",
+          "b": "正确：股外侧肌是新生儿和婴儿最安全、发育最完善的肌肉注射部位。",
+          "c": "错误：婴幼儿臀大肌发育不全，背侧臀部注射有损伤坐骨神经风险。",
+          "d": "错误：绝不能冲洗红霉素眼膏，仅在必要时轻擦眼睑外溢出的多余药膏。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：锁定新生儿肌注唯一安全部位：股外侧肌。",
+          "第 2 步：牢记维生素 K 与红霉素眼膏均为常规普遍预防。"
+        ],
+        "archer_high_yield": "新生儿两宝：维 K 打股外侧肌（防出血症）；红霉素涂下结膜囊（防眼炎，别洗掉）。"
+      }
+    },
+    "status": "published"
+  },
+  {
+    "code": "Q-HPM-007",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "HPM",
+    "specialty": "Maternal-Newborn (OB)",
+    "cjmm_step": "prioritize_hypotheses",
+    "tags_2026_json": [
+      "clinical_trend"
+    ],
+    "difficulty": 0.4,
+    "max_score": 1,
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "stem_en": "A large-for-gestational-age (LGA) newborn born 3 hours ago to a mother with gestational diabetes exhibits jitteriness, a high-pitched cry, and an axillary temperature of 36.2 C (97.2 F). A heel-stick blood glucose is 34 mg/dL. The newborn is awake with a strong suck reflex. What is the nurse's FIRST action?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Place the newborn in a warm bath to promote relaxation and reduce jitteriness"
+        },
+        {
+          "id": "b",
+          "text": "Feed the newborn breast milk or formula immediately and recheck blood glucose in 30 to 60 minutes"
+        },
+        {
+          "id": "c",
+          "text": "Administer an immediate IV bolus of 10% dextrose in water (D10W) without attempting oral feeding"
+        },
+        {
+          "id": "d",
+          "text": "Notify the provider and hold all feedings until repeat laboratory serum glucose results return"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "b"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Infants of diabetic mothers are at high risk for neonatal hypoglycemia (< 40-45 mg/dL) from fetal hyperinsulinemia after the maternal glucose supply abruptly stops at birth. Because this newborn is awake with a strong suck reflex, immediate oral feeding (breast milk or formula) plus warming (skin-to-skin/radiant warmer) is the priority first step, followed by a repeat heel-stick glucose in 30-60 minutes.",
+        "option_rationales": {
+          "a": "Incorrect: Bathing causes hypothermia (cold stress), which increases glucose consumption and worsens hypoglycemia.",
+          "b": "Correct: Early oral feeding promptly corrects hypoglycemia in alert newborns with an intact suck reflex, paired with warming.",
+          "c": "Incorrect: IV D10W is reserved for newborns who are severely symptomatic (seizures, apnea), unable to feed safely, have critically low glucose (< 25 mg/dL), or fail to respond to oral feeding.",
+          "d": "Incorrect: Delaying treatment while waiting for lab confirmation risks permanent hypoglycemic brain injury."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Identify neonatal hypoglycemia cues (LGA/IDM, jitteriness, hypothermia, glucose 34 mg/dL).",
+          "Step 2: Check whether the newborn can feed safely (strong suck = feed NOW; seizures/poor suck = IV D10W)."
+        ],
+        "archer_high_yield": "Newborn hypoglycemia (<40-45 mg/dL): Alert + good suck -> FEED immediately + skin-to-skin; recheck in 30-60 min. Never bathe a cold baby!"
+      },
+      "zh": {
+        "summary": "妊娠期糖尿病母亲所生的大于胎龄儿（LGA）在断脐后母体糖供骤停而高胰岛素仍持续，极易发生新生儿低血糖（<40–45 mg/dL）。该新生儿清醒且吸吮反射良好，首要措施是立即母乳或配方奶喂养（同时保暖防冷应激），并于 30–60 分钟后复测血糖。",
+        "option_rationales": {
+          "a": "错误：洗澡会诱发低体温（冷应激），反而加速葡萄糖消耗，加重低血糖。",
+          "b": "正确：清醒且能安全吸吮的低血糖新生儿，立即经口喂养并复测血糖是首选措施。",
+          "c": "错误：静推 D10W 用于重症症状（抽搐/呼吸暂停）、无法经口喂养、极低血糖（<25 mg/dL）或喂奶后不回升者。",
+          "d": "错误：等待实验室血标本回报才处理会延误抢救，可能造成脑损伤。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：识别新生儿低血糖线索（糖尿病母/LGA、震颤、低体温、血糖 34）。",
+          "第 2 步：判断能否安全吸吮：能吃 → 立刻喂奶 + 保暖；不能吃/抽搐 → 静注 D10W。"
+        ],
+        "archer_high_yield": "新生儿低血糖口诀：清醒能吸马上喂，30–60 分钟再复测；冷应激耗糖，严禁先洗澡！"
+      }
+    },
+    "status": "published"
+  },
+  {
+    "code": "Q-HPM-008",
+    "item_type": "sata",
+    "scoring_rule": "zero_one_partial",
+    "client_needs_code": "HPM",
+    "specialty": "Pediatrics",
+    "cjmm_step": "evaluate_outcomes",
+    "tags_2026_json": [],
+    "difficulty": 0.0,
+    "max_score": 3,
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "stem_en": "A nurse is evaluating developmental milestones during a 12-month-old infant's well-child visit. Which 3 findings indicate expected, age-appropriate development? Select 3.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "select_count": 3,
+      "options": [
+        {
+          "id": "a",
+          "text": "Pulls to a standing position and cruises while holding onto furniture"
+        },
+        {
+          "id": "b",
+          "text": "Uses a neat pincer grasp to pick up small dry cereal pieces"
+        },
+        {
+          "id": "c",
+          "text": "Speaks clearly in short 3-word sentences"
+        },
+        {
+          "id": "d",
+          "text": "Says \"mama\" and \"dada\" specifically to identify parents"
+        },
+        {
+          "id": "e",
+          "text": "Builds a vertical tower of 6 to 8 wooden blocks"
+        },
+        {
+          "id": "f",
+          "text": "Kicks a ball forward without losing balance"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_ids": [
+        "a",
+        "b",
+        "d"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "At 12 months (Erikson: Trust vs. Mistrust; Piaget: Sensorimotor stage with developing object permanence), infants typically pull to stand/cruise (some begin independent steps), master a neat pincer grasp, and speak 1-3 specific words including 'mama' and 'dada'.",
+        "option_rationales": {
+          "a": "Correct: Pulling to stand and cruising around furniture are hallmark gross-motor milestones around 10-12 months.",
+          "b": "Correct: Fine pincer grasp develops around 9-12 months, enabling self-feeding small finger foods.",
+          "c": "Incorrect: 3-word sentences are expected around age 3 years (2-word phrases appear at ~24 months).",
+          "d": "Correct: Specific use of 'mama' and 'dada' develops by 10-12 months (nonspecific babbling begins earlier).",
+          "e": "Incorrect: Building a 6- to 8-block tower is typically a 24-month milestone (at 12 months infants may try 2 blocks).",
+          "f": "Incorrect: Kicking a ball forward is a 24-month gross-motor milestone."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Anchor 12-month benchmarks: stands/cruises, neat pincer grasp, 1-3 specific words.",
+          "Step 2: Eliminate 2-year (kick ball, 6-8 blocks) and 3-year (3-word sentences) milestones."
+        ],
+        "archer_high_yield": "12-month milestones: Triple birth weight, cruises/stands, neat pincer grasp, 'mama/dada' specific, Erikson Trust vs. Mistrust."
+      },
+      "zh": {
+        "summary": "12 月龄婴儿（Erikson：信任 vs 不信任；Piaget：感知运动期，客体永久性发展）典型发育里程碑包括：扶站/扶家具巡行、熟练的精细捏物动作（pincer grasp）以及有指向性地喊“妈妈/爸爸”。",
+        "option_rationales": {
+          "a": "正确：扶物站立并沿家具横着挪步是 10–12 月龄典型大运动里程碑。",
+          "b": "正确：精细钳状捏抓在 9–12 月龄成熟，能自己捏起小谷物吃。",
+          "c": "错误：说 3 个词的短句通常是 3 岁水平（24 月龄约 2 词短语）。",
+          "d": "正确：能专门对着父母叫“妈妈/爸爸”是 10–12 月龄语言里程碑。",
+          "e": "错误：叠 6–8 块积木属于 24 月龄水平（12 月龄最多尝试叠 2 块）。",
+          "f": "错误：稳稳向前踢球是 24 月龄大运动里程碑。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：锚定 12 月龄核心：扶站巡行、精细捏抓、特指叫爸妈。",
+          "第 2 步：排除 2 岁（踢球、叠 6–8 块积木）及 3 岁（三词句）指标。"
+        ],
+        "archer_high_yield": "12 月龄速记：体重达出生 3 倍、扶站挪步、钳状捏抓、特指叫爸妈、信任感建立。"
+      }
+    },
+    "status": "published"
+  },
+  {
+    "code": "Q-HPM-009",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "HPM",
+    "specialty": "Pediatrics",
+    "cjmm_step": "generate_solutions",
+    "tags_2026_json": [
+      "infection_prevention"
+    ],
+    "difficulty": 0.6,
+    "max_score": 1,
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "stem_en": "A 12-month-old child presents to the pediatric clinic for routine measles-mumps-rubella (MMR) and varicella immunizations. Which finding in the child's health history requires the nurse to POSTPONE these vaccines?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Mild upper respiratory congestion with an axillary temperature of 37.7 C (99.9 F)"
+        },
+        {
+          "id": "b",
+          "text": "History of mild hives after eating scrambled eggs at 9 months of age"
+        },
+        {
+          "id": "c",
+          "text": "Receipt of high-dose intravenous immunoglobulin (IVIG) 2 months ago for Kawasaki disease"
+        },
+        {
+          "id": "d",
+          "text": "Mother is currently 20 weeks pregnant with another child"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "c"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "MMR and varicella are live attenuated vaccines. Recent administration of high-dose IVIG (used to treat Kawasaki disease) provides passive antibodies that neutralize the live vaccine virus and prevent an effective immune response; per CDC guidelines, live MMR and varicella vaccines must be delayed for 11 months after high-dose IVIG.",
+        "option_rationales": {
+          "a": "Incorrect: Mild minor illness (rhinitis, low-grade fever) is NOT a contraindication to routine childhood vaccines.",
+          "b": "Incorrect: Egg allergy (even severe) is no longer a contraindication to MMR vaccine.",
+          "c": "Correct: High-dose IVIG interferes with live attenuated virus replication, requiring an 11-month deferral for MMR and varicella.",
+          "d": "Incorrect: Living with a pregnant household member does NOT contraindicate MMR or varicella vaccination for the child (the mother herself should not receive live vaccines)."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Identify that MMR and varicella are live attenuated vaccines.",
+          "Step 2: Screen for true contraindications (immunosuppression, pregnancy in recipient, recent blood products/IVIG)."
+        ],
+        "archer_high_yield": "Live vaccine pearl: Wait 11 months after high-dose IVIG (Kawasaki disease) before giving MMR or varicella! Mild cold & pregnant mom at home are SAFE."
+      },
+      "zh": {
+        "summary": "麻腮风（MMR）与水痘疫苗均为减毒活疫苗。2 个月前因川崎病接受大剂量静脉免疫球蛋白（IVIG）治疗后，体内高浓度被动抗体会中和活疫苗病毒导致免疫失败，按 CDC 指南须推迟 **11 个月**再接种。",
+        "option_rationales": {
+          "a": "错误：轻度上呼吸道症状或低热不是儿童常规疫苗接种的禁忌证。",
+          "b": "错误：鸡蛋过敏（包括较严重反应）均不再是 MMR 疫苗的禁忌证。",
+          "c": "正确：大剂量 IVIG 会干扰减毒活疫苗免疫应答，MMR 和水痘疫苗需延期 11 个月。",
+          "d": "错误：家中母亲怀孕不影响给婴儿接种 MMR 或水痘疫苗（孕妇本人不能打活疫苗）。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：识别 MMR 和水痘属于减毒活疫苗。",
+          "第 2 步：排查真正禁忌证（免疫抑制、受种者本人怀孕、近期输血/大剂量 IVIG）。"
+        ],
+        "archer_high_yield": "疫苗高频考点：川崎病大剂量 IVIG 后等 11 个月才能打 MMR/水痘！轻微感冒、鸡蛋过敏、家有孕妇照打不误。"
+      }
+    },
+    "status": "published"
+  },
+  {
+    "code": "Q-HPM-010",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "HPM",
+    "specialty": "Pediatrics",
+    "cjmm_step": "recognize_cues",
+    "tags_2026_json": [],
+    "difficulty": -0.4,
+    "max_score": 1,
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "stem_en": "A hospitalized 4-year-old child begins crying before receiving an intramuscular immunization and says, \"I am getting a shot because I yelled at my baby sister yesterday!\" Which nursing response best reflects understanding of preschooler cognitive development?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "\"You are not in trouble. This medicine helps keep your body strong and has nothing to do with your sister. You can choose which band-aid color you want.\""
+        },
+        {
+          "id": "b",
+          "text": "\"Big kids do not cry about tiny shots, so let us finish quickly before your parents see.\""
+        },
+        {
+          "id": "c",
+          "text": "\"Your immune system produces memory B lymphocytes that prevent bacterial toxins from multiplying.\""
+        },
+        {
+          "id": "d",
+          "text": "\"Why would you think a doctor gave you a shot as punishment? You know that is not true.\""
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "a"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Preschoolers (ages 3-6) are in Piaget's preoperational stage (magical thinking, egocentrism) and Erikson's Initiative vs. Guilt stage. They often misinterpret illness or painful procedures as punishment for 'bad' thoughts or actions. Simple, honest reassurance that care is NOT punishment, combined with a concrete choice, supports emotional mastery.",
+        "option_rationales": {
+          "a": "Correct: Directly dispels magical-thinking guilt in simple terms and preserves a sense of control with a safe choice.",
+          "b": "Incorrect: Shaming the child increases guilt and damages therapeutic trust.",
+          "c": "Incorrect: Abstract immunology concepts exceed a 4-year-old's cognitive comprehension.",
+          "d": "Incorrect: Asking 'why' sounds challenging and fails to comfort or clarify the misconception."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Recall preschooler development (Piaget preoperational/magical thinking; Erikson Initiative vs. Guilt).",
+          "Step 2: Choose concrete, reassuring language that removes blame and offers a simple safe choice."
+        ],
+        "archer_high_yield": "Preschoolers (3-6 yrs) think illness/procedures = PUNISHMENT (magical thinking). Always clarify it is NOT their fault and offer simple choices!"
+      },
+      "zh": {
+        "summary": "学龄前期儿童（3–6 岁）处于 Piaget 前运算期（魔术思维/自我中心）与 Erikson 主动性 vs 内疚期，极易把打针或生病误以为是对“不乖”的惩罚。护士须用简明、温和的语言明确否定惩罚念头，并给予简单选择以保护主动感。",
+        "option_rationales": {
+          "a": "正确：直接澄清并非惩罚，用儿童听得懂的语言解释目的并提供选创可贴颜色的安全选择权。",
+          "b": "错误：羞辱“大孩子不哭”会加深内疚感并破坏护患信任。",
+          "c": "错误：抽象的免疫学原理远超 4 岁儿童的理解能力。",
+          "d": "错误：用“为什么”反问带有指责意味，无法安抚儿童误解。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：对齐学龄前期特点（魔术思维 + 主动性 vs 内疚）。",
+          "第 2 步：选出具体安慰、消除自责并赋予微小控制感的回应。"
+        ],
+        "archer_high_yield": "学龄前必考点：魔术思维会以为生病打针是“惩罚”！切记澄清不是他的错 + 简单二选一。"
+      }
+    },
+    "status": "published"
+  },
+  {
+    "code": "Q-HPM-011",
+    "item_type": "cloze_dropdown",
+    "scoring_rule": "zero_one_partial",
+    "client_needs_code": "HPM",
+    "specialty": "Adult Health / Preventive",
+    "cjmm_step": "generate_solutions",
+    "tags_2026_json": [],
+    "difficulty": 0.3,
+    "max_score": 3,
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "stem_en": "A nurse is educating an average-risk adult client during an annual wellness visit about current U.S. Preventive Services Task Force (USPSTF) cancer screening guidelines. Complete the teaching statement using the drop-down menus.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "template": "For average-risk individuals, routine biennial screening mammography begins at age {b1}, colorectal cancer screening (such as colonoscopy every 10 years) begins at age {b2}, and cervical cancer screening with Pap cytology alone every 3 years begins at age {b3}.",
+      "blanks": [
+        {
+          "id": "b1",
+          "options": [
+            {
+              "id": "m30",
+              "text": "30 years"
+            },
+            {
+              "id": "m40",
+              "text": "40 years"
+            },
+            {
+              "id": "m50",
+              "text": "50 years"
+            },
+            {
+              "id": "m55",
+              "text": "55 years"
+            }
+          ]
+        },
+        {
+          "id": "b2",
+          "options": [
+            {
+              "id": "c40",
+              "text": "40 years"
+            },
+            {
+              "id": "c45",
+              "text": "45 years"
+            },
+            {
+              "id": "c50",
+              "text": "50 years"
+            },
+            {
+              "id": "c55",
+              "text": "55 years"
+            }
+          ]
+        },
+        {
+          "id": "b3",
+          "options": [
+            {
+              "id": "p18",
+              "text": "18 years"
+            },
+            {
+              "id": "p21",
+              "text": "21 years"
+            },
+            {
+              "id": "p25",
+              "text": "25 years"
+            },
+            {
+              "id": "p30",
+              "text": "30 years"
+            }
+          ]
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_map": {
+        "b1": "m40",
+        "b2": "c45",
+        "b3": "p21"
+      }
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Under updated USPSTF guidelines for average-risk adults: biennial screening mammography runs from ages 40 to 74 (updated in 2024); colorectal cancer screening runs from ages 45 to 75 (colonoscopy every 10 years or annual FIT); cervical cancer screening begins at age 21 (Pap every 3 years for ages 21-29; ages 30-65 may use Pap every 3 years, hrHPV alone every 5 years, or co-testing every 5 years).",
+        "option_rationales": {
+          "b1": "Age 40: USPSTF updated breast cancer screening in 2024 to start at age 40 (previously 50) every 2 years through age 74.",
+          "b2": "Age 45: Both USPSTF and ACS recommend starting average-risk colorectal screening at age 45 through age 75.",
+          "b3": "Age 21: Routine cervical cytology begins at age 21 regardless of age at sexual debut."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Recall the 3 core starting ages for average-risk screening: Cervical 21, Breast 40, Colorectal 45.",
+          "Step 2: Remember high-risk family history requires earlier screening than these average-risk numbers."
+        ],
+        "archer_high_yield": "Updated cancer screening start ages (average risk): Pap 21, Mammogram 40 (every 2 yrs), Colonoscopy 45 (every 10 yrs)!"
+      },
+      "zh": {
+        "summary": "依据最新 USPSTF 一般风险成人筛查指南：乳腺钼靶从 **40 岁**开始每 2 年一次（2024 年更新，延续至 74 岁）；结直肠癌筛查从 **45 岁**开始（至 75 岁，结肠镜每 10 年一次）；宫颈癌细胞学（Pap）筛查从 **21 岁**开始每 3 年一次（30–65 岁可选 Pap 3年/HPV 5年/联合 5年）。",
+        "option_rationales": {
+          "b1": "40 岁：USPSTF 已于 2024 年将一般风险女性乳腺钼靶起始年龄由 50 岁提前至 40 岁。",
+          "b2": "45 岁：一般风险人群结直肠癌筛查现统一从 45 岁开始。",
+          "b3": "21 岁：无论初次性生活年龄如何，常规宫颈癌筛查均从 21 岁起。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：牢记一般风险三癌起始年龄：宫颈 21、乳腺 40、肠癌 45。",
+          "第 2 步：若题干提示家族史/高危基因，则须较上述年龄更早筛查。"
+        ],
+        "archer_high_yield": "最新三癌筛查口诀（一般风险）：21 宫颈 3 年 Pap，40 乳腺 2 年钼靶，45 肠癌 10 年镜！"
+      }
+    },
+    "status": "published"
+  },
+  {
+    "code": "Q-HPM-012",
+    "item_type": "sata",
+    "scoring_rule": "plus_minus",
+    "client_needs_code": "HPM",
+    "specialty": "Adult Health / Preventive",
+    "cjmm_step": "evaluate_outcomes",
+    "tags_2026_json": [],
+    "difficulty": -0.5,
+    "max_score": 4,
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "stem_en": "A nurse evaluates teaching for a 54-year-old client with stage 1 hypertension and a 20-pack-year smoking history who wants to reduce cardiovascular risk. Which client statements indicate EFFECTIVE understanding? Select all that apply.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "\"I will aim for at least 150 minutes of moderate-intensity aerobic exercise each week.\""
+        },
+        {
+          "id": "b",
+          "text": "\"I will limit my sodium intake and season meals with herbs instead of relying on canned soups.\""
+        },
+        {
+          "id": "c",
+          "text": "\"I will rotate the application site of my transdermal nicotine patch daily and avoid smoking while wearing it.\""
+        },
+        {
+          "id": "d",
+          "text": "\"Replacing saturated fats with olive oil, vegetables, whole grains, and fatty fish will support my heart.\""
+        },
+        {
+          "id": "e",
+          "text": "\"Switching to e-cigarettes (vaping) eliminates all cardiovascular risk completely.\""
+        },
+        {
+          "id": "f",
+          "text": "\"When cravings hit, I will chew nicotine gum rapidly like regular gum until the craving disappears.\""
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_ids": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Core primary/secondary cardiovascular prevention combines regular aerobic exercise (>=150 min/week moderate), heart-healthy dietary patterns (DASH/Mediterranean, low sodium, unsaturated fats), and safe, evidence-based tobacco cessation using nicotine replacement therapy (NRT) properly.",
+        "option_rationales": {
+          "a": "Correct: AHA guidelines recommend >= 150 min/week of moderate-intensity (or 75 min vigorous) aerobic activity.",
+          "b": "Correct: Reducing processed/canned food sodium supports blood pressure control (<2,300 mg/day; ideal <=1,500 mg/day).",
+          "c": "Correct: Rotating nicotine patch sites prevents skin irritation, and smoking while wearing a patch causes nicotine toxicity.",
+          "d": "Correct: Emphasizing unsaturated fats, produce, and whole grains lowers LDL cholesterol and inflammation.",
+          "e": "Incorrect: E-cigarettes still deliver nicotine and harmful aerosols that increase blood pressure and cardiovascular risk.",
+          "f": "Incorrect: Nicotine gum requires the 'chew-and-park' technique; rapid chewing causes GI upset, hiccups, and nausea."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Match each statement against AHA lifestyle and NRT safety guidelines.",
+          "Step 2: Eliminate absolute false safety claims (vaping eliminates risk) and improper NRT technique (rapid chewing)."
+        ],
+        "archer_high_yield": "Nicotine gum = 'chew & park' (avoid acidic drinks 15 min prior). Nicotine patch = rotate sites, DO NOT smoke. Exercise = 150 min/wk!"
+      },
+      "zh": {
+        "summary": "心血管风险控制核心包括：每周至少 150 分钟中等强度有氧运动、低钠及富含不饱和脂肪酸的 DASH/地中海饮食，以及规范、安全地使用尼古丁替代疗法戒烟。",
+        "option_rationales": {
+          "a": "正确：每周 ≥ 150 分钟中等强度有氧运动是心脏预防标准目标。",
+          "b": "正确：减少罐头/加工食品中的隐形钠并改用香料调味有助于降压（建议 <2,300 mg/天，理想 ≤1,500 mg/天）。",
+          "c": "正确：每日轮换尼古丁贴片部位防皮肤刺激，且贴敷期间严禁吸烟以免尼古丁中毒。",
+          "d": "正确：橄榄油、果蔬、全谷物与深海鱼有助于改善血脂、降低心血管炎症。",
+          "e": "错误：电子烟仍含尼古丁与有害气溶胶，仍会升血压并损伤心血管。",
+          "f": "错误：尼古丁口香糖需采用“嚼几口就停放颊粘膜”法，快嚼会引起呃逆、恶心和胃部不适。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：逐条对照 AHA 护心生活方式与戒烟药安全规范。",
+          "第 2 步：果断排除电子烟“完全无害”误区及尼古丁口香糖错误嚼法。"
+        ],
+        "archer_high_yield": "戒烟药高频陷阱：尼古丁口香糖要“嚼-停”且避开酸性饮料；贴片要轮换部位、绝不能边贴边抽！"
+      }
+    },
+    "status": "published"
+  },
+  {
+    "code": "Q-HPM-013",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "HPM",
+    "specialty": "Gerontology",
+    "cjmm_step": "analyze_cues",
+    "tags_2026_json": [
+      "clinical_trend"
+    ],
+    "difficulty": 0.7,
+    "max_score": 1,
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "stem_en": "A home health nurse performs a routine wellness assessment on a 78-year-old client whose family says, \"Grandpa has slowed down a little this year.\" Which finding requires PROMPT notification of the provider because it reflects pathology rather than normal aging?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Delayed visual adaptation when walking from bright sunlight into a dim hallway"
+        },
+        {
+          "id": "b",
+          "text": "New-onset acute confusion, agitation, and lethargy that started yesterday afternoon"
+        },
+        {
+          "id": "c",
+          "text": "Slight loss of skin elasticity and mild thinning of the hair"
+        },
+        {
+          "id": "d",
+          "text": "Mildly slower recall of a newly introduced phone number with intact long-term memory"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "b"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Distinguishing expected senescence from acute pathology is essential in gerontological nursing. Acute onset of confusion, agitation, and lethargy over hours to days defines DELIRIUM—never normal aging—and often signals an atypical presentation of infection (e.g., UTI, pneumonia), hypoxia, electrolyte imbalance, or medication toxicity.",
+        "option_rationales": {
+          "a": "Incorrect: Slower dark-light adaptation and glare sensitivity are normal age-related changes in the aging lens and pupil.",
+          "b": "Correct: Sudden cognitive/mental status change is a medical red flag (delirium) requiring prompt diagnostic workup.",
+          "c": "Incorrect: Decreased collagen/elastin and hair thinning are expected physiological aging changes.",
+          "d": "Incorrect: Benign slight slowing in processing/new recall while maintaining independent functioning can occur normally with aging."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Compare gradual expected decline vs. ACUTE change in mental status.",
+          "Step 2: Remember: Delirium = acute medical emergency; never dismiss as 'normal aging.'"
+        ],
+        "archer_high_yield": "Older adult rule: Acute confusion = DELIRIUM (check UTI, hypoxia, meds, glucose, electrolytes!), NEVER normal aging!"
+      },
+      "zh": {
+        "summary": "老年护理的核心能力之一是区分正常生理衰老与急性病理变化。在数小时至数天内突然出现的意识模糊、烦躁与嗜睡属于**谵妄（Delirium）**，绝非正常衰老，常是老年感染（如尿路感染、肺炎）、缺氧、电解质紊乱或药物中毒的非典型首发表现。",
+        "option_rationales": {
+          "a": "错误：明暗视觉适应变慢及畏光属于晶状体/瞳孔老化的正常生理表现。",
+          "b": "正确：突发精神神志改变是危急病理线索（谵妄），必须立即汇报排查病因。",
+          "c": "错误：皮肤弹性轻度下降、毛发稀疏属于正常衰老改变。",
+          "d": "错误：长时记忆完好但新信息提取略慢属于可接受的老年正常变化。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：对比“缓慢渐变”与“昨天突然发生”的时间线。",
+          "第 2 步：老年突发糊涂 = 谵妄急症，绝不能归咎于“年纪大了”。"
+        ],
+        "archer_high_yield": "老年高频考点：急性意识模糊 = 谵妄（急查尿路感染/缺氧/药物/电解质），绝不是正常衰老！"
+      }
+    },
+    "status": "published"
+  },
+  {
+    "code": "Q-HPM-014",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "HPM",
+    "specialty": "Maternal-Newborn (OB)",
+    "cjmm_step": "generate_solutions",
+    "tags_2026_json": [],
+    "difficulty": -0.4,
+    "max_score": 1,
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "stem_en": "A 25-year-old client taking oral isotretinoin for severe cystic acne tells the nurse, \"I plan to stop my birth control next month to try to get pregnant. I already take a vitamin with 200 mcg of folic acid.\" Which nursing guidance is MOST urgent?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Continue effective contraception and contact the prescribing provider immediately because isotretinoin is severely teratogenic and must be stopped at least 1 month before conception, while increasing folic acid to 400-800 mcg daily"
+        },
+        {
+          "id": "b",
+          "text": "Stop taking birth control next month as planned, and discontinue isotretinoin as soon as a home pregnancy test turns positive"
+        },
+        {
+          "id": "c",
+          "text": "Substitute isotretinoin with an over-the-counter high-dose vitamin A supplement to protect skin safely during pregnancy"
+        },
+        {
+          "id": "d",
+          "text": "Wait until the second trimester to increase folic acid intake so nausea from prenatal vitamins is minimized"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "a"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Isotretinoin is a potent teratogen linked to severe craniofacial, cardiac, and CNS birth defects. Under the iPLEDGE program, effective contraception must continue until at least 1 month after stopping isotretinoin. Additionally, average-risk clients planning pregnancy need 400-800 mcg/day of folic acid STARTING BEFORE conception to prevent neural tube defects (the neural tube closes around day 28 post-conception).",
+        "option_rationales": {
+          "a": "Correct: Addresses both critical priorities—preventing severe teratogen exposure and raising preconception folic acid to 400-800 mcg/day.",
+          "b": "Incorrect: Waiting for a positive pregnancy test exposes the embryo during peak organogenesis, causing irreversible defects.",
+          "c": "Incorrect: Excess vitamin A (retinol > 10,000 IU/day) is also teratogenic!",
+          "d": "Incorrect: Starting folic acid in the second trimester is far too late—neural tube closure completes by ~4 weeks post-conception."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Identify severe teratogen risk (isotretinoin) -> stop >= 1 month BEFORE trying to conceive.",
+          "Step 2: Verify preventive preconception folic acid dosing (400-800 mcg/day; 4 mg/day if prior NTD)."
+        ],
+        "archer_high_yield": "Isotretinoin = EXTREME teratogen (2 forms of birth control; stop >=1 mo pre-conception). Folic acid = 400-800 mcg/day BEFORE pregnancy!"
+      },
+      "zh": {
+        "summary": "异维 A 酸（Isotretinoin）具有极强致畸性，可引起严重颅面、心脏及中枢神经畸形。备孕前至少须停药 **1 个月**并持续高效避孕。此外，神经管在受孕后约第 28 天即闭合，故备孕前即应每日补充 **400–800 mcg 叶酸**以预防神经管畸形。",
+        "option_rationales": {
+          "a": "正确：同时解决致畸药停药时间窗与孕前足量叶酸（400–800 mcg/天）补充两大关键问题。",
+          "b": "错误：等到验孕阳性才停药，胚胎在器官形成关键期已遭受不可逆致畸暴露。",
+          "c": "错误：高剂量维生素 A（视黄醇 >10,000 IU/天）同样具有严重致畸作用。",
+          "d": "错误：孕中期再加叶酸为时已晚，神经管早在受孕约 4 周时已闭合。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：识别强致畸药（异维 A 酸）→ 至少孕前 1 个月停药并坚持避孕。",
+          "第 2 步：核对叶酸预防剂量（一般人群 400–800 mcg/天，神经管畸形史者 4 mg/天）。"
+        ],
+        "archer_high_yield": "孕前铁律：异维 A 酸强致畸（停药≥1 个月再备孕）；叶酸 400–800 mcg 必须在怀孕前吃上！"
+      }
+    },
+    "status": "published"
+  }
+]

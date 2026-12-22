@@ -1,0 +1,666 @@
+{
+  "case_study": {
+    "code": "CASE-SEPSIS-01",
+    "title": "Urosepsis Progressing to Septic Shock (Adult Med-Surg)",
+    "client_needs_code": "PA",
+    "specialty": "Med-Surg / Critical Care",
+    "scenario_summary": "A 68-year-old male admitted from a long-term care facility with acute confusion, fever, and worsening hypotension.",
+    "progressive_ehr_json": {
+      "tabs": [
+        {
+          "tab_name": "Nurses' Notes",
+          "entries": [
+            {
+              "step": 1,
+              "content": "0800: 68-year-old male transferred from a long-term care facility for acute lethargy and confusion (baseline: alert and oriented × 3). History includes benign prostatic hyperplasia, indwelling urinary catheter for 2 weeks, type 2 diabetes mellitus, and hypertension. Skin is flushed, warm, and diaphoretic. Urine in catheter bag is dark amber, cloudy, and foul-smelling; output over past 3 hours is 50 mL. Client is tachypneic and mildly agitated."
+            },
+            {
+              "step": 4,
+              "content": "0845: Provider notified of suspected urosepsis with evolving septic shock. Two large-bore (18G) peripheral IV lines placed. Blood cultures (×2 sets) and fresh catheter urine culture obtained. Client reports chills; extremities are becoming slightly mottled."
+            },
+            {
+              "step": 6,
+              "content": "1030: Reassessment after 30 mL/kg isotonic crystalloid bolus, broad-spectrum IV antibiotics, and low-dose norepinephrine infusion titration. Client is opening eyes to voice and answering simple questions. Skin is warmer and capillary refill is 2 seconds. Urine output over the past hour is 45 mL (clearer yellow)."
+            }
+          ]
+        },
+        {
+          "tab_name": "Vital Signs",
+          "entries": [
+            {
+              "step": 1,
+              "content": "0800: T 39.2 °C (102.6 °F) | HR 124 beats/min (sinus tachycardia) | RR 28 breaths/min | BP 84/48 mm Hg (MAP 60 mm Hg) | SpO2 91% on room air"
+            },
+            {
+              "step": 6,
+              "content": "1030: T 38.0 °C (100.4 °F) | HR 96 beats/min | RR 20 breaths/min | BP 108/64 mm Hg (MAP 79 mm Hg) | SpO2 96% on 2 L/min nasal cannula"
+            }
+          ]
+        },
+        {
+          "tab_name": "Laboratory Results",
+          "entries": [
+            {
+              "step": 2,
+              "content": "0820 Baseline Labs:\n- WBC: 19.4 × 10³/µL (Ref: 4.5–11.0)\n- Serum Lactate: 4.6 mmol/L (Ref: 0.5–2.0)\n- Serum Creatinine: 2.3 mg/dL (Baseline: 1.0; Ref: 0.7–1.3)\n- Platelets: 112 × 10³/µL (Ref: 150–400)\n- Blood Glucose: 218 mg/dL (Ref: 70–100 fasting)\n- Urinalysis: +3 leukocyte esterase, positive nitrites, >50 WBC/hpf"
+            },
+            {
+              "step": 6,
+              "content": "1030 Repeat Labs:\n- Serum Lactate: 2.1 mmol/L (Ref: 0.5–2.0)\n- Blood Glucose: 162 mg/dL"
+            }
+          ]
+        },
+        {
+          "tab_name": "Orders",
+          "entries": [
+            {
+              "step": 4,
+              "content": "0840 Stat Orders:\n- 0.9% NaCl 30 mL/kg IV bolus over 3 hours (weight 75 kg = 2,250 mL)\n- Blood cultures ×2 and sterile urine culture prior to first antibiotic dose (do not delay >45 min)\n- Piperacillin-tazobactam 4.5 g IV piggyback\n- Vancomycin IV per pharmacy protocol\n- Repeat serum lactate in 2–4 hours\n- Titrate norepinephrine infusion to keep MAP ≥ 65 mm Hg if hypotensive after fluid resuscitation"
+            }
+          ]
+        }
+      ]
+    },
+    "status": "published"
+  },
+  "questions": [
+    {
+      "code": "CASE-SEPSIS-Q1",
+      "case_study_code": "CASE-SEPSIS-01",
+      "case_step": 1,
+      "item_type": "highlight_text",
+      "scoring_rule": "plus_minus",
+      "client_needs_code": "PA",
+      "specialty": "Med-Surg / Critical Care",
+      "cjmm_step": "recognize_cues",
+      "tags_2026_json": [
+        "infection_prevention",
+        "clinical_trend"
+      ],
+      "difficulty": -0.2,
+      "max_score": 4,
+      "stem_en": "Review the 0800 Nurses' Notes and Vital Signs. Click to highlight the 4 findings that MOST strongly require immediate follow-up for suspected sepsis.",
+      "content_json": {
+        "passage_title": "0800 Focused Summary",
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "68-year-old male transferred from a long-term care facility with ",
+            "selectable": false
+          },
+          {
+            "id": "t2",
+            "text": "acute lethargy and confusion (baseline: alert and oriented × 3)",
+            "selectable": true
+          },
+          {
+            "id": "t3",
+            "text": ". History includes ",
+            "selectable": false
+          },
+          {
+            "id": "t4",
+            "text": "benign prostatic hyperplasia",
+            "selectable": true
+          },
+          {
+            "id": "t5",
+            "text": " and ",
+            "selectable": false
+          },
+          {
+            "id": "t6",
+            "text": "type 2 diabetes mellitus",
+            "selectable": true
+          },
+          {
+            "id": "t7",
+            "text": ". Assessment reveals ",
+            "selectable": false
+          },
+          {
+            "id": "t8",
+            "text": "T 39.2 °C (102.6 °F) and HR 124 beats/min",
+            "selectable": true
+          },
+          {
+            "id": "t9",
+            "text": ", ",
+            "selectable": false
+          },
+          {
+            "id": "t10",
+            "text": "BP 84/48 mm Hg (MAP 60 mm Hg)",
+            "selectable": true
+          },
+          {
+            "id": "t11",
+            "text": ", and ",
+            "selectable": false
+          },
+          {
+            "id": "t12",
+            "text": "urine output 50 mL over the past 3 hours (dark amber, cloudy)",
+            "selectable": true
+          },
+          {
+            "id": "t13",
+            "text": ". Client had a ",
+            "selectable": false
+          },
+          {
+            "id": "t14",
+            "text": "mildly elevated blood pressure 6 months ago",
+            "selectable": true
+          },
+          {
+            "id": "t15",
+            "text": ".",
+            "selectable": false
+          }
+        ]
+      },
+      "answer_key_json": {
+        "correct_token_ids": [
+          "t2",
+          "t8",
+          "t10",
+          "t12"
+        ]
+      },
+      "rationale_json": {
+        "en": {
+          "summary": "Acute change in mental status, fever with marked tachycardia, hypotension (MAP < 65 mm Hg), and oliguria (< 30 mL/hr) are red-flag cues indicating suspected urosepsis with organ hypoperfusion.",
+          "option_rationales": {
+            "t2": "Correct: Acute confusion is an early neurological sign of sepsis-associated hypoperfusion (qSOFA criterion).",
+            "t4": "Incorrect: BPH is a chronic risk factor for urinary retention, not an acute red-flag finding requiring emergency intervention.",
+            "t6": "Incorrect: Diabetes is a chronic comorbidity that predisposes to infection but is not itself an acute instability cue.",
+            "t8": "Correct: High fever (39.2 °C) with tachycardia (124/min) indicates systemic inflammatory response (SIRS).",
+            "t10": "Correct: BP 84/48 mm Hg (MAP 60 mm Hg) signals shock and inadequate tissue perfusion.",
+            "t12": "Correct: 50 mL in 3 hours (~16.7 mL/hr) is oliguria suggesting acute kidney hypoperfusion from sepsis.",
+            "t14": "Incorrect: Remote history of mild hypertension is non-urgent compared with acute hypotension."
+          },
+          "kaplan_decision_tree": [
+            "Step 1: Distinguish acute physiological instability from chronic baseline history.",
+            "Step 2: Apply ABCs / organ perfusion priority (brain, heart/BP, kidneys).",
+            "Step 3: Select the 4 findings showing active hemodynamic collapse or acute organ dysfunction."
+          ],
+          "archer_high_yield": "Sepsis red flags: MAP < 65 mm Hg, urine output < 30 mL/hr, acute confusion, fever + tachycardia."
+        },
+        "zh": {
+          "summary": "急性意识改变、高热伴显著心动过速、低血压（平均动脉压 MAP < 65 mm Hg）及少尿（< 30 mL/hr）是提示尿源性脓毒症并伴有器官低灌注的四大危急信号。",
+          "option_rationales": {
+            "t2": "正确：急性嗜睡与意识模糊是脓毒症导致脑灌注不足的早期表现（qSOFA 评分指标）。",
+            "t4": "错误：良性前列腺增生（BPH）属于慢性危险因素，不是当前需要立即抢救的急性异常线索。",
+            "t6": "错误：2 型糖尿病是慢性基础病，虽然增加感染风险，但本身不属于急性生命体征失代偿信号。",
+            "t8": "正确：高热 39.2 °C 伴心率 124 次/分反映全身炎症反应综合征（SIRS）。",
+            "t10": "正确：血压 84/48 mm Hg（MAP 60 mm Hg）低于维持器官灌注的 65 mm Hg 警戒线。",
+            "t12": "正确：3 小时仅尿 50 mL（约 16.7 mL/hr）属于明显少尿，提示肾脏灌注不足。",
+            "t14": "错误：6 个月前轻度血压偏高属于非紧急既往史，与当前的急性休克低血压相比并非首要风险。"
+          },
+          "kaplan_decision_tree": [
+            "第 1 步：区分“慢性既往史”与“急性生理失稳”。",
+            "第 2 步：按重要脏器灌注排序（脑→循环血压→肾脏）。",
+            "第 3 步：选出代表活动性休克与器官功能障碍的 4 项关键异常。"
+          ],
+          "archer_high_yield": "脓毒症四大报警信号：MAP < 65 mm Hg、尿量 < 30 mL/hr、急性意识改变、高热伴心动过速。"
+        }
+      },
+      "status": "published"
+    },
+    {
+      "code": "CASE-SEPSIS-Q2",
+      "case_study_code": "CASE-SEPSIS-01",
+      "case_step": 2,
+      "item_type": "matrix_multiple_response",
+      "scoring_rule": "plus_minus",
+      "client_needs_code": "PA",
+      "specialty": "Med-Surg / Critical Care",
+      "cjmm_step": "analyze_cues",
+      "tags_2026_json": [
+        "infection_prevention"
+      ],
+      "difficulty": 0.2,
+      "max_score": 5,
+      "stem_en": "Review the 0820 Laboratory Results. For each clinical finding, select whether it is consistent with Urosepsis, Acute Kidney Injury (AKI), or Septic Shock/Hypoperfusion. A finding may apply to MORE than one column.",
+      "content_json": {
+        "rows": [
+          {
+            "id": "r1",
+            "label": "Serum lactate 4.6 mmol/L"
+          },
+          {
+            "id": "r2",
+            "label": "Creatinine 2.3 mg/dL (baseline 1.0)"
+          },
+          {
+            "id": "r3",
+            "label": "Urinalysis +3 leukocyte esterase & nitrites"
+          },
+          {
+            "id": "r4",
+            "label": "WBC 19.4 × 10³/µL"
+          }
+        ],
+        "columns": [
+          {
+            "id": "urosepsis",
+            "label": "Urosepsis"
+          },
+          {
+            "id": "aki",
+            "label": "AKI"
+          },
+          {
+            "id": "shock",
+            "label": "Septic Shock / Hypoperfusion"
+          }
+        ]
+      },
+      "answer_key_json": {
+        "correct_cells": [
+          "r1:shock",
+          "r2:aki",
+          "r3:urosepsis",
+          "r4:urosepsis",
+          "r4:shock"
+        ]
+      },
+      "rationale_json": {
+        "en": {
+          "summary": "Elevated lactate (> 2 mmol/L) indicates tissue hypoperfusion in septic shock. Doubling of serum creatinine signifies acute kidney injury. Positive leukocyte esterase/nitrites pinpoint urinary tract infection, while marked leukocytosis accompanies both urosepsis and systemic septic shock.",
+          "option_rationales": {
+            "r1": "Lactate 4.6 mmol/L reflects anaerobic metabolism from hypoperfusion (septic shock).",
+            "r2": "Creatinine jumping from 1.0 to 2.3 mg/dL (> 2× baseline) meets KDIGO criteria for AKI.",
+            "r3": "Leukocyte esterase and nitrites specifically localize the infectious source to the urinary tract.",
+            "r4": "WBC 19.4 × 10³/µL reflects systemic bacterial infection (urosepsis and septic shock)."
+          },
+          "kaplan_decision_tree": [
+            "Step 1: Match each lab biomarker to its underlying pathophysiology.",
+            "Step 2: Remember lactic acid = hypoperfusion; creatinine = kidney function; UA nitrites = urinary source."
+          ],
+          "archer_high_yield": "Lactate > 2 mmol/L (and especially > 4 mmol/L) despite fluids is the hallmark of septic shock hypoperfusion."
+        },
+        "zh": {
+          "summary": "乳酸明显升高（4.6 mmol/L）提示组织缺氧与脓毒性休克低灌注；肌酐较基线翻倍提示急性肾损伤（AKI）；尿白细胞酯酶和亚硝酸盐阳性锁定泌尿系感染来源；白细胞显著升高同时见于尿源性脓毒症与脓毒性休克。",
+          "option_rationales": {
+            "r1": "乳酸 4.6 mmol/L 反映无氧代谢，是休克低灌注的核心指标。",
+            "r2": "肌酐从 1.0 升至 2.3 mg/dL（超过基线 2 倍），符合急性肾损伤诊断标准。",
+            "r3": "尿白细胞酯酶与亚硝酸盐阳性专门提示感染源位于泌尿系统。",
+            "r4": "WBC 19.4 提示严重全身细菌感染，同时支持尿源性脓毒症与脓毒性休克。"
+          },
+          "kaplan_decision_tree": [
+            "第 1 步：把每项化验指标与病理生理机制一一对应。",
+            "第 2 步：牢记“乳酸看灌注、肌酐看肾脏、尿亚硝酸盐看尿路来源”。"
+          ],
+          "archer_high_yield": "乳酸 > 2 mmol/L（尤其 > 4）是脓毒性休克组织低灌注的标志性指标。"
+        }
+      },
+      "status": "published"
+    },
+    {
+      "code": "CASE-SEPSIS-Q3",
+      "case_study_code": "CASE-SEPSIS-01",
+      "case_step": 3,
+      "item_type": "rationale_cloze",
+      "scoring_rule": "rationale_dyad_triad",
+      "client_needs_code": "PA",
+      "specialty": "Med-Surg / Critical Care",
+      "cjmm_step": "prioritize_hypotheses",
+      "tags_2026_json": [],
+      "difficulty": 0.1,
+      "max_score": 1,
+      "stem_en": "Complete the following statement by selecting from the lists of options (Dyad rationale scoring: both selections must be correct for credit).",
+      "content_json": {
+        "mode": "dyad",
+        "template": "The client is at highest immediate risk for {root} as evidenced by {support_1}.",
+        "blanks": [
+          {
+            "id": "root",
+            "options": [
+              {
+                "id": "septic_shock",
+                "text": "septic shock"
+              },
+              {
+                "id": "cardiogenic_shock",
+                "text": "cardiogenic shock"
+              },
+              {
+                "id": "dka",
+                "text": "diabetic ketoacidosis"
+              },
+              {
+                "id": "pe",
+                "text": "pulmonary embolism"
+              }
+            ]
+          },
+          {
+            "id": "support_1",
+            "options": [
+              {
+                "id": "lactate_map",
+                "text": "BP 84/48 mm Hg (MAP 60 mm Hg) and lactate 4.6 mmol/L"
+              },
+              {
+                "id": "glucose_only",
+                "text": "blood glucose of 218 mg/dL"
+              },
+              {
+                "id": "bph_hx",
+                "text": "history of benign prostatic hyperplasia"
+              },
+              {
+                "id": "temp_only",
+                "text": "isolated temperature of 39.2 °C"
+              }
+            ]
+          }
+        ]
+      },
+      "answer_key_json": {
+        "mode": "dyad",
+        "root_blank_id": "root",
+        "root_correct_id": "septic_shock",
+        "supporting": [
+          {
+            "blank_id": "support_1",
+            "correct_id": "lactate_map"
+          }
+        ]
+      },
+      "rationale_json": {
+        "en": {
+          "summary": "This Dyad links the highest-priority hypothesis (septic shock) directly to objective evidence of end-organ hypoperfusion (MAP 60 mm Hg + lactate 4.6 mmol/L). In NCLEX Dyad scoring, both blanks must be accurate to earn 1 point.",
+          "option_rationales": {
+            "root": "Septic shock is characterized by infection-induced vasodilation, hypotension, and elevated lactate.",
+            "support_1": "MAP < 65 mm Hg plus lactate > 2 mmol/L directly prove cellular hypoperfusion; mild stress hyperglycemia (218 mg/dL) is expected in sepsis and does not indicate DKA alone."
+          },
+          "kaplan_decision_tree": [
+            "Step 1: Identify the most life-threatening condition causing hemodynamic collapse.",
+            "Step 2: Pick the quantitative biomarker pair that specifically defines that shock state."
+          ],
+          "archer_high_yield": "Dyad tip: Always confirm that the second blank objectively defines or justifies the first blank."
+        },
+        "zh": {
+          "summary": "这道二元关联题（Dyad）要求将最高优先级临床假设“脓毒性休克”与其客观低灌注证据（MAP 60 mm Hg + 乳酸 4.6 mmol/L）配对。官方 Dyad 规则必须两空全对才能得 1 分，对一半记 0 分。",
+          "option_rationales": {
+            "root": "脓毒性休克表现为感染引发的血管扩张、低血压与乳酸升高。",
+            "support_1": "MAP < 65 伴乳酸 > 2 直接证实组织细胞低灌注；218 mg/dL 的应激性高血糖在感染中常见，不能单凭它诊断 DKA。"
+          },
+          "kaplan_decision_tree": [
+            "第 1 步：锁定当前最致命的血流动力学危机。",
+            "第 2 步：选择能够定量定义该休克状态的客观指标组合。"
+          ],
+          "archer_high_yield": "Dyad 解题窍门：两空必须是严密的因果/证据闭环，少对一个都是 0 分。"
+        }
+      },
+      "status": "published"
+    },
+    {
+      "code": "CASE-SEPSIS-Q4",
+      "case_study_code": "CASE-SEPSIS-01",
+      "case_step": 4,
+      "item_type": "matrix_multiple_choice",
+      "scoring_rule": "zero_one_partial",
+      "client_needs_code": "PPT",
+      "specialty": "Med-Surg / Critical Care",
+      "cjmm_step": "generate_solutions",
+      "tags_2026_json": [
+        "infection_prevention"
+      ],
+      "difficulty": 0.3,
+      "max_score": 4,
+      "stem_en": "Review the 0840 Stat Orders. For each potential nursing intervention, specify whether it is Indicated, Nonessential, or Contraindicated for this client.",
+      "content_json": {
+        "rows": [
+          {
+            "id": "r1",
+            "label": "Obtain blood cultures ×2 before starting IV piperacillin-tazobactam"
+          },
+          {
+            "id": "r2",
+            "label": "Administer 0.9% NaCl 2,250 mL IV rapidly over 3 hours"
+          },
+          {
+            "id": "r3",
+            "label": "Give furosemide 40 mg IV push to improve urine output immediately"
+          },
+          {
+            "id": "r4",
+            "label": "Leave the existing 2-week-old indwelling urinary catheter in place indefinitely"
+          }
+        ],
+        "columns": [
+          {
+            "id": "indicated",
+            "label": "Indicated"
+          },
+          {
+            "id": "nonessential",
+            "label": "Nonessential"
+          },
+          {
+            "id": "contraindicated",
+            "label": "Contraindicated"
+          }
+        ]
+      },
+      "answer_key_json": {
+        "correct_map": {
+          "r1": "indicated",
+          "r2": "indicated",
+          "r3": "contraindicated",
+          "r4": "contraindicated"
+        }
+      },
+      "rationale_json": {
+        "en": {
+          "summary": "Core Surviving Sepsis 1-hour bundle care includes cultures prior to antibiotics (without delaying therapy >45 min) and 30 mL/kg crystalloid resuscitation. Loop diuretics worsen hypotension, and keeping an infected 2-week-old catheter perpetuates the source of infection.",
+          "option_rationales": {
+            "r1": "Indicated: Collecting blood cultures before antibiotics ensures accurate organism identification.",
+            "r2": "Indicated: 30 mL/kg × 75 kg = 2,250 mL isotonic crystalloid restores intravascular volume.",
+            "r3": "Contraindicated: Furosemide depletes intravascular volume and causes fatal hypotension in septic shock.",
+            "r4": "Contraindicated: Source control requires removing/replacing an indwelling catheter suspected of causing urosepsis."
+          },
+          "kaplan_decision_tree": [
+            "Step 1: Recall Sepsis Hour-1 Bundle: lactate, cultures, broad-spectrum antibiotics, 30 mL/kg fluid, vasopressors.",
+            "Step 2: Eliminate actions that worsen hypotension (diuretics) or leave the infectious source uncontrolled."
+          ],
+          "archer_high_yield": "Cultures FIRST, antibiotics RIGHT AFTER, 30 mL/kg crystalloid! Never give diuretics to a hypotensive septic patient."
+        },
+        "zh": {
+          "summary": "脓毒症集束化治疗核心为“先留血培养再尽快用广谱抗生素、快速输注 30 mL/kg 等渗晶体液”。此时用利尿剂会加重休克，继续留置已感染 2 周的导尿管会持续放大感染源。",
+          "option_rationales": {
+            "r1": "需要执行（Indicated）：在首剂抗生素前采集双套血培养有助于准确锁定致病菌。",
+            "r2": "需要执行（Indicated）：30 mL/kg × 75 kg = 2,250 mL 生理盐水是标准液体复苏量。",
+            "r3": "禁忌（Contraindicated）：呋塞米会进一步减少循环血量，诱发致命性低血压。",
+            "r4": "禁忌（Contraindicated）：感染源控制要求更换或拔除疑似引起尿源性脓毒症的旧导尿管。"
+          },
+          "kaplan_decision_tree": [
+            "第 1 步：紧扣脓毒症 1 小时集束治疗（测乳酸、留培养、上抗生素、补 30 mL/kg 液体、必要时升压药）。",
+            "第 2 步：立即排除加重低血压（利尿）或放任感染源不管的错误措施。"
+          ],
+          "archer_high_yield": "口诀：先培养、快给药、30 mL/kg 扩容！低血压脓毒症严禁用利尿剂。"
+        }
+      },
+      "status": "published"
+    },
+    {
+      "code": "CASE-SEPSIS-Q5",
+      "case_study_code": "CASE-SEPSIS-01",
+      "case_step": 5,
+      "item_type": "cloze_dropdown",
+      "scoring_rule": "zero_one_partial",
+      "client_needs_code": "PPT",
+      "specialty": "Med-Surg / Critical Care",
+      "cjmm_step": "take_actions",
+      "tags_2026_json": [],
+      "difficulty": 0.4,
+      "max_score": 2,
+      "stem_en": "After the 2,250 mL fluid bolus finishes, the client's BP remains 86/50 mm Hg (MAP 62 mm Hg). Complete the nursing action plan using the drop-down menus.",
+      "content_json": {
+        "template": "The nurse should anticipate initiating {vasopressor} preferably via a {line_type} to maintain a MAP ≥ 65 mm Hg.",
+        "blanks": [
+          {
+            "id": "vasopressor",
+            "options": [
+              {
+                "id": "norepi",
+                "text": "norepinephrine"
+              },
+              {
+                "id": "metoprolol",
+                "text": "IV metoprolol"
+              },
+              {
+                "id": "nitro",
+                "text": "IV nitroglycerin"
+              },
+              {
+                "id": "dextrose",
+                "text": "5% dextrose in water (D5W)"
+              }
+            ]
+          },
+          {
+            "id": "line_type",
+            "options": [
+              {
+                "id": "central",
+                "text": "central venous catheter"
+              },
+              {
+                "id": "subq",
+                "text": "subcutaneous site"
+              },
+              {
+                "id": "small_iv",
+                "text": "24-gauge peripheral hand vein"
+              },
+              {
+                "id": "ng_tube",
+                "text": "nasogastric tube"
+              }
+            ]
+          }
+        ]
+      },
+      "answer_key_json": {
+        "correct_map": {
+          "vasopressor": "norepi",
+          "line_type": "central"
+        }
+      },
+      "rationale_json": {
+        "en": {
+          "summary": "Norepinephrine is the first-line vasopressor for fluid-refractory septic shock. Because extravasation causes severe tissue necrosis, it is safest administered via a central venous catheter (temporary large-bore proximal peripheral line only while central access is placed).",
+          "option_rationales": {
+            "vasopressor": "Norepinephrine increases systemic vascular resistance via alpha-1 stimulation; beta-blockers and nitroglycerin worsen shock.",
+            "line_type": "Central venous access prevents extravasation necrosis and ensures reliable continuous titration."
+          },
+          "kaplan_decision_tree": [
+            "Step 1: Persistent MAP < 65 after 30 mL/kg fluids = fluid-refractory septic shock → start first-line vasopressor.",
+            "Step 2: Consider safety of high-alert vasoactive infusions → central venous catheter."
+          ],
+          "archer_high_yield": "First-line vasopressor in septic shock = Norepinephrine (Levophed). Target MAP ≥ 65 mm Hg. Antidote for extravasation = Phentolamine."
+        },
+        "zh": {
+          "summary": "充分液体复苏后仍低血压时，去甲肾上腺素（Norepinephrine）是脓毒性休克一线升压药。因外渗可致严重组织坏死，应优先经中心静脉导管泵入。",
+          "option_rationales": {
+            "vasopressor": "去甲肾上腺素激动 α1 受体收缩血管维持血压；β 阻滞剂和硝酸甘油会加重休克。",
+            "line_type": "中心静脉通路可降低外渗坏死风险并保证持续精确给药。"
+          },
+          "kaplan_decision_tree": [
+            "第 1 步：补液后 MAP 仍 < 65，进入一线升压药阶段。",
+            "第 2 步：高警示血管活性药优先考虑中心静脉安全给药。"
+          ],
+          "archer_high_yield": "脓毒性休克一线升压药 = 去甲肾上腺素；目标 MAP ≥ 65；外渗解救药 = 酚妥拉明（Phentolamine）。"
+        }
+      },
+      "status": "published"
+    },
+    {
+      "code": "CASE-SEPSIS-Q6",
+      "case_study_code": "CASE-SEPSIS-01",
+      "case_step": 6,
+      "item_type": "sata",
+      "scoring_rule": "plus_minus",
+      "client_needs_code": "RRP",
+      "specialty": "Med-Surg / Critical Care",
+      "cjmm_step": "evaluate_outcomes",
+      "tags_2026_json": [
+        "clinical_trend"
+      ],
+      "difficulty": 0.0,
+      "max_score": 4,
+      "stem_en": "Review the 1030 reassessment entries. Which findings indicate that the sepsis treatment plan is EFFECTIVE? Select all that apply.",
+      "content_json": {
+        "options": [
+          {
+            "id": "a",
+            "text": "Serum lactate decreased from 4.6 mmol/L to 2.1 mmol/L"
+          },
+          {
+            "id": "b",
+            "text": "MAP increased from 60 mm Hg to 79 mm Hg"
+          },
+          {
+            "id": "c",
+            "text": "Urine output improved to 45 mL over the past hour"
+          },
+          {
+            "id": "d",
+            "text": "Client opens eyes to voice and answers simple questions"
+          },
+          {
+            "id": "e",
+            "text": "Blood glucose decreased to 162 mg/dL, which requires immediate D50W IV push"
+          }
+        ]
+      },
+      "answer_key_json": {
+        "correct_ids": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      },
+      "rationale_json": {
+        "en": {
+          "summary": "Falling lactate, MAP ≥ 65 mm Hg, urine output ≥ 30 mL/hr, and improving mental status all confirm restored tissue and organ perfusion. A glucose of 162 mg/dL is actually near the ICU target range (140–180 mg/dL) and does NOT warrant D50W.",
+          "option_rationales": {
+            "a": "Correct: >50% lactate clearance proves tissue oxygenation is recovering.",
+            "b": "Correct: MAP 79 mm Hg exceeds the ≥ 65 mm Hg resuscitation goal.",
+            "c": "Correct: 45 mL/hr exceeds the ≥ 30 mL/hr renal perfusion benchmark.",
+            "d": "Correct: Improved level of consciousness reflects restored cerebral perfusion.",
+            "e": "Incorrect: Blood glucose 162 mg/dL is an ideal sepsis glucose level (target ≤ 180 mg/dL); D50W is only for severe hypoglycemia."
+          },
+          "kaplan_decision_tree": [
+            "Step 1: Compare 1030 data directly against 0800 baseline for end-organ improvement.",
+            "Step 2: Watch for trap statements (162 mg/dL glucose is safe, not hypoglycemic!)."
+          ],
+          "archer_high_yield": "ICU/Sepsis blood glucose target: 140–180 mg/dL. Signs of recovery: Lactate ↓, MAP ≥ 65, UO ≥ 30 mL/hr, clearer mentation."
+        },
+        "zh": {
+          "summary": "乳酸大幅下降、MAP 升至 ≥ 65 mm Hg、尿量恢复至 ≥ 30 mL/hr 以及意识转清，共同证明器官灌注明显改善。血糖 162 mg/dL 恰好处在重症推荐目标（140–180 mg/dL）内，绝不需要推注高糖 D50W。",
+          "option_rationales": {
+            "a": "正确：乳酸从 4.6 降至 2.1，下降超过 50%，提示组织缺氧好转。",
+            "b": "正确：MAP 79 mm Hg 已高于 ≥ 65 mm Hg 的复苏目标。",
+            "c": "正确：每小时尿量 45 mL 高于 30 mL/hr 肾灌注达标线。",
+            "d": "正确：意识转清说明脑灌注正在恢复。",
+            "e": "错误：脓毒症患者血糖控制目标为 140–180 mg/dL，162 mg/dL 并非低血糖，严禁给 D50W。"
+          },
+          "kaplan_decision_tree": [
+            "第 1 步：拿 1030 数据与 0800 基线逐项对比，看脏器灌注是否好转。",
+            "第 2 步：警惕数字陷阱（血糖 162 不是低血糖，不要看到下降就选抢救）。"
+          ],
+          "archer_high_yield": "重症脓毒症血糖目标 140–180 mg/dL；好转四看：乳酸降、MAP ≥ 65、尿量 ≥ 30 mL/hr、神志清。"
+        }
+      },
+      "status": "published"
+    }
+  ]
+}

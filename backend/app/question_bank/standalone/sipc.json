@@ -1,0 +1,1791 @@
+[
+  {
+    "code": "Q-SIPC-001",
+    "item_type": "sata",
+    "scoring_rule": "zero_one_partial",
+    "client_needs_code": "SIPC",
+    "specialty": "Infection Prevention",
+    "cjmm_step": "generate_solutions",
+    "tags_2026_json": [
+      "infection_prevention"
+    ],
+    "difficulty": -0.1,
+    "max_score": 3,
+    "stem_en": "A hospitalized client develops frequent watery diarrhea and tests positive for Clostridioides difficile (C. diff) toxin. Which THREE infection prevention measures should the nurse implement? Select 3 options.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "select_count": 3,
+      "options": [
+        {
+          "id": "a",
+          "text": "Perform hand hygiene with soap and water after exiting the room"
+        },
+        {
+          "id": "b",
+          "text": "Place the client in a private room on Contact Precautions (gown and gloves)"
+        },
+        {
+          "id": "c",
+          "text": "Use EPA-registered sporicidal (bleach-based) wipes to disinfect room surfaces and shared equipment"
+        },
+        {
+          "id": "d",
+          "text": "Use alcohol-based hand rub exclusively between tasks to save time"
+        },
+        {
+          "id": "e",
+          "text": "Wear an N95 respirator whenever entering the room"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_ids": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "To proactively prevent transmission of spore-forming C. diff (emphasizing the 2026 subcategory 'Safety and Infection Prevention and Control'), use Contact Precautions, soap-and-water handwashing, and bleach/sporicidal surface disinfection.",
+        "option_rationales": {
+          "a": "Correct: Friction from soap and water physically removes alcohol-resistant C. diff spores.",
+          "b": "Correct: Gown, gloves, and private room/dedicated equipment prevent fomite transmission.",
+          "c": "Correct: Only bleach/sporicidal agents reliably kill C. diff spores on environmental surfaces.",
+          "d": "Incorrect: Alcohol-based sanitizers do NOT kill C. diff spores.",
+          "e": "Incorrect: C. diff is not airborne; N95 respirators are reserved for TB, measles, and varicella."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Recall the mode of transmission for C. diff (fecal-oral contact + hardy spores).",
+          "Step 2: Because this is a 'Select 3' item, scoring is 0/1 partial credit (no deduction per wrong choice, max 3 allowed)."
+        ],
+        "archer_high_yield": "C. diff triad: Soap & Water + Gown & Gloves + Bleach wipes! Alcohol sanitizer FAILS against spores."
+      },
+      "zh": {
+        "summary": "紧扣 2026 新更名子类“安全与感染预防控制”，针对艰难梭菌（C. diff）孢子的传播特点，必须采取接触隔离、肥皂清水洗手和含氯/杀孢子消毒剂擦拭环境。",
+        "option_rationales": {
+          "a": "正确：只有肥皂配合流动水揉搓才能物理清除抗酒精的 C. diff 孢子。",
+          "b": "正确：单间隔离并穿戴隔离衣、手套防止接触传播。",
+          "c": "正确：环境与公用器械需用含氯漂白剂/杀孢子消毒湿巾。",
+          "d": "错误：含酒精免洗洗手液无法杀灭 C. diff 孢子。",
+          "e": "错误：C. diff 不经空气传播，N95 用于肺结核、麻疹、水痘等空气传播疾病。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：抓住 C. diff 的本质特征“粪口接触传播 + 耐酒精芽孢”。",
+          "第 2 步：本题限定选 3 项（Select 3），采用 0/1 部分给分制，选对 1 个得 1 分，不倒扣。"
+        ],
+        "archer_high_yield": "C. diff 防控三件套：肥皂清水 + 隔离衣手套 + 含氯擦拭！免洗酒精无效。"
+      }
+    },
+    "status": "published"
+  },
+  {
+    "code": "Q-SIPC-002",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "SIPC",
+    "specialty": "Infection Prevention",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": [
+      "infection_prevention"
+    ],
+    "difficulty": -0.4,
+    "max_score": 1,
+    "stem_en": "A client arrives at the emergency department with a 3-week productive cough, night sweats, unexplained weight loss, and a cavitary lesion on chest X-ray. What is the nurse's FIRST infection prevention action?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Place a surgical mask on the client and escort them into an airborne infection isolation room (negative pressure)"
+        },
+        {
+          "id": "b",
+          "text": "Place an N95 respirator on the client while leaving the client in the triage lobby"
+        },
+        {
+          "id": "c",
+          "text": "Initiate Droplet Precautions and provide a box of tissues"
+        },
+        {
+          "id": "d",
+          "text": "Wait for the sputum AFB smear result before starting any isolation precautions"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "a"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Classic tuberculosis (TB) symptoms plus a cavitary chest lesion mandate immediate Airborne Precautions—even before lab confirmation. The client wears a surgical mask (NOT N95) during transport to trap outgoing droplets, and enters a negative-pressure AIIR room; staff wear fit-tested N95 respirators.",
+        "option_rationales": {
+          "a": "Correct: Proactive source control (surgical mask on client) plus negative-pressure isolation prevents airborne spread immediately.",
+          "b": "Incorrect: Clients wear surgical masks (N95s impede breathing and are designed for staff fit-testing), and they must not stay in the waiting area.",
+          "c": "Incorrect: TB spreads via airborne droplet nuclei (<5 microns), not large droplets.",
+          "d": "Incorrect: Never delay isolation while waiting for AFB confirmation."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Recognize suspected TB immediately → proactive prevention BEFORE confirmation.",
+          "Step 2: Client = surgical mask; Staff = N95; Room = negative pressure (AIIR)."
+        ],
+        "archer_high_yield": "TB golden rule: Client wears SURGICAL mask, Nurse wears N95! Isolate on suspicion."
+      },
+      "zh": {
+        "summary": "长期咳嗽、盗汗、体重下降伴胸片空洞是肺结核典型表现，必须在化验确认前主动启动空气隔离。转运时给患者戴**普通外科口罩**（不是 N95），迅速移入负压隔离病房，医护人员戴经密合性测试的 N95 口罩。",
+        "option_rationales": {
+          "a": "正确：患者戴外科口罩阻断飞沫核释放，并立即入负压房预防空气传播。",
+          "b": "错误：N95 是给医护人员佩戴的，且患者不能留在分诊大厅。",
+          "c": "错误：肺结核经空气传播，飞沫隔离等级不够。",
+          "d": "错误：感染预防强调主动前置，绝不能等痰检抗酸杆菌结果出来再隔离。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：疑似即隔离，体现 2026“感染预防”核心精神。",
+          "第 2 步：牢记“患者外科、护士 N95、病房负压”。"
+        ],
+        "archer_high_yield": "肺结核必考细节：患者戴外科口罩，护士戴 N95；高度怀疑立刻负压隔离。"
+      }
+    },
+    "status": "published"
+  },
+  {
+    "code": "Q-SIPC-003",
+    "item_type": "matrix_multiple_choice",
+    "scoring_rule": "zero_one_partial",
+    "client_needs_code": "SIPC",
+    "specialty": "Infection Prevention",
+    "cjmm_step": "analyze_cues",
+    "tags_2026_json": [
+      "infection_prevention"
+    ],
+    "difficulty": 0.2,
+    "max_score": 5,
+    "stem_en": "For each clinical condition or pathogen listed below, select the PRIMARY transmission-based or protective precaution category required.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "rows": [
+        {
+          "id": "r1",
+          "label": "Measles (rubeola) with generalized maculopapular rash and Koplik spots"
+        },
+        {
+          "id": "r2",
+          "label": "Pertussis (whooping cough) with paroxysmal coughing spells"
+        },
+        {
+          "id": "r3",
+          "label": "Draining abdominal wound positive for methicillin-resistant Staphylococcus aureus (MRSA)"
+        },
+        {
+          "id": "r4",
+          "label": "Severe neutropenia (ANC 350 cells/mm³) following chemotherapy induction"
+        },
+        {
+          "id": "r5",
+          "label": "Acute bacterial meningitis caused by Neisseria meningitidis"
+        }
+      ],
+      "columns": [
+        {
+          "id": "contact",
+          "label": "Contact"
+        },
+        {
+          "id": "droplet",
+          "label": "Droplet"
+        },
+        {
+          "id": "airborne",
+          "label": "Airborne"
+        },
+        {
+          "id": "protective",
+          "label": "Protective (Neutropenic)"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_map": {
+        "r1": "airborne",
+        "r2": "droplet",
+        "r3": "contact",
+        "r4": "protective",
+        "r5": "droplet"
+      }
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Matching each pathogen to the correct isolation category prevents healthcare-associated transmission. Airborne covers tiny droplet nuclei (<5 µm, e.g., measles/TB/varicella); Droplet covers large particles >5 µm (e.g., pertussis, meningococcal meningitis, influenza); Contact covers direct/fomite spread (e.g., MRSA/VRE/C. diff); Protective isolation shields severely immunocompromised hosts (ANC < 500/mm³).",
+        "option_rationales": {
+          "r1": "Airborne: Measles (rubeola) requires a negative-pressure AIIR and fit-tested N95 respirator (MTV = Measles, TB, Varicella).",
+          "r2": "Droplet: Pertussis spreads via large respiratory droplets within 3–6 feet; wear a surgical mask.",
+          "r3": "Contact: Draining MRSA wounds transmit via direct contact or contaminated surfaces; wear gown and gloves.",
+          "r4": "Protective (Neutropenic): Severe neutropenia (ANC < 500) requires positive-pressure protective environment and strict infection avoidance.",
+          "r5": "Droplet: Meningococcal meningitis spreads via large droplets; initiate Droplet Precautions until 24 hours of effective antibiotics."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Recall Airborne mnemonic MTV (Measles, TB, Varicella) → negative pressure + N95.",
+          "Step 2: Recall Droplet mnemonic SPIDERMAN (includes Pertussis, Meningococcal meningitis) → surgical mask.",
+          "Step 3: Separate infectious source isolation from Protective isolation (ANC < 500 → positive pressure)."
+        ],
+        "archer_high_yield": "Airborne = MTV (negative pressure + N95); Droplet = Pertussis/Meningitis/Flu (surgical mask); Neutropenic = Positive pressure!"
+      },
+      "zh": {
+        "summary": "精准匹配隔离类别是预防院内感染的核心：空气隔离（微小飞沫核 < 5 µm，负压+N95）、飞沫隔离（大飞沫 > 5 µm，外科口罩）、接触隔离（直接/污染物接触，隔离衣+手套）、保护性隔离（严重粒缺 ANC < 500，正压环境防感染）。",
+        "option_rationales": {
+          "r1": "空气隔离：麻疹（Measles）属于 MTV 空气传播疾病，需负压病房与 N95。",
+          "r2": "飞沫隔离：百日咳（Pertussis）经近距离大飞沫传播，佩戴外科口罩。",
+          "r3": "接触隔离：MRSA 渗液伤口经接触传播，穿隔离衣戴手套。",
+          "r4": "保护性隔离：化疗后 ANC 350/mm³ 属重度粒细胞缺乏，需正压保护环境。",
+          "r5": "飞沫隔离：脑膜炎奈瑟菌脑膜炎经飞沫传播，有效抗生素治疗满 24 小时后可解除。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：空气传播记住 MTV（麻疹、肺结核、水痘）。",
+          "第 2 步：飞沫传播记住百日咳、流脑、流感。",
+          "第 3 步：区分“防病人传别人”和“保护免疫力极低病人（正压保护）”。"
+        ],
+        "archer_high_yield": "隔离速记：空气 MTV 负压 N95；飞沫百日咳/流脑外科口罩；粒缺 ANC<500 正压保护！"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-SIPC-004",
+    "item_type": "ordered_response",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "SIPC",
+    "specialty": "Infection Prevention",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": [
+      "infection_prevention"
+    ],
+    "difficulty": -0.35,
+    "max_score": 1,
+    "stem_en": "A nurse prepares to enter the room of a client requiring Contact and Droplet Precautions (gown, surgical mask, face shield, and gloves). Place the PPE DONNING steps in the correct CDC sequence from FIRST (top) to LAST (bottom).",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "d_hygiene",
+          "text": "Perform hand hygiene"
+        },
+        {
+          "id": "d_gown",
+          "text": "Put on isolation gown and tie securely at neck and waist"
+        },
+        {
+          "id": "d_mask",
+          "text": "Put on surgical mask and mold nosepiece snugly"
+        },
+        {
+          "id": "d_shield",
+          "text": "Put on goggles or face shield"
+        },
+        {
+          "id": "d_gloves",
+          "text": "Don clean gloves, pulling cuffs over the gown wrists"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_order": [
+        "d_hygiene",
+        "d_gown",
+        "d_mask",
+        "d_shield",
+        "d_gloves"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "To prevent self-contamination and ensure secure coverage, CDC PPE donning proceeds from hand hygiene, torso coverage upward to the face, and gloves LAST (pulled over the gown cuffs so no wrist skin is exposed).",
+        "option_rationales": {
+          "d_hygiene": "1st: Always start with clean hands before handling clean PPE.",
+          "d_gown": "2nd: Gown goes on first so ties can be fastened cleanly without bulky gloves.",
+          "d_mask": "3rd: Secure the mask snugly over nose and mouth before eye protection.",
+          "d_shield": "4th: Apply goggles or face shield over the mask without displacing it.",
+          "d_gloves": "5th: Gloves go on last, covering the gown wrists completely."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Clean hands first; gloves ALWAYS last.",
+          "Step 2: Dress bottom-up / body-to-face: Gown → Mask → Goggles/Shield → Gloves."
+        ],
+        "archer_high_yield": "PPE DONNING: Hands → Gown → Mask → Goggles → Gloves (think: put shoes/gloves on LAST so you stay clean!)."
+      },
+      "zh": {
+        "summary": "CDC 标准穿戴个人防护装备（DONNING）顺序从干净双手开始，由躯干向上至面部，手套永远最后戴并覆盖隔离衣袖口以防止腕部皮肤暴露。",
+        "option_rationales": {
+          "d_hygiene": "第 1 步：接触清洁防护用品前先洗手。",
+          "d_gown": "第 2 步：先穿隔离衣并系好颈带与腰带。",
+          "d_mask": "第 3 步：戴外科口罩并压紧鼻夹贴合面部。",
+          "d_shield": "第 4 步：戴护目镜或防护面屏。",
+          "d_gloves": "第 5 步：最后戴手套，将袖套拉至覆盖隔离衣腕口。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：洗手打头阵，手套永远垫底。",
+          "第 2 步：顺口溜记忆——衣 → 口罩 → 镜/面屏 → 手套。"
+        ],
+        "archer_high_yield": "穿 PPE 顺序（DONNING）：洗手 → 隔离衣 → 口罩 → 护目镜/面屏 → 手套！"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-SIPC-005",
+    "item_type": "ordered_response",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "SIPC",
+    "specialty": "Infection Prevention",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": [
+      "infection_prevention"
+    ],
+    "difficulty": 0.35,
+    "max_score": 1,
+    "stem_en": "After providing wound care to a client on Contact and Droplet Precautions, the nurse prepares to exit the room. Place the PPE DOFFING steps in the standard CDC sequence (removing the most contaminated items first) from FIRST (top) to LAST (bottom).",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "r_gloves",
+          "text": "Remove gloves using glove-to-glove, skin-to-skin technique"
+        },
+        {
+          "id": "r_goggles",
+          "text": "Remove goggles or face shield by handling only the clean headband or earpieces"
+        },
+        {
+          "id": "r_gown",
+          "text": "Untie and peel the isolation gown away from the neck/shoulders, turning it inside out"
+        },
+        {
+          "id": "r_mask",
+          "text": "Remove the surgical mask by grasping only the ear loops or ties (avoiding the front)"
+        },
+        {
+          "id": "r_hygiene",
+          "text": "Perform hand hygiene thoroughly"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_order": [
+        "r_gloves",
+        "r_goggles",
+        "r_gown",
+        "r_mask",
+        "r_hygiene"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "In CDC Doffing Sequence 1 (most-contaminated-first rule), remove Gloves first (most heavily contaminated), then Goggles/face shield (clean hands/protect mucous membranes), Gown, Mask (handling ties only; for Airborne N95, remove outside room after closing door), and finally Hand Hygiene.",
+        "option_rationales": {
+          "r_gloves": "1st: Gloves are the most heavily contaminated PPE item.",
+          "r_goggles": "2nd: Goggles/face shield are removed next by clean straps/earpieces without touching the front shield.",
+          "r_gown": "3rd: Roll gown inside out touching only the clean inner surface and discard.",
+          "r_mask": "4th: Remove mask last before hand hygiene (touching only ties/loops; keep N95 on until exiting AIIR door).",
+          "r_hygiene": "5th: Immediate hand hygiene eliminates any microscopic contamination transferred during removal."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Alphabetical shortcut after gloves? Gloves → Goggles → Gown → Mask → Wash!",
+          "Step 2: Remove most contaminated item FIRST (gloves), clean-area items LAST (mask), finish with hand hygiene."
+        ],
+        "archer_high_yield": "PPE DOFFING: Alphabetical \"G\" rule = Gloves → Goggles → Gown → Mask → Hand Hygiene!"
+      },
+      "zh": {
+        "summary": "CDC 标准脱卸 PPE 序列 1（污染最重者先脱原则）：手套 → 护目镜/面屏 → 隔离衣 → 口罩（如空气隔离 N95 需出门关门后脱）→ 手卫生。",
+        "option_rationales": {
+          "r_gloves": "第 1 步：手套污染最重，用“外碰外、内碰内”法最先脱除。",
+          "r_goggles": "第 2 步：只抓洁净头带/镜腿摘除护目镜或面屏。",
+          "r_gown": "第 3 步：解开系带并将污染面包裹在内翻卷脱除隔离衣。",
+          "r_mask": "第 4 步：仅拉系带/耳挂摘下口罩，严禁触摸污染的外侧表面。",
+          "r_hygiene": "第 5 步：立即彻底手卫生清除可能残留的病原体。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：最脏的先脱（手套第一）。",
+          "第 2 步：英文字母连击记忆：Gloves → Goggles → Gown → Mask → Wash!"
+        ],
+        "archer_high_yield": "脱 PPE 必背（G 字连击）：Gloves 手套 → Goggles 护目镜 → Gown 隔离衣 → Mask 口罩 → 洗手！"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-SIPC-006",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "SIPC",
+    "specialty": "Infection Prevention",
+    "cjmm_step": "evaluate_outcomes",
+    "tags_2026_json": [
+      "infection_prevention"
+    ],
+    "difficulty": 0.4,
+    "max_score": 1,
+    "stem_en": "A nurse is supervising a nursing student setting up a sterile field for an indwelling urinary catheter insertion. Which action by the student requires IMMEDIATE correction because it contaminates the sterile field?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Opens the top flap of the sterile wrapper away from the body first"
+        },
+        {
+          "id": "b",
+          "text": "Keeps sterile-gloved hands clasped together above waist level and in front of the chest"
+        },
+        {
+          "id": "c",
+          "text": "Reaches directly over the open sterile drape to drop a pack of sterile swabs onto the center"
+        },
+        {
+          "id": "d",
+          "text": "Considers the outer 1-inch (2.5 cm) border of the sterile drape contaminated"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "c"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Reaching across an open sterile field drops nonsterile particles, dust, and skin flora from arms/sleeves onto the sterile surface, contaminating it immediately. Always keep sterile items above waist level, in direct view, and avoid leaning or reaching over the field.",
+        "option_rationales": {
+          "a": "Incorrect (proper technique): Opening the farthest flap away from the body first prevents reaching over the sterile field.",
+          "b": "Incorrect (proper technique): Sterile hands must remain above waist level and in front of the body in full sight.",
+          "c": "Correct (breach): Reaching over a sterile field violates surgical asepsis and contaminates the field.",
+          "d": "Incorrect (proper technique): The outer 1-inch (2.5 cm) border of any sterile drape is always treated as unsterile."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Recall core rules of surgical asepsis: stay above waist, keep in sight, outer 1 inch unsterile, NEVER reach over or turn back.",
+          "Step 2: Select the ONE action that breaches sterility."
+        ],
+        "archer_high_yield": "Sterile Field Breaches: Below waist, behind back, wet/strikethrough, outer 1-inch border, reaching ACROSS the field!"
+      },
+      "zh": {
+        "summary": "在敞开的无菌台/无菌巾上方直接伸手跨越会使衣袖皮屑或微粒落入无菌区，立刻破坏无菌状态。无菌操作须始终保持双手在腰部以上视线范围内，不背对、不跨越无菌区。",
+        "option_rationales": {
+          "a": "操作正确：先向远离身体方向掀开最远端包布，避免手臂越过无菌区。",
+          "b": "操作正确：无菌双手置于腰以上、胸前可见范围内。",
+          "c": "需要立即纠正（污染）：直接跨越无菌区上方递物会污染整个无菌台。",
+          "d": "操作正确：无菌巾外缘 1 英寸（约 2.5 cm）边缘常规视为有菌区。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：复盘无菌四大铁律（腰以上、视线内、外缘 1 英寸有菌、不跨越不背对）。",
+          "第 2 步：找出唯一违反铁律的“污染行为”。"
+        ],
+        "archer_high_yield": "无菌区五大破防：低于腰部、背对视野、液体浸透、外圈 1 英寸、手臂横跨！"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-SIPC-007",
+    "item_type": "sata",
+    "scoring_rule": "plus_minus",
+    "client_needs_code": "SIPC",
+    "specialty": "Infection Prevention",
+    "cjmm_step": "generate_solutions",
+    "tags_2026_json": [
+      "infection_prevention"
+    ],
+    "difficulty": 0.15,
+    "max_score": 4,
+    "stem_en": "A nurse is reviewing the unit's catheter-associated urinary tract infection (CAUTI) prevention bundle for a client with an indwelling urinary catheter. Which evidence-based interventions should be included? Select all that apply.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Assess the clinical necessity for the indwelling catheter daily and advocate for prompt removal when no longer indicated"
+        },
+        {
+          "id": "b",
+          "text": "Maintain a closed, sterile urinary drainage system and collect urine samples from the needleless sampling port"
+        },
+        {
+          "id": "c",
+          "text": "Keep the drainage bag positioned below the level of the bladder and off the floor"
+        },
+        {
+          "id": "d",
+          "text": "Secure the catheter to the thigh to prevent urethral traction and avoid dependent loops in the tubing"
+        },
+        {
+          "id": "e",
+          "text": "Perform routine daily bladder irrigation with sterile normal saline to flush sediment"
+        },
+        {
+          "id": "f",
+          "text": "Disconnect the drainage tubing from the catheter once daily to check urine clarity"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_ids": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Core CAUTI prevention focuses on minimizing catheter duration (daily review), preserving a closed sterile system, ensuring gravity drainage without reflux (bag below bladder, no dependent loops), and performing routine perineal hygiene with soap and water.",
+        "option_rationales": {
+          "a": "Correct: Duration of catheterization is the #1 modifiable risk factor for CAUTI.",
+          "b": "Correct: Keeping the system closed and using the designated port prevents ascending microbial entry.",
+          "c": "Correct: Gravity drainage prevents reflux of contaminated urine into the bladder and avoids floor contamination.",
+          "d": "Correct: Proper securement reduces mucosal trauma and dependent loops prevent stagnant urine pooling.",
+          "e": "Incorrect: Routine irrigation breaks the closed system and increases CAUTI risk.",
+          "f": "Incorrect: Disconnecting the tubing introduces pathogens directly into the urinary tract."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Anchor on 2026 proactive infection prevention—reduce exposure time + keep closed system intact.",
+          "Step 2: Eliminate any action that breaks the closed system (routine irrigation, disconnecting tubing)."
+        ],
+        "archer_high_yield": "CAUTI Bundle: Remove ASAP + Closed System + Bag below bladder & off floor + No loops! NEVER routinely irrigate or disconnect."
+      },
+      "zh": {
+        "summary": "导尿管相关尿路感染（CAUTI）集束化预防的核心在于：每日评估留置必要性并尽早拔除、维持密闭无菌引流系统、引流袋始终低于膀胱且不触地、妥善固定防止牵拉并避免管路折叠积液。",
+        "option_rationales": {
+          "a": "正确：留置时间越长感染风险越高，每日评估尽早拔管是首要措施。",
+          "b": "正确：保持密闭并通过专用无针采样口留尿可阻断细菌逆行感染。",
+          "c": "正确：重力引流防止尿液反流并远离污染地面。",
+          "d": "正确：固定防尿道黏膜损伤，消除低垂死弯防止尿液潴留。",
+          "e": "错误：常规冲洗膀胱会破坏密闭系统并增加感染风险。",
+          "f": "错误：断开连接管查看尿液清澈度会直接引入病原菌。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：核心思路——减天数 + 保密闭 + 防反流。",
+          "第 2 步：凡是“打开密闭系统”（冲洗、断开接头）全部排除。"
+        ],
+        "archer_high_yield": "CAUTI 预防四件套：天天评估早拔管、保密闭、低于膀胱不落地、管路不打弯！"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-SIPC-008",
+    "item_type": "sata",
+    "scoring_rule": "zero_one_partial",
+    "client_needs_code": "SIPC",
+    "specialty": "Infection Prevention",
+    "cjmm_step": "generate_solutions",
+    "tags_2026_json": [
+      "infection_prevention"
+    ],
+    "difficulty": 0.45,
+    "max_score": 3,
+    "stem_en": "An RN is assisting with central venous catheter (CVC) insertion and ongoing maintenance to prevent central line-associated bloodstream infection (CLABSI). Which THREE evidence-based interventions should the nurse implement? Select 3 options.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "select_count": 3,
+      "options": [
+        {
+          "id": "a",
+          "text": "Use maximal sterile barrier precautions (cap, mask, sterile gown, sterile gloves, full-body sterile drape) and 2% chlorhexidine skin antisepsis during insertion"
+        },
+        {
+          "id": "b",
+          "text": "Scrub the needleless connector hub vigorously with alcohol or chlorhexidine-alcohol for at least 15 seconds and allow it to air-dry before every access"
+        },
+        {
+          "id": "c",
+          "text": "Review daily necessity of the CVC and promptly remove unnecessary lines"
+        },
+        {
+          "id": "d",
+          "text": "Apply topical bacitracin antibiotic ointment routinely at every non-hemodialysis CVC insertion site"
+        },
+        {
+          "id": "e",
+          "text": "Replace intact, clean transparent dressings every 24 hours regardless of condition"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_ids": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Evidence-based CLABSI prevention bundles combine maximal sterile barrier precautions and chlorhexidine skin prep at insertion, strict aseptic hub disinfection (\"scrub the hub\") prior to access, and daily necessity review for prompt removal. Routine antibiotic ointment on non-dialysis CVCs promotes resistance/fungal infection, and transparent dressings are changed every 7 days (or sooner if loose/soiled).",
+        "option_rationales": {
+          "a": "Correct: Maximal sterile barriers and CHG antisepsis sharply lower insertion-related bloodstream infections.",
+          "b": "Correct: Vigorous 15-second hub disinfection plus complete air-drying kills surface microbes before entry.",
+          "c": "Correct: Every extra line-day increases CLABSI risk; remove lines promptly when no longer needed.",
+          "d": "Incorrect: Routine topical antibiotic ointment is NOT recommended for non-hemodialysis CVCs due to fungal colonization and antimicrobial resistance.",
+          "e": "Incorrect: Intact transparent semipermeable dressings are changed every 7 days (gauze every 48 hrs), not daily."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Recall insertion (Max barrier + CHG) + access (Scrub the hub 15s + dry) + daily review.",
+          "Step 2: Reject unnecessary dressing disturbance and routine antibiotic ointment."
+        ],
+        "archer_high_yield": "CLABSI Bundle: Max sterile barrier + CHG prep + Scrub the hub 15 sec & dry + Daily line removal check! Transparent dressing = q7 days."
+      },
+      "zh": {
+        "summary": "预防中心静脉导管相关血流感染（CLABSI）的核心集束措施包括：置管时最大无菌屏障与洗必泰（CHG）皮肤消毒、每次连接前用力擦拭接头至少 15 秒并自然晾干（Scrub the hub）、每日评估留置必要性并尽早拔管。",
+        "option_rationales": {
+          "a": "正确：最大无菌屏障配合 2% 洗必泰皮肤消毒是置管防感染基石。",
+          "b": "正确：充分摩擦消毒无针接头 15 秒并等待完全风干才能有效灭菌。",
+          "c": "正确：每日审查尽早拔管可显著减少导管暴露天数。",
+          "d": "错误：非透析 CVC 穿刺点不常规涂抹抗生素软膏，以免诱发真菌感染与耐药。",
+          "e": "错误：完好清洁的透明敷料每 7 天更换一次（纱布敷料每 48 小时），而非每日更换。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：抓住三大环节——置管（最大屏障+CHG）、操作（擦接头 15 秒晾干）、天数（每日审早拔）。",
+          "第 2 步：排除“常规抗生素软膏”和“每天撕贴膜”。"
+        ],
+        "archer_high_yield": "CLABSI 必背：最大无菌屏障 + CHG 消毒 + 擦接头 15 秒晾干 + 透明贴膜 7 天换！"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-SIPC-009",
+    "item_type": "sata",
+    "scoring_rule": "plus_minus",
+    "client_needs_code": "SIPC",
+    "specialty": "Infection Prevention",
+    "cjmm_step": "generate_solutions",
+    "tags_2026_json": [
+      "infection_prevention"
+    ],
+    "difficulty": 0.5,
+    "max_score": 4,
+    "stem_en": "A nurse in the ICU is caring for an adult client who is endotracheally intubated and receiving mechanical ventilation. Which measures are part of a ventilator-associated pneumonia (VAP) prevention bundle? Select all that apply.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Maintain the head of the bed elevated at 30 to 45 degrees unless contraindicated"
+        },
+        {
+          "id": "b",
+          "text": "Perform scheduled oral hygiene with toothbrushing and gentle suctioning of oropharyngeal secretions"
+        },
+        {
+          "id": "c",
+          "text": "Conduct daily sedation interruption (\"sedation vacation\") and assess readiness to extubate"
+        },
+        {
+          "id": "d",
+          "text": "Maintain continuous or intermittent subglottic secretion drainage if an appropriate endotracheal tube is in place"
+        },
+        {
+          "id": "e",
+          "text": "Keep the client flat and supine (0 degrees) during enteral feedings to stabilize endotracheal tube position"
+        },
+        {
+          "id": "f",
+          "text": "Instill 5–10 mL of sterile normal saline routinely down the endotracheal tube before every suction pass"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_ids": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Evidence-based VAP prevention reduces aspiration of contaminated secretions and shortens ventilation duration: elevate HOB 30–45°, perform scheduled oral hygiene/toothbrushing, assess daily readiness for extubation via sedation vacation, and drain subglottic secretions (alongside peptic ulcer/DVT prophylaxis per unit bundle). Flat positioning increases aspiration, and routine saline instillation dislodges biofilm bacteria into lower airways.",
+        "option_rationales": {
+          "a": "Correct: Elevating HOB 30–45° dramatically lowers microaspiration risk (especially with enteral feeds).",
+          "b": "Correct: Regular oral toothbrushing and secretion clearance decrease bacterial colonization above the cuff.",
+          "c": "Correct: Minimizing sedation accelerates weaning and decreases ventilator-days.",
+          "d": "Correct: Subglottic drainage clears pooled secretions above the ETT cuff before they seep into the trachea.",
+          "e": "Incorrect: Supine positioning (0°) during tube feeding greatly increases aspiration and VAP.",
+          "f": "Incorrect: Routine saline instillation causes hypoxia, desaturation, and washes biofilm pathogens into the lungs."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Prevent bacteria/secretions from entering lungs (HOB 30–45°, oral care, subglottic suction).",
+          "Step 2: Shorten ventilator exposure (daily sedation vacation + extubation screen)."
+        ],
+        "archer_high_yield": "VAP Bundle: HOB 30–45°, Oral hygiene, Subglottic suction, Daily sedation vacation! NEVER instill routine NS down ETT."
+      },
+      "zh": {
+        "summary": "呼吸机相关肺炎（VAP）预防集束措施旨在减少声门下分泌物误吸并缩短插管时间：抬高床头 30°–45°、定时刷牙口腔护理及轻柔吸痰、每日唤醒评估脱机指征、配合声门下分泌物引流。平卧鼻饲会加剧误吸，常规气管内滴注盐水会把生物膜细菌冲入下呼吸道。",
+        "option_rationales": {
+          "a": "正确：床头抬高 30°–45° 是预防误吸的核心措施。",
+          "b": "正确：规律刷牙清洁口腔并吸净口咽分泌物可减少气囊上方细菌定植。",
+          "c": "正确：每日镇静唤醒及脱机评估有助于尽早拔除气管插管。",
+          "d": "正确：声门下吸引可及时清除气囊上方潴留的污染分泌物。",
+          "e": "错误：0° 平卧鼻饲极易发生反流误吸诱发 VAP。",
+          "f": "错误：吸痰前常规滴注生理盐水会降低氧合并将生物膜细菌冲入肺深部。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：堵住误吸通道（床头 30–45°、口腔护理、声门下吸引）。",
+          "第 2 步：缩短带管时间（每日唤醒 + 拔管筛查）。"
+        ],
+        "archer_high_yield": "VAP 预防口诀：床头抬高 30–45°、口腔清洁、声门吸引、每日唤醒！严禁吸痰前常规滴盐水。"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-SIPC-010",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "SIPC",
+    "specialty": "Occupational Safety",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": [
+      "infection_prevention"
+    ],
+    "difficulty": -0.5,
+    "max_score": 1,
+    "stem_en": "A nurse accidentally sustains a percutaneous puncture with a hollow-bore needle after removing an IV catheter from a client with known HIV infection. What is the nurse's FIRST action?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Squeeze the puncture site forcefully to bleed out any contaminated blood"
+        },
+        {
+          "id": "b",
+          "text": "Immediately wash the puncture site thoroughly with soap and water"
+        },
+        {
+          "id": "c",
+          "text": "Submerge the finger in undiluted household bleach for 5 minutes"
+        },
+        {
+          "id": "d",
+          "text": "Wait until the end of the shift to complete the occupational exposure report"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "b"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Immediately wash any needlestick or cut with soap and water (flush mucous membranes with water). Do NOT squeeze/milk the wound or apply caustic agents like bleach. Next, report immediately to employee/occupational health or the ED so post-exposure prophylaxis (PEP) can be evaluated ideally within 1–2 hours.",
+        "option_rationales": {
+          "a": "Incorrect: Forcefully squeezing damages surrounding capillaries/tissue and does not reduce transmission.",
+          "b": "Correct: Immediate soap-and-water washing is the CDC-recommended first step for percutaneous sharps injuries.",
+          "c": "Incorrect: Caustic disinfectants such as bleach cause severe tissue damage and are NOT recommended.",
+          "d": "Incorrect: HIV PEP is most effective when started within 1–2 hours (must not exceed 72 hours); report immediately."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: FIRST = Immediate local care (soap and water wash).",
+          "Step 2: SECOND = Immediate report to Occupational Health/ED for baseline labs & PEP (ideally within 1–2 hrs)."
+        ],
+        "archer_high_yield": "Needlestick FIRST step: Wash with SOAP & WATER (never squeeze/bleach!). Report RIGHT AWAY—HIV PEP works best within 1–2 hours!"
+      },
+      "zh": {
+        "summary": "发生锐器针刺伤后，第一步立即用肥皂和流动水彻底清洗伤口（黏膜暴露用清水冲洗），绝不要用力挤压伤口或涂抹漂白剂；第二步立刻向职业健康科/急诊报告评估暴露后预防（PEP，HIV 阻断药越早越好，理想在 1–2 小时内）。",
+        "option_rationales": {
+          "a": "错误：强行挤压会加重局部组织损伤，并无证据降低感染率。",
+          "b": "正确：肥皂与流动水冲洗是 CDC 推荐的首要局部处置步骤。",
+          "c": "错误：高浓度漂白剂具强腐蚀性，会灼伤组织，严禁用于伤口。",
+          "d": "错误：拖到下班再报会错过 HIV PEP 黄金 1–2 小时窗口（最迟不超过 72 小时）。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：立刻局部冲洗（肥皂 + 流动水）。",
+          "第 2 步：立刻上报评估 PEP 阻断（黄金 1–2 小时）。"
+        ],
+        "archer_high_yield": "针刺伤急救：一洗（肥皂清水，别挤别用漂白剂），二报（快启 HIV 阻断药 PEP）！"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-SIPC-011",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "SIPC",
+    "specialty": "Infection Prevention",
+    "cjmm_step": "analyze_cues",
+    "tags_2026_json": [
+      "infection_prevention"
+    ],
+    "difficulty": 0.25,
+    "max_score": 1,
+    "stem_en": "A client recovering from a hematopoietic stem cell transplant has an absolute neutrophil count (ANC) of 280 cells/mm³ and is on protective (neutropenic) precautions. When entering the room, which observation requires IMMEDIATE nursing intervention?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The client is eating a thoroughly cooked baked chicken breast and canned peaches"
+        },
+        {
+          "id": "b",
+          "text": "Visitors placed a vase of fresh-cut tulips and a basket of unpeeled fresh strawberries on the bedside table"
+        },
+        {
+          "id": "c",
+          "text": "The room door is closed under positive-pressure airflow"
+        },
+        {
+          "id": "d",
+          "text": "The UAP washes hands thoroughly with soap and water before taking vital signs with dedicated equipment"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "b"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Severely neutropenic clients (ANC < 500/mm³) cannot mount normal immune defenses against environmental fungi and bacteria. Fresh flowers, potted plants/soil (Pseudomonas, Aspergillus), and raw/unwashed fruits or vegetables must be strictly excluded from the room.",
+        "option_rationales": {
+          "a": "Incorrect (safe): Thoroughly cooked meats and canned/pasteurized fruits reduce microbial load safely.",
+          "b": "Correct (hazard): Fresh flowers/stagnant vase water harbor Pseudomonas and fungi, and unpeeled raw berries carry bacteria—remove immediately.",
+          "c": "Incorrect (safe): Closed positive-pressure room keeps unfiltered outside air from entering.",
+          "d": "Incorrect (safe): Dedicated equipment and thorough hand hygiene are core protective measures."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Recall Neutropenic Precautions = protect patient FROM environment (no plants/flowers, no raw unpeeled produce, no sick visitors).",
+          "Step 2: Identify the hidden environmental microbial hazard."
+        ],
+        "archer_high_yield": "Neutropenia (ANC < 500) BAN LIST: NO fresh flowers/plants, NO raw fruits/veggies, NO crowds/sick visitors, NO rectal temps!"
+      },
+      "zh": {
+        "summary": "重度粒细胞缺乏患者（ANC < 500/mm³）几乎丧失抗细菌与真菌防御力。病房内严禁放置鲜花、盆栽植物/泥土（含铜绿假单胞菌与曲霉菌），饮食应避免未去皮/生鲜水果蔬菜。",
+        "option_rationales": {
+          "a": "安全：彻底煮熟的鸡胸肉及罐头水果可安全降低微生物风险。",
+          "b": "需立即干预（危险）：鲜花花瓶水易滋生假单胞菌及霉菌，未削皮生草莓易携带细菌，应立刻移出。",
+          "c": "安全：关门正压病房可阻挡外部未过滤空气进入。",
+          "d": "安全：彻底洗手及专用监测器具属于标准保护性措施。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：保护性隔离记住“防外界污染进入患者”。",
+          "第 2 步：一眼揪出经典禁品——鲜花、盆栽、生蔬果、直肠测温。"
+        ],
+        "archer_high_yield": "粒缺 ANC<500 四严禁：禁鲜花绿植、禁生冷果蔬、禁探视带病菌者、禁肛温/灌肠！"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-SIPC-012",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "SIPC",
+    "specialty": "Infection Prevention",
+    "cjmm_step": "analyze_cues",
+    "tags_2026_json": [
+      "infection_prevention"
+    ],
+    "difficulty": 0.55,
+    "max_score": 1,
+    "stem_en": "A client receiving high-dose systemic corticosteroids and combination chemotherapy for lymphoma asks which routine immunizations are safe right now. Which vaccine should the nurse question because it is CONTRAINDICATED in severely immunocompromised clients?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Measles, mumps, and rubella (MMR) vaccine"
+        },
+        {
+          "id": "b",
+          "text": "Inactivated intramuscular influenza vaccine"
+        },
+        {
+          "id": "c",
+          "text": "Tetanus, diphtheria, and acellular pertussis (Tdap) vaccine"
+        },
+        {
+          "id": "d",
+          "text": "Pneumococcal conjugate vaccine (PCV20)"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "a"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Live-attenuated vaccines—including MMR, varicella, live-attenuated intranasal influenza (LAIV), yellow fever, and rotavirus—are contraindicated in severely immunocompromised clients (and pregnancy) because weakened live pathogens can replicate unchecked and cause serious systemic disease. Inactivated/recombinant vaccines are safe (though immune response may be blunted).",
+        "option_rationales": {
+          "a": "Correct (CONTRAINDICATED): MMR is a live-attenuated viral vaccine that poses severe infection risk in immunocompromised hosts.",
+          "b": "Incorrect (safe): Inactivated IM flu shot contains no live virus and is strongly recommended annually.",
+          "c": "Incorrect (safe): Tdap uses inactivated toxoids/acellular components.",
+          "d": "Incorrect (safe): Pneumococcal conjugate vaccines are inactivated and important for immunocompromised clients."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Recall Live Vaccines (MMR, Varicella, Nasal Flu Mist, Rotavirus, Yellow Fever).",
+          "Step 2: Rule: NO live vaccines in immunocompromised clients or pregnancy!"
+        ],
+        "archer_high_yield": "Contraindicated in Immunocompromised & Pregnancy = LIVE vaccines (MMR, Varicella, Nasal Flu)! Inactivated flu shot is SAFE."
+      },
+      "zh": {
+        "summary": "严重免疫功能低下者（如化疗、长期大剂量糖皮质激素治疗、CD4 < 200 的 HIV 患者）及孕妇严禁接种减毒活疫苗（MMR 麻腮风、水痘、鼻喷减毒流感、轮状病毒、黄热病），以防减毒病原体在体内失控复制致病。灭活/重组疫苗通常可安全接种。",
+        "option_rationales": {
+          "a": "正确（禁忌）：MMR 为减毒活疫苗，对重度免疫低下者有致命感染风险。",
+          "b": "安全：肌注灭活流感疫苗不含活病毒，建议每年接种。",
+          "c": "安全：Tdap 为灭活类毒素与无细胞成分疫苗。",
+          "d": "安全：肺炎球菌结合疫苗属于灭活疫苗，免疫低下者强烈推荐。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：识别减毒活疫苗清单（MMR、水痘、鼻喷流感、黄热病）。",
+          "第 2 步：免疫低下 / 孕妇 → 减毒活疫苗一律禁忌。"
+        ],
+        "archer_high_yield": "免疫低下 & 孕妇绝对禁忌：减毒活疫苗（MMR、水痘、鼻喷流感）！肌注灭活流感疫苗安全！"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-SIPC-013",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "SIPC",
+    "specialty": "Environmental Safety",
+    "cjmm_step": "prioritize_hypotheses",
+    "tags_2026_json": [],
+    "difficulty": -0.6,
+    "max_score": 1,
+    "stem_en": "A nurse enters a client's room and sees thick smoke and active flames rising from the bedside wastebasket. The client is in bed receiving nasal cannula oxygen at 2 L/min. What is the nurse's FIRST action?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Rescue and move the client out of the room to a safe area"
+        },
+        {
+          "id": "b",
+          "text": "Pull the nearest hallway fire alarm box"
+        },
+        {
+          "id": "c",
+          "text": "Close the room door to contain smoke and flames"
+        },
+        {
+          "id": "d",
+          "text": "Retrieve the wall-mounted CO2 fire extinguisher to put out the flames"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "a"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Follow the RACE fire-response protocol in strict order: R = Rescue/Remove anyone in immediate danger, A = Activate the alarm (and call for help), C = Contain/Confine the fire (close doors/windows, shut off oxygen if safe), and E = Extinguish/Evacuate.",
+        "option_rationales": {
+          "a": "Correct (R - Rescue): Immediately moving the client away from active smoke/flames and oxygen hazard saves life first.",
+          "b": "Incorrect (A - Activate): Activate the alarm immediately AFTER removing the client from direct danger.",
+          "c": "Incorrect (C - Contain): Closing the door comes after rescue and alarm (do not trap the client inside!).",
+          "d": "Incorrect (E - Extinguish): Only attempt to extinguish a small, controllable fire after R-A-C."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Recall RACE acronym: Rescue → Alarm → Contain → Extinguish.",
+          "Step 2: Client life safety ALWAYS precedes equipment or fire suppression."
+        ],
+        "archer_high_yield": "Fire Safety = R-A-C-E! Always RESCUE the patient first (move horizontally past fire doors), never close a door with a patient inside!"
+      },
+      "zh": {
+        "summary": "医院火情处置严格遵循 RACE 顺序：R（Rescue 救出处于直接危险中的人员）→ A（Activate 拉响警报呼救）→ C（Contain 关门窗隔绝烟火、关闭氧气阀）→ E（Extinguish 灭火或撤离）。",
+        "option_rationales": {
+          "a": "正确（R 救援）：第一要务是将正吸氧的卧床患者移至安全区。",
+          "b": "错误（A 报警）：应先确保患者脱离直接火险再拉报警器。",
+          "c": "错误（C 隔绝）：救出患者并报警后再关门防烟蔓延，切勿把患者锁在房内。",
+          "d": "错误（E 灭火）：灭火排在最后，且仅限小范围可控初起火灾。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：紧扣 RACE 首字母顺序：R → A → C → E。",
+          "第 2 步：患者生命永远优先于报警和灭火。"
+        ],
+        "archer_high_yield": "火警四步曲：R 救人 → A 报警 → C 关门控火 → E 灭火撤离！"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-SIPC-014",
+    "item_type": "cloze_dropdown",
+    "scoring_rule": "zero_one_partial",
+    "client_needs_code": "SIPC",
+    "specialty": "Environmental Safety",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": [],
+    "difficulty": -0.35,
+    "max_score": 3,
+    "stem_en": "Complete the safe response statements for fire extinguisher use (PASS) and defective electrical equipment using the drop-down menus.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "template": "When operating a portable fire extinguisher (PASS), the nurse aims the nozzle at the {target} of the fire and sweeps {motion}. Separately, upon noticing a frayed power cord emitting sparks on an IV infusion pump, the nurse should immediately {cord_action}.",
+      "blanks": [
+        {
+          "id": "target",
+          "options": [
+            {
+              "id": "top",
+              "text": "top of the smoke plume"
+            },
+            {
+              "id": "base",
+              "text": "base"
+            },
+            {
+              "id": "center",
+              "text": "upper tips of the flames"
+            }
+          ]
+        },
+        {
+          "id": "motion",
+          "options": [
+            {
+              "id": "side_to_side",
+              "text": "side to side"
+            },
+            {
+              "id": "up_and_down",
+              "text": "vertically from ceiling to floor"
+            },
+            {
+              "id": "circular",
+              "text": "in rapid outward circles"
+            }
+          ]
+        },
+        {
+          "id": "cord_action",
+          "options": [
+            {
+              "id": "tape",
+              "text": "wrap the cord with adhesive tape and continue the infusion"
+            },
+            {
+              "id": "unplug_tag",
+              "text": "turn off the pump, unplug it by grasping the plug (not the cord), and tag it out of service for biomedical engineering"
+            },
+            {
+              "id": "water",
+              "text": "pour sterile water over the outlet to cool the sparks"
+            }
+          ]
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_map": {
+        "target": "base",
+        "motion": "side_to_side",
+        "cord_action": "unplug_tag"
+      }
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "PASS stands for Pull the pin, Aim at the BASE of the fire, Squeeze the handle, and Sweep SIDE TO SIDE. For sparking or frayed electrical equipment, shut it off, unplug by holding the plug body (never yank the cord), remove it from client care, and tag it for biomedical repair.",
+        "option_rationales": {
+          "target": "Aim at the BASE of the fire to smother the fuel source; aiming at flame tips wastes the extinguishing agent.",
+          "motion": "Sweep SIDE TO SIDE smoothly across the base until fully extinguished.",
+          "cord_action": "Never tape a frayed cord or pour water near electricity; unplug safely via the plug and tag out of service."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Recall PASS: Pull → Aim at Base → Squeeze → Sweep Side-to-Side.",
+          "Step 2: Electrical safety: grasp PLUG (not cord), remove & tag defective device, NEVER use tape or water."
+        ],
+        "archer_high_yield": "PASS = Pull, Aim at BASE, Squeeze, Sweep SIDE-TO-SIDE. Frayed cord = Unplug by plug + Tag out of service!"
+      },
+      "zh": {
+        "summary": "灭火器操作口诀 PASS：拔销（Pull）、对准火焰根部（Aim at the base）、按压把手（Squeeze）、左右扫射（Sweep side to side）。发现输液泵电线破损冒火花时，立刻关机、捏住插头拔出（绝不拽电线）、移出临床并挂牌停用交设备科检修。",
+        "option_rationales": {
+          "target": "对准火焰根部（base）才能扑灭燃料源头，对着烟雾或火苗尖端无效。",
+          "motion": "沿根部左右扫射（side to side）彻底覆盖火面。",
+          "cord_action": "破损电线绝不能贴胶布凑合用或泼水，应捏插头安全断电并挂牌送修。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：记忆 PASS 四字口诀（拔-根部-压-左右扫）。",
+          "第 2 步：用电安全：捏插头断电 + 挂牌停用，禁胶布禁泼水。"
+        ],
+        "archer_high_yield": "PASS 灭火口诀：拔销 → 对根部 → 压把手 → 左右扫！破损电线捏插头拔掉挂停用牌。"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-SIPC-015",
+    "item_type": "sata",
+    "scoring_rule": "plus_minus",
+    "client_needs_code": "SIPC",
+    "specialty": "Environmental Safety",
+    "cjmm_step": "evaluate_outcomes",
+    "tags_2026_json": [],
+    "difficulty": -0.15,
+    "max_score": 4,
+    "stem_en": "A nurse is evaluating fall prevention precautions implemented for an 82-year-old client with orthostatic hypotension and nocturia. Which measures reflect safe, evidence-based fall prevention? Select all that apply.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Place the bed in the lowest locked position with the call light and personal items within easy reach"
+        },
+        {
+          "id": "b",
+          "text": "Provide non-skid footwear and teach the client to rise slowly from lying to sitting before standing"
+        },
+        {
+          "id": "c",
+          "text": "Perform scheduled intentional rounding to check pain, potty, position, and possessions"
+        },
+        {
+          "id": "d",
+          "text": "Keep hallways and room pathways free of cords, rolling IV poles, and clutter"
+        },
+        {
+          "id": "e",
+          "text": "Raise all four side rails simultaneously to stop the client from climbing out of bed"
+        },
+        {
+          "id": "f",
+          "text": "Apply a vest restraint automatically every night so the client stays safely in bed"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_ids": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Evidence-based fall prevention combines low locked beds, accessible call lights, non-skid socks, orthostatic rising education, intentional hourly rounding (4 Ps), and clutter-free lighting/pathways. Raising all four side rails is considered a restraint that increases climbing/entrapment injury, and restraints are never first-line for falls.",
+        "option_rationales": {
+          "a": "Correct: Low locked bed reduces fall impact; reachable call light discourages unassisted transfers.",
+          "b": "Correct: Non-skid footwear prevents slips and staged rising mitigates orthostatic syncope.",
+          "c": "Correct: Hourly rounding addresses toileting (nocturia) proactively before the client tries to get up alone.",
+          "d": "Correct: Removing trip hazards prevents mechanical falls.",
+          "e": "Incorrect: All 4 side rails up constitutes a physical restraint and leads to severe climbing falls and entrapment.",
+          "f": "Incorrect: Physical restraints increase agitation, delirium, and fall-related strangulation injuries—never routine fall prevention."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Choose proactive least-restrictive environmental & behavioral fall precautions.",
+          "Step 2: Reject ALL 4 side rails up and routine restraints (both raise injury risk!)."
+        ],
+        "archer_high_yield": "Fall Prevention Golden Rule: 4 side rails UP = RESTRAINT (dangerous)! Use low locked bed + call light + non-skid socks + hourly 4Ps rounding."
+      },
+      "zh": {
+        "summary": "循证防跌倒措施包括：床降至最低并锁轮、呼叫铃及物品触手可及、防滑袜与慢起身指导（预防体位性低血压）、定时巡视 4P（疼痛、如厕、体位、物品）、保持通道无杂物电线。四侧护栏全升属于约束行为，反而加重翻越摔伤风险。",
+        "option_rationales": {
+          "a": "正确：低床锁轮降低跌落高度与移位风险，呼叫铃可减少无人协助下床。",
+          "b": "正确：防滑袜防滑倒，分步慢起身预防直立性晕厥。",
+          "c": "正确：主动巡视提前协助夜尿如厕，减少患者自行摸黑下床。",
+          "d": "正确：清理电线杂物消除绊倒隐患。",
+          "e": "错误：四个床栏全部拉起构成身体约束，极易导致翻越重伤或卡压窒息。",
+          "f": "错误：约束带绝不能作为常规防跌倒手段，会诱发躁动与窒息风险。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：选“最少限制 + 主动预防”措施。",
+          "第 2 步：牢记“4 个护栏全升 = 约束”，立即排除。"
+        ],
+        "archer_high_yield": "防跌倒红线：4 个护栏全拉起 = 变相约束（危险）！正确做法：低床锁轮 + 呼叫铃 + 防滑袜 + 定时巡视。"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-SIPC-016",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "SIPC",
+    "specialty": "Environmental Safety",
+    "cjmm_step": "evaluate_outcomes",
+    "tags_2026_json": [],
+    "difficulty": 0.1,
+    "max_score": 1,
+    "stem_en": "A confused adult client has a current provider order for bilateral soft wrist restraints to prevent dislodging an endotracheal tube. While rounding, which observation requires IMMEDIATE correction by the charge nurse?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The restraint straps are secured with a quick-release slip knot tied to the movable part of the bed frame"
+        },
+        {
+          "id": "b",
+          "text": "Two fingers fit comfortably between the soft wrist cuff and the client's skin"
+        },
+        {
+          "id": "c",
+          "text": "The wrist restraint strap is tied securely with a double square knot to the raised side rail"
+        },
+        {
+          "id": "d",
+          "text": "The bedside nurse documents circulation, skin integrity, and range-of-motion release at least every 2 hours"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "c"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Safe restraint standards require: a current (never PRN) provider order, quick-release knot tied ONLY to the movable bed frame (never the side rail, which injures the wrist when lowered), two-finger spacing for circulation, frequent neurovascular/skin checks, and release for ROM/toileting/nutrition at least every 2 hours.",
+        "option_rationales": {
+          "a": "Incorrect (safe): Quick-release knot allows instant emergency removal, and attaching to the movable frame adjusts safely with bed elevation.",
+          "b": "Incorrect (safe): Two-finger spacing prevents circulatory occlusion and nerve compression.",
+          "c": "Correct (unsafe — correct immediately): A double square knot delays emergency release, and tying to a side rail risks severe wrist dislocation/injury if the rail drops.",
+          "d": "Incorrect (safe): Regular neurovascular monitoring, skin assessment, and q2h release/ROM uphold patient safety and dignity."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Check the 4 restraint rules: NO PRN order, quick-release slip knot, tie to MOVABLE BED FRAME, 2-finger gap + q2h release.",
+          "Step 2: Catch BOTH errors in option C (square knot + side rail)."
+        ],
+        "archer_high_yield": "Restraints: NO PRN orders! Quick-release knot tied to MOVABLE BED FRAME (never side rail!), 2 fingers fit, release q2h!"
+      },
+      "zh": {
+        "summary": "身体约束安全规范：必须有明确医嘱（严禁 PRN 医嘱）、使用活结/快解结（quick-release）且只能系在随床升降的可移动床架上（绝不能系在护栏上以免放护栏时拉伤肢体）、松紧可容两指、定时评估血运皮肤并至少每 2 小时松解活动一次。",
+        "option_rationales": {
+          "a": "合规：快解结便于急救迅速松脱，系在可移动床架可随床体同步升降。",
+          "b": "合规：容纳两指宽间隙可防血液循环障碍与神经压迫。",
+          "c": "必须立即纠正（危险）：双死结危急时刻无法迅速解开，且系在护栏上在降护栏时极易拉伤或骨折。",
+          "d": "合规：定时检查末梢血运、皮肤完整并每 2 小时松解活动符合安全规范。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：核查约束四铁律：禁 PRN、快解活结、系可移动床架、容两指每 2 小时松。",
+          "第 2 步：一眼锁定 C 项“死结 + 系护栏”双重违规。"
+        ],
+        "archer_high_yield": "约束必考：禁 PRN！活结系床架（绝不系护栏）！留两指！每 2 小时松解查血运皮肤！"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-SIPC-017",
+    "item_type": "highlight_text",
+    "scoring_rule": "plus_minus",
+    "client_needs_code": "SIPC",
+    "specialty": "Environmental Safety",
+    "cjmm_step": "recognize_cues",
+    "tags_2026_json": [],
+    "difficulty": 0.6,
+    "max_score": 4,
+    "stem_en": "A client is scheduled for a brain MRI with contrast. Review the pre-MRI screening note below and click to highlight the 4 findings that represent MRI safety hazards or contraindications requiring immediate follow-up BEFORE entering Zone IV (the magnet room).",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "passage_title": "Pre-MRI Nursing Screening Note",
+      "tokens": [
+        {
+          "id": "t1",
+          "text": "Client presents for brain MRI with contrast. Screening reveals a ",
+          "selectable": false
+        },
+        {
+          "id": "t2",
+          "text": "permanent cardiac pacemaker implanted in 2019",
+          "selectable": true
+        },
+        {
+          "id": "t3",
+          "text": ", a ",
+          "selectable": false
+        },
+        {
+          "id": "t4",
+          "text": "non-metallic silicone indwelling urinary catheter",
+          "selectable": true
+        },
+        {
+          "id": "t5",
+          "text": ", and a ",
+          "selectable": false
+        },
+        {
+          "id": "t6",
+          "text": "metallic shrapnel fragment near the right orbit from prior injury",
+          "selectable": true
+        },
+        {
+          "id": "t7",
+          "text": ". Client is wearing a ",
+          "selectable": false
+        },
+        {
+          "id": "t8",
+          "text": "cotton hospital gown with cloth ties",
+          "selectable": true
+        },
+        {
+          "id": "t9",
+          "text": " and a ",
+          "selectable": false
+        },
+        {
+          "id": "t10",
+          "text": "transdermal nitroglycerin patch with metallic foil backing",
+          "selectable": true
+        },
+        {
+          "id": "t11",
+          "text": ". Surgical history includes a ",
+          "selectable": false
+        },
+        {
+          "id": "t12",
+          "text": "retained ferromagnetic cerebral aneurysm clip",
+          "selectable": true
+        },
+        {
+          "id": "t13",
+          "text": " and ",
+          "selectable": false
+        },
+        {
+          "id": "t14",
+          "text": "removable dentures already stored in a bedside cup",
+          "selectable": true
+        },
+        {
+          "id": "t15",
+          "text": ", plus a ",
+          "selectable": false
+        },
+        {
+          "id": "t16",
+          "text": "paper identification wristband",
+          "selectable": true
+        },
+        {
+          "id": "t17",
+          "text": ".",
+          "selectable": false
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_token_ids": [
+        "t2",
+        "t6",
+        "t10",
+        "t12"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "MRI uses an extremely powerful static magnet and radiofrequency energy. Ferromagnetic implants/fragments (pacemakers unless specifically cleared MR-conditional under strict protocol, orbital metal shrapnel, ferromagnetic aneurysm clips) can torque, migrate, or malfunction fatally, and foil-backed transdermal patches cause severe thermal burns.",
+        "option_rationales": {
+          "t2": "Correct (hazard): Permanent cardiac pacemakers require strict MR-conditional verification/radiology clearance because magnets can induce arrhythmia or device failure.",
+          "t4": "Incorrect (safe): Non-metallic silicone catheters are MRI-safe.",
+          "t6": "Correct (hazard): Ferromagnetic metal near the orbit can shift under magnetic pull and cause blindness/hemorrhage.",
+          "t8": "Incorrect (safe): Cloth-tied cotton gowns without snaps are safe in MRI.",
+          "t10": "Correct (hazard): Metallic foil-backed transdermal patches heat rapidly from RF energy and cause full-thickness skin burns—remove before scan.",
+          "t12": "Correct (hazard): Ferromagnetic cerebral aneurysm clips can dislodge and trigger fatal intracranial hemorrhage.",
+          "t14": "Incorrect (safe): Dentures have already been removed and stored safely outside the magnet room.",
+          "t16": "Incorrect (safe): Paper identification wristbands contain no metal."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Screen for ferromagnetic objects (clips, shrapnel, unverified pacemakers) that move/malfunction in strong magnets.",
+          "Step 2: Screen for RF thermal burn hazards (foil-backed medication patches, metallic tattoos/clothing)."
+        ],
+        "archer_high_yield": "MRI Danger Checklist: Pacemakers, ferromagnetic aneurysm clips, metal eye shrapnel, and FOIL-backed med patches (burn risk)!"
+      },
+      "zh": {
+        "summary": "MRI 具备超强静磁场与射频能量：心脏起搏器（须严格核查是否 MR 条件安全）、眼眶附近金属弹片、铁磁性颅内动脉瘤夹可能移位/失灵甚至致命；含铝箔背衬的经皮贴剂（如硝酸甘油贴）会在射频下发热导致严重皮肤灼伤。",
+        "option_rationales": {
+          "t2": "正确（高危隐患）：永久性心脏起搏器在强磁场下可能失灵或诱发心律失常，必须提前核查禁忌。",
+          "t4": "错误（安全）：无金属硅胶导尿管可安全进行 MRI。",
+          "t6": "正确（高危隐患）：眼眶附近金属碎屑受磁力牵拉可致失明或大出血。",
+          "t8": "错误（安全）：无金属按扣的纯棉系带病号服安全。",
+          "t10": "正确（高危隐患）：含金属箔背衬的贴剂会受热致严重灼伤，检查前必须揭除。",
+          "t12": "正确（高危隐患）：铁磁性动脉瘤夹移位可引起致命颅内出血。",
+          "t14": "错误（安全）：活动假牙已提前取下妥善保管，无风险。",
+          "t16": "错误（安全）：纸质手腕带不含金属，安全。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：排查铁磁性植入物/碎屑（起搏器、动脉瘤夹、眼眶金属）。",
+          "第 2 步：排查射频灼伤隐患（金属箔贴片）。"
+        ],
+        "archer_high_yield": "MRI 四大雷区：起搏器、动脉瘤夹、眼内金属、金属箔药贴（必揭防烫伤）！"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-SIPC-018",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "SIPC",
+    "specialty": "Environmental Safety",
+    "cjmm_step": "recognize_cues",
+    "tags_2026_json": [],
+    "difficulty": -0.45,
+    "max_score": 1,
+    "stem_en": "An older wall-mounted mercury sphygmomanometer falls and breaks on the floor of a client's room, scattering tiny silver droplets. What is the nurse's MOST appropriate action?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Use a regular hospital vacuum cleaner quickly to suction the mercury droplets before they spread"
+        },
+        {
+          "id": "b",
+          "text": "Evacuate the client and visitors, close the door, turn off fans/HVAC, open a window if possible, and notify hazmat/environmental services for a mercury spill kit"
+        },
+        {
+          "id": "c",
+          "text": "Sweep the mercury into a dustpan with a broom and discard it in the regular trash bin"
+        },
+        {
+          "id": "d",
+          "text": "Wipe the spill carefully with bare paper towels and place them inside the red biohazard linen bag"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "b"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Elemental mercury vaporizes readily at room temperature and is neurotoxic when inhaled. Immediately evacuate occupants, close the door to isolate vapors, shut off forced air/fans, ventilate outdoors if possible, and summon trained hazmat/environmental services with a specialized mercury spill kit. NEVER vacuum or sweep mercury—both aerosolize toxic droplets!",
+        "option_rationales": {
+          "a": "Incorrect: Vacuuming heats and aerosolizes mercury vapor into the room air, causing dangerous inhalation toxicity and ruining the vacuum.",
+          "b": "Correct: Isolation, evacuation, shutting off HVAC/fans, and calling trained hazmat with a mercury spill kit protects everyone.",
+          "c": "Incorrect: Sweeping breaks mercury into smaller droplets that vaporize faster, and trash disposal is illegal hazardous waste.",
+          "d": "Incorrect: Paper towels do not safely contain mercury vapor and biohazard laundry bags are NOT hazardous chemical containers."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Recall mercury hazard = toxic vapor inhalation.",
+          "Step 2: Isolate & ventilate (evacuate, close door, turn off HVAC/fans) + call hazmat spill kit. NEVER vacuum!"
+        ],
+        "archer_high_yield": "Mercury Spill Rule: EVACUATE + close door + turn off fans/AC + call Hazmat spill kit! NEVER vacuum or sweep!"
+      },
+      "zh": {
+        "summary": "液态水银（汞）在室温下极易挥发产生神经毒性汞蒸气。打破汞血压计后应立刻疏散患者及家属、关闭房门隔离、关闭风扇/空调防止扩散、尽量开窗通风，并通知危化品/物业使用专用汞泄漏处理箱处置。严禁使用吸尘器或扫帚清理！",
+        "option_rationales": {
+          "a": "错误：吸尘器会加热并打散水银使汞蒸气雾化扩散，造成严重吸入中毒。",
+          "b": "正确：疏散、关门隔绝、关空调防扩散、叫专业危化团队用专用汞处理包。",
+          "c": "错误：扫帚会将汞打成更细液滴加快挥发，丢进普通垃圾违反危废规范。",
+          "d": "错误：纸巾擦拭无法控制汞蒸气，且红色医疗垃圾袋不能装化学汞废物。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：抓住水银核心风险——吸入有毒汞蒸气。",
+          "第 2 步：疏散关门 + 关空调 + 专业处理箱；绝对禁吸尘/扫地。"
+        ],
+        "archer_high_yield": "水银泄漏铁律：疏散关门关空调，喊危化团队！绝不能用吸尘器吸、扫帚扫！"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-SIPC-019",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "SIPC",
+    "specialty": "Environmental Safety",
+    "cjmm_step": "recognize_cues",
+    "tags_2026_json": [],
+    "difficulty": -0.55,
+    "max_score": 1,
+    "stem_en": "During a preoperative assessment, a client states, \"My lips swell and itch whenever I eat bananas or avocados, and blowing up party balloons makes my hands break out in hives.\" Which safety action should the nurse take FIRST?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Document a suspected latex allergy, apply an allergy wristband, and notify the surgical team to prepare a latex-free environment (ideally first case of the day)"
+        },
+        {
+          "id": "b",
+          "text": "Reassure the client that food allergies are unrelated to surgical supplies and proceed with standard prep"
+        },
+        {
+          "id": "c",
+          "text": "Wear powdered latex gloves briefly during IV placement to verify whether a reaction occurs"
+        },
+        {
+          "id": "d",
+          "text": "Order a banana-free postoperative diet only, with no equipment changes"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "a"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Allergies to bananas, avocados, kiwis, and chestnuts strongly cross-react with natural rubber latex (latex-fruit syndrome), and hives from balloons confirm high risk for intraoperative anaphylaxis. Immediately flag the allergy, apply a latex-free cart/supplies (gloves, catheters, BP cuffs, IV ports), and schedule as the first case of the morning when airborne latex particles are lowest.",
+        "option_rationales": {
+          "a": "Correct: Proactive flagging, latex-free supplies, and first-case scheduling prevent fatal anaphylaxis.",
+          "b": "Incorrect: Cross-reactivity between latex and tropical fruits is well established and clinically dangerous.",
+          "c": "Incorrect: Intentionally exposing a suspected allergic client to powdered latex risks anaphylaxis (powder carries airborne latex allergens!).",
+          "d": "Incorrect: Ignoring latex-containing surgical equipment leaves the client at lethal anaphylactic risk."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Recognize latex-fruit syndrome cues (bananas/avocados/kiwis + balloons).",
+          "Step 2: Prevent exposure completely → flag allergy + latex-free equipment + first case of day."
+        ],
+        "archer_high_yield": "Latex Allergy Cross-Reaction: Bananas, Avocados, Kiwis, Chestnuts! Use latex-free cart & schedule as FIRST case of the day."
+      },
+      "zh": {
+        "summary": "香蕉、牛油果、猕猴桃、栗子过敏与天然乳胶存在高度交叉反应（乳胶-水果综合征），吹气球起荨麻疹更是明确乳胶过敏预警征。术前必须立即标注乳胶过敏、佩戴警示腕带、通知手术室更换无乳胶器械并尽量安排为当日首台手术（空气中乳胶微粒最低）。",
+        "option_rationales": {
+          "a": "正确：主动警示、全面使用无乳胶用品并优先安排首台手术，严防术中过敏性休克。",
+          "b": "错误：热带水果与天然乳胶交叉过敏风险极高，不可忽视。",
+          "c": "错误：故意用含粉乳胶手套试探极易诱发致命过敏性休克。",
+          "d": "错误：只禁食香蕉不换无乳胶器械仍无法防范术中过敏危险。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：识别乳胶过敏暗号（香蕉/牛油果/猕猴桃 + 气球）。",
+          "第 2 步：完全阻断接触：贴标 + 无乳胶器械 + 首台手术。"
+        ],
+        "archer_high_yield": "乳胶交叉过敏水果：香蕉、牛油果、猕猴桃、栗子！备无乳胶车，排当日第一台！"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-SIPC-020",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "SIPC",
+    "specialty": "Pediatric Safety",
+    "cjmm_step": "prioritize_hypotheses",
+    "tags_2026_json": [],
+    "difficulty": 0.0,
+    "max_score": 1,
+    "stem_en": "A frantic parent calls the pediatric clinic saying their 2-year-old toddler drank an unknown amount of liquid drain cleaner 5 minutes ago. The toddler is awake, crying, and breathing normally with mild lip irritation. What is the nurse's PRIORITY instruction to the parent?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Do NOT induce vomiting; keep the product container handy and call Poison Control (or 911 if airway symptoms develop) immediately"
+        },
+        {
+          "id": "b",
+          "text": "Give syrup of ipecac immediately to empty the stomach before the chemical absorbs"
+        },
+        {
+          "id": "c",
+          "text": "Use a finger down the throat to trigger gagging right away"
+        },
+        {
+          "id": "d",
+          "text": "Lay the toddler flat for a nap and recheck in 1 hour"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "a"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Caustic ingestions (drain cleaner, lye, bleach) burn the esophagus on the way down AND again if vomited back up—NEVER induce vomiting or give syrup of ipecac! Keep the container to identify the exact chemical, call Poison Control immediately (1-800-222-1222 in the U.S.), and call 911 immediately for any stridor, drooling, unconsciousness, or breathing difficulty.",
+        "option_rationales": {
+          "a": "Correct: Avoiding emesis prevents double esophageal burns; Poison Control directs substance-specific emergency management using the container label.",
+          "b": "Incorrect: Syrup of ipecac is obsolete and strictly contraindicated—especially for caustic chemicals.",
+          "c": "Incorrect: Manual gagging/vomiting causes corrosive re-injury and aspiration.",
+          "d": "Incorrect: Caustic chemical burns and airway edema progress rapidly; delaying care is life-threatening."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Identify caustic ingestion (drain cleaner) → NEVER induce vomiting (burns twice!).",
+          "Step 2: Call Poison Control (or 911 for ABC distress) with the container in hand."
+        ],
+        "archer_high_yield": "Caustic Poisoning Rule: NEVER induce vomiting (no ipecac, no gagging)! Keep container + call Poison Control (or 911 for airway trouble)."
+      },
+      "zh": {
+        "summary": "强酸/强碱腐蚀性液体（如管道疏通剂、漂白剂）误服后严禁催吐或服用吐根糖浆（ipecac），否则呕吐会造成食管与气道二次灼伤并引发误吸！应保留原包装瓶核查成分，立即致电中毒控制中心（若出现喉鸣、流涎、意识障碍或呼吸困难立刻打 911/急救）。",
+        "option_rationales": {
+          "a": "正确：不催吐避免食管二次灼伤，带包装立即联系中毒控制中心获取针对性急救指导。",
+          "b": "错误：吐根糖浆已淘汰，腐蚀性中毒更属绝对禁忌。",
+          "c": "错误：抠喉催吐会导致腐蚀物反流灼伤与窒息误吸。",
+          "d": "错误：腐蚀伤与喉头水肿进展迅速，观察等待可能致命。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：识别强腐蚀剂误服 → 绝对禁止催吐（防二次灼伤）。",
+          "第 2 步：留原瓶 + 立刻打中毒控制中心（有气道问题直接急救）。"
+        ],
+        "archer_high_yield": "误服强酸强碱/疏通剂：绝对不催吐、不用吐根糖浆！留瓶立即打中毒控制中心！"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-SIPC-021",
+    "item_type": "sata",
+    "scoring_rule": "plus_minus",
+    "client_needs_code": "SIPC",
+    "specialty": "Pediatric Safety",
+    "cjmm_step": "recognize_cues",
+    "tags_2026_json": [],
+    "difficulty": -0.25,
+    "max_score": 4,
+    "stem_en": "A nurse is providing anticipatory home safety and choking-prevention teaching to parents of a 10-month-old infant beginning finger foods. Which statements by the parents indicate CORRECT understanding? Select all that apply.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "\"We will place our baby on their back to sleep on a firm, flat mattress with no pillows, blankets, or crib bumpers.\""
+        },
+        {
+          "id": "b",
+          "text": "\"We will cut soft foods like grapes or cooked vegetables into tiny, quartered pieces rather than round coin shapes.\""
+        },
+        {
+          "id": "c",
+          "text": "\"We will keep our water heater thermostat set at or below 120 °F (49 °C) to prevent scald burns.\""
+        },
+        {
+          "id": "d",
+          "text": "\"We will store all medications, button batteries, and cleaning pods locked high out of reach.\""
+        },
+        {
+          "id": "e",
+          "text": "\"Now that our baby is 10 months old, it is safe to turn the car seat forward-facing in the back seat.\""
+        },
+        {
+          "id": "f",
+          "text": "\"Giving whole popcorn kernels and round hot dog slices helps build chewing muscles safely.\""
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_ids": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Safe infant/toddler prevention targets the leading causes of preventable mortality: safe sleep (Alone, Back, Crib — bare firm mattress) lowers SIDS risk; avoiding round/hard choking hazards (grapes cut lengthwise, no whole hot dogs/popcorn/nuts); water heater ≤120 °F (49 °C) prevents scalds; locked high storage prevents poisoning and button-battery esophageal perforation. Car seats must stay REAR-facing until at least age 2 (or until reaching max rear-facing height/weight limit).",
+        "option_rationales": {
+          "a": "Correct: Supine safe sleep in a bare crib strongly protects against SIDS/suffocation.",
+          "b": "Correct: Quartering grapes lengthwise eliminates airway-sized cylindrical plugs.",
+          "c": "Correct: Setting water heaters ≤120 °F (49 °C) prevents rapid scald burns in thin infant skin.",
+          "d": "Correct: High locked storage prevents poisoning and life-threatening button-battery ingestion.",
+          "e": "Incorrect: Infants/toddlers must remain REAR-facing in the back seat well past age 1 (at least until age 2 or seat limits).",
+          "f": "Incorrect: Popcorn, nuts, whole grapes, and round hot dog slices are top pediatric choking hazards under age 4."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Check 4 core pediatric safety domains: ABC safe sleep, choking prevention, burn temp ≤120°F, poison/battery lockup.",
+          "Step 2: Eliminate premature forward-facing car seat and classic choking foods."
+        ],
+        "archer_high_yield": "Infant Safety: Back-to-Sleep (bare crib), Rear-facing car seat (keep past age 2/limit!), Water ≤120°F, NO whole grapes/hot dogs/popcorn!"
+      },
+      "zh": {
+        "summary": "婴幼儿居家安全重点围绕四大可预防死因：安全睡眠（仰卧、硬床垫、无枕被防撞垫）防 SIDS；避免圆形硬质噎呛食物（葡萄纵切四瓣、禁整片热狗/爆米花/坚果）；热水器上限 ≤120°F（49°C）防烫伤；药品/纽扣电池/洗衣凝珠高处上锁。安全座椅至少须反向安装至满 2 岁（或达反向身高体重上限）。",
+        "option_rationales": {
+          "a": "正确：仰卧光床面是预防婴儿猝死综合征（SIDS）与窒息的金标准。",
+          "b": "正确：纵切葡萄避免形成恰好堵死气管的圆柱形异物。",
+          "c": "正确：热水温度 ≤120°F（49°C）可避免婴幼儿娇嫩皮肤瞬间烫伤。",
+          "d": "正确：高处上锁可防药物中毒及致命纽扣电池食管穿孔。",
+          "e": "错误：10 个月远未达前向标准，应持续反向安装至少到 2 岁（或达座椅上限）。",
+          "f": "错误：爆米花和圆片热狗是 4 岁以下儿童最高危窒息食物。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：核查四大安全域（安全睡姿、防噎呛、水温 ≤49°C、毒物电池上锁）。",
+          "第 2 步：排除“10 个月前向座椅”和“爆米花/圆片热狗”。"
+        ],
+        "archer_high_yield": "婴幼儿安全必背：仰卧裸床防猝死、反向座椅至少 2 岁、热水≤120°F、葡萄纵切禁爆米花！"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-SIPC-022",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "SIPC",
+    "specialty": "Infection Prevention",
+    "cjmm_step": "prioritize_hypotheses",
+    "tags_2026_json": [
+      "infection_prevention"
+    ],
+    "difficulty": 0.7,
+    "max_score": 1,
+    "stem_en": "A medical-surgical unit has only ONE standard private room remaining (non-negative-pressure), and existing double rooms currently house stable clients with matching lab-confirmed RSV or MRSA respectively. Four new clients await bed placement. Which client has the HIGHEST priority for the single private room?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Client with laboratory-confirmed C. difficile infection who is incontinent of watery stool"
+        },
+        {
+          "id": "b",
+          "text": "Client with laboratory-confirmed MRSA nasal colonization who is continent and has intact skin"
+        },
+        {
+          "id": "c",
+          "text": "Client with laboratory-confirmed RSV infection who is stable and afebrile"
+        },
+        {
+          "id": "d",
+          "text": "Immunocompetent client with localized dermatomal herpes zoster (shingles) whose lesions are completely covered by a dressing"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "a"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "When private rooms are scarce, prioritize the client with the highest environmental transmission risk who cannot safely cohort with available roommates: incontinent C. difficile releases alcohol-resistant spores requiring a private room and dedicated bathroom/commode. By contrast, MRSA and RSV can cohort with same-organism roommates, and localized covered shingles in an immunocompetent host requires Standard Precautions only.",
+        "option_rationales": {
+          "a": "Correct: Incontinent C. diff creates extreme environmental spore contamination and cannot cohort with MRSA or RSV clients—requires the private room.",
+          "b": "Incorrect: Same-organism MRSA colonization can safely cohort with the existing confirmed MRSA client.",
+          "c": "Incorrect: Same-organism RSV infection can safely cohort with the existing confirmed RSV client.",
+          "d": "Incorrect: Localized dermatomal shingles in an immunocompetent client with dry/covered lesions requires only Standard Precautions (Airborne + Contact applies to disseminated zoster or immunocompromised hosts)."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Check cohort options first (matching MRSA+MRSA and RSV+RSV are allowed).",
+          "Step 2: Check precaution level of localized covered shingles in immunocompetent host = Standard only.",
+          "Step 3: Assign the single private room to the unmatched, high-shedding spore infection (incontinent C. diff)."
+        ],
+        "archer_high_yield": "Room Placement Mastery: Same-bug cohorting works for MRSA/RSV; localized covered shingles (immunocompetent) = Standard! Incontinent C. diff gets the private room!"
+      },
+      "zh": {
+        "summary": "单间紧缺时的床位分配原则：优先把传播风险最高、且无法与现有同病原体患者合并隔离（Cohorting）的患者放入单间。失禁的艰难梭菌（C. diff）患者大量排出耐酒精芽孢，无法与 MRSA 或 RSV 患者同住，必须优先占单间及专用卫生间。",
+        "option_rationales": {
+          "a": "正确：水样便失禁的 C. diff 环境芽孢污染极强，且病区无其他 C. diff 可合并，必须独占单间。",
+          "b": "错误：实验室确诊的 MRSA 可与病房内现有 MRSA 患者合规合并安置。",
+          "c": "错误：实验室确诊的 RSV 可与现有 RSV 患者合并安置。",
+          "d": "错误：免疫功能正常者的局限性带状疱疹（皮疹已完全覆盖）仅需标准预防（播散性或免疫低下者才需空气+接触隔离）。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：先找能“同菌合并”的（MRSA 配 MRSA，RSV 配 RSV）。",
+          "第 2 步：判断局限带状疱疹（免疫正常+覆盖完好）= 仅标准预防。",
+          "第 3 步：剩下的高污染芽孢传播失禁 C. diff 优先入住唯一单间。"
+        ],
+        "archer_high_yield": "排床终极考点：同菌可合并（MRSA/RSV）；免疫正常局限带状疱疹仅标准预防；失禁 C. diff 必拿单间！"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  }
+]

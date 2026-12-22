@@ -1,0 +1,1063 @@
+[
+  {
+    "code": "Q-PSY-001",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "PI_PSY",
+    "specialty": "Mental Health",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": [],
+    "difficulty": -0.2,
+    "max_score": 1,
+    "stem_en": "A client admitted for major depressive disorder tells the nurse, \"Everyone would be better off if I just didn't wake up tomorrow.\" Which therapeutic response by the nurse is MOST appropriate?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "\"Don't talk like that; your family loves you and needs you very much.\""
+        },
+        {
+          "id": "b",
+          "text": "\"Why do you feel that everyone would be better off without you?\""
+        },
+        {
+          "id": "c",
+          "text": "\"Are you having thoughts about hurting or killing yourself right now?\""
+        },
+        {
+          "id": "d",
+          "text": "\"Try to focus on getting some sleep tonight and things will look brighter in the morning.\""
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "c"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Indirect expressions of hopelessness warrant a direct, nonjudgmental assessment of suicidal ideation. Asking directly about suicide does NOT plant the idea—it ensures immediate safety and opens life-saving intervention.",
+        "option_rationales": {
+          "a": "Incorrect: Guilt-inducing false reassurance minimizes the client's pain and shuts down communication.",
+          "b": "Incorrect: Asking 'why' sounds judgmental/interrogative and puts the client on the defensive.",
+          "c": "Correct: Directly assessing suicidal intent/plan is the top safety priority in psychiatric nursing.",
+          "d": "Incorrect: Offering dismissive clichés avoids addressing an imminent safety threat."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Detect passive suicidal statement → Safety first!",
+          "Step 2: Eliminate 'why' questions, clichés, and false reassurance. Choose direct safety assessment."
+        ],
+        "archer_high_yield": "Therapeutic communication rule: ALWAYS ask directly about suicidal thoughts/plan. Never avoid the word 'suicide' or ask 'why'."
+      },
+      "zh": {
+        "summary": "当患者表达隐晦的绝望或轻生念头时，护士必须直接、不带评判地评估自杀意念。直接询问自杀**不会**“提醒”或诱发自杀，反而是保障安全的第一步。",
+        "option_rationales": {
+          "a": "错误：带内疚感的虚假安慰否定了患者痛苦，会阻断沟通。",
+          "b": "错误：用“为什么（Why）”提问带有质问色彩，容易引起抵触。",
+          "c": "正确：直接评估当下是否有自残或自杀念头是精神科安全护理的首要动作。",
+          "d": "错误：敷衍转移话题忽略了紧迫的生命安全风险。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：识别隐性自杀线索 → 安全评估第一。",
+          "第 2 步：排除“Why”提问、说教、虚假保证，选择直接询问。"
+        ],
+        "archer_high_yield": "沟通铁律：怀疑自杀必须直问（有没有计划/工具），绝不绕弯、绝不问 Why。"
+      }
+    },
+    "status": "published"
+  },
+  {
+    "code": "Q-PSY-002",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "PI_PSY",
+    "specialty": "Mental Health",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": [],
+    "difficulty": -0.5,
+    "max_score": 1,
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "stem_en": "A client newly diagnosed with stage III ovarian cancer looks tearful and says, \"I feel like my body betrayed me. Maybe this happened because I did not eat healthy enough.\" Which therapeutic response by the nurse is MOST appropriate?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "\"Do not think like that; with a positive attitude everything is going to turn out just fine.\""
+        },
+        {
+          "id": "b",
+          "text": "\"Why would you blame your diet when doctors explained cancer is mostly unrelated to meals?\""
+        },
+        {
+          "id": "c",
+          "text": "\"You sound overwhelmed and hurt right now. Tell me more about what is going through your mind.\""
+        },
+        {
+          "id": "d",
+          "text": "\"You should try focusing on calling your family tonight instead of dwelling on what caused this.\""
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "c"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Effective therapeutic communication acknowledges the client's emotion (reflection of feelings) and uses open-ended invitations to explore fears without judgment, false reassurance, interrogation ('why'), or unsolicited advice.",
+        "option_rationales": {
+          "a": "Incorrect: False reassurance dismisses the client's valid distress and shuts down honest dialogue.",
+          "b": "Incorrect: Asking 'why' sounds interrogative and can make the client feel defensive or foolish.",
+          "c": "Correct: Reflecting feelings plus an open-ended prompt validates the client's emotion and encourages expression.",
+          "d": "Incorrect: Giving advice and changing the subject blocks the client from processing grief and fear."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Identify nontherapeutic barriers (false reassurance, 'why', giving advice, changing the subject).",
+          "Step 2: Select the response focusing directly on the client's emotions with an open-ended invitation."
+        ],
+        "archer_high_yield": "Therapeutic communication: Reflect feelings + open-ended question. Eliminate 'why', clichés, false reassurance, and 'you should'."
+      },
+      "zh": {
+        "summary": "治疗性沟通的核心是共情并映射患者情绪，同时使用开放式提问鼓励表达，严禁使用虚假保证、“为什么”质问、主观说教或转移话题。",
+        "option_rationales": {
+          "a": "错误：虚假保证否定并轻视了患者的真实痛苦，阻断深入交流。",
+          "b": "错误：“为什么（Why）”带有质问意味，容易让患者产生抵触或羞愧感。",
+          "c": "正确：精准反馈情绪并配合开放式引导，让患者感受到被倾听与接纳。",
+          "d": "错误：急于提建议并转移话题妨碍患者处理震惊与恐惧情绪。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：秒杀非治疗性沟通词（虚假保证、Why、应该/建议、转移话题）。",
+          "第 2 步：选择“反馈情绪 + 开放式探索”的以患者为中心回应。"
+        ],
+        "archer_high_yield": "沟通拿分秘诀：先认情绪再开放提问！见 'why'、'don't worry'、'you should' 直接排除。"
+      }
+    },
+    "status": "published"
+  },
+  {
+    "code": "Q-PSY-003",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "PI_PSY",
+    "specialty": "Mental Health",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": [],
+    "difficulty": -0.4,
+    "max_score": 1,
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "stem_en": "A client admitted with acute schizophrenia stares anxiously at an empty corner and tells the nurse, \"The voices are warning me that someone put poison in my orange juice.\" Which response by the nurse is MOST appropriate?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "\"Tell the voices they are wrong and drink the juice while I watch you finish it.\""
+        },
+        {
+          "id": "b",
+          "text": "\"I do not hear the voices, and I can see how frightening this feels. You are welcome to choose a sealed juice carton from the tray yourself.\""
+        },
+        {
+          "id": "c",
+          "text": "\"That is impossible because nobody here has poison; you are having a delusion right now.\""
+        },
+        {
+          "id": "d",
+          "text": "\"What exactly are the voices telling you? Have they ever mentioned who is poisoning the kitchen?\""
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "b"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "When caring for a client experiencing auditory hallucinations and persecutory delusions, the nurse should NOT validate, reinforce, or argue with the false perception. Acknowledge the client's underlying emotion, gently present reality, ensure safety, and offer safe control (such as a sealed package) to build trust.",
+        "option_rationales": {
+          "a": "Incorrect: Treating the voices as real entities validates the hallucination and issuing orders raises agitation.",
+          "b": "Correct: Presents reality calmly, validates fear without validating the voices, and empowers safe autonomy with sealed packaging.",
+          "c": "Incorrect: Confronting/arguing directly with a delusion escalates defensiveness and anxiety.",
+          "d": "Incorrect: Probing details of the delusion reinforces focus on the false belief system."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Never argue with or validate hallucinations/delusions.",
+          "Step 2: Acknowledge FEELINGS + present REALITY simply + offer safe sense of control (sealed container)."
+        ],
+        "archer_high_yield": "Hallucinations/Delusions: Validate the FEELING, NOT the false belief! Present reality calmly; offer sealed food/drinks for paranoia."
+      },
+      "zh": {
+        "summary": "面对幻听与被害妄想患者，既不能顺着确认或深入追问幻觉内容，也不能强行争辩反驳。正确做法是：接纳背后的恐惧情绪、平静呈现客观现实，并通过提供未开封饮品等安全控制感建立信任。",
+        "option_rationales": {
+          "a": "错误：叫患者去“反驳声音”等于变相承认声音真实存在，且命令式语气加剧焦虑。",
+          "b": "正确：平静表明客观现实（我没听到），共情恐惧感受，并允许自行选取未拆封饮料增强安全感。",
+          "c": "错误：生硬否定并给患者贴标签会激化抵触与敌意。",
+          "d": "错误：反复追问幻觉和下毒细节会强化患者对妄想内容的关注。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：两不原则——不争辩、不附和（不追问细节）。",
+          "第 2 步：共情恐惧 + 陈述现实 + 给安全选择（如密封包装）。"
+        ],
+        "archer_high_yield": "幻觉妄想铁律：认可情绪不认可内容！面对疑心被下毒，给密封自选饮食最管用。"
+      }
+    },
+    "status": "published"
+  },
+  {
+    "code": "Q-PSY-004",
+    "item_type": "sata",
+    "scoring_rule": "plus_minus",
+    "client_needs_code": "PI_PSY",
+    "specialty": "Mental Health",
+    "cjmm_step": "generate_solutions",
+    "tags_2026_json": [],
+    "difficulty": 0.1,
+    "max_score": 4,
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "stem_en": "A client admitted with bipolar I disorder in an acute manic phase is pacing rapidly, speaking with flight of ideas, sleeping only 2 hours per night, and refusing to sit down for meals. Which nursing interventions are appropriate? Select all that apply.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Provide high-calorie, high-protein finger foods and drinks the client can carry while pacing"
+        },
+        {
+          "id": "b",
+          "text": "Maintain a calm, low-stimulation environment with dimmed lighting and minimal noise"
+        },
+        {
+          "id": "c",
+          "text": "Set clear, firm, consistent behavioral limits using short, simple sentences"
+        },
+        {
+          "id": "d",
+          "text": "Offer a structured one-on-one walk in a quiet hallway with a staff member"
+        },
+        {
+          "id": "e",
+          "text": "Encourage participation in a competitive group basketball game to burn off excess energy"
+        },
+        {
+          "id": "f",
+          "text": "Assign the client to share a room with a severely withdrawn client to balance unit energy"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_ids": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Acute mania places clients at risk for exhaustion, dehydration, malnutrition, and injury due to hyperactivity and poor judgment. Priorities are physiological support (portable high-calorie finger foods/fluids), reduced stimulation, firm brief communication/limits, and safe noncompetitive physical outlets.",
+        "option_rationales": {
+          "a": "Correct: Portable high-calorie/high-protein finger foods (e.g., sandwiches, smoothies) prevent weight loss and exhaustion when the client cannot sit.",
+          "b": "Correct: Minimizing sensory stimuli decreases agitation and promotes rest.",
+          "c": "Correct: Short, clear, consistent boundaries prevent manipulation, staff splitting, and escalating chaos.",
+          "d": "Correct: Calm one-on-one gross-motor activity safely channels energy without group overstimulation.",
+          "e": "Incorrect: Competitive group sports dangerously escalate stimulation, hostility, and injury risk.",
+          "f": "Incorrect: A manic client should have a private room whenever possible; pairing with a vulnerable withdrawn client compromises safety and rest for both."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Prioritize Maslow's physiological needs (portable nutrition, hydration, sleep) and physical safety.",
+          "Step 2: Reduce stimuli (no competitive groups, no shared room chaos); keep messages short and firm."
+        ],
+        "archer_high_yield": "Acute Mania milieu: LOW stimulation + private room + firm brief limits + portable high-calorie finger foods! NO competitive games."
+      },
+      "zh": {
+        "summary": "双相情感障碍急性躁狂期患者因极度亢奋易出现脱水、营养不良、精力耗竭及意外伤害。护理重点为：便携高热量手指食物补给、低刺激环境、简明坚定一致的界限设定，以及安全的非对抗性一对一活动。",
+        "option_rationales": {
+          "a": "正确：无法静坐进餐时提供三明治、奶昔等高蛋白高热量便携食物可防营养耗竭。",
+          "b": "正确：调暗灯光、减少噪音等低刺激环境有助于缓解躁动并促进休息。",
+          "c": "正确：简短、清晰、一致的规则能避免激惹和混乱。",
+          "d": "正确：由护士陪伴一对一安静散步既疏导精力又避免群体刺激。",
+          "e": "错误：对抗性群体球类比赛会显著加重亢奋、冲突及受伤风险。",
+          "f": "错误：躁狂患者宜住单间，与退缩抑郁患者同住对双方都极不安全且不利于休息。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：紧抓生理需要（便携高能饮食/防脱水）与安全。",
+          "第 2 步：严控感官刺激（要低刺激、不要竞技游戏；要单间、不要同住）。"
+        ],
+        "archer_high_yield": "躁狂护理四宝：低刺激、住单间、高热量便携手指食物、简短坚定设界限（禁竞技活动）。"
+      }
+    },
+    "status": "published"
+  },
+  {
+    "code": "Q-PSY-005",
+    "item_type": "matrix_multiple_choice",
+    "scoring_rule": "zero_one_partial",
+    "client_needs_code": "PI_PSY",
+    "specialty": "Mental Health",
+    "cjmm_step": "analyze_cues",
+    "tags_2026_json": [],
+    "difficulty": 0.3,
+    "max_score": 5,
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "stem_en": "For each client presentation and tailored nursing intervention below, select the single anxiety- or trauma-related disorder with which it is MOST consistent.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "rows": [
+        {
+          "id": "r1",
+          "label": "Sudden chest tightness, hyperventilation, and fear of dying peaking within 10 minutes; nurse stays present and guides slow breathing"
+        },
+        {
+          "id": "r2",
+          "label": "Intrusive flashbacks triggered by loud alarms; nurse uses the 5-4-3-2-1 sensory grounding technique"
+        },
+        {
+          "id": "r3",
+          "label": "Repetitive handwashing 40 times daily to relieve contamination dread; nurse initially permits time for the ritual before gradually setting limits"
+        },
+        {
+          "id": "r4",
+          "label": "Acute surge of autonomic arousal and feeling of losing control; nurse avoids leaving the client alone or giving lengthy education during the episode"
+        },
+        {
+          "id": "r5",
+          "label": "Nightmares, hypervigilance, and avoidance after a past assault; nurse always asks permission before physical touch"
+        }
+      ],
+      "columns": [
+        {
+          "id": "ocd",
+          "label": "Obsessive-Compulsive Disorder (OCD)"
+        },
+        {
+          "id": "ptsd",
+          "label": "Post-Traumatic Stress Disorder (PTSD)"
+        },
+        {
+          "id": "panic",
+          "label": "Acute Panic Attack"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_map": {
+        "r1": "panic",
+        "r2": "ptsd",
+        "r3": "ocd",
+        "r4": "panic",
+        "r5": "ptsd"
+      }
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Targeted psychiatric care differentiates acute panic attacks (abrupt somatic surge -> stay with client, calm breathing, minimal words), PTSD (trauma triggers/flashbacks/hypervigilance -> grounding, ask permission before touch), and OCD (intrusive obsessions/compulsive rituals -> never abruptly block rituals initially; allow time, then gradually taper).",
+        "option_rationales": {
+          "r1": "Acute Panic Attack: Intense autonomic symptoms peaking within minutes mimic cardiac emergencies; presence and slow breathing calm hyperventilation.",
+          "r2": "PTSD: Re-experiencing/flashbacks benefit from sensory grounding to reorient the client safely to the present.",
+          "r3": "OCD: Rituals temporarily relieve severe anxiety; abrupt prohibition escalates panic, so gradual limit-setting is standard.",
+          "r4": "Acute Panic Attack: Severe panic impairs learning/processing, so safety and presence come before any teaching.",
+          "r5": "PTSD: Trauma-informed care prevents re-traumatization by maintaining consent prior to any touch."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Look for key diagnostic hallmark (sudden 10-min peak = panic; flashbacks/trauma = PTSD; rituals = OCD).",
+          "Step 2: Match hallmark to gold-standard de-escalation action."
+        ],
+        "archer_high_yield": "Panic = STAY + slow breathe (no teaching); PTSD = grounding + ask before touch; OCD = allow ritual first, gradually limit."
+      },
+      "zh": {
+        "summary": "精准识别三大焦虑/创伤相关障碍的特征与降阶干预：惊恐发作（数分钟达峰躯体症状 → 陪伴、慢呼吸、少说话不宣教）；PTSD（闪回/高警觉 → 感官着陆技术、触碰前先征同意）；OCD（强迫仪式 → 初期允许留时间完成，勿骤然强行阻止，后循序渐进限缩）。",
+        "option_rationales": {
+          "r1": "惊恐发作：10 分钟内迅速达峰的胸闷、濒死感与过度换气，须守候并引导深慢呼吸。",
+          "r2": "PTSD：警报声诱发的创伤闪回适合用 5-4-3-2-1 感官着陆法把患者拉回现实。",
+          "r3": "OCD：重复洗手缓解污染焦虑，骤然禁止会触发极端恐慌，应先留时间再逐步限制。",
+          "r4": "惊恐发作：急性发作期理解力极低，切忌单独留置或长篇大论说教。",
+          "r5": "PTSD：创伤知情护理强调触碰患者前务必先征得同意，防止二次创伤。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：抓核心标签（10 分钟达峰=惊恐；闪回/创伤=PTSD；仪式行为=OCD）。",
+          "第 2 步：对应一线降阶干预措施。"
+        ],
+        "archer_high_yield": "三大必考速记：惊恐陪伴慢呼吸；PTSD 着陆+触前告知；OCD 先允许后渐限。"
+      }
+    },
+    "status": "published"
+  },
+  {
+    "code": "Q-PSY-006",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "PI_PSY",
+    "specialty": "Mental Health / Psychopharmacology",
+    "cjmm_step": "prioritize_hypotheses",
+    "tags_2026_json": [
+      "clinical_trend"
+    ],
+    "difficulty": 0.6,
+    "max_score": 1,
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "stem_en": "A client started on haloperidol 4 days ago presents with a temperature of 40.1 C (104.2 F), heart rate 132 beats/min, BP fluctuating from 168/98 to 92/54 mm Hg, generalized \"lead-pipe\" muscle rigidity, diaphoresis, acute confusion, and serum creatine kinase (CK) of 4,200 U/L. What is the nurse's PRIORITY action?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Administer scheduled IM benztropine and continue haloperidol at half the dose"
+        },
+        {
+          "id": "b",
+          "text": "Give oral acetaminophen, place an extra blanket for chills, and reassess at the next shift"
+        },
+        {
+          "id": "c",
+          "text": "Reassure the client that these are benign, self-limiting akathisia symptoms and offer propranolol"
+        },
+        {
+          "id": "d",
+          "text": "Hold haloperidol immediately and notify the provider urgently for suspected neuroleptic malignant syndrome (NMS)"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "d"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "High fever, severe 'lead-pipe' rigidity, autonomic instability (labile BP, tachycardia, diaphoresis), delirium, and markedly elevated CK after antipsychotic initiation are classic hallmarks of Neuroleptic Malignant Syndrome (NMS)—a life-threatening emergency. Priority is stopping the offending antipsychotic immediately and initiating supportive care (cooling, IV fluids, dantrolene or bromocriptine).",
+        "option_rationales": {
+          "a": "Incorrect: Benztropine treats EPS/acute dystonia, NOT NMS; continuing haloperidol can be fatal.",
+          "b": "Incorrect: Antipyretics alone fail because fever stems from muscle rigidity/hypothalamic dysregulation, and delaying care risks death.",
+          "c": "Incorrect: Akathisia is inner restlessness/pacing, NOT fever, rigidity, and elevated CK.",
+          "d": "Correct: Immediate discontinuation of haloperidol and urgent provider escalation are life-saving."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Spot the FEVER quartet: Fever + Encephalopathy + Vitals unstable + Elevated CK + Rigidity ('lead-pipe').",
+          "Step 2: Stop offending antipsychotic IMMEDIATELY and escalate for NMS rescue (dantrolene/bromocriptine)."
+        ],
+        "archer_high_yield": "NMS = FEVER (Fever, Encephalopathy, Vitals labile, Elevated CK, lead-pipe Rigidity). Hold antipsychotic NOW; treat with dantrolene/bromocriptine!"
+      },
+      "zh": {
+        "summary": "使用抗精神病药（尤其典型药氟哌啶醇）后出现高热、全身“铅管样”肌强直、自主神经紊乱（血压剧烈波动/心动过速/大汗）、急性意识模糊及肌酸激酶（CK）显著升高，是致命急症**抗精神病药恶性综合征（NMS）**的典型表现，首要措施是立即停药并紧急汇报抢救。",
+        "option_rationales": {
+          "a": "错误：苯扎托品用于治疗急性肌张力障碍等 EPS，绝不治疗 NMS；继续用氟哌啶醇会致命。",
+          "b": "错误：单用退热药无效且盖被保暖加重高热，延误至下班危及生命。",
+          "c": "错误：静坐不能表现为坐立不安/不停踱步，不会引起高热、铅管样强直及 CK 飙升。",
+          "d": "正确：立即停用氟哌啶醇并紧急汇报启动降温、补液及丹曲林/溴隐亭抢救。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：识别 FEVER 组合（高热 + 脑病意识变 + 生命体征不稳 + CK 升 + 铅管样强直）。",
+          "第 2 步：立即停药并按危重急症上报处理。"
+        ],
+        "archer_high_yield": "NMS 记忆口诀 FEVER：高热、意识模糊、体征不稳、CK 升高、铅管强直！秒停药，解救用丹曲林/溴隐亭。"
+      }
+    },
+    "status": "published"
+  },
+  {
+    "code": "Q-PSY-007",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "PI_PSY",
+    "specialty": "Mental Health / Substance Use",
+    "cjmm_step": "recognize_cues",
+    "tags_2026_json": [
+      "clinical_trend"
+    ],
+    "difficulty": 0.4,
+    "max_score": 1,
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "stem_en": "A client with an 8-year history of daily prescribed lorazepam use is admitted after an emergency appendectomy and receives no home medications postoperatively. Thirty-six hours later, the client develops coarse hand tremors, diaphoresis, anxiety, HR 118 beats/min, BP 156/94 mm Hg, and reports seeing shadows moving across the ceiling. Which complication is the nurse MOST concerned about?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Delayed opioid toxicity requiring immediate IV naloxone"
+        },
+        {
+          "id": "b",
+          "text": "Severe benzodiazepine withdrawal progressing to tonic-clonic seizures"
+        },
+        {
+          "id": "c",
+          "text": "Mild postoperative shivering from resolving anesthesia"
+        },
+        {
+          "id": "d",
+          "text": "Serotonin syndrome requiring cyproheptadine"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "b"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Abrupt cessation of chronic benzodiazepines (CNS depressants affecting GABA receptors) can cause potentially fatal withdrawal resembling severe alcohol withdrawal—autonomic hyperactivity (tachycardia, hypertension, diaphoresis), tremors, visual hallucinations, delirium, and generalized tonic-clonic seizures. Seizure precautions, urgent provider notification, and a supervised benzodiazepine taper are required.",
+        "option_rationales": {
+          "a": "Incorrect: Opioid toxicity presents with sedation, pinpoint pupils, and bradypnea—the opposite of autonomic hyperactivity.",
+          "b": "Correct: Sudden discontinuation of long-term lorazepam causes life-threatening withdrawal with high seizure risk.",
+          "c": "Incorrect: Post-anesthesia shivering occurs immediately post-op without hallucinations, hypertension, or coarse tremors at 36 hours.",
+          "d": "Incorrect: Serotonin syndrome stems from serotonergic drug excess (e.g., SSRIs/MAOIs) rather than benzodiazepine cessation."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Link missed home medication (lorazepam x 8 yrs) to 36-hour rebound hyperexcitability cues.",
+          "Step 2: Recall the two withdrawals that can KILL directly via seizures/delirium: alcohol and benzodiazepines."
+        ],
+        "archer_high_yield": "Withdrawals that KILL: Alcohol & Benzodiazepines (risk = seizures/delirium!). Never stop chronic benzos abruptly—taper safely!"
+      },
+      "zh": {
+        "summary": "长期每日服用苯二氮䓬类药物（如劳拉西泮）骤然停药，会引发类似重度酒精戒断的致命性戒断反应：自主神经亢进（心动过速、高血压、大汗）、震颤、视幻觉、谵妄及全身强直-阵挛癫痫发作，须立刻做好防抽搐措施并上报恢复逐步减量方案。",
+        "option_rationales": {
+          "a": "错误：阿片中毒表现为嗜睡、针尖样瞳孔与呼吸抑制，恰与本例交感亢进相反。",
+          "b": "正确：长期劳拉西泮突然中断可进展为致命性癫痫发作与戒断性谵妄。",
+          "c": "错误：麻醉后寒战发生于术后即刻，不会在 36 小时出现高血压、粗大震颤和视幻觉。",
+          "d": "错误：血清素综合征源于 5-HT 能药物过量，而非停用苯二氮䓬。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：把“漏停长期劳拉西泮”与“36 小时后交感亢进+视幻觉”挂钩。",
+          "第 2 步：牢记会直接致死的两种戒断：酒精与苯二氮䓬（核心风险：癫痫/谵妄）。"
+        ],
+        "archer_high_yield": "会要命的戒断只有俩：酒精 + 苯二氮䓬（防癫痫/谵妄，必须逐步减量）！阿片戒断极难受但罕见直接致命。"
+      }
+    },
+    "status": "published"
+  },
+  {
+    "code": "Q-PSY-008",
+    "item_type": "rationale_cloze",
+    "scoring_rule": "rationale_dyad_triad",
+    "client_needs_code": "PI_PSY",
+    "specialty": "Mental Health / Substance Use",
+    "cjmm_step": "prioritize_hypotheses",
+    "tags_2026_json": [],
+    "difficulty": 0.2,
+    "max_score": 1,
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "stem_en": "A client brought to the emergency department is unresponsive with pinpoint pupils, SpO2 82% on room air, and a respiratory rate of 5 breaths/min. Complete the clinical statement (Dyad rationale scoring: both selections must be correct for credit).",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "mode": "dyad",
+      "template": "The nurse should anticipate administering {root} immediately because it {support_1}.",
+      "blanks": [
+        {
+          "id": "root",
+          "options": [
+            {
+              "id": "naloxone",
+              "text": "naloxone"
+            },
+            {
+              "id": "flumazenil",
+              "text": "flumazenil"
+            },
+            {
+              "id": "methadone",
+              "text": "methadone"
+            },
+            {
+              "id": "disulfiram",
+              "text": "disulfiram"
+            }
+          ]
+        },
+        {
+          "id": "support_1",
+          "options": [
+            {
+              "id": "antagonizes_opioid",
+              "text": "competitively blocks opioid receptors to rapidly reverse life-threatening respiratory depression"
+            },
+            {
+              "id": "reverses_benzo",
+              "text": "reverses GABA-receptor sedation caused by benzodiazepine overdose"
+            },
+            {
+              "id": "causes_aversion",
+              "text": "causes unpleasant flushing and vomiting if alcohol is consumed"
+            },
+            {
+              "id": "prevents_withdrawal",
+              "text": "maintains opioid receptor activation over 24 hours to suppress long-term cravings"
+            }
+          ]
+        }
+      ]
+    },
+    "answer_key_json": {
+      "mode": "dyad",
+      "root_blank_id": "root",
+      "root_correct_id": "naloxone",
+      "supporting": [
+        {
+          "blank_id": "support_1",
+          "correct_id": "antagonizes_opioid"
+        }
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Unresponsiveness, pinpoint pupils (miosis), and severe bradypnea (5/min) form the classic opioid overdose triad. Immediate rescue uses naloxone, a competitive mu-opioid receptor antagonist that rapidly reverses respiratory depression (continue monitoring because naloxone's half-life is shorter than many opioids, so repeat doses may be needed!).",
+        "option_rationales": {
+          "root": "Naloxone is the specific antidote for opioid overdose; flumazenil reverses benzodiazepines (and risks seizures), methadone is a long-acting agonist for maintenance, and disulfiram deters alcohol use.",
+          "support_1": "Competitively blocking opioid receptors restores central respiratory drive within minutes."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Identify opioid overdose triad (coma + pinpoint pupils + respiratory depression).",
+          "Step 2: Pair the correct antidote (naloxone) with its exact receptor mechanism."
+        ],
+        "archer_high_yield": "Opioid triad = pinpoint pupils + coma + RR ↓ -> Naloxone (watch for re-sedation because naloxone wears off FAST!)."
+      },
+      "zh": {
+        "summary": "昏迷不醒、针尖样瞳孔与严重呼吸抑制（5 次/分）构成典型阿片类药物过量三联征。一线解救药是**纳洛酮（Naloxone）**，它通过竞争性拮抗阿片受体迅速逆转呼吸抑制（因半衰期短于许多阿片药，须严密警惕再次昏迷与呼吸抑制）。",
+        "option_rationales": {
+          "root": "纳洛酮是阿片过量特效解救药；氟马西尼用于苯二氮䓬中毒（易诱发癫痫）；美沙酮为长效替代维持药；双硫仑为戒酒厌恶药。",
+          "support_1": "竞争性阻断阿片受体可在数分钟内恢复呼吸中枢驱动力。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：识别阿片过量三联征（昏迷 + 针尖瞳孔 + 呼吸慢）。",
+          "第 2 步：在 Dyad 关联题中将特效解毒药与其准确作用机制严格配对。"
+        ],
+        "archer_high_yield": "阿片中毒三联征 → 纳洛酮！切记纳洛酮药效短，须连续监测防“二次睡过去”。"
+      }
+    },
+    "status": "published"
+  },
+  {
+    "code": "Q-PSY-009",
+    "item_type": "highlight_text",
+    "scoring_rule": "plus_minus",
+    "client_needs_code": "PI_PSY",
+    "specialty": "Mental Health / Eating Disorders",
+    "cjmm_step": "recognize_cues",
+    "tags_2026_json": [
+      "clinical_trend"
+    ],
+    "difficulty": 0.5,
+    "max_score": 4,
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "stem_en": "A client admitted with severe anorexia nervosa (BMI 14.8 kg/m2) is on Hospital Day 3 of enteral nutritional rehabilitation. Review the progress note below and click to highlight the 4 findings that indicate possible REFEEDING SYNDROME requiring immediate follow-up.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "passage_title": "Hospital Day 3 Nutritional Rehabilitation Note",
+      "tokens": [
+        {
+          "id": "t1",
+          "text": "Client has a ",
+          "selectable": false
+        },
+        {
+          "id": "t2",
+          "text": "history of restricting intake to 400 kcal/day prior to admission",
+          "selectable": true
+        },
+        {
+          "id": "t3",
+          "text": ". This morning labs show ",
+          "selectable": false
+        },
+        {
+          "id": "t4",
+          "text": "serum phosphorus 1.4 mg/dL (down from 3.6 mg/dL on Day 1)",
+          "selectable": true
+        },
+        {
+          "id": "t5",
+          "text": ", ",
+          "selectable": false
+        },
+        {
+          "id": "t6",
+          "text": "serum potassium 2.7 mEq/L and magnesium 1.1 mg/dL",
+          "selectable": true
+        },
+        {
+          "id": "t7",
+          "text": ", and ",
+          "selectable": false
+        },
+        {
+          "id": "t8",
+          "text": "serum sodium 139 mEq/L",
+          "selectable": true
+        },
+        {
+          "id": "t9",
+          "text": ". Physical exam reveals ",
+          "selectable": false
+        },
+        {
+          "id": "t10",
+          "text": "new bilateral +2 pitting pedal edema with fine bibasilar crackles",
+          "selectable": true
+        },
+        {
+          "id": "t11",
+          "text": ". Telemetry displays ",
+          "selectable": false
+        },
+        {
+          "id": "t12",
+          "text": "new premature ventricular contractions (PVCs) accompanied by marked muscle weakness",
+          "selectable": true
+        },
+        {
+          "id": "t13",
+          "text": ". Client verbalizes ",
+          "selectable": false
+        },
+        {
+          "id": "t14",
+          "text": "mild frustration about the supervised 1-hour post-meal bathroom restriction",
+          "selectable": true
+        },
+        {
+          "id": "t15",
+          "text": ".",
+          "selectable": false
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_token_ids": [
+        "t4",
+        "t6",
+        "t10",
+        "t12"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Refeeding syndrome occurs when rapid reintroduction of carbohydrates after prolonged starvation triggers an insulin surge that drives phosphorus, potassium, and magnesium abruptly INTO cells. The hallmark is severe HYPOPHOSPHATEMIA, accompanied by hypokalemia, hypomagnesemia, fluid retention/heart failure (edema, crackles), arrhythmias, and weakness.",
+        "option_rationales": {
+          "t2": "Incorrect: Prior caloric restriction is a baseline RISK FACTOR, not an acute manifestation of refeeding syndrome.",
+          "t4": "Correct: Acute drop in serum phosphorus to 1.4 mg/dL (ref: 2.5-4.5) is the defining hallmark of refeeding syndrome.",
+          "t6": "Correct: Hypokalemia (2.7 mEq/L) and hypomagnesemia (1.1 mg/dL) reflect life-threatening intracellular electrolyte shifts.",
+          "t8": "Incorrect: Serum sodium 139 mEq/L is completely normal (ref: 135-145 mEq/L).",
+          "t10": "Correct: Edema and bibasilar crackles indicate sodium/fluid retention and impending heart failure/pulmonary edema.",
+          "t12": "Correct: PVCs and severe weakness stem from acute electrolyte depletion and myocardial instability.",
+          "t14": "Incorrect: Frustration over meal supervision is an expected behavioral reaction in anorexia care, not a refeeding cue."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Recall refeeding triad of crashing electrolytes: Phosphorus ↓, Potassium ↓, Magnesium ↓.",
+          "Step 2: Look for downstream end-organ complications (fluid overload, arrhythmias, weakness) and exclude normal labs or chronic history."
+        ],
+        "archer_high_yield": "Refeeding syndrome: Start LOW, go SLOW! Watch Phos ↓ (hallmark!), K+ ↓, Mg2+ ↓, edema/crackles, arrhythmias!"
+      },
+      "zh": {
+        "summary": "重度营养不良患者突然大量补充碳水化合物时，胰岛素激增会将磷、钾、镁急速驱入细胞内，引发致命的**再喂养综合征（Refeeding Syndrome）**。标志性表现是严重**低磷血症**，常伴低钾、低镁、体液潴留/心衰（水肿、肺部湿啰音）、心律失常及肌无力。",
+        "option_rationales": {
+          "t2": "错误：入院前限食是基线危险因素，不是当前再喂养综合征的急性临床表现。",
+          "t4": "正确：血磷骤降至 1.4 mg/dL（正常 2.5–4.5）是再喂养综合征最核心的标志。",
+          "t6": "正确：低钾（2.7）与低镁（1.1）提示严重细胞内电解质转移。",
+          "t8": "错误：血钠 139 mEq/L 完全在正常范围（135–145）。",
+          "t10": "正确：双下肢水肿伴双肺底细湿啰音提示液体超负荷与急性心衰风险。",
+          "t12": "正确：新发室早（PVCs）与明显肌无力反映电解质骤降诱发心肌及神经肌肉失稳。",
+          "t14": "错误：对餐后如厕限制感到烦躁属于厌食症护理中的预期情绪反应。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：紧盯“三低”电解质崩盘：磷↓（核心）、钾↓、镁↓。",
+          "第 2 步：锁定液超与心律失常表现，排除正常指标与既往病史。"
+        ],
+        "archer_high_yield": "再喂养综合征铁律：补营养“低起步、慢加量”！必查血磷↓（王牌标志）、低钾、低镁、肺水肿与室早。"
+      }
+    },
+    "status": "published"
+  },
+  {
+    "code": "Q-PSY-010",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "PI_PSY",
+    "specialty": "Mental Health / Grief & Loss",
+    "cjmm_step": "evaluate_outcomes",
+    "tags_2026_json": [
+      "dignity_privacy"
+    ],
+    "difficulty": -0.6,
+    "max_score": 1,
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "stem_en": "A client whose spouse died unexpectedly 3 weeks ago tells the nurse tearfully, \"I am furious at him for ignoring his chest pain and leaving me all alone with the bills!\" According to Kubler-Ross's model, which stage of grief is the client experiencing, and which response is MOST supportive?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Denial; gently reassure the client that he is in a peaceful place now"
+        },
+        {
+          "id": "b",
+          "text": "Anger; respond calmly, \"It makes sense to feel angry after such a sudden loss. I am here to listen.\""
+        },
+        {
+          "id": "c",
+          "text": "Bargaining; remind the client that being angry wastes energy and slows emotional healing"
+        },
+        {
+          "id": "d",
+          "text": "Acceptance; encourage donating all of the spouse's belongings this weekend to move forward"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "b"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Kubler-Ross describes 5 non-linear stages of grief: Denial, Anger, Bargaining, Depression, and Acceptance. Expressing fury at a deceased loved one is normal Anger; the nurse should accept and normalize the emotion nonjudgmentally and remain therapeutically present.",
+        "option_rationales": {
+          "a": "Incorrect: The client fully recognizes the death happened (not denial), and clichés dismiss grief.",
+          "b": "Correct: Accurately identifies anger and validates feelings without judgment or rushing grief.",
+          "c": "Incorrect: Not bargaining (which involves 'if only/promises'), and lecturing suppresses healthy mourning.",
+          "d": "Incorrect: Not acceptance; pushing someone to discard belongings at 3 weeks disregards individual grief pacing."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Match the verbal cue ('furious at him') to Kubler-Ross's Anger stage.",
+          "Step 2: Choose validation and listening; eliminate clichés and premature advice."
+        ],
+        "archer_high_yield": "Kubler-Ross (DABDA): Stages are NOT linear; anger is a normal part of grief—validate, never scold or minimize!"
+      },
+      "zh": {
+        "summary": "Kübler-Ross 提出哀伤五阶段（否认、愤怒、讨价还价、抑郁、接受），且并非严格按顺序推进。患者对骤逝配偶感到愤怒属于正常的**愤怒阶段**，护士应不带评判地接纳并安静倾听。",
+        "option_rationales": {
+          "a": "错误：患者已清楚接受死亡事实，不属于否认；空洞安慰会否定哀伤。",
+          "b": "正确：准确识别为愤怒阶段，并用共情回应接纳情绪。",
+          "c": "错误：并非讨价还价阶段，说教压抑正常哀悼情绪。",
+          "d": "错误：并非接受期，刚过 3 周催促清理遗物不尊重个体哀伤节奏。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：抓取情绪关键词“furious”对应愤怒期。",
+          "第 2 步：选接纳倾听，排除说教与强行“向前看”。"
+        ],
+        "archer_high_yield": "哀伤五阶段（DABDA）非线性！遇愤怒别讲道理、别说“他在天堂更好”，只需接纳与陪伴。"
+      }
+    },
+    "status": "published"
+  },
+  {
+    "code": "Q-PSY-011",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "PI_PSY",
+    "specialty": "Mental Health / Abuse & Legal",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": [
+      "dignity_privacy"
+    ],
+    "difficulty": -0.3,
+    "max_score": 1,
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "stem_en": "During a home visit for an 82-year-old client with moderate dementia who relies on an adult caregiver for daily care, the nurse notes unexplained bilateral wrist bruises, circular burn marks on the inner forearm, and a 7-kg weight loss over 1 month. The caregiver insists on staying in the room and says, \"Please keep this between us—I am just overwhelmed.\" Which action is the nurse's PRIORITY legal obligation?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Promise confidentiality to the caregiver so the family will continue allowing home visits"
+        },
+        {
+          "id": "b",
+          "text": "Wait until next month's scheduled visit to collect definitive photographic proof before reporting"
+        },
+        {
+          "id": "c",
+          "text": "Ensure the client's immediate safety, objectively document findings, and file a mandatory report of suspected elder abuse/neglect to Adult Protective Services (APS)"
+        },
+        {
+          "id": "d",
+          "text": "Confront the caregiver angrily in front of the client and demand an immediate confession"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "c"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Nurses are legally mandated reporters for suspected child abuse and abuse/neglect of vulnerable/dependent elders. Only REASONABLE SUSPICION (never absolute proof!) triggers mandatory reporting to CPS or APS. Note the distinction from intimate partner violence (IPV) involving competent, independent adults, where nurses prioritize safety planning and autonomy unless specific state laws apply.",
+        "option_rationales": {
+          "a": "Incorrect: Nurses may never promise confidentiality when mandatory reporting laws apply.",
+          "b": "Incorrect: Delaying until 'proof' is obtained violates the law and endangers the client.",
+          "c": "Correct: Prioritizes client safety, factual nonjudgmental charting, and mandatory APS reporting.",
+          "d": "Incorrect: Confronting an alleged abuser escalates violence risk toward both client and nurse."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Identify vulnerable dependent adult + red-flag injury/weight loss cues.",
+          "Step 2: Apply mandatory reporter rule (suspicion alone -> report safely to APS + objective charting)."
+        ],
+        "archer_high_yield": "Mandatory reporting: Children & dependent/elder adults = report REASONABLE SUSPICION immediately (no proof needed, never confront abuser!)."
+      },
+      "zh": {
+        "summary": "护士是未成年人及失能/老年受监护人群虐待或忽视的法定强制报告人。只要存在**合理怀疑**（无需铁证！）就必须客观记录并立即向成人保护服务机构（APS）报告，同时保障患者即刻安全。注意区分：对具备完全行为能力的成年亲密伴侣暴力（IPV）受害者，通常以尊重自主权与制定安全计划为主（除非州法另有规定）。",
+        "option_rationales": {
+          "a": "错误：涉及法定强制报告时，护士绝不能向照护者承诺保密。",
+          "b": "错误：等到下个月凑齐证据既违法又置老人于致命危险中。",
+          "c": "正确：首要确保患者安全、客观记录伤情，并依法向 APS 提交强制报告。",
+          "d": "错误：当面对质易激怒施暴者，反而危及老人和护士本人安全。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：识别依赖型失能老人 + 多处异常伤情与体重骤降线索。",
+          "第 2 步：启动强制报告原则（怀疑即报、不需铁证、绝不当面对质）。"
+        ],
+        "archer_high_yield": "强制报告红线：儿童/失能老人一旦“合理怀疑”虐待立即上报 CPS/APS，客观记录，切勿对质！"
+      }
+    },
+    "status": "published"
+  },
+  {
+    "code": "Q-PSY-012",
+    "item_type": "sata",
+    "scoring_rule": "plus_minus",
+    "client_needs_code": "PI_PSY",
+    "specialty": "Mental Health / Equitable Care",
+    "cjmm_step": "generate_solutions",
+    "tags_2026_json": [
+      "unbiased_care",
+      "dignity_privacy"
+    ],
+    "difficulty": -0.4,
+    "max_score": 4,
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "stem_en": "A 26-year-old nonbinary client (pronouns: they/them) with a history of childhood trauma and major depressive disorder attends an intake assessment at an outpatient behavioral health clinic. Which nursing actions demonstrate unbiased, trauma-informed care? Select all that apply.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Use the client's affirmed name and pronouns (they/them) consistently during care and handoff"
+        },
+        {
+          "id": "b",
+          "text": "Ask permission before closing the door and allow the client to choose a seat with a clear view of the exit"
+        },
+        {
+          "id": "c",
+          "text": "Use neutral, open-ended questions such as \"Are you currently in any close relationships?\" rather than assuming partner gender"
+        },
+        {
+          "id": "d",
+          "text": "Explain the purpose of each screening question and state that the client may pause or decline any question"
+        },
+        {
+          "id": "e",
+          "text": "Ask detailed questions about the client's gender transition history even when unrelated to the visit"
+        },
+        {
+          "id": "f",
+          "text": "Document that the client's nonbinary identity is likely the primary medical cause of their depression"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_ids": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Aligned with the 2026 NCLEX-RN Test Plan, unbiased care and trauma-informed practice protect psychological safety, dignity, and equal access. Respecting affirmed name/pronouns, avoiding invasive curiosity or pathologizing identity, offering seating/door control, and explaining choices build trust for LGBTQ+ and trauma-surviving clients.",
+        "option_rationales": {
+          "a": "Correct: Consistently honoring affirmed name and pronouns communicates respect and affirms identity.",
+          "b": "Correct: Trauma-informed care prioritizes perceived safety, avoiding feeling trapped in a closed room.",
+          "c": "Correct: Inclusive, gender-neutral phrasing prevents heteronormative assumptions and supports honest disclosure.",
+          "d": "Correct: Transparency and consent to pause empower autonomy and prevent re-traumatization.",
+          "e": "Incorrect: Asking irrelevant, intrusive questions satisfies staff curiosity rather than clinical need.",
+          "f": "Incorrect: Nonbinary identity is NOT a pathology; assuming it causes depression is biased and clinically inaccurate (minority stress stems from stigma/discrimination, not identity itself)."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Apply 2026 unbiased care principles (affirmed pronouns, inclusive language, no invasive curiosity).",
+          "Step 2: Apply trauma-informed safety principles (control over door/seating, consent, transparency)."
+        ],
+        "archer_high_yield": "2026 Test Plan: Unbiased + trauma-informed care = affirmed name/pronouns, neutral language, seating/exit choice, consent to pause!"
+      },
+      "zh": {
+        "summary": "呼应 2026 年 4 月新版考纲强调的“无偏见护理与平等就医权”，跨性别/非二元性别及创伤幸存者的心理护理应坚持尊重认同称谓与代词、采用中性无预设提问、把空间控制感（门/座位）和作答节奏还给患者，并杜绝将性别认同病化。",
+        "option_rationales": {
+          "a": "正确：在诊疗和交班中一贯使用患者认同的名字和代词（they/them）体现基本尊重。",
+          "b": "正确：关门前先询问并允许靠近出口就坐，避免让创伤史患者产生被困恐惧。",
+          "c": "正确：中性开放式问法避免异性恋预设，促进安全沟通。",
+          "d": "正确：提前解释问询目的并允许随时暂停或拒答，增强自主感与安全感。",
+          "e": "错误：打听与本次就诊无关的性别细节属于冒犯性窥探。",
+          "f": "错误：非二元性别认同本身绝非疾病，将抑郁归因于身份属于严重偏见。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：对齐 2026 新增“无偏见护理”准则（尊重代词、中性语言、不窥探隐私）。",
+          "第 2 步：对齐创伤知情照护核心（安全出口、自主选择、知情暂停）。"
+        ],
+        "archer_high_yield": "2026 新大纲必考点：无偏见+创伤知情护理 = 尊重代词、中性提问、门/座选择权、随时可暂停。"
+      }
+    },
+    "status": "published"
+  },
+  {
+    "code": "Q-PSY-013",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "PI_PSY",
+    "specialty": "Mental Health / Equitable Care",
+    "cjmm_step": "evaluate_outcomes",
+    "tags_2026_json": [
+      "unbiased_care"
+    ],
+    "difficulty": 0.7,
+    "max_score": 1,
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "stem_en": "A 34-year-old transgender man with a history of alcohol use disorder visits primary care for the third time in 2 months with unexplained facial bruising and a sprained wrist. Interviewed alone in a private room, he discloses that his partner hits him during arguments but says, \"I am not ready to leave yet.\" Which nursing action demonstrates unbiased, trauma-informed care and best supports the client's safety?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Tell the client that most shelters do not serve transgender men, so remaining silent at home is safer"
+        },
+        {
+          "id": "b",
+          "text": "Validate the client without judgment, avoid pressuring him to leave today, assess immediate danger, and collaboratively create a realistic safety plan with LGBTQ+-inclusive crisis resources"
+        },
+        {
+          "id": "c",
+          "text": "Invite the partner into the room immediately so both individuals can share their perspective and resolve the conflict"
+        },
+        {
+          "id": "d",
+          "text": "Attribute the injuries mainly to alcohol use and document \"noncompliant client with suspicious story\""
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "b"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Intimate partner violence (IPV) affects people of all gender identities, including transgender men, who often face heightened stigma and barriers to care. The moment of leaving is the highest-risk period for lethal escalation; therefore, for a competent adult not ready to leave, the nurse must provide nonjudgmental support, maintain strict privacy, assess lethality, and co-create a tailored safety plan with inclusive community resources.",
+        "option_rationales": {
+          "a": "Incorrect: Discourages help-seeking and spreads false, harmful hopelessness; inclusive crisis lines and shelters exist.",
+          "b": "Correct: Respects autonomy, reduces bias/stigma, recognizes lethality risk, and offers practical LGBTQ+-inclusive safety planning.",
+          "c": "Incorrect: NEVER involve the alleged abusive partner in IPV screening or mediation—this places the client in grave danger.",
+          "d": "Incorrect: Stigmatizing, biased documentation blames the survivor and compromises safe legal/medical records."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Remember IPV competent adult care = empower autonomy + assess lethality + individualized safety plan (do NOT force leaving).",
+          "Step 2: Apply 2026 unbiased care principles: affirm gender identity (he/him) and link to inclusive resources without stigmatizing SUD history."
+        ],
+        "archer_high_yield": "IPV care: Interview ALONE, never confront partner, never force leaving—make a SAFETY PLAN and connect to inclusive resources!"
+      },
+      "zh": {
+        "summary": "亲密伴侣暴力（IPV）可发生于任何性别认同人群，跨性别男性在求助中常面临更多偏见与障碍。提出分手恰恰是致命暴力风险最高的时刻；因此面对暂未准备离开的成年当事人，护士必须不带评判地接纳、评估即刻致命风险，并共同制定安全计划及对接包容性 LGBTQ+ 求助资源。",
+        "option_rationales": {
+          "a": "错误：打击求助信心并散布无望言论极其危险，社区存在包容性危机热线与庇护资源。",
+          "b": "正确：尊重自主权、无偏见支持、评估风险并共拟实用包容的安全计划。",
+          "c": "错误：严禁将疑似施暴伴侣请入诊室调解，会瞬间引发严重报复危险。",
+          "d": "错误：带污名化的主观措辞责备受害者，严重违反客观记录与无偏见护理准则。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：成年 IPV 原则——独自问诊、尊重自主不逼迫离开、评估风险并做安全计划。",
+          "第 2 步：贯彻 2026 无偏见要求——尊重性别代词，不因饮酒史否定其受害者身份。"
+        ],
+        "archer_high_yield": "IPV 护理铁律：独自面谈、绝不拉伴侣对质、不强逼当天离开——做好安全计划并转介包容性资源！"
+      }
+    },
+    "status": "published"
+  }
+]

@@ -1,0 +1,1496 @@
+[
+  {
+    "code": "Q-RRP-001",
+    "item_type": "rationale_cloze",
+    "scoring_rule": "rationale_dyad_triad",
+    "client_needs_code": "RRP",
+    "specialty": "Med-Surg",
+    "cjmm_step": "analyze_cues",
+    "tags_2026_json": [],
+    "difficulty": 0.6,
+    "max_score": 2,
+    "stem_en": "A client 18 hours post-total thyroidectomy reports tingling around the mouth and fingertips. Complete the clinical statement (Triad rationale scoring: the main risk MUST be correct to earn partial credit for the supporting findings).",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "mode": "triad",
+      "template": "The nurse anticipates the client is developing {root} due to possible parathyroid injury, and should assess for {supp_1} and {supp_2}.",
+      "blanks": [
+        {
+          "id": "root",
+          "options": [
+            {
+              "id": "hypocalcemia",
+              "text": "hypocalcemia"
+            },
+            {
+              "id": "hypercalcemia",
+              "text": "hypercalcemia"
+            },
+            {
+              "id": "hypokalemia",
+              "text": "hypokalemia"
+            },
+            {
+              "id": "thyroid_storm",
+              "text": "thyroid storm"
+            }
+          ]
+        },
+        {
+          "id": "supp_1",
+          "options": [
+            {
+              "id": "chvostek",
+              "text": "positive Chvostek sign"
+            },
+            {
+              "id": "trousseau",
+              "text": "positive Trousseau sign"
+            },
+            {
+              "id": "bradycardia",
+              "text": "constipation and bone pain"
+            },
+            {
+              "id": "flushed",
+              "text": "temp 40.5 °C and extreme agitation"
+            }
+          ]
+        },
+        {
+          "id": "supp_2",
+          "options": [
+            {
+              "id": "chvostek",
+              "text": "positive Chvostek sign"
+            },
+            {
+              "id": "trousseau",
+              "text": "positive Trousseau sign"
+            },
+            {
+              "id": "bradycardia",
+              "text": "constipation and bone pain"
+            },
+            {
+              "id": "flushed",
+              "text": "temp 40.5 °C and extreme agitation"
+            }
+          ]
+        }
+      ]
+    },
+    "answer_key_json": {
+      "mode": "triad",
+      "root_blank_id": "root",
+      "root_correct_id": "hypocalcemia",
+      "order_independent_supporting": true,
+      "supporting_blank_ids": [
+        "supp_1",
+        "supp_2"
+      ],
+      "supporting_correct_ids": [
+        "chvostek",
+        "trousseau"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Inadvertent parathyroid damage during thyroidectomy lowers PTH, causing acute hypocalcemia. Perioral/fingertip paresthesia precedes tetany; bedside assessment checks Chvostek and Trousseau signs. In official Triad scoring, the root must be correct (hypocalcemia) to earn 1 point per correct supporting assessment (max 2 points).",
+        "option_rationales": {
+          "root": "Hypocalcemia occurs when parathyroid glands are bruised or removed during thyroid surgery.",
+          "supp_1": "Positive Chvostek sign (facial twitching upon tapping the facial nerve) indicates neuromuscular irritability.",
+          "supp_2": "Positive Trousseau sign (carpopedal spasm upon BP cuff inflation) is an even more specific sign of hypocalcemia."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Post-thyroidectomy + tingling = think PARATHYROID → LOW calcium first.",
+          "Step 2: Triad scoring warning: verify the root blank carefully because a wrong root zeroes out the entire 2 points!"
+        ],
+        "archer_high_yield": "Hypocalcemia CATS mnemonic: Convulsions, Arrhythmias, Tetany (Trousseau & Chvostek), Stridor/Spasms. Keep IV calcium gluconate at bedside!"
+      },
+      "zh": {
+        "summary": "甲状腺全切术可能误伤甲状旁腺导致甲状旁腺激素下降，引发急性低钙血症。口周与指尖麻木是手足搐搦前兆，需检查 Chvostek 征和 Trousseau 征。官方三元关联题（Triad）规则：**主因空必须答对**才计分；主因对后每选对 1 个支持项得 1 分（满分 2 分）。",
+        "option_rationales": {
+          "root": "甲状旁腺受损或误切会引起低钙血症。",
+          "supp_1": "Chvostek 征阳性（轻叩面神经出现面部抽搐）提示神经肌肉兴奋性增高。",
+          "supp_2": "Trousseau 征阳性（血压袖带加压诱发腕足痉挛）是更特异的低钙征象。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：甲状腺术后 + 口周指尖发麻 = 第一时间想到低钙血症。",
+          "第 2 步：Triad 题型核心提醒：宁可多花 10 秒检查主因空，因为主因一错整题 0 分！"
+        ],
+        "archer_high_yield": "低钙血症口诀 CATS：抽搐、心律失常、手足搐搦（Chvostek/Trousseau 阳性）、喉痉挛。床旁备好葡萄糖酸钙！"
+      }
+    },
+    "status": "published"
+  },
+  {
+    "code": "Q-RRP-002",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "RRP",
+    "specialty": "Critical Care / Respiratory",
+    "cjmm_step": "analyze_cues",
+    "tags_2026_json": [],
+    "difficulty": -0.5,
+    "max_score": 1,
+    "stem_en": "A client with chronic obstructive pulmonary disease (COPD) has the following arterial blood gas (ABG) results: pH 7.36, PaCO2 58 mm Hg, HCO3- 32 mEq/L, and PaO2 62 mm Hg. How should the nurse correctly interpret this ABG?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Uncompensated respiratory acidosis"
+        },
+        {
+          "id": "b",
+          "text": "Partially compensated respiratory acidosis"
+        },
+        {
+          "id": "c",
+          "text": "Fully compensated respiratory acidosis"
+        },
+        {
+          "id": "d",
+          "text": "Partially compensated metabolic alkalosis"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "c"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Use the step-by-step ROME approach: pH 7.36 is within the normal range (7.35–7.45) but leans to the acidic side (< 7.40). PaCO2 58 mm Hg is elevated (acidic; ref 35–45), matching the acidic pH side—so the primary disorder is respiratory acidosis. Because HCO3- 32 mEq/L (ref 22–26) is also elevated to buffer the acid AND brought pH back into the normal range, this represents FULLY compensated respiratory acidosis (classic in chronic COPD!).",
+        "option_rationales": {
+          "a": "Incorrect: Uncompensated means pH is abnormal (< 7.35) AND HCO3- remains normal (22–26).",
+          "b": "Incorrect: Partially compensated means BOTH PaCO2 and HCO3- are abnormal, AND pH is STILL outside 7.35–7.45.",
+          "c": "Correct: Normal pH leaning acidic (< 7.40) + high PaCO2 + compensating high HCO3- = fully compensated respiratory acidosis.",
+          "d": "Incorrect: Metabolic alkalosis would show pH leaning alkalotic (> 7.40) with primary HCO3- elevation."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Look at pH vs 7.40 (7.36 is NORMAL, acidic side → likely fully compensated acidosis!).",
+          "Step 2: Match whichever system matches acidic (high PaCO2 = respiratory); confirm opposite system is compensating (high HCO3-)."
+        ],
+        "archer_high_yield": "ABG tic-tac-toe rule: Normal pH (7.35–7.45) with abnormal CO2 & HCO3- = FULLY compensated! Split at 7.40 to find the primary culprit!"
+      },
+      "zh": {
+        "summary": "按血气分析三步法：① **pH 7.36** 回到正常范围（7.35–7.45）但偏向酸侧（< 7.40），说明存在**完全代偿**；② **PaCO2 58 mm Hg** 显著升高（偏酸，参考 35–45），与 pH 偏向一致，锁死原发为**呼吸性酸中毒**；③ **HCO3- 32 mEq/L** 升高（偏碱，参考 22–26），成功将 pH 拉回正常区间，典型见于慢性 COPD 患者。",
+        "option_rationales": {
+          "a": "错误：未代偿时 pH 仍明显异常（< 7.35），且 HCO3- 处于正常范围。",
+          "b": "错误：部分代偿时 PaCO2 与 HCO3- 均异常，但 pH 尚未回到 7.35–7.45 内。",
+          "c": "正确：pH 正常偏酸 + PaCO2↑ + HCO3-↑ = 完全代偿性呼吸性酸中毒。",
+          "d": "错误：代谢性碱中毒的 pH 应偏向碱侧（> 7.40）。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：pH 落在 7.35–7.45 但两项指标都异常 → 秒选“完全代偿”。",
+          "第 2 步：以 7.40 为分界线看偏酸还是偏碱，找出与 pH 同向的系统（CO2 偏酸 → 呼酸）。"
+        ],
+        "archer_high_yield": "血气口诀：pH 正常（以 7.40 划线）+ 双指标异常 = 完全代偿！ROME：呼相反、代相同。"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-RRP-003",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "RRP",
+    "specialty": "Med-Surg / Respiratory",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": [],
+    "difficulty": -0.4,
+    "max_score": 1,
+    "stem_en": "A client returns to the medical unit 1 hour after a fiberoptic bronchoscopy performed with moderate sedation and topical lidocaine throat spray. The client is awake, has stable vital signs, and asks for a sip of ice water for a sore throat. What is the nurse's PRIORITY action?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Give small sips of ice water immediately to soothe throat irritation"
+        },
+        {
+          "id": "b",
+          "text": "Keep the client NPO and verify return of the gag/cough reflex before offering any food or fluids"
+        },
+        {
+          "id": "c",
+          "text": "Provide a warm saltwater gargle and advance directly to a regular lunch tray"
+        },
+        {
+          "id": "d",
+          "text": "Instruct the client to lie completely flat in bed for 12 hours"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "b"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Because topical pharyngeal anesthetic spray (lidocaine) numbs airway protective reflexes during bronchoscopy, the client is at severe risk for silent aspiration until the gag and cough reflexes fully return. Keep NPO strictly until gag reflex is verified; mild sore throat and scant blood-tinged sputum (if biopsied) are expected, while frank hemoptysis, stridor, or dyspnea warrants immediate escalation.",
+        "option_rationales": {
+          "a": "Incorrect: Giving water before verifying an intact gag reflex places the client at high risk for aspiration pneumonia.",
+          "b": "Correct: Airway protection first—maintain NPO until gag/cough reflex returns.",
+          "c": "Incorrect: Gargling and solid foods are strictly unsafe before protective reflexes recover.",
+          "d": "Incorrect: Flat supine positioning is for post-lumbar puncture (not bronchoscopy); semi-Fowler's promotes easy breathing and airway safety."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Recall bronchoscopy uses throat numbing spray → major hazard is ASPIRATION.",
+          "Step 2: Apply Airway safety: NPO until gag/cough reflex returns (then start with small sips of clear water)."
+        ],
+        "archer_high_yield": "Post-bronchoscopy / EGD / TEE priority: NPO until GAG reflex returns! Watch for laryngospasm, pneumothorax, or bright red bleeding."
+      },
+      "zh": {
+        "summary": "支气管镜检查时使用局部咽喉麻醉喷雾（利多卡因）会暂时屏蔽吞咽与呛咳保护反射。术后首要安全重点是**防误吸**——在确认**咽反射（Gag reflex）与咳嗽反射完全恢复之前必须严格禁食禁水（NPO）**。术后轻度咽痛和少量血丝痰（若行活检）属预期，但大量咯血、喉鸣或呼吸困难需立即抢救。",
+        "option_rationales": {
+          "a": "错误：反射未恢复就喝水极易发生误吸与吸入性肺炎。",
+          "b": "正确：气道安全第一，禁食水直到咽反射/咳嗽反射确认恢复。",
+          "c": "错误：温盐水漱口与普食在咽麻未退时均高度危险。",
+          "d": "错误：平卧 12 小时并非支气管镜常规（而是腰穿防头痛），半卧位更利于呼吸与防误吸。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：想到咽部局麻喷雾 → 第一风险是误吸。",
+          "第 2 步：ABC 气道优先——确认咽反射回来前严格 NPO。"
+        ],
+        "archer_high_yield": "支气管镜 / 胃镜 / 食道超声术后铁律：咽反射恢复前严禁喝水进食（防误吸）！"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-RRP-004",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "RRP",
+    "specialty": "Med-Surg / Diagnostics",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": [],
+    "difficulty": -0.6,
+    "max_score": 1,
+    "stem_en": "A client with type 2 diabetes mellitus who takes metformin 1,000 mg twice daily is scheduled for a CT pulmonary angiogram with IV iodinated contrast this afternoon. Which nursing action is MOST important prior to the scan?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Instruct the client to take an extra dose of metformin with water right before leaving for radiology"
+        },
+        {
+          "id": "b",
+          "text": "Review baseline serum creatinine/eGFR and verify orders to hold metformin before and for 48 hours after contrast until renal function is re-evaluated"
+        },
+        {
+          "id": "c",
+          "text": "Tell the client the contrast will permanently destroy pancreatic insulin cells"
+        },
+        {
+          "id": "d",
+          "text": "Refuse to proceed simply because the client once had hives after eating shrimp, without checking prior contrast history"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "b"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "IV iodinated contrast can precipitate acute contrast-associated kidney injury. Because metformin is excreted unchanged by the kidneys, impaired clearance causes metformin accumulation and life-threatening LACTIC ACIDOSIS. Review baseline BUN/Cr/eGFR, verify orders to hold metformin (especially for eGFR < 60 or per hospital protocol), hydrate, and hold for 48 hours post-scan until renal function is confirmed stable. Note: True shellfish allergy is caused by tropomyosin protein—NOT iodine—though any allergy still warrants careful screening for prior IV contrast reaction.",
+        "option_rationales": {
+          "a": "Incorrect: Giving extra metformin worsens drug accumulation and lactic acidosis risk.",
+          "b": "Correct: Checking baseline renal labs and holding metformin prevents fatal metformin-associated lactic acidosis.",
+          "c": "Incorrect: Iodinated contrast affects renal tubules, not pancreatic beta cells.",
+          "d": "Incorrect: Evidence shows shellfish allergy is NOT an iodine allergy; the key question is prior reaction to iodinated contrast itself."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Spot the classic NCLEX combo: IV iodinated contrast + Metformin = LACTIC ACIDOSIS via kidney injury.",
+          "Step 2: Always check baseline Cr/eGFR, clarify holding metformin 48 hr post-contrast, and hydrate."
+        ],
+        "archer_high_yield": "IV Contrast + Metformin: Hold metformin at/before scan and 48 hrs AFTER until Cr/eGFR is verified normal! Risk = Lactic Acidosis!"
+      },
+      "zh": {
+        "summary": "含碘静脉造影剂可能引发急性造影剂相关肾损伤，而二甲双胍完全经肾排泄；肾功能一旦波动会导致二甲双胍蓄积并诱发致命的**乳酸酸中毒**！检查前务必核对基线肌酐/eGFR，按医嘱暂停二甲双胍并在造影后继续停药 **48 小时**、复查肾功能稳定后再恢复用药。补充：海鲜过敏源于蛋白而非碘，筛查重点是既往有无造影剂过敏史。",
+        "option_rationales": {
+          "a": "错误：多吃二甲双胍会直接放大乳酸酸中毒风险。",
+          "b": "正确：核查肾功能并按规范暂停二甲双胍 48 小时是核心安全举措。",
+          "c": "错误：造影剂损伤的是肾小管，不会破坏胰岛细胞。",
+          "d": "错误：现代循证指南已明确海鲜过敏不等同于碘造影剂过敏，不能机械拒检，应重点询问既往造影剂反应。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：秒认经典配对——含碘造影剂 + 二甲双胍 = 肾伤诱发乳酸酸中毒。",
+          "第 2 步：牢记“查肾功、停药 48 小时、复查正常再吃回、充分水化”。"
+        ],
+        "archer_high_yield": "造影剂 + 二甲双胍必考数字：停 48 小时，复查肌酐/eGFR 正常再恢复，头号风险是乳酸酸中毒！"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-RRP-005",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "RRP",
+    "specialty": "Med-Surg / Respiratory",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": [],
+    "difficulty": -0.4,
+    "max_score": 1,
+    "stem_en": "While repositioning a client who has a chest tube for a right-sided pneumothorax, the chest tube is accidentally pulled completely out of the chest wall. What is the nurse's IMMEDIATE action?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Attempt to quickly reinsert the dislodged chest tube back into the incision site"
+        },
+        {
+          "id": "b",
+          "text": "Cover the insertion site with a sterile occlusive dressing taped securely on 3 sides and notify the provider immediately"
+        },
+        {
+          "id": "c",
+          "text": "Leave the wound completely open to air and place the client flat on the left side"
+        },
+        {
+          "id": "d",
+          "text": "Submerge the insertion end of the tube in sterile water while waiting 30 minutes to reassess"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "b"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Differentiate two classic chest tube emergencies! If the tube pulls completely OUT of the CHEST: immediately cover the chest opening with a sterile occlusive (petroleum gauze) dressing taped on **3 sides** (creates a one-way flutter valve so trapped air can escape on exhalation while preventing outside air entry on inhalation—never tape all 4 sides or a tension pneumothorax develops!), monitor SpO2/breathing, and call the provider. By contrast, if the tubing merely DISCONNECTS from the drainage unit, submerge the distal tube end 1–2 cm into sterile water to restore a temporary water seal!",
+        "option_rationales": {
+          "a": "Incorrect: Never reinsert a contaminated dislodged chest tube—causes severe infection and lung injury.",
+          "b": "Correct: A 3-sided sterile occlusive dressing prevents open pneumothorax while allowing air escape to avoid tension pneumothorax.",
+          "c": "Incorrect: Leaving an open sucking chest wound risks catastrophic mediastinal shift and respiratory collapse.",
+          "d": "Incorrect: Submerging the end in sterile water applies when the tube stays IN the chest and only disconnects from the collection box—not when pulled out of the chest wall!"
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Check WHERE it separated: OUT of the CHEST vs DISCONNECTED from the BOX.",
+          "Step 2: OUT of chest = 3-sided sterile occlusive dressing! Disconnected from box = dip end in sterile water!"
+        ],
+        "archer_high_yield": "Chest tube emergencies: Pulled OUT of chest → 3-sided occlusive dressing! Disconnected from box → submerge tip in sterile water!"
+      },
+      "zh": {
+        "summary": "必须精准区分胸管脱落两大急症：① **整根脱出胸壁**：立即用无菌凡士林/封闭敷料覆盖切口并**只贴三边**（形成单向活瓣：吸气不进气、呼气能排气，防张力性气胸！），即刻监护并通知医生；② **仅与水封瓶接口断开（管还在胸里）**：把远端管口迅速插进无菌水 1–2 cm 临时重建水封！绝不可自行将污染的胸管塞回胸腔。",
+        "option_rationales": {
+          "a": "错误：护士严禁把脱出污染的胸管强行塞回胸壁。",
+          "b": "正确：三边封闭无菌敷料既堵住开放性气胸又留出单向排气口，防止演变为张力性气胸。",
+          "c": "错误：伤口完全敞开会导致气体随呼吸自由进出胸膜腔，引发呼吸循环衰竭。",
+          "d": "错误：泡入无菌水仅适用于“管子仍在胸内、只是尾部脱离引流瓶”的情况。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：先看断在哪里——“掉出胸壁”还是“掉离引流瓶”。",
+          "第 2 步：出胸 = 三边封闭敷料；离瓶 = 远端插无菌水。"
+        ],
+        "archer_high_yield": "胸管急症必分清：脱出胸壁 → 三边封闭敷料（留一口防张力性气胸）；接头松脱 → 管口插无菌水！"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-RRP-006",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "RRP",
+    "specialty": "Med-Surg / Cardiovascular",
+    "cjmm_step": "prioritize_hypotheses",
+    "tags_2026_json": [],
+    "difficulty": 0.2,
+    "max_score": 1,
+    "stem_en": "Two hours after a left cardiac catheterization via the right femoral artery, a client's right lower extremity becomes suddenly cool, pale, and painful with an absent dorsalis pedis pulse (previously 2+ palpable). Blood pressure is 118/76 mm Hg. Which action should the nurse take FIRST?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Encourage the client to flex the right hip and walk down the hallway to boost circulation"
+        },
+        {
+          "id": "b",
+          "text": "Verify pulse loss with a Doppler device, keep the right leg straight and flat, and notify the provider/interventional team IMMEDIATELY"
+        },
+        {
+          "id": "c",
+          "text": "Apply a tight heating pad directly to the right foot and recheck in 2 hours"
+        },
+        {
+          "id": "d",
+          "text": "Document the finding as an expected temporary reaction to contrast dye"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "b"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Loss of a previously palpable distal pulse with pallor, coolness, and pain after femoral arterial catheterization indicates acute arterial occlusion/thromboembolism—a limb-threatening emergency! Confirm immediately with Doppler, keep the extremity straight/flat (never flex hip), avoid direct heat (burns ischemic tissue), and escalate urgently for revascularization. Also monitor groin dressing for hematoma/active bleeding (hold firm manual pressure proximal to site) and sudden back pain/falling BP (retroperitoneal hemorrhage).",
+        "option_rationales": {
+          "a": "Incorrect: Bending the hip or ambulating after femoral access risks severe arterial bleeding and disrupts hemostasis.",
+          "b": "Correct: Rapid Doppler verification + limb immobilization + immediate escalation preserves the threatened limb.",
+          "c": "Incorrect: Heating pads cause severe burns on poorly perfused skin and increase metabolic oxygen demand of ischemic tissue; waiting 2 hours risks limb loss.",
+          "d": "Incorrect: Acute pulse loss is NEVER an expected effect of contrast dye."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Recall post-femoral cath neurovascular 5 Ps (Pain, Pallor, Pulselessness, Paresthesia, Paralysis).",
+          "Step 2: Sudden pulse loss = acute arterial occlusion → Doppler + leg straight + immediate notification!"
+        ],
+        "archer_high_yield": "Post-femoral cath rules: Leg straight & HOB flat/≤ 30°, check distal pulses/site q15m×4 then q30m, hydrate for contrast! Lost pulse = call MD STAT!"
+      },
+      "zh": {
+        "summary": "经右股动脉心脏导管术后 2 小时出现右下肢突发冰凉、苍白、疼痛伴足背动脉搏动消失（原 2+），提示致命肢体急症——**急性动脉血栓/栓塞**！必须立即用多普勒确认血流、保持患肢伸直制动（严禁屈髋）、并紧急通知手术团队处理。同时术后常规需监测腹股沟出血/血肿（出血则近端加压止血）及突发腰痛伴血压下跌（警惕腹膜后出血）。",
+        "option_rationales": {
+          "a": "错误：股动脉穿刺后早期屈髋或下床行走会导致穿刺点喷血。",
+          "b": "正确：多普勒复核血流、患肢伸直平卧并即刻汇报医生，抢救肢体缺血黄金时间。",
+          "c": "错误：缺血皮肤极易被热水袋烫伤且耗氧增加，更不能等 2 小时复查。",
+          "d": "错误：动脉搏动消失绝对不是造影剂预期反应！"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：紧盯术后远端 5P 征（疼痛、苍白、无脉、麻木、瘫痪）。",
+          "第 2 步：搏动从有变无 = 急性动脉闭塞 → 多普勒确认 + 伸直制动 + 急报医生。"
+        ],
+        "archer_high_yield": "股动脉心导管术后铁律：穿刺腿伸直、床头平或 ≤ 30°、高频查足背动脉与穿刺点、多补水排造影剂；脉搏消失立即叫医生！"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-RRP-007",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "RRP",
+    "specialty": "Med-Surg / GI",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": [],
+    "difficulty": 0.4,
+    "max_score": 1,
+    "stem_en": "A client with cirrhosis returns to the unit immediately after a percutaneous liver biopsy. Before the procedure, the nurse verified coagulation studies (PT/INR, platelets) and informed consent. Which post-procedure nursing action is MOST important during the first 2 hours?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Position the client in left lateral recumbent position to keep weight off the biopsy site"
+        },
+        {
+          "id": "b",
+          "text": "Position the client on the RIGHT side with a small pillow or rolled towel placed under the right costal margin"
+        },
+        {
+          "id": "c",
+          "text": "Encourage ambulation around the room every 30 minutes to prevent gas pain"
+        },
+        {
+          "id": "d",
+          "text": "Administer aspirin 650 mg orally if the client reports mild right shoulder pain"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "b"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "The liver is highly vascular, making hemorrhage the #1 post-biopsy complication. Immediately after percutaneous liver biopsy, turn the client onto the **RIGHT side** with a small pillow/folded towel tucked beneath the costal margin for 2+ hours—gravity and pressure tamponade the puncture site against the chest wall! Monitor VS closely (rising HR/falling BP), dressing, and right upper quadrant/referred right shoulder pain (which can signal blood/bile irritating the diaphragm).",
+        "option_rationales": {
+          "a": "Incorrect: Left side-lying leaves the liver unsupported on top, increasing bleeding risk.",
+          "b": "Correct: Right side-lying applies direct local compression (tamponade) to control bleeding at the liver puncture site.",
+          "c": "Incorrect: Strict bed rest is required for several hours post-biopsy; avoid heavy lifting/strenuous activity for 1–2 weeks.",
+          "d": "Incorrect: Aspirin impairs platelets and worsens hemorrhage! Plus, right shoulder pain post-biopsy warrants prompt assessment for diaphragmatic irritation from bleeding or bile leak."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Recall anatomy (liver is on the RIGHT) and main risk (BLEEDING).",
+          "Step 2: Lie ON the biopsy site to compress/tamponade bleeding → RIGHT lateral decubitus!"
+        ],
+        "archer_high_yield": "Liver biopsy post-care: Lie on RIGHT side (2+ hrs) with pillow under costal margin! Pre-check PT/INR, platelets, type & screen. NO aspirin/NSAIDs!"
+      },
+      "zh": {
+        "summary": "肝脏血供极其丰富，穿刺活检后头号并发症是**大出血**。术后必须立即让患者**右侧卧位**（持续 2 小时以上），并在右肋缘下垫小枕头或卷起的毛巾，借自身体重压迫穿刺点达到止血效果。同时密测生命体征（心率↑血压↓）、穿刺敷料及右肩牵涉痛（提示血液/胆汁刺激膈肌）。",
+        "option_rationales": {
+          "a": "错误：左侧卧位使肝脏悬空无压迫，明显增加出血风险。",
+          "b": "正确：右侧卧压迫穿刺部位是标准的局部止血体位。",
+          "c": "错误：术后必须绝对卧床数小时，且 1–2 周内避免提重物与剧烈活动。",
+          "d": "错误：阿司匹林抑制血小板加重出血！且右肩痛需立即评估有无出血或胆漏刺激膈肌。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：结合解剖位置（肝在右）与最大风险（出血）。",
+          "第 2 步：压住出血口 → 选择右侧卧位垫枕。"
+        ],
+        "archer_high_yield": "肝穿活检金律：术前查凝血/血小板/配血；术后右侧卧压迫 ≥ 2 小时；禁阿司匹林/NSAIDs！"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-RRP-008",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "RRP",
+    "specialty": "Med-Surg / Perioperative",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": [],
+    "difficulty": 0.6,
+    "max_score": 1,
+    "stem_en": "Five days after an exploratory laparotomy, an obese client with diabetes coughs forcefully and states, \"Something just popped!\" Upon lifting the dressing, the nurse sees loops of bowel protruding through the open abdominal incision. What is the nurse's FIRST sequence of actions?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Gently push the bowel loops back inside the abdomen using sterile gloved hands and apply a tight binder"
+        },
+        {
+          "id": "b",
+          "text": "Cover the protruding bowel with sterile gauze soaked in warm 0.9% NaCl, place the client in low Fowler's with knees flexed, and notify the surgeon immediately"
+        },
+        {
+          "id": "c",
+          "text": "Place the client in high Fowler's position with legs straight and apply dry sterile gauze over the incision"
+        },
+        {
+          "id": "d",
+          "text": "Keep the wound uncovered to monitor bowel color, give oral pain medication, and reassure the client it will heal gradually"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "b"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Protrusion of internal organs through a separated surgical incision is **evisceration**—a surgical emergency! Immediately protect and keep the tissue moist with sterile dressings soaked in warm 0.9% NaCl (dry gauze adheres and tears bowel!), position in low Fowler's with **knees flexed** to minimize abdominal wall tension, stay with the client, monitor for shock, keep NPO, and notify the surgeon STAT for emergency OR closure. Never attempt to reinsert protruding organs!",
+        "option_rationales": {
+          "a": "Incorrect: Pushing exposed bowel back causes severe contamination, peritonitis, and bowel perforation/ischemia.",
+          "b": "Correct: Moist sterile saline gauze + low Fowler's with knees bent + immediate surgical escalation saves the bowel and prevents shock.",
+          "c": "Incorrect: Dry gauze sticks to and damages exposed mucosa; straight legs and high Fowler's increase intra-abdominal strain.",
+          "d": "Incorrect: Exposed bowel dries out and necroses rapidly; oral meds violate NPO status before emergency surgery."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Distinguish dehiscence (wound opens, no organs out) from evisceration (organs protruding = SURGICAL EMERGENCY).",
+          "Step 2: Cover (moist sterile 0.9% NaCl) + Flex knees (low Fowler's) + NPO + Call surgeon STAT!"
+        ],
+        "archer_high_yield": "Evisceration 4-step rule: NEVER push organs in! 1) Warm sterile 0.9% NaCl moist gauze; 2) Low Fowler's + knees flexed; 3) Monitor shock/NPO; 4) Notify surgeon STAT!"
+      },
+      "zh": {
+        "summary": "腹部术后切口裂开伴肠管等内脏脱出称为**内脏脱出（Evisceration）**，属紧急外科危机！正确急救：① 立即用**温热无菌 0.9% 生理盐水浸湿的无菌纱布**轻柔覆盖保护脱出肠管（干纱布会粘连撕裂黏膜）；② 置**低半卧位并屈曲双膝**以松弛腹壁张力；③ 守在床旁禁食水（NPO）、监测休克体征；④ 紧急通知主刀医生回手术室修补。严禁将脱出肠管塞回腹腔！",
+        "option_rationales": {
+          "a": "错误：徒手推回腹腔会造成严重腹腔污染、腹膜炎甚至肠穿孔。",
+          "b": "正确：湿润无菌盐水纱布覆盖 + 低半卧屈膝位 + 急报外科是标准保命动作。",
+          "c": "错误：干纱布会粘伤暴露肠壁；伸直双腿会加大腹壁张力使裂口进一步扩大。",
+          "d": "错误：暴露肠管会迅速干燥坏死，且急诊手术前禁止口服药物。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：区分单纯伤口裂开（Dehiscence）与内脏脱出（Evisceration = 紧急手术）。",
+          "第 2 步：严禁回纳 → 湿盐水纱布盖 + 屈膝低半卧 + 禁食水 + 急呼叫医生。"
+        ],
+        "archer_high_yield": "内脏脱出四不离：绝不塞回！湿盐水纱布覆盖、低半卧屈膝松张力、NPO 防休克、急call手术室！"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-RRP-009",
+    "item_type": "sata",
+    "scoring_rule": "plus_minus",
+    "client_needs_code": "RRP",
+    "specialty": "Med-Surg / GI",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": [],
+    "difficulty": -0.4,
+    "max_score": 4,
+    "stem_en": "A client with cirrhosis and tense ascites is scheduled for a large-volume therapeutic paracentesis. Which nursing interventions should be included in pre- and post-procedure care? Select all that apply.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Ask the client to void completely immediately before the procedure"
+        },
+        {
+          "id": "b",
+          "text": "Record baseline weight, abdominal girth, and vital signs before and after the procedure"
+        },
+        {
+          "id": "c",
+          "text": "Position the client upright in high Fowler's position (or sitting at the edge of the bed leaning slightly forward)"
+        },
+        {
+          "id": "d",
+          "text": "Monitor for hypotension/hypovolemia after drainage and administer IV albumin if ordered for large-volume removal"
+        },
+        {
+          "id": "e",
+          "text": "Place the client completely supine and flat during the entire paracentesis"
+        },
+        {
+          "id": "f",
+          "text": "Tell the client that a rapid drop in blood pressure from 120/78 to 84/50 mm Hg is expected and needs no action"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_ids": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Before paracentesis, emptying the bladder prevents accidental bladder puncture, upright/high Fowler's lets ascitic fluid pool safely in the lower abdomen, and baseline weight/girth/VS track fluid removal. Large-volume drainage (> 4–5 L) triggers rapid third-space fluid shifts causing hypovolemic shock and hepatorenal syndrome—so monitor BP/HR closely and administer IV albumin as prescribed to pull fluid into the vasculature. (Contrast: **thoracentesis** sits upright leaning forward over a bedside table to expand posterior intercostal spaces, draining ≤ 1–1.5 L to prevent re-expansion pulmonary edema!)",
+        "option_rationales": {
+          "a": "Correct: A distended bladder can easily be punctured by the paracentesis needle.",
+          "b": "Correct: Comparing weight, girth, and VS quantifies drained fluid and detects occult hemodynamic shifts.",
+          "c": "Correct: Upright positioning uses gravity to pool fluid low in the abdomen away from bowel loops.",
+          "d": "Correct: IV albumin maintains oncotic pressure and intravascular volume after large-volume paracentesis.",
+          "e": "Incorrect: Flat supine positioning spreads fluid thinly and increases risk of bowel/organ puncture.",
+          "f": "Incorrect: A sudden drop in BP signals hypovolemic shock requiring immediate fluid/albumin resuscitation and provider notification."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Pre-paracentesis safety priority = EMPTY BLADDER + baseline weight/girth/VS + upright position.",
+          "Step 2: Post-paracentesis safety priority = monitor BP/HR for hypovolemic shift + give IV albumin if ordered."
+        ],
+        "archer_high_yield": "Paracentesis: VOID first, sit upright, weigh/measure girth, watch BP ↓, give IV ALBUMIN for large volume! (Thoracentesis: lean over bedside table; ≤ 1–1.5 L max.)"
+      },
+      "zh": {
+        "summary": "腹腔穿刺术（Paracentesis）前核心动作：让患者**排空膀胱**（防误穿膀胱！）、坐位/高半卧位（使腹水靠重力积聚于下腹部）、测基线体重/腹围/生命体征。大量放腹水（> 4–5 L）易引发循环血容量骤降与肝肾综合征，术后需密测血压心率并按医嘱静滴**人血白蛋白**扩容保胶体渗透压。（对比：胸腔穿刺术则靠床旁桌前倾坐位拉开肋间隙，一次通常不超过 1–1.5 L 防复张性肺水肿。）",
+        "option_rationales": {
+          "a": "正确：充盈的膀胱极易在穿刺时被刺破。",
+          "b": "正确：前后对比体重、腹围与生命体征可量化放液效果并监测容量变化。",
+          "c": "正确：坐位使腹水沉降至下腹安全区，避开肠管。",
+          "d": "正确：白蛋白提升血浆胶体渗透压，预防大量放液后低血容量性休克。",
+          "e": "错误：全程平卧使液体分散，易误伤腹腔脏器。",
+          "f": "错误：血压从 120 跌到 84 属于严重低血容量休克报警，必须立刻干预上报。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：腹穿前必做——先排尿 + 坐位 + 测基线（体重/腹围/生命体征）。",
+          "第 2 步：腹穿后必防——低血压休克（按医嘱补白蛋白）及穿刺口渗液。"
+        ],
+        "archer_high_yield": "腹穿三宝：先排尿、坐高半卧、大量放液补白蛋白！胸穿要点：抱枕趴桌前倾、单次 ≤ 1–1.5 L。"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-RRP-010",
+    "item_type": "sata",
+    "scoring_rule": "plus_minus",
+    "client_needs_code": "RRP",
+    "specialty": "Critical Care / Perioperative",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": [],
+    "difficulty": 0.4,
+    "max_score": 4,
+    "stem_en": "Twenty minutes after induction of general anesthesia with sevoflurane and succinylcholine, a client suddenly develops a sharp spike in end-tidal CO2 (EtCO2 68 mm Hg), tachycardia (HR 138/min), generalized jaw and body muscle rigidity, and rapidly rising core temperature (40.5 °C). Which emergency actions should the surgical team take immediately? Select all that apply.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Discontinue triggering volatile anesthetics immediately and hyperventilate with 100% oxygen"
+        },
+        {
+          "id": "b",
+          "text": "Administer IV dantrolene sodium promptly as the specific reversal agent"
+        },
+        {
+          "id": "c",
+          "text": "Initiate rapid cooling (iced IV 0.9% NaCl, ice packs to axillae/groin/neck)"
+        },
+        {
+          "id": "d",
+          "text": "Monitor ABGs, serum potassium (hyperkalemia), creatine kinase/myoglobinuria, and urine output closely"
+        },
+        {
+          "id": "e",
+          "text": "Give an additional dose of IV succinylcholine to relax the rigid jaw muscles"
+        },
+        {
+          "id": "f",
+          "text": "Administer oral acetaminophen and observe vital signs for 30 minutes before calling for help"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_ids": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Malignant hyperthermia (MH) is a rare, inherited hypermetabolic skeletal muscle crisis triggered by volatile inhaled anesthetics (sevoflurane, isoflurane) or succinylcholine. The **EARLIEST** sign is an unexplained spike in **end-tidal CO2 (hypercapnia)**—temperature rises LATE! Halt triggers immediately, hyperventilate with 100% O2, give **IV dantrolene sodium**, cool rapidly, and monitor/treat hyperkalemia, acidosis, and rhabdomyolysis-induced AKI.",
+        "option_rationales": {
+          "a": "Correct: Eliminating triggering agents and flushing with 100% O2 addresses severe hypercapnia and stops muscle hypermetabolism.",
+          "b": "Correct: IV dantrolene blocks calcium release from the sarcoplasmic reticulum—the life-saving specific antidote!",
+          "c": "Correct: Aggressive core cooling prevents irreversible organ failure from extreme hyperthermia.",
+          "d": "Correct: Rhabdomyolysis causes deadly hyperkalemia, metabolic acidosis, elevated CK, and myoglobin-plugged renal tubules.",
+          "e": "Incorrect: Succinylcholine is a primary TRIGGER of MH—giving more is fatal!",
+          "f": "Incorrect: MH is a peripheral muscle crisis, NOT a hypothalamic fever; antipyretics like acetaminophen are completely ineffective!"
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Spot inhaled anesthetic/succinylcholine + rising EtCO2 (earliest!) + rigidity + temp spike = MH.",
+          "Step 2: Stop trigger + 100% O2 + IV DANTROLENE + cool + watch K+ & kidneys."
+        ],
+        "archer_high_yield": "Malignant hyperthermia: EARLIEST sign = rising EtCO2 (fever is late!). Triggers = succinylcholine/volatile gases. Antidote = IV DANTROLENE!"
+      },
+      "zh": {
+        "summary": "恶性高热（MH）是吸入性全麻药（如七氟烷）或去极化肌松药（琥珀胆碱）诱发的致命性遗传骨骼肌高代谢危机。**最早出现的信号是呼气末二氧化碳（EtCO2）骤升**（高热反而是较晚期表现！）。抢救核心：立即停用诱发药并予 100% 纯氧过度通气、急注特效药**丹曲林钠（Dantrolene）**、快速物理及冷盐水降温，并严密监测高钾、酸中毒、横纹肌溶解及肾功能。",
+        "option_rationales": {
+          "a": "正确：切断触发药并高流量纯氧过度通气以清除大量产生的 CO2。",
+          "b": "正确：静注丹曲林钠抑制肌浆网钙离子释放，是唯一特效救命药。",
+          "c": "正确：积极核心降温（冷生理盐水、冰敷颈腋腹股沟）防多器官衰竭。",
+          "d": "正确：肌肉溶解会引发致命性高钾血症及肌红蛋白尿堵死肾小管。",
+          "e": "错误：琥珀胆碱正是恶性高热的罪魁祸首之一，追加等同致命！",
+          "f": "错误：恶性高热并非体温中枢发热，退烧药对乙酰氨基酚完全无效，绝不能干等。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：琥珀胆碱/吸入麻药 + EtCO2 暴涨（最早！）+ 肌强直 + 高热 = 恶性高热。",
+          "第 2 步：四连急救——停药纯氧、丹曲林、快降温、盯高钾与尿量。"
+        ],
+        "archer_high_yield": "恶性高热必考点：最早信号 = EtCO2 飙升（高热出现较晚）；特效解毒药 = 丹曲林（Dantrolene）！禁琥珀胆碱！"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-RRP-011",
+    "item_type": "sata",
+    "scoring_rule": "zero_one_partial",
+    "client_needs_code": "RRP",
+    "specialty": "Med-Surg / Respiratory",
+    "cjmm_step": "evaluate_outcomes",
+    "tags_2026_json": [],
+    "difficulty": -0.2,
+    "max_score": 3,
+    "stem_en": "A nurse assesses a client who has a closed chest tube drainage system connected to wet/dry suction for a hemopneumothorax. Which THREE observations or nursing actions indicate safe, evidence-based chest tube care? Select 3 options.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "select_count": 3,
+      "options": [
+        {
+          "id": "a",
+          "text": "Interpret gentle intermittent tidaling (rise and fall) in the water-seal chamber during breathing as a normal patent system"
+        },
+        {
+          "id": "b",
+          "text": "Inspect tubing connections for an air leak if continuous, vigorous bubbling appears in the water-seal chamber"
+        },
+        {
+          "id": "c",
+          "text": "Keep the drainage collection chamber upright and BELOW the level of the client's chest, avoiding dependent loops"
+        },
+        {
+          "id": "d",
+          "text": "Routinely clamp the chest tube with padded hemostats whenever transporting the client to radiology"
+        },
+        {
+          "id": "e",
+          "text": "Vigorously strip and milk the chest tube every hour to speed removal of residual air"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_ids": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Safe chest tube monitoring hinges on chamber knowledge: **Water-seal chamber** shows gentle **tidaling** (fluctuation) with respirations (ceases when lung re-expands or tubing is kinked/blocked). **Continuous bubbling in the water-seal chamber = AIR LEAK!** (In contrast, gentle continuous bubbling in the wet **suction-control chamber** IS normal!) Keep the box below chest level, never clamp routinely (tension pneumothorax risk!), and never strip/milk aggressively.",
+        "option_rationales": {
+          "a": "Correct: Tidaling confirms negative pleural pressure is transmitted freely through a patent tube.",
+          "b": "Correct: Continuous bubbling in the water-seal chamber signals an air leak—check dressing/connections systematically.",
+          "c": "Correct: Keeping the system below chest level prevents fluid/air reflux into the pleural cavity.",
+          "d": "Incorrect: Clamping a bubbling or active chest tube traps air inside the chest, risking lethal tension pneumothorax!",
+          "e": "Incorrect: Routine stripping/milking generates extreme negative pressure that damages lung tissue and increases bleeding."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Distinguish Water-Seal chamber (tidaling OK; continuous bubbling = AIR LEAK) from Suction chamber (gentle bubbling OK).",
+          "Step 2: Select 3 safe care actions—avoid clamping and milking (0/1 partial credit, max 3)."
+        ],
+        "archer_high_yield": "Chest tube secret: Water-seal tidaling = NORMAL | Continuous bubbling in water-seal = AIR LEAK | Never clamp routinely, never milk/strip!"
+      },
+      "zh": {
+        "summary": "胸腔闭式引流安全核心在于看懂**水封瓶（Water-seal chamber）**：随呼吸上下**波动（Tidaling）**代表管路通畅正常（肺完全复张或管道打折堵管时波动消失）；**水封瓶持续剧烈冒气泡 = 漏气（AIR LEAK）！**（对比：湿式负压吸引瓶里持续轻柔冒泡才是正常的。）始终保持引流瓶低于胸腔水平，严禁常规夹管或暴力挤捏管道。",
+        "option_rationales": {
+          "a": "正确：随呼吸温和波动说明胸管通畅、胸膜腔负压传导正常。",
+          "b": "正确：水封瓶持续冒泡提示系统漏气，需沿胸壁敷料至接头逐段排查。",
+          "c": "正确：低于胸腔放置并避免垂环打折，防止液体倒流回胸腔。",
+          "d": "错误：转运时常规夹管会导致气体滞留胸腔，极易诱发致命的张力性气胸！",
+          "e": "错误：暴力捋管/挤压会产生过高负压，损伤娇嫩肺组织并加重出血。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：死盯“哪个腔冒泡”——水封腔持续冒泡 = 漏气；吸引腔轻柔冒泡 = 正常。",
+          "第 2 步：拒绝常规夹管与暴力捋管（Select 3 采用 0/1 部分给分）。"
+        ],
+        "archer_high_yield": "胸管速记：水封腔波动 = 通畅；水封腔持续冒泡 = 漏气！低于胸腔、不常规夹管、不暴力捋管！"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-RRP-012",
+    "item_type": "sata",
+    "scoring_rule": "zero_one_partial",
+    "client_needs_code": "RRP",
+    "specialty": "Med-Surg / Neurology",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": [],
+    "difficulty": 0.0,
+    "max_score": 3,
+    "stem_en": "A nurse prepares and cares for an adult client undergoing a diagnostic lumbar puncture (LP) to rule out bacterial meningitis. Which THREE nursing actions are appropriate? Select 3 options.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "select_count": 3,
+      "options": [
+        {
+          "id": "a",
+          "text": "Have the client empty their bladder and assist them into a lateral side-lying 'fetal' position (knees drawn to chest, chin tucked) during the LP"
+        },
+        {
+          "id": "b",
+          "text": "Instruct the client to lie flat (supine) for several hours after the procedure as ordered and increase oral/IV hydration"
+        },
+        {
+          "id": "c",
+          "text": "Monitor the puncture site for clear CSF leakage, inspect lower extremity movement/sensation, and report severe positional headache"
+        },
+        {
+          "id": "d",
+          "text": "Assist the client to stand up and walk immediately after the LP to re-expand the spinal space"
+        },
+        {
+          "id": "e",
+          "text": "Place the client on strict fluid restriction for 24 hours after the procedure"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_ids": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "During a lumbar puncture (needle inserted between L3–L4 or L4–L5), emptying the bladder and curving the spine into a lateral 'fetal' (or seated leaning forward) position widens the intervertebral space safely below the spinal cord end. Post-LP care prevents **post-dural puncture headache** (caused by CSF leak): keep **flat/supine** for several hours as ordered, encourage **increased fluid intake** (helps regenerate CSF), and monitor puncture site/neurologic status/headache (severe refractory leak may need an epidural blood patch).",
+        "option_rationales": {
+          "a": "Correct: Voiding enhances comfort/safety, and curving the back widens lumbar interspaces for needle access.",
+          "b": "Correct: Flat positioning and hydration help seal the dural leak and regenerate lost CSF, preventing spinal headache.",
+          "c": "Correct: Clear fluid drainage, leg numbness/weakness (hematoma/nerve compression), and severe positional headache require prompt reporting.",
+          "d": "Incorrect: Standing upright right away worsens CSF leakage and triggers agonizing post-dural puncture headache.",
+          "e": "Incorrect: Restricting fluids delays CSF replacement and increases headache severity."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: LP positioning = During ('fetal' curved side) vs After (flat supine!).",
+          "Step 2: Main post-LP goal = prevent CSF leak headache (flat + lots of fluids + neuro/site checks)."
+        ],
+        "archer_high_yield": "Lumbar puncture: Fetal position during, FLAT + FLUIDS after (prevents post-dural puncture headache)! Check CSF glucose/WBC/protein & puncture site leak."
+      },
+      "zh": {
+        "summary": "腰椎穿刺（L3–L4 或 L4–L5 间隙）术前需**排空膀胱**并协助摆成**侧卧蜷曲“虾米位/胎儿位”**（或坐位弓背前倾）以拉开椎间隙。术后头号常见问题是脑脊液漏引起的**低颅压穿刺后头痛**，护理要点为遵医嘱**去枕平卧数小时**、**鼓励多饮水/补液**（加速脑脊液再生），并观察穿刺点有无清亮脑脊液渗漏、下肢肌力感觉及体位性头痛（顽固头痛需硬膜外血贴治疗）。",
+        "option_rationales": {
+          "a": "正确：排尿增加舒适安全，弓背屈膝可充分撑开腰椎间隙。",
+          "b": "正确：平卧位配足量补液有助于减少脑脊液外渗并预防剧烈头痛。",
+          "c": "正确：渗漏清液、下肢麻木无力（警惕血肿压迫）及剧烈头痛均需及时上报。",
+          "d": "错误：术后立刻坐立或下床会显著诱发穿刺后剧烈头痛。",
+          "e": "错误：限液反而延缓脑脊液补充并加重头痛。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：区分体位——术中“胎儿虾米位”，术后“平躺”。",
+          "第 2 步：盯紧术后防头痛双宝——平卧 + 多补水（Select 3 采用 0/1 部分给分）。"
+        ],
+        "archer_high_yield": "腰穿黄金记忆：术中虾米弓背，术后去枕平卧 + 多喝水！警惕清亮漏液与下肢瘫痪。"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-RRP-013",
+    "item_type": "matrix_multiple_response",
+    "scoring_rule": "plus_minus",
+    "client_needs_code": "RRP",
+    "specialty": "Critical Care / Cardiovascular",
+    "cjmm_step": "analyze_cues",
+    "tags_2026_json": [],
+    "difficulty": 0.3,
+    "max_score": 6,
+    "stem_en": "For each telemetry characteristic or emergency intervention below, select ALL cardiac rhythms to which it applies. A row may have MORE than one correct column.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "rows": [
+        {
+          "id": "r1",
+          "label": "Irregularly irregular R-R intervals with absent P waves and elevated embolic stroke risk (anticoagulation indicated)"
+        },
+        {
+          "id": "r2",
+          "label": "Complete AV dissociation (independent P waves and slow wide QRS complexes); prepare for transcutaneous pacing"
+        },
+        {
+          "id": "r3",
+          "label": "Immediate high-quality CPR and UNSYNCHRONIZED defibrillation (NOT synchronized cardioversion) when pulseless"
+        },
+        {
+          "id": "r4",
+          "label": "Immediate life-threatening rhythm requiring rapid bedside escalation and crash cart at the door"
+        },
+        {
+          "id": "r5",
+          "label": "Unstable symptomatic wide-complex rhythm WITH a pulse receives SYNCHRONIZED cardioversion (if VTach w/ pulse)"
+        }
+      ],
+      "columns": [
+        {
+          "id": "afib",
+          "label": "Atrial Fibrillation (AFib)"
+        },
+        {
+          "id": "vt_vf",
+          "label": "VTach / VFib"
+        },
+        {
+          "id": "block3",
+          "label": "3rd-Degree AV Block"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_cells": [
+        "r1:afib",
+        "r2:block3",
+        "r3:vt_vf",
+        "r4:vt_vf",
+        "r4:block3",
+        "r5:vt_vf"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Core ACLS & telemetry recognition: **AFib** shows irregularly irregular QRS with fibrillatory baseline (no P waves)—key long-term danger is atrial thrombus causing **ischemic stroke** (anticoagulation + rate control!). **3rd-degree (complete) AV block** shows total AV dissociation (P waves march independently of slow escape QRS)—treat with **transcutaneous/permanent pacing** (atropine often fails!). **VTach/VFib**: check pulse FIRST! **Pulseless VTach or VFib** = immediate **CPR + unsynchronized defibrillation + epinephrine**; **VTach WITH a pulse** (unstable) = **synchronized cardioversion** (stable = amiodarone).",
+        "option_rationales": {
+          "r1": "AFib: Classic 'irregularly irregular' rhythm without P waves causes atrial stasis → clot → stroke.",
+          "r2": "3rd-degree AV block: Complete block between atria and ventricles requires pacing (atropine rarely effective infra-nodally).",
+          "r3": "VTach / VFib (pulseless): Always shock UNSYNCHRONIZED ('Defibrillate VFib/pulseless VT!').",
+          "r4": "Both VTach/VFib AND 3rd-degree AV block are lethal emergencies demanding immediate crash-cart/escalation readiness.",
+          "r5": "VTach (with pulse): Differentiate VTach WITH a pulse (unstable → synchronized cardioversion) from pulseless VTach (CPR + unsynchronized defibrillation)."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Assess the CLIENT first (pulse? conscious? BP?)—never treat the monitor alone!",
+          "Step 2: AFib → stroke risk/anticoagulant | 3rd-degree → pacing | VFib/pulseless VT → CPR + defib | Unstable VT w/ pulse → sync cardioversion."
+        ],
+        "archer_high_yield": "Shockable arrest (VFib / pulseless VT) = CPR + UNSYNCHRONIZED Defib! Unstable VT WITH pulse = SYNCHRONIZED Cardioversion! AFib = stroke (anticoagulate)! 3rd-degree block = PACER!"
+      },
+      "zh": {
+        "summary": "心电监护四大天王速判：① **房颤（AFib）**：绝对不规则 R-R、无 P 波，头号远期风险是左心耳血栓致**缺血性脑卒中**（控室率+抗凝）；② **三度房室传导阻滞**：P 波与宽大 QRS 各走各的（完全分离），首选**起搏治疗**（阿托品常无效）；③ **室颤 / 无脉室速**：立刻 **CPR + 非同步电除颤**；④ **有脉室速**：不稳定行**同步电复律**，稳定可用胺碘酮。",
+        "option_rationales": {
+          "r1": "房颤（AFib）：绝对不齐 + 无 P 波导致血液瘀滞形成血栓，防卒中需抗凝。",
+          "r2": "三度房室传导阻滞：心房心室完全脱节，需尽快准备经皮/永久起搏器。",
+          "r3": "无脉室速 / 室颤：致命可除颤心律，必须用非同步电除颤并持续高质量 CPR。",
+          "r4": "无脉室速/室颤与三度房室传导阻滞均属于高危即刻致命心律，必须抢救车到位。",
+          "r5": "对应室速家族核心考点：先摸脉！有脉不稳定行同步电复律，无脉行非同步除颤。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：永远先看人（有没有脉搏、神志与血压），绝不只盯着心电波形治疗！",
+          "第 2 步：房颤防卒中、三度上起搏、无脉除颤、有脉不稳定同步复律。"
+        ],
+        "archer_high_yield": "心电口诀：房颤绝对不齐防卒中；三度完全脱节上起搏；无脉室速/室颤非同步除颤；有脉不稳定室速同步复律！"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-RRP-014",
+    "item_type": "highlight_text",
+    "scoring_rule": "plus_minus",
+    "client_needs_code": "RRP",
+    "specialty": "Med-Surg / Hematology & Cardiac",
+    "cjmm_step": "recognize_cues",
+    "tags_2026_json": [],
+    "difficulty": -0.1,
+    "max_score": 4,
+    "stem_en": "Review the morning Laboratory Summary below for a client with heart failure receiving chemotherapy. Click to highlight the 4 CRITICAL findings that require IMMEDIATE provider notification and safety precautions.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "passage_title": "0630 Morning Laboratory Panel",
+      "tokens": [
+        {
+          "id": "t1",
+          "text": "CBC results show ",
+          "selectable": false
+        },
+        {
+          "id": "t2",
+          "text": "WBC 1.8 × 10³/µL with ANC 380/µL",
+          "selectable": true
+        },
+        {
+          "id": "t3",
+          "text": ", ",
+          "selectable": false
+        },
+        {
+          "id": "t4",
+          "text": "hemoglobin 13.8 g/dL",
+          "selectable": true
+        },
+        {
+          "id": "t5",
+          "text": ", and ",
+          "selectable": false
+        },
+        {
+          "id": "t6",
+          "text": "platelets 32 × 10³/µL",
+          "selectable": true
+        },
+        {
+          "id": "t7",
+          "text": ". Chemistry panel reveals ",
+          "selectable": false
+        },
+        {
+          "id": "t8",
+          "text": "serum sodium 139 mEq/L",
+          "selectable": true
+        },
+        {
+          "id": "t9",
+          "text": ", ",
+          "selectable": false
+        },
+        {
+          "id": "t10",
+          "text": "potassium 3.0 mEq/L and magnesium 1.1 mg/dL",
+          "selectable": true
+        },
+        {
+          "id": "t11",
+          "text": ", and ",
+          "selectable": false
+        },
+        {
+          "id": "t12",
+          "text": "serum osmolality 286 mOsm/kg",
+          "selectable": true
+        },
+        {
+          "id": "t13",
+          "text": ". Cardiac biomarkers show ",
+          "selectable": false
+        },
+        {
+          "id": "t14",
+          "text": "troponin I 1.42 ng/mL (Ref: < 0.04) and BNP 1,280 pg/mL (Ref: < 100)",
+          "selectable": true
+        },
+        {
+          "id": "t15",
+          "text": ".",
+          "selectable": false
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_token_ids": [
+        "t2",
+        "t6",
+        "t10",
+        "t14"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Four life-threatening values jump off this panel: (1) **Severe neutropenia** (ANC < 500/µL → high sepsis risk, initiate neutropenic precautions/mask/no fresh flowers or raw produce!), (2) **Severe thrombocytopenia** (platelets < 50 × 10³/µL → bleeding precautions, avoid IM shots/NSAIDs/rectal temps!), (3) **Dual hypokalemia + hypomagnesemia** (K+ 3.0, Mg2+ 1.1 → lethal ventricular arrhythmias including Torsades de pointes; always correct low Mg2+ to fix K+!), and (4) **Elevated troponin + BNP** (acute myocardial injury + severe decompensated heart failure!).",
+        "option_rationales": {
+          "t2": "Correct: ANC < 500/µL represents severe neutropenia—even a low-grade fever (≥ 38.0 °C) is a medical emergency!",
+          "t4": "Incorrect: Hemoglobin 13.8 g/dL is normal (male 14–18, female 12–16 g/dL).",
+          "t6": "Correct: Platelets 32 × 10³/µL (< 50k; spontaneous bleeding < 20k) mandate strict bleeding precautions.",
+          "t8": "Incorrect: Sodium 139 mEq/L is completely normal (ref 135–145 mEq/L).",
+          "t10": "Correct: Low potassium (ref 3.5–5.0) plus low magnesium (ref 1.7–2.2 or 1.8–2.6 mg/dL) sharply elevate fatal arrhythmia risk.",
+          "t12": "Incorrect: Serum osmolality 286 mOsm/kg is normal (ref 275–295 mOsm/kg).",
+          "t14": "Correct: Troponin 1.42 ng/mL confirms myocardial necrosis/injury, and BNP 1,280 pg/mL signals severe ventricular wall stretch (acute HF exacerbation)."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Scan EVERY lab value quickly against core NCLEX reference ranges.",
+          "Step 2: Immediately separate normal distractors (Hgb 13.8, Na+ 139, osmolality 286) from critical action triggers (ANC, platelets, K+/Mg2+, troponin/BNP)."
+        ],
+        "archer_high_yield": "Critical thresholds: ANC < 500 (neutropenic fever ≥ 38 °C = emergency!) | Plt < 50k (bleeding precautions) | K+ < 3.5 + Mg2+ < 1.7 (Torsades!) | Troponin > 0.04 (MI!) | BNP > 100 (HF!) | Osmolality 275–295."
+      },
+      "zh": {
+        "summary": "化验单中有四大危急异常必须立即汇报并采取保护措施：① **重度中性粒细胞缺乏**（WBC 1.8 / ANC 380 < 500/µL → 极高脓毒症风险，落实保护性隔离、体温 ≥ 38.0 °C 即急症！）；② **重度血小板减少**（32 < 50×10³/µL → 严格防出血，禁肌注/NSAIDs/肛温）；③ **低钾伴低镁**（K+ 3.0 + Mg2+ 1.1 → 易发尖端扭转型室速，先补镁钾才好补！）；④ **肌钙蛋白 + BNP 双飙升**（急性心肌损伤 + 急性心衰失代偿！）。",
+        "option_rationales": {
+          "t2": "正确：ANC < 500 属重度粒缺，患者甚至可能因无白细胞而不出现典型脓液，发热 ≥ 38.0 °C 立即查血培养上抗生素！",
+          "t4": "错误：血红蛋白 13.8 g/dL 属正常范围（男 14–18，女 12–16）。",
+          "t6": "正确：血小板 32×10³/µL 远低于 50 安全线（< 20 有自发出血风险），须启动防出血措施。",
+          "t8": "错误：血钠 139 mEq/L 完全正常（参考 135–145）。",
+          "t10": "正确：低钾（3.5–5.0）合并低镁（约 1.7–2.2/2.6）显著诱发致命室性心律失常。",
+          "t12": "错误：血浆渗透压 286 mOsm/kg 处于正常范围（275–295）。",
+          "t14": "正确：肌钙蛋白 I 1.42 提示心肌坏死/心梗，BNP 1,280 提示重度心衰容量超负荷。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：拿正常参考区间逐个排查，迅速划掉三个正常干扰项（Hgb、Na+、血渗透压）。",
+          "第 2 步：精准标亮需要立刻启动抢救或保护性护理的 4 项危急值。"
+        ],
+        "archer_high_yield": "危急值红线：ANC < 500（防感染）、Plt < 50k（防出血）、K+ 3.0/Mg2+ 1.1（防室速）、肌钙蛋白 > 0.04（心梗）、BNP > 100（心衰）、渗透压正常 275–295！"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-RRP-015",
+    "item_type": "cloze_dropdown",
+    "scoring_rule": "zero_one_partial",
+    "client_needs_code": "RRP",
+    "specialty": "Med-Surg / Diagnostics",
+    "cjmm_step": "generate_solutions",
+    "tags_2026_json": [],
+    "difficulty": 0.1,
+    "max_score": 3,
+    "stem_en": "A client is scheduled for lower gastrointestinal diagnostic studies (colonoscopy followed by a separate barium enema later this month). Complete the pre- and post-procedure nursing teaching statement using the drop-down menus.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "template": "Before the colonoscopy, bowel preparation is adequate when rectal output appears {stool_goal}. After the barium enema, the client should {barium_post} and immediately report {perf_red_flag}.",
+      "blanks": [
+        {
+          "id": "stool_goal",
+          "options": [
+            {
+              "id": "clear_yellow",
+              "text": "clear or pale yellow liquid without solid residue"
+            },
+            {
+              "id": "dark_formed",
+              "text": "dark brown and formed"
+            },
+            {
+              "id": "red_tarry",
+              "text": "black and tarry"
+            },
+            {
+              "id": "thick_green",
+              "text": "thick green paste"
+            }
+          ]
+        },
+        {
+          "id": "barium_post",
+          "options": [
+            {
+              "id": "fluids_lax",
+              "text": "increase fluid intake and take a prescribed laxative to clear chalky white stools"
+            },
+            {
+              "id": "restrict_fluids",
+              "text": "restrict fluids and avoid laxatives for 1 week"
+            },
+            {
+              "id": "npo_48",
+              "text": "stay strictly NPO for 48 hours"
+            },
+            {
+              "id": "flat_12",
+              "text": "remain flat in bed without turning for 12 hours"
+            }
+          ]
+        },
+        {
+          "id": "perf_red_flag",
+          "options": [
+            {
+              "id": "perf_signs",
+              "text": "severe abdominal pain, fever, rigid abdomen, or inability to pass stool/flatus"
+            },
+            {
+              "id": "chalk_stool",
+              "text": "one or two chalky white stools during the first 24 hours"
+            },
+            {
+              "id": "mild_gas",
+              "text": "passing mild flatus for several hours after the exam"
+            },
+            {
+              "id": "mild_hunger",
+              "text": "mild hunger after recovery from sedation"
+            }
+          ]
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_map": {
+        "stool_goal": "clear_yellow",
+        "barium_post": "fluids_lax",
+        "perf_red_flag": "perf_signs"
+      }
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Colonoscopy requires a clear-liquid diet (avoid red/purple dyes that mimic blood!) and bowel prep until stool is clear/pale yellow liquid with no solid flecks. After a barium enema, retained barium hardens quickly into impaction, so encourage **fluids + prescribed laxative** and expect chalky white stools for 24–72 hours. Severe abdominal pain, rigidity, fever, or obstipation after either study signals **bowel perforation or severe impaction**—emergency escalation!",
+        "option_rationales": {
+          "stool_goal": "Clear/pale yellow watery effluent ensures full mucosal visualization; formed or dark stool requires further prep.",
+          "barium_post": "Hydration and laxatives prevent barium impaction and flush out chalky white contrast safely.",
+          "perf_red_flag": "Peritoneal signs (rigid abdomen, severe pain, fever) indicate perforation—whereas chalky stool and mild gas passage are expected!"
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Colonoscopy prep endpoint = clear/pale yellow liquid (no red/purple Jell-O!).",
+          "Step 2: Barium enema rule = Fluids + Laxatives → pass white stools; Severe pain/fever/rigidity = PERFORATION!"
+        ],
+        "archer_high_yield": "GI diagnostic pearls: Colonoscopy (clear/yellow prep, NO red/purple liquids, watch for perforation); Barium enema (fluids + laxative, chalky white stool expected 1–3 days!)."
+      },
+      "zh": {
+        "summary": "结肠镜术前需清流质饮食（禁红/紫色饮料以免误认出血！）并服清肠药至排出**清亮或淡黄色液体无粪渣**。钡剂灌肠（Barium enema）术后极易发生钡剂干结粪石梗阻，务必鼓励**多喝水 + 服用缓泻剂**，告知 1–3 天内排出**灰白/粉笔色大便属预期现象**。一旦出现剧烈腹痛、腹肌紧张、发热或停止排气排便，必须高度警惕**肠穿孔或重度梗阻**！",
+        "option_rationales": {
+          "stool_goal": "排出清亮或淡黄色水样便才能保证镜下视野清晰；深褐色成形便代表清肠不合格。",
+          "barium_post": "补水加缓泻剂可防止钡剂硬结嵌塞，顺利排出灰白色造影剂。",
+          "perf_red_flag": "剧痛、发热、板状腹提示致命肠穿孔；而少量白便与轻微排气属于正常预期反应。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：肠镜合格标准 = 清亮淡黄水样便（避开红紫液体）。",
+          "第 2 步：钡灌肠后 = 多水 + 通便（预期排白便）；剧痛发热硬腹 = 肠穿孔急症。"
+        ],
+        "archer_high_yield": "下消化道检查对比：肠镜看“淡黄清便禁红紫”；钡灌肠记“补水通便防梗阻，灰白便 1–3 天正常，剧痛发热警惕穿孔”！"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-RRP-016",
+    "item_type": "rationale_cloze",
+    "scoring_rule": "rationale_dyad_triad",
+    "client_needs_code": "RRP",
+    "specialty": "Critical Care / Vascular & Respiratory",
+    "cjmm_step": "prioritize_hypotheses",
+    "tags_2026_json": [],
+    "difficulty": 0.7,
+    "max_score": 2,
+    "stem_en": "A 52-year-old female 4 days post-total hip arthroplasty who takes estrogen-containing oral contraceptives develops acute shortness of breath, sharp pleuritic chest pain, HR 122 beats/min, RR 28 breaths/min, SpO2 88% on room air, and a warm, swollen right calf (+4 cm compared to left). Complete the statement (Triad rationale scoring: the root diagnosis MUST be correct to earn partial credit).",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "mode": "triad",
+      "template": "Considering Virchow's triad and elevated Wells criteria, the nurse anticipates the client is experiencing {root}, strongly supported by {supp_1} and {supp_2}.",
+      "blanks": [
+        {
+          "id": "root",
+          "options": [
+            {
+              "id": "pe",
+              "text": "acute pulmonary embolism (PE)"
+            },
+            {
+              "id": "appendicitis",
+              "text": "acute appendicitis"
+            },
+            {
+              "id": "hypoglycemia",
+              "text": "mild hypoglycemia"
+            },
+            {
+              "id": "bell_palsy",
+              "text": "peripheral Bell palsy"
+            }
+          ]
+        },
+        {
+          "id": "supp_1",
+          "options": [
+            {
+              "id": "pleuritic_spo2",
+              "text": "sudden dyspnea, sharp pleuritic chest pain, tachycardia, and SpO2 88%"
+            },
+            {
+              "id": "calf_dvt",
+              "text": "unilateral warm right calf swelling (+4 cm) following hip arthroplasty"
+            },
+            {
+              "id": "brady_htn",
+              "text": "bradycardia (HR 50) with wide pulse pressure"
+            },
+            {
+              "id": "symm_edema",
+              "text": "bilateral symmetrical ankle edema that resolves overnight"
+            }
+          ]
+        },
+        {
+          "id": "supp_2",
+          "options": [
+            {
+              "id": "pleuritic_spo2",
+              "text": "sudden dyspnea, sharp pleuritic chest pain, tachycardia, and SpO2 88%"
+            },
+            {
+              "id": "calf_dvt",
+              "text": "unilateral warm right calf swelling (+4 cm) following hip arthroplasty"
+            },
+            {
+              "id": "brady_htn",
+              "text": "bradycardia (HR 50) with wide pulse pressure"
+            },
+            {
+              "id": "symm_edema",
+              "text": "bilateral symmetrical ankle edema that resolves overnight"
+            }
+          ]
+        }
+      ]
+    },
+    "answer_key_json": {
+      "mode": "triad",
+      "root_blank_id": "root",
+      "root_correct_id": "pe",
+      "order_independent_supporting": true,
+      "supporting_blank_ids": [
+        "supp_1",
+        "supp_2"
+      ],
+      "supporting_correct_ids": [
+        "pleuritic_spo2",
+        "calf_dvt"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Virchow's triad explains DVT/PE pathophysiology: **venous stasis** (orthopedic surgery/immobility), **endothelial injury** (hip arthroplasty), and **hypercoagulability** (estrogen contraceptives!). High Wells score factors—clinical signs of DVT (unilateral warm calf swelling +4 cm), recent surgery/immobilization, and tachycardia (> 100/min)—paired with acute pleuritic chest pain, dyspnea, and hypoxemia (SpO2 88%) pinpoint acute **pulmonary embolism (PE)**. Immediate priorities: high-Fowler's, O2 therapy, notify provider, prepare anticoagulation/CT angiography (and NEVER massage the affected calf!).",
+        "option_rationales": {
+          "root": "Sudden hypoxemic dyspnea + pleuritic pain + DVT risk factors post-hip replacement = acute pulmonary embolism.",
+          "supp_1": "Sudden dyspnea, pleuritic pain, tachycardia, and SpO2 88% reflect acute pulmonary vascular obstruction and V/Q mismatch.",
+          "supp_2": "Unilateral warm calf swelling (+4 cm) is a high-scoring Wells DVT cue identifying the embolic source."
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Verify the root blank FIRST (Triad rule: wrong root = 0 points total!).",
+          "Step 2: Link Virchow's triad (stasis + injury + hypercoagulability) & Wells cues (unilateral DVT + acute hypoxia/pleuritic pain)."
+        ],
+        "archer_high_yield": "Virchow's triad = Stasis + Injury + Hypercoagulability. Sudden dyspnea + pleuritic pain + unilateral calf swelling post-ortho = PE! O2 + High Fowler's + Anticoagulate. NEVER massage a DVT!"
+      },
+      "zh": {
+        "summary": "Virchow 三联征完美解释血栓形成机制：**血流瘀滞**（骨科术后制动）、**血管内皮损伤**（髋关节置换）及**血液高凝**（口服雌激素避孕药）。高 Wells 评分要素（单侧小腿肿胀差 +4 cm、近期手术、心率 > 100）加上突发呼吸困难、胸膜炎性胸痛及低氧（SpO2 88%），高度锁死**急性肺栓塞（PE）**！急救先予半坐/高半卧位吸氧、紧急汇报、备 CT 肺动脉造影与抗凝（严禁按摩患肢防血栓脱落！）。官方三元题规则：主因必须答对才给支持项分。",
+        "option_rationales": {
+          "root": "髋置换术后突发低氧、胸痛伴单侧腿肿 = 急性肺栓塞（PE）。",
+          "supp_1": "突发呼吸困难、胸膜痛、心动过速与 SpO2 88% 反映肺血管栓塞及通气血流比例失调。",
+          "supp_2": "单侧小腿肿胀增粗 +4 cm 发热是高权重 Wells 评分线索，直指下肢深静脉血栓（DVT）来源。"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：三元关联题（Triad）先死磕主因空——主因错整题直接 0 分！",
+          "第 2 步：双证据锁死“急性肺部低氧表现 + 单侧 DVT 血栓源”。"
+        ],
+        "archer_high_yield": "Virchow 三联征：瘀滞、内皮伤、高凝！骨科术后突发胸痛气促 = 肺栓塞，先高卧位吸氧，绝不按摩小腿！"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  },
+  {
+    "code": "Q-RRP-017",
+    "item_type": "trend",
+    "scoring_rule": "plus_minus",
+    "client_needs_code": "RRP",
+    "specialty": "Critical Care / Respiratory",
+    "cjmm_step": "evaluate_outcomes",
+    "tags_2026_json": [
+      "clinical_trend"
+    ],
+    "difficulty": 0.5,
+    "max_score": 4,
+    "stem_en": "Review the 90-minute post-procedure Clinical Trend below for a client who underwent a right-sided thoracentesis (1,100 mL pleural fluid removed). Which nursing actions should the nurse take NOW? Select all that apply.",
+    "ehr_tabs_json": [
+      {
+        "tab_name": "Post-Thoracentesis Trend",
+        "content": "1000: SpO2 96% RA | HR 82  | RR 18 | BP 124/78 | Breath sounds clear bilaterally; minor site soreness\n1030: SpO2 93% RA | HR 98  | RR 22 | BP 118/74 | Mild dry cough; decreased right lower lobe breath sounds\n1100: SpO2 89% RA | HR 116 | RR 28 | BP 104/66 | Absent breath sounds on right; anxious, worsening dyspnea\n1130: SpO2 84% RA | HR 132 | RR 34 | BP 88/54  | Hyperresonance on right, distended neck veins, trachea shifting LEFT"
+      }
+    ],
+    "content_json": {
+      "sub_type": "sata",
+      "options": [
+        {
+          "id": "a",
+          "text": "Apply high-flow oxygen (non-rebreather mask) and raise the head of bed to high Fowler's position"
+        },
+        {
+          "id": "b",
+          "text": "Activate the rapid response team and notify the provider immediately for suspected tension pneumothorax"
+        },
+        {
+          "id": "c",
+          "text": "Prepare emergency bedside equipment for immediate needle decompression and chest tube insertion"
+        },
+        {
+          "id": "d",
+          "text": "Continuously monitor SpO2, heart rhythm, blood pressure, and tracheal alignment while staying with the client"
+        },
+        {
+          "id": "e",
+          "text": "Lay the client flat on the right side and plan to repeat breath sounds after lunch"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_ids": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "The rapid downward trend after right thoracentesis—falling SpO2 (96→84%), climbing HR/RR, plummeting BP (124→88 mm Hg obstructive shock!), absent right breath sounds, hyperresonance, jugular venous distention, and **tracheal deviation to the unaffected (LEFT) side**—is textbook **iatrogenic tension pneumothorax**! Act immediately: high-flow O2, high Fowler's, rapid response/STAT escalation, and prep for emergent needle decompression/chest tube. (Also note: removing > 1–1.5 L during thoracentesis risks re-expansion pulmonary edema!)",
+        "option_rationales": {
+          "a": "Correct: High-flow oxygen and upright positioning maximize oxygenation and ease work of breathing immediately.",
+          "b": "Correct: Tension pneumothorax causes fatal obstructive shock/cardiac arrest within minutes without emergent decompression.",
+          "c": "Correct: Immediate needle thoracostomy (2nd ICS MCL / 5th ICS AAL per updated ATLS) followed by chest tube saves the client's life.",
+          "d": "Correct: Never leave an acutely unstable respiratory client alone; continuous cardiopulmonary monitoring tracks rapid decompensation.",
+          "e": "Incorrect: Flat positioning worsens dyspnea, and delaying intervention is fatal!"
+        },
+        "kaplan_decision_tree": [
+          "Step 1: Read down the trend post-thoracentesis (SpO2 ↓, BP ↓, HR/RR ↑, right absent sounds, trachea shifting LEFT).",
+          "Step 2: Tracheal shift away from affected lung + JVD + hypotension = TENSION PNEUMOTHORAX → O2 + High Fowler's + RRT + Needle decompression/chest tube!"
+        ],
+        "archer_high_yield": "Tension pneumothorax signs: Absent breath sounds on affected side + JVD + Hypotension + Tracheal deviation AWAY from affected side! Fix: Needle decompression → Chest tube. Thoracentesis limit: ≤ 1–1.5 L!"
+      },
+      "zh": {
+        "summary": "右侧胸腔穿刺放液 1,100 mL 后 90 分钟内出现急转直下趋势：血氧暴跌（96→84%）、心率呼吸飙升、血压骤降（124→88 提示阻塞性休克）、右侧呼吸音消失伴鼓音、颈静脉怒张，以及**气管向健侧（左侧）移位**——教科书级**医源性张力性气胸**！立刻给高流量纯氧、高半卧位、呼叫抢救团队，并准备床旁紧急穿刺减压与胸腔闭式引流！（另记：单次胸穿放液一般 ≤ 1–1.5 L 防复张性肺水肿。）",
+        "option_rationales": {
+          "a": "正确：高流量吸氧配合高半卧位可立即缓解低氧并减轻呼吸做功。",
+          "b": "正确：张力性气胸可在数分钟内导致心跳骤停，必须秒级启动抢救团队。",
+          "c": "正确：紧急穿刺减压（随后置入胸管）是解除纵隔压迫、挽救生命的唯一根本措施。",
+          "d": "正确：绝不能离开危重患者，持续监护血压、心电、血氧及气管位置。",
+          "e": "错误：平卧加剧呼吸窘迫，等到午饭后复查必将导致死亡！"
+        },
+        "kaplan_decision_tree": [
+          "第 1 步：竖看胸穿后趋势——氧跌、血压跌、患侧无声、气管向健侧偏。",
+          "第 2 步：锁定张力性气胸 → 高流量氧 + 高半卧 + 叫抢救 + 备穿刺减压与胸管。"
+        ],
+        "archer_high_yield": "张力性气胸四大特征：患侧无呼吸音/鼓音、低血压、颈静脉怒张、气管向健侧移位！立刻针刺减压再插胸管！"
+      }
+    },
+    "source_style": "hybrid_uworld_kaplan_archer",
+    "status": "published"
+  }
+]
