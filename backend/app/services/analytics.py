@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 
 from app.core.blueprint_2026 import CJMM_STEPS, CLIENT_NEEDS_CATEGORIES, ITEM_TYPE_MAP
 from app.engines.cat_engine import PASSING_LOGIT
-from app.models.models import ExamItem, ExamSession, MistakeRecord, Question, User
+from app.models.models import CaseStudy, ExamItem, ExamSession, MistakeRecord, Question, User
 from app.services.exam_service import _merge_ehr_tabs
 
 _STOP_REASON_ZH = {
@@ -241,6 +241,18 @@ def build_student_overview(db: Session, user: User) -> dict[str, Any]:
     published_count = db.scalar(
         select(func.count(Question.id)).where(Question.status == "published")
     ) or 0
+    case_study_count = db.scalar(
+        select(func.count(CaseStudy.id)).where(CaseStudy.status == "published")
+    ) or 0
+    specialties = sorted(
+        {
+            sp
+            for sp in db.scalars(
+                select(Question.specialty).where(Question.status == "published")
+            ).all()
+            if sp
+        }
+    )
 
     latest_completed = completed[0] if completed else None
     return {
@@ -254,6 +266,8 @@ def build_student_overview(db: Session, user: User) -> dict[str, Any]:
         ),
         "unmastered_mistakes": int(unmastered_mistakes),
         "published_question_count": int(published_count),
+        "published_case_study_count": int(case_study_count),
+        "available_specialties": specialties,
         "client_needs_mastery": client_needs_mastery,
     }
 
@@ -287,7 +301,7 @@ def build_teacher_overview(db: Session) -> dict[str, Any]:
     pass_count = sum(1 for s in completed_sessions if s.passing_result == "pass")
     pass_rate = round(pass_count / len(completed_sessions), 4) if completed_sessions else 0.0
 
-    # 按子类统计全班答题正确率找薄弱点
+    # 按子类与 CJMM 6 步统计全班答题正确率找薄弱点
     all_answered = list(
         db.scalars(
             select(ExamItem).where(
@@ -297,11 +311,17 @@ def build_teacher_overview(db: Session) -> dict[str, Any]:
         ).all()
     )
     class_cn_stats: dict[str, dict[str, float]] = defaultdict(lambda: {"earned": 0.0, "max": 0.0, "count": 0})
+    class_cjmm_stats: dict[str, dict[str, float]] = defaultdict(lambda: {"earned": 0.0, "max": 0.0, "count": 0})
     for it in all_answered:
         c = it.question.client_needs_code
         class_cn_stats[c]["earned"] += float(it.earned_score or 0.0)
         class_cn_stats[c]["max"] += float(it.max_score or 1)
         class_cn_stats[c]["count"] += 1
+        if it.question.cjmm_step:
+            st_key = it.question.cjmm_step
+            class_cjmm_stats[st_key]["earned"] += float(it.earned_score or 0.0)
+            class_cjmm_stats[st_key]["max"] += float(it.max_score or 1)
+            class_cjmm_stats[st_key]["count"] += 1
 
     coverage = []
     for cat in CLIENT_NEEDS_CATEGORIES:
@@ -322,6 +342,28 @@ def build_teacher_overview(db: Session) -> dict[str, Any]:
             }
         )
 
+    cjmm_class_breakdown = []
+    for step in CJMM_STEPS:
+        st = class_cjmm_stats[step["code"]]
+        class_acc = round(st["earned"] / st["max"], 4) if st["max"] > 0 else None
+        cjmm_class_breakdown.append(
+            {
+                "code": step["code"],
+                "step": step["step"],
+                "name_en": step["name_en"],
+                "name_zh": step["name_zh"],
+                "class_accuracy": class_acc,
+                "class_attempts": int(st["count"]),
+            }
+        )
+
+    tested_cn = [c for c in coverage if c["class_accuracy"] is not None]
+    weakest_client_needs = sorted(tested_cn, key=lambda x: x["class_accuracy"])[:2]
+    tested_cjmm = [s for s in cjmm_class_breakdown if s["class_accuracy"] is not None]
+    weakest_cjmm = sorted(tested_cjmm, key=lambda x: x["class_accuracy"])[:2]
+
+    # 按班级 cohort 汇总横向对比
+    cohort_map: dict[str, dict[str, Any]] = {}
     student_rows = []
     for stu in students:
         stu_sessions = [s for s in completed_sessions if s.user_id == stu.id]
@@ -350,14 +392,56 @@ def build_teacher_overview(db: Session) -> dict[str, Any]:
                 ),
             }
         )
+        cm = cohort_map.setdefault(
+            stu.cohort,
+            {
+                "cohort": stu.cohort,
+                "student_count": 0,
+                "completed_sessions": 0,
+                "pass_sessions": 0,
+                "earned": 0.0,
+                "possible": 0.0,
+                "theta_sum": 0.0,
+                "theta_count": 0,
+            },
+        )
+        cm["student_count"] += 1
+        cm["completed_sessions"] += len(stu_sessions)
+        cm["pass_sessions"] += sum(1 for s in stu_sessions if s.passing_result == "pass")
+        cm["earned"] += earned
+        cm["possible"] += possible
+        if latest is not None:
+            cm["theta_sum"] += latest.current_theta
+            cm["theta_count"] += 1
+
+    cohort_comparison = [
+        {
+            "cohort": cm["cohort"],
+            "student_count": cm["student_count"],
+            "completed_sessions": cm["completed_sessions"],
+            "pass_rate": round(cm["pass_sessions"] / cm["completed_sessions"], 4)
+            if cm["completed_sessions"] > 0
+            else None,
+            "avg_accuracy": round(cm["earned"] / cm["possible"], 4) if cm["possible"] > 0 else None,
+            "avg_theta": round(cm["theta_sum"] / cm["theta_count"], 3) if cm["theta_count"] > 0 else None,
+        }
+        for cm in cohort_map.values()
+    ]
+
+    case_study_total = db.scalar(select(func.count(CaseStudy.id))) or 0
 
     return {
         "student_count": len(students),
         "question_total": len(all_questions),
+        "case_study_total": int(case_study_total),
         "question_status_counts": status_counts,
         "completed_session_count": len(completed_sessions),
         "class_pass_rate": pass_rate,
         "client_needs_coverage": coverage,
+        "cjmm_class_breakdown": cjmm_class_breakdown,
+        "weakest_client_needs": weakest_client_needs,
+        "weakest_cjmm": weakest_cjmm,
+        "cohort_comparison": cohort_comparison,
         "item_type_counts": dict(type_counts),
         "students": student_rows,
     }

@@ -1,17 +1,38 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Legend,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';
+import {
+  AlertTriangle,
   BarChart3,
   BookOpen,
   Download,
+  Edit3,
+  FileSpreadsheet,
   Plus,
+  Trash2,
   Upload,
   Users,
   X,
 } from 'lucide-react';
-import { apiRequest } from '../api/client';
+import { apiDownloadFile, apiRequest, apiUploadForm } from '../api/client';
 import { Layout } from '../components/Layout';
+import { QuestionEditorModal } from '../components/QuestionEditorModal';
 import { RationalePanel } from '../components/RationalePanel';
-import type { BlueprintMeta, TeacherOverview, TeacherQuestion } from '../types';
+import type {
+  BlueprintMeta,
+  ExamSessionSummary,
+  TeacherOverview,
+  TeacherQuestion,
+} from '../types';
 
 type TabKey = 'overview' | 'questions' | 'students';
 
@@ -22,6 +43,7 @@ const STATUS_BADGE: Record<string, { label: string; cls: string }> = {
 };
 
 export const TeacherDashboard: React.FC = () => {
+  const navigate = useNavigate();
   const [tab, setTab] = useState<TabKey>('overview');
   const [overview, setOverview] = useState<TeacherOverview | null>(null);
   const [blueprint, setBlueprint] = useState<BlueprintMeta | null>(null);
@@ -30,12 +52,19 @@ export const TeacherDashboard: React.FC = () => {
   const [filterStatus, setFilterStatus] = useState('');
   const [keyword, setKeyword] = useState('');
   const [inspectQ, setInspectQ] = useState<TeacherQuestion | null>(null);
+  const [editorOpen, setEditorOpen] = useState(false);
+  const [editingQ, setEditingQ] = useState<TeacherQuestion | null>(null);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
 
   // JSON 批量导入弹窗
   const [importOpen, setImportOpen] = useState(false);
   const [importText, setImportText] = useState('{\n  "case_studies": [],\n  "questions": []\n}');
+  const xlsxInputRef = useRef<HTMLInputElement | null>(null);
+
+  // 学员详情抽屉
+  const [selectedStudent, setSelectedStudent] = useState<TeacherOverview['students'][0] | null>(null);
+  const [studentHistory, setStudentHistory] = useState<ExamSessionSummary[]>([]);
 
   // 新增学员表单
   const [newUsername, setNewUsername] = useState('');
@@ -93,7 +122,20 @@ export const TeacherDashboard: React.FC = () => {
     }
   };
 
+  const handleDeleteQuestion = async (q: TeacherQuestion) => {
+    if (!window.confirm(`确定删除题目 ${q.code} 吗？`)) return;
+    setError('');
+    try {
+      await apiRequest(`/api/questions/${q.id}`, { method: 'DELETE' });
+      setNotice(`已删除题目 ${q.code}`);
+      await Promise.all([loadQuestions(), loadOverviewAndBlueprint()]);
+    } catch (err: any) {
+      setError(err.message || '删除失败');
+    }
+  };
+
   const handleExportJson = async () => {
+    setError('');
     try {
       const data = await apiRequest<Record<string, any>>('/api/questions/export-json');
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8' });
@@ -118,13 +160,58 @@ export const TeacherDashboard: React.FC = () => {
         { method: 'POST', body: JSON.stringify(parsed) }
       );
       setNotice(
-        `导入完成：新增病例 ${res.imported_cases} 组，新增题目 ${res.imported_questions} 道` +
+        `JSON 导入完成：新增病例 ${res.imported_cases} 组，新增题目 ${res.imported_questions} 道` +
           (res.errors.length > 0 ? `（跳过/错误 ${res.errors.length} 条）` : '')
       );
       setImportOpen(false);
       await Promise.all([loadQuestions(), loadOverviewAndBlueprint()]);
     } catch (err: any) {
       setError(err.message || 'JSON 格式或导入校验失败');
+    }
+  };
+
+  const handleDownloadTemplateXlsx = async () => {
+    setError('');
+    try {
+      await apiDownloadFile('/api/questions/template-xlsx', 'nclex-rn-2026-template.xlsx');
+      setNotice('Excel 导入模板已下载');
+    } catch (err: any) {
+      setError(err.message || '模板下载失败');
+    }
+  };
+
+  const handleExportXlsx = async () => {
+    setError('');
+    try {
+      await apiDownloadFile(
+        '/api/questions/export-xlsx',
+        `nclex-rn-2026-questions-${new Date().toISOString().slice(0, 10)}.xlsx`
+      );
+      setNotice('题库 Excel 已导出下载');
+    } catch (err: any) {
+      setError(err.message || '导出 Excel 失败');
+    }
+  };
+
+  const handleImportXlsxFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    setError('');
+    const fd = new FormData();
+    fd.append('file', file);
+    try {
+      const res = await apiUploadForm<{ imported_questions: number; errors: any[] }>(
+        '/api/questions/import-xlsx',
+        fd
+      );
+      setNotice(
+        `Excel 导入完成：新增题目 ${res.imported_questions} 道` +
+          (res.errors.length > 0 ? `（跳过/错误 ${res.errors.length} 行）` : '')
+      );
+      await Promise.all([loadQuestions(), loadOverviewAndBlueprint()]);
+    } catch (err: any) {
+      setError(err.message || 'Excel 导入失败');
     }
   };
 
@@ -151,6 +238,59 @@ export const TeacherDashboard: React.FC = () => {
     }
   };
 
+  const openStudentDrawer = async (stu: TeacherOverview['students'][0]) => {
+    setSelectedStudent(stu);
+    try {
+      const hist = await apiRequest<ExamSessionSummary[]>(`/api/exams/history?user_id=${stu.id}`);
+      setStudentHistory(hist);
+    } catch (err: any) {
+      setError(err.message || '加载学员记录失败');
+    }
+  };
+
+  const toggleStudentActive = async (stu: TeacherOverview['students'][0]) => {
+    setError('');
+    try {
+      await apiRequest(`/api/users/${stu.id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ is_active: !stu.is_active }),
+      });
+      setNotice(`已${stu.is_active ? '停用' : '启用'}账号 ${stu.username}`);
+      await loadOverviewAndBlueprint();
+      setSelectedStudent((prev) => (prev && prev.id === stu.id ? { ...prev, is_active: !stu.is_active } : prev));
+    } catch (err: any) {
+      setError(err.message || '操作失败');
+    }
+  };
+
+  const resetStudentPassword = async (stu: TeacherOverview['students'][0]) => {
+    const newPwd = window.prompt(`为 ${stu.display_name}（${stu.username}）设置新密码（至少 6 位）：`, 'student123');
+    if (!newPwd || newPwd.length < 6) return;
+    setError('');
+    try {
+      await apiRequest(`/api/users/${stu.id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ password: newPwd }),
+      });
+      setNotice(`已重置 ${stu.display_name} 的密码`);
+    } catch (err: any) {
+      setError(err.message || '重置密码失败');
+    }
+  };
+
+  const coverageChartData =
+    overview?.client_needs_coverage.map((c) => ({
+      code: c.code,
+      已发布题数: c.published_questions,
+      目标基准题数: Math.round(overview.question_total * c.target_weight),
+    })) || [];
+
+  const cjmmChartData =
+    overview?.cjmm_class_breakdown?.map((s) => ({
+      name: `S${s.step} ${s.name_zh}`,
+      得分率: s.class_accuracy !== null ? Math.round(s.class_accuracy * 100) : 0,
+    })) || [];
+
   return (
     <Layout>
       <div className="space-y-5">
@@ -158,23 +298,61 @@ export const TeacherDashboard: React.FC = () => {
           <div>
             <h1 className="text-2xl font-bold text-slate-900">老师教研管理后台</h1>
             <p className="text-sm text-slate-600 mt-1">
-              监控 2026 年 4 月大纲题库覆盖度、审核发布试题、批量导入导出与查看全班学情。
+              2026 年 4 月大纲题库管理、可视化编题、Excel/JSON 批量导入导出、班级对比与学情追踪。
             </p>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
+            <button
+              onClick={() => {
+                setEditingQ(null);
+                setEditorOpen(true);
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold cursor-pointer"
+            >
+              <Plus className="w-4 h-4" />
+              新建题目
+            </button>
+            <button
+              onClick={handleDownloadTemplateXlsx}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-medium cursor-pointer"
+            >
+              <FileSpreadsheet className="w-4 h-4 text-emerald-700" />
+              Excel 模板
+            </button>
+            <button
+              onClick={() => xlsxInputRef.current?.click()}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-medium cursor-pointer"
+            >
+              <Upload className="w-4 h-4 text-emerald-700" />
+              导入 Excel
+            </button>
+            <input
+              ref={xlsxInputRef}
+              type="file"
+              accept=".xlsx"
+              className="hidden"
+              onChange={handleImportXlsxFile}
+            />
+            <button
+              onClick={handleExportXlsx}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-medium cursor-pointer"
+            >
+              <Download className="w-4 h-4 text-emerald-700" />
+              导出 Excel
+            </button>
             <button
               onClick={() => setImportOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#005A9C] hover:bg-[#00477d] text-white text-sm font-medium cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#005A9C] hover:bg-[#00477d] text-white text-xs sm:text-sm font-medium cursor-pointer"
             >
               <Upload className="w-4 h-4" />
-              JSON 批量导入
+              导入 JSON
             </button>
             <button
               onClick={handleExportJson}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-sm font-medium cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-medium cursor-pointer"
             >
               <Download className="w-4 h-4" />
-              导出题库 JSON
+              导出 JSON
             </button>
           </div>
         </div>
@@ -194,7 +372,7 @@ export const TeacherDashboard: React.FC = () => {
           {[
             { key: 'overview' as TabKey, label: '总览与大纲覆盖', icon: BarChart3 },
             { key: 'questions' as TabKey, label: '题库管理与审核', icon: BookOpen },
-            { key: 'students' as TabKey, label: '学员管理', icon: Users },
+            { key: 'students' as TabKey, label: '学员与班级管理', icon: Users },
           ].map(({ key, label, icon: Icon }) => (
             <button
               key={key}
@@ -217,7 +395,12 @@ export const TeacherDashboard: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
                 <div className="text-xs text-slate-500">题库总题数</div>
-                <div className="text-2xl font-bold text-slate-900 mt-1">{overview.question_total}</div>
+                <div className="text-2xl font-bold text-slate-900 mt-1">
+                  {overview.question_total}
+                  <span className="ml-2 text-xs font-normal text-slate-500">
+                    ({overview.case_study_total ?? 0} 组病例)
+                  </span>
+                </div>
                 <div className="text-xs text-slate-500 mt-1">
                   已发布 {overview.question_status_counts.published || 0} · 审核中 {overview.question_status_counts.review || 0} · 草稿 {overview.question_status_counts.draft || 0}
                 </div>
@@ -238,9 +421,104 @@ export const TeacherDashboard: React.FC = () => {
               </div>
             </div>
 
+            {/* 教研薄弱点预警条 */}
+            {((overview.weakest_client_needs && overview.weakest_client_needs.length > 0) ||
+              (overview.weakest_cjmm && overview.weakest_cjmm.length > 0)) && (
+              <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 flex flex-wrap items-center gap-3 text-sm text-amber-900">
+                <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0" />
+                <span className="font-semibold">全班教研薄弱预警：</span>
+                {overview.weakest_client_needs?.map((w) => (
+                  <span key={w.code} className="px-2 py-0.5 rounded bg-amber-100 text-xs font-semibold">
+                    大纲：{w.name_zh} ({w.class_accuracy !== null ? `${(w.class_accuracy * 100).toFixed(1)}%` : '-'})
+                  </span>
+                ))}
+                {overview.weakest_cjmm?.map((s) => (
+                  <span key={s.code} className="px-2 py-0.5 rounded bg-white border border-amber-200 text-xs font-semibold">
+                    CJMM：{s.name_zh} ({s.class_accuracy !== null ? `${(s.class_accuracy * 100).toFixed(1)}%` : '-'})
+                  </span>
+                ))}
+              </div>
+            )}
+
+            {/* Recharts 双柱状图 */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+                <h2 className="text-base font-bold text-slate-900 mb-3">
+                  2026 大纲 8 子类发布量 vs 官方目标配比
+                </h2>
+                <div className="h-64 w-full">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={coverageChartData}>
+                      <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                      <XAxis dataKey="code" tick={{ fontSize: 11 }} />
+                      <YAxis />
+                      <Tooltip />
+                      <Legend />
+                      <Bar dataKey="已发布题数" fill="#005A9C" radius={[4, 4, 0, 0]} />
+                      <Bar dataKey="目标基准题数" fill="#cbd5e1" radius={[4, 4, 0, 0]} />
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+
+              <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+                <h2 className="text-base font-bold text-slate-900 mb-3">
+                  全班 CJMM 6 步临床判断得分率（%）
+                </h2>
+                <div className="h-64 w-full">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={cjmmChartData}>
+                      <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                      <XAxis dataKey="name" tick={{ fontSize: 10 }} />
+                      <YAxis domain={[0, 100]} />
+                      <Tooltip formatter={(val: number) => [`${val}%`, '全班得分率']} />
+                      <Bar dataKey="得分率" fill="#059669" radius={[4, 4, 0, 0]} />
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+            </div>
+
+            {/* 班级横向对比 */}
+            {overview.cohort_comparison && overview.cohort_comparison.length > 0 && (
+              <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm overflow-x-auto">
+                <h2 className="text-base font-bold text-slate-900 mb-3">班级横向学情对比</h2>
+                <table className="w-full text-sm text-left border-collapse">
+                  <thead>
+                    <tr className="border-b border-slate-200 text-slate-600">
+                      <th className="py-2 pr-4">班级名称</th>
+                      <th className="py-2 px-3">学员数</th>
+                      <th className="py-2 px-3">完成场次</th>
+                      <th className="py-2 px-3">通过率</th>
+                      <th className="py-2 px-3">平均得分率</th>
+                      <th className="py-2 px-3">平均 Theta</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {overview.cohort_comparison.map((row) => (
+                      <tr key={row.cohort} className="border-b border-slate-100">
+                        <td className="py-2.5 pr-4 font-semibold text-slate-800">{row.cohort}</td>
+                        <td className="py-2.5 px-3">{row.student_count}</td>
+                        <td className="py-2.5 px-3">{row.completed_sessions}</td>
+                        <td className="py-2.5 px-3 font-medium text-emerald-700">
+                          {row.pass_rate !== null ? `${(row.pass_rate * 100).toFixed(1)}%` : '-'}
+                        </td>
+                        <td className="py-2.5 px-3">
+                          {row.avg_accuracy !== null ? `${(row.avg_accuracy * 100).toFixed(1)}%` : '-'}
+                        </td>
+                        <td className="py-2.5 px-3 font-mono">
+                          {row.avg_theta !== null ? row.avg_theta.toFixed(2) : '-'}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+
             <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm overflow-x-auto">
               <h2 className="text-base font-bold text-slate-900 mb-3">
-                2026 年 4 月大纲 8 大子类题库覆盖与全班表现
+                2026 年 4 月大纲 8 大子类题库覆盖明细
               </h2>
               <table className="w-full text-sm text-left border-collapse">
                 <thead>
@@ -310,7 +588,7 @@ export const TeacherDashboard: React.FC = () => {
                 onClick={loadQuestions}
                 className="px-4 py-1.5 rounded-lg bg-[#005A9C] text-white text-sm font-medium cursor-pointer"
               >
-                筛选
+                筛选（共 {questions.length} 题）
               </button>
             </div>
 
@@ -349,12 +627,27 @@ export const TeacherDashboard: React.FC = () => {
                             <option value="published">已发布</option>
                           </select>
                         </td>
-                        <td className="py-3 px-4">
+                        <td className="py-3 px-4 whitespace-nowrap space-x-2.5">
                           <button
                             onClick={() => setInspectQ(q)}
                             className="text-xs text-[#005A9C] hover:underline font-medium cursor-pointer"
                           >
-                            查看题目与解析
+                            预览
+                          </button>
+                          <button
+                            onClick={() => {
+                              setEditingQ(q);
+                              setEditorOpen(true);
+                            }}
+                            className="inline-flex items-center gap-0.5 text-xs text-emerald-700 hover:underline font-medium cursor-pointer"
+                          >
+                            <Edit3 className="w-3 h-3" /> 编辑
+                          </button>
+                          <button
+                            onClick={() => handleDeleteQuestion(q)}
+                            className="inline-flex items-center gap-0.5 text-xs text-rose-600 hover:underline font-medium cursor-pointer"
+                          >
+                            <Trash2 className="w-3 h-3" /> 删除
                           </button>
                         </td>
                       </tr>
@@ -370,30 +663,64 @@ export const TeacherDashboard: React.FC = () => {
         {tab === 'students' && overview && (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
             <div className="lg:col-span-2 bg-white rounded-xl border border-slate-200 p-5 shadow-sm overflow-x-auto">
-              <h2 className="text-base font-bold text-slate-900 mb-3">学员名单与备考进度</h2>
+              <h2 className="text-base font-bold text-slate-900 mb-3">学员名单与备考进度（点击姓名查看考试历史）</h2>
               <table className="w-full text-sm text-left border-collapse">
                 <thead>
                   <tr className="border-b border-slate-200 text-slate-600">
                     <th className="py-2 pr-3">姓名 / 用户名</th>
                     <th className="py-2 px-3">班级</th>
-                    <th className="py-2 px-3">完成场次</th>
-                    <th className="py-2 px-3">综合得分率</th>
-                    <th className="py-2 px-3">最新准备度</th>
+                    <th className="py-2 px-3">场次</th>
+                    <th className="py-2 px-3">得分率</th>
+                    <th className="py-2 px-3">状态</th>
+                    <th className="py-2 px-3">操作</th>
                   </tr>
                 </thead>
                 <tbody>
                   {overview.students.map((stu) => (
                     <tr key={stu.id} className="border-b border-slate-100">
                       <td className="py-2.5 pr-3">
-                        <div className="font-semibold text-slate-800">{stu.display_name}</div>
-                        <div className="text-xs text-slate-500">@{stu.username}</div>
+                        <button
+                          onClick={() => openStudentDrawer(stu)}
+                          className="text-left hover:underline cursor-pointer"
+                        >
+                          <div className="font-semibold text-[#005A9C]">{stu.display_name}</div>
+                          <div className="text-xs text-slate-500">@{stu.username}</div>
+                        </button>
                       </td>
                       <td className="py-2.5 px-3 text-slate-600">{stu.cohort}</td>
                       <td className="py-2.5 px-3">{stu.completed_sessions}</td>
                       <td className="py-2.5 px-3 font-medium">
                         {(stu.overall_accuracy * 100).toFixed(1)}%
                       </td>
-                      <td className="py-2.5 px-3 text-xs text-slate-700">{stu.latest_readiness_zh}</td>
+                      <td className="py-2.5 px-3">
+                        <span
+                          className={`text-xs px-2 py-0.5 rounded font-medium ${
+                            stu.is_active ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'
+                          }`}
+                        >
+                          {stu.is_active ? '正常' : '已停用'}
+                        </span>
+                      </td>
+                      <td className="py-2.5 px-3 whitespace-nowrap space-x-2 text-xs">
+                        <button
+                          onClick={() => openStudentDrawer(stu)}
+                          className="text-[#005A9C] hover:underline cursor-pointer"
+                        >
+                          记录
+                        </button>
+                        <button
+                          onClick={() => resetStudentPassword(stu)}
+                          className="text-amber-700 hover:underline cursor-pointer"
+                        >
+                          改密
+                        </button>
+                        <button
+                          onClick={() => toggleStudentActive(stu)}
+                          className="text-rose-600 hover:underline cursor-pointer"
+                        >
+                          {stu.is_active ? '停用' : '启用'}
+                        </button>
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -457,6 +784,68 @@ export const TeacherDashboard: React.FC = () => {
         )}
       </div>
 
+      {/* 可视化新建/编辑题目弹窗 */}
+      <QuestionEditorModal
+        open={editorOpen}
+        initialQuestion={editingQ}
+        blueprint={blueprint}
+        onClose={() => setEditorOpen(false)}
+        onSaved={async () => {
+          setNotice(editingQ ? '题目已更新' : '新题目已创建');
+          await Promise.all([loadQuestions(), loadOverviewAndBlueprint()]);
+        }}
+      />
+
+      {/* 学员历史考评弹窗 */}
+      {selectedStudent && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
+          <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[80vh] overflow-y-auto p-6 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+              <div>
+                <h3 className="text-lg font-bold text-slate-900">
+                  {selectedStudent.display_name}（@{selectedStudent.username}）
+                </h3>
+                <p className="text-xs text-slate-500">
+                  {selectedStudent.cohort} · {selectedStudent.latest_readiness_zh}
+                </p>
+              </div>
+              <button onClick={() => setSelectedStudent(null)} className="cursor-pointer">
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            {studentHistory.length === 0 ? (
+              <p className="text-sm text-slate-500 py-6 text-center">该学员暂无考试记录。</p>
+            ) : (
+              <div className="space-y-2.5">
+                {studentHistory.map((s) => (
+                  <div
+                    key={s.id}
+                    className="flex items-center justify-between p-3 rounded-lg border border-slate-200"
+                  >
+                    <div className="text-sm">
+                      <span className="font-semibold uppercase text-[#005A9C]">{s.mode}</span>
+                      <span className="ml-2 text-xs text-slate-500">
+                        #{s.id} · 已答 {s.total_answered} 题 · Theta {s.current_theta.toFixed(2)}
+                      </span>
+                    </div>
+                    {s.status === 'completed' ? (
+                      <button
+                        onClick={() => navigate(`/report/${s.id}`)}
+                        className="px-3 py-1 rounded bg-[#005A9C] text-white text-xs font-semibold cursor-pointer"
+                      >
+                        查看完整报告
+                      </button>
+                    ) : (
+                      <span className="text-xs text-amber-700 font-medium">进行中</span>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
       {/* 题目预览弹窗 */}
       {inspectQ && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
@@ -488,7 +877,7 @@ export const TeacherDashboard: React.FC = () => {
               <button onClick={() => setImportOpen(false)} className="cursor-pointer"><X className="w-5 h-5" /></button>
             </div>
             <p className="text-xs text-slate-600">
-              粘贴符合 2026 大纲规范的 JSON（可先点击右上角“导出题库 JSON”参考标准字段格式）。
+              粘贴符合 2026 大纲规范的 JSON（可先点击右上角“导出 JSON”参考标准字段格式）。
             </p>
             <textarea
               value={importText}

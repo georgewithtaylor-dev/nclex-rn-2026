@@ -9,7 +9,7 @@ from fastapi import HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.core.blueprint_2026 import TARGET_WEIGHTS, VALID_CLIENT_NEEDS_CODES
+from app.core.blueprint_2026 import TARGET_WEIGHTS, VALID_CJMM_CODES, VALID_CLIENT_NEEDS_CODES
 from app.engines.cat_engine import (
     CAT_MAX_ITEMS,
     CAT_MIN_ITEMS,
@@ -233,6 +233,7 @@ def create_exam_session(db: Session, user: User, req: ExamCreateRequest) -> Exam
     # tutor / readiness 模式：预生成题目列表
     pool = list(all_published)
     if req.mode == "tutor":
+        weak_codes_used: list[str] = []
         if req.mistakes_only:
             mistake_q_ids = set(
                 db.scalars(
@@ -248,6 +249,42 @@ def create_exam_session(db: Session, user: User, req: ExamCreateRequest) -> Exam
                     status_code=status.HTTP_400_BAD_REQUEST,
                     detail="目前没有待攻克的错题，先去做几道练习吧！",
                 )
+        if req.weak_areas_only and not req.mistakes_only:
+            # 统计该学员在 2026 八大子类的历史得分率，优先聚焦薄弱子类与未掌握错题
+            answered_hist = list(
+                db.scalars(
+                    select(ExamItem)
+                    .join(ExamSession, ExamItem.session_id == ExamSession.id)
+                    .where(
+                        ExamSession.user_id == user.id,
+                        ExamItem.answered_at.is_not(None),
+                        ExamItem.is_pretest.is_(False),
+                    )
+                ).all()
+            )
+            cn_perf: dict[str, list[float]] = {}
+            for it in answered_hist:
+                c = it.question.client_needs_code
+                entry = cn_perf.setdefault(c, [0.0, 0.0])
+                entry[0] += float(it.earned_score or 0.0)
+                entry[1] += float(it.max_score or 1)
+            if cn_perf:
+                ranked = sorted(cn_perf.items(), key=lambda kv: (kv[1][0] / kv[1][1]) if kv[1][1] > 0 else 0.0)
+                below_std = [c for c, (e, m) in ranked if m > 0 and (e / m) < 0.72]
+                weak_codes_used = below_std[:3] if below_std else [c for c, _ in ranked[:2]]
+                weak_mistake_ids = set(
+                    db.scalars(
+                        select(MistakeRecord.question_id).where(
+                            MistakeRecord.user_id == user.id,
+                            MistakeRecord.is_mastered.is_(False),
+                        )
+                    ).all()
+                )
+                prioritized = [
+                    q for q in pool if q.client_needs_code in weak_codes_used or q.id in weak_mistake_ids
+                ]
+                if prioritized:
+                    pool = prioritized
         if req.client_needs_codes:
             valid_codes = [c for c in req.client_needs_codes if c in VALID_CLIENT_NEEDS_CODES]
             if valid_codes:
@@ -255,6 +292,10 @@ def create_exam_session(db: Session, user: User, req: ExamCreateRequest) -> Exam
         if req.specialties:
             spec_set = set(req.specialties)
             pool = [q for q in pool if q.specialty in spec_set]
+        if req.cjmm_steps:
+            valid_cjmm = {s for s in req.cjmm_steps if s in VALID_CJMM_CODES}
+            if valid_cjmm:
+                pool = [q for q in pool if q.cjmm_step in valid_cjmm]
         if not pool:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
@@ -264,6 +305,7 @@ def create_exam_session(db: Session, user: User, req: ExamCreateRequest) -> Exam
         chosen = _select_balanced_questions(pool, target_count, rng)
         default_limit = req.time_limit_seconds or max(1800, target_count * 180)
     else:
+        weak_codes_used = []
         # readiness 模式：按 2026 大纲比例抽题，默认 85 题或题库最大可用数
         target_count = min(req.question_count or 85, len(pool))
         chosen = _select_balanced_questions(pool, target_count, rng)
@@ -275,7 +317,10 @@ def create_exam_session(db: Session, user: User, req: ExamCreateRequest) -> Exam
         "initial_pool_size": len(pool),
         "client_needs_codes": req.client_needs_codes,
         "specialties": req.specialties,
+        "cjmm_steps": req.cjmm_steps,
         "mistakes_only": req.mistakes_only,
+        "weak_areas_only": req.weak_areas_only,
+        "weak_codes_used": weak_codes_used,
     }
     session = ExamSession(
         user_id=user.id,

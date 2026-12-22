@@ -248,7 +248,9 @@ class ExamCreateRequest(BaseModel):
     question_count: int = Field(default=10, ge=1, le=150)
     client_needs_codes: list[str] = Field(default_factory=list)
     specialties: list[str] = Field(default_factory=list)
+    cjmm_steps: list[str] = Field(default_factory=list)
     mistakes_only: bool = False
+    weak_areas_only: bool = False
     time_limit_seconds: int | None = Field(default=None, ge=60, le=36000)
 
 

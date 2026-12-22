@@ -10,18 +10,21 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { ArrowLeft, CheckCircle2, Clock, XCircle } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Clock, Printer, Sparkles, XCircle } from 'lucide-react';
 import { apiRequest } from '../api/client';
 import { Layout } from '../components/Layout';
 import { RationalePanel } from '../components/RationalePanel';
-import type { ExamReport } from '../types';
+import { useAuth } from '../context/AuthContext';
+import type { ExamReport, ExamSessionSummary } from '../types';
 
 export const ExamReportPage: React.FC = () => {
   const { sessionId } = useParams<{ sessionId: string }>();
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [report, setReport] = useState<ExamReport | null>(null);
   const [expandedSeq, setExpandedSeq] = useState<number | null>(1);
   const [error, setError] = useState('');
+  const [startingDrill, setStartingDrill] = useState(false);
 
   useEffect(() => {
     apiRequest<ExamReport>(`/api/exams/${sessionId}/report`)
@@ -46,21 +49,69 @@ export const ExamReportPage: React.FC = () => {
 
   const { session, ability_curve, client_needs_breakdown, cjmm_breakdown, items } = report;
   const isPass = session.passing_result === 'pass';
+  const backPath = user?.role === 'teacher' ? '/teacher' : '/student';
+  const backLabel = user?.role === 'teacher' ? '返回老师教研管理后台' : '返回学员备考中心';
+
+  const testedCN = client_needs_breakdown.filter((r) => r.item_count > 0);
+  const weakestCN = testedCN.length
+    ? [...testedCN].sort((a, b) => a.accuracy - b.accuracy)[0]
+    : null;
+
+  const startWeakDrill = async () => {
+    if (!weakestCN) return;
+    setStartingDrill(true);
+    try {
+      const created = await apiRequest<ExamSessionSummary>('/api/exams', {
+        method: 'POST',
+        body: JSON.stringify({
+          mode: 'tutor',
+          question_count: 10,
+          client_needs_codes: [weakestCN.code],
+        }),
+      });
+      navigate(`/exam/${created.id}`);
+    } catch (err: any) {
+      setError(err.message || '启动强化练习失败');
+    } finally {
+      setStartingDrill(false);
+    }
+  };
 
   return (
     <Layout>
       <div className="space-y-6">
-        <button
-          onClick={() => navigate('/student')}
-          className="inline-flex items-center gap-1.5 text-sm text-[#005A9C] hover:underline cursor-pointer"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          返回学员备考中心
-        </button>
+        <div className="no-print flex flex-wrap items-center justify-between gap-3">
+          <button
+            onClick={() => navigate(backPath)}
+            className="inline-flex items-center gap-1.5 text-sm text-[#005A9C] hover:underline cursor-pointer"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            {backLabel}
+          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            {user?.role === 'student' && weakestCN && (
+              <button
+                disabled={startingDrill}
+                onClick={startWeakDrill}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold cursor-pointer disabled:opacity-50"
+              >
+                <Sparkles className="w-4 h-4" />
+                针对「{weakestCN.name_zh}」强化 10 题
+              </button>
+            )}
+            <button
+              onClick={() => window.print()}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#005A9C] hover:bg-[#00477d] text-white text-sm font-semibold cursor-pointer"
+            >
+              <Printer className="w-4 h-4" />
+              打印 / 导出 PDF 成绩单
+            </button>
+          </div>
+        </div>
 
         {/* 结论卡片 */}
         <div
-          className={`rounded-2xl border p-6 shadow-sm ${
+          className={`print-card rounded-2xl border p-6 shadow-sm ${
             isPass ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'
           }`}
         >
@@ -105,29 +156,40 @@ export const ExamReportPage: React.FC = () => {
           </div>
         </div>
 
-        {/* 能力波动折线图 */}
-        <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+        {/* 能力波动折线图（含 95% 置信区间上下界） */}
+        <div className="print-card bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
           <h2 className="text-base font-bold text-slate-900 mb-1">
-            能力估算波动曲线（Theta 对照红色及格线 0.00）
+            能力估算波动曲线与 95% 置信区间（对照红色及格线 0.00）
           </h2>
           <p className="text-xs text-slate-500 mb-4">
-            折线位于红线（0.00）上方越稳，说明你的水平越稳高于官方及格标准。
+            实线为能力估值（Theta），虚线为 95% 置信上下界。当置信区间整段位于红线上方，代表系统有 95% 把握判定通过。
           </p>
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={ability_curve} margin={{ top: 10, right: 20, bottom: 5, left: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                 <XAxis dataKey="sequence_num" label={{ value: '题号', position: 'insideBottomRight', offset: -2 }} />
-                <YAxis domain={[-2.5, 2.5]} />
-                <Tooltip formatter={(val: number) => [val.toFixed(3), '能力估值 (Theta)']} />
+                <YAxis domain={[-3.0, 3.0]} />
+                <Tooltip
+                  formatter={(val: number, name: string) => {
+                    const labels: Record<string, string> = {
+                      theta: '能力估值 (Theta)',
+                      ci_high: '95% 置信上限',
+                      ci_low: '95% 置信下限',
+                    };
+                    return [val.toFixed(3), labels[name] || name];
+                  }}
+                />
                 <ReferenceLine y={0} stroke="#dc2626" strokeDasharray="6 4" label={{ value: '及格线 0.0', fill: '#dc2626', fontSize: 12 }} />
+                <Line type="monotone" dataKey="ci_high" stroke="#93c5fd" strokeDasharray="4 4" strokeWidth={1.5} dot={false} />
+                <Line type="monotone" dataKey="ci_low" stroke="#93c5fd" strokeDasharray="4 4" strokeWidth={1.5} dot={false} />
                 <Line
                   type="monotone"
                   dataKey="theta"
                   stroke="#005A9C"
                   strokeWidth={2.5}
-                  dot={{ r: 3.5 }}
-                  activeDot={{ r: 6 }}
+                  dot={{ r: 3 }}
+                  activeDot={{ r: 5 }}
                 />
               </LineChart>
             </ResponsiveContainer>
@@ -136,7 +198,7 @@ export const ExamReportPage: React.FC = () => {
 
         {/* 2026 大纲 8 子类体检表 + CJMM 6 步诊断 */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+          <div className="print-card bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
             <h2 className="text-base font-bold text-slate-900 mb-3">2026 大纲 8 大子类表现（CPR）</h2>
             <div className="space-y-3">
               {client_needs_breakdown.map((row) => {
@@ -168,7 +230,7 @@ export const ExamReportPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+          <div className="print-card bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
             <h2 className="text-base font-bold text-slate-900 mb-3">NGN 临床判断 6 步（CJMM）诊断</h2>
             <div className="space-y-3">
               {cjmm_breakdown.map((row) => {
@@ -198,7 +260,7 @@ export const ExamReportPage: React.FC = () => {
         </div>
 
         {/* 逐题复盘与双语三合一解析 */}
-        <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+        <div className="print-card bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
           <h2 className="text-base font-bold text-slate-900 mb-3">逐题复盘（支持一键切换中文解析）</h2>
           <div className="space-y-3">
             {items.map((it) => {

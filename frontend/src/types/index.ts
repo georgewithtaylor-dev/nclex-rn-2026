@@ -210,6 +210,8 @@ export interface StudentOverview {
   latest_readiness_zh: string;
   unmastered_mistakes: number;
   published_question_count: number;
+  published_case_study_count?: number;
+  available_specialties?: string[];
   client_needs_mastery: {
     code: string;
     name_en: string;
@@ -266,6 +268,7 @@ export interface TeacherQuestion {
 export interface TeacherOverview {
   student_count: number;
   question_total: number;
+  case_study_total?: number;
   question_status_counts: Record<string, number>;
   completed_session_count: number;
   class_pass_rate: number;
@@ -279,6 +282,35 @@ export interface TeacherOverview {
     published_questions: number;
     class_accuracy: number | null;
     class_attempts: number;
+  }[];
+  cjmm_class_breakdown?: {
+    code: string;
+    step: number;
+    name_en: string;
+    name_zh: string;
+    class_accuracy: number | null;
+    class_attempts: number;
+  }[];
+  weakest_client_needs?: {
+    code: string;
+    name_zh: string;
+    class_accuracy: number | null;
+    class_attempts: number;
+  }[];
+  weakest_cjmm?: {
+    code: string;
+    step: number;
+    name_zh: string;
+    class_accuracy: number | null;
+    class_attempts: number;
+  }[];
+  cohort_comparison?: {
+    cohort: string;
+    student_count: number;
+    completed_sessions: number;
+    pass_rate: number | null;
+    avg_accuracy: number | null;
+    avg_theta: number | null;
   }[];
   item_type_counts: Record<string, number>;
   students: {

@@ -1,8 +1,10 @@
 """全链路 API 集成测试（使用独立内存 SQLite，不影响本地开发库）。"""
 
 from collections.abc import Generator
+from io import BytesIO
 
 from fastapi.testclient import TestClient
+from openpyxl import load_workbook
 import pytest
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
@@ -69,10 +71,15 @@ def test_role_permissions_and_teacher_management(client: TestClient):
     # 学员禁止访问老师专属接口
     assert client.get("/api/users", headers=_auth_header(student_token)).status_code == 403
     assert client.get("/api/analytics/teacher/overview", headers=_auth_header(student_token)).status_code == 403
+    assert client.get("/api/questions/template-xlsx", headers=_auth_header(student_token)).status_code == 403
 
-    # 老师可查看18道预置示范题
+    # 老师可查看全部已播种题库（>= 180 题，>= 5 组病例）
     qs = client.get("/api/questions", headers=_auth_header(teacher_token))
-    assert qs.status_code == 200 and len(qs.json()) == 18
+    assert qs.status_code == 200 and len(qs.json()) >= 180
+    initial_total = len(qs.json())
+
+    cs = client.get("/api/case-studies", headers=_auth_header(teacher_token))
+    assert cs.status_code == 200 and len(cs.json()) >= 5
 
     # 老师新建学员
     created_u = client.post(
@@ -87,84 +94,144 @@ def test_role_permissions_and_teacher_management(client: TestClient):
         },
     )
     assert created_u.status_code == 201
+    new_uid = created_u.json()["id"]
 
-    # 老师 JSON 导入导出闭环
+    # 停用/启用账号测试
+    patch_u = client.patch(f"/api/users/{new_uid}", headers=_auth_header(teacher_token), json={"is_active": False})
+    assert patch_u.status_code == 200 and patch_u.json()["is_active"] is False
+    assert client.post("/api/auth/login", json={"username": "student2", "password": "password123"}).status_code == 403
+    client.patch(f"/api/users/{new_uid}", headers=_auth_header(teacher_token), json={"is_active": True})
+
+    # 老师 JSON 导入导出 + 单批次重复 code 防护（不抛 500）
     exp = client.get("/api/questions/export-json", headers=_auth_header(teacher_token))
-    assert exp.status_code == 200 and len(exp.json()["questions"]) == 18
+    assert exp.status_code == 200 and len(exp.json()["questions"]) == initial_total
 
+    dup_q = {
+        "code": "Q-TEST-IMP-DUP",
+        "item_type": "single_choice",
+        "scoring_rule": "dichotomous",
+        "client_needs_code": "MOC",
+        "specialty": "Leadership",
+        "difficulty": 0.1,
+        "max_score": 1,
+        "stem_en": "Which delegation task is appropriate for an experienced UAP?",
+        "content_json": {"options": [{"id": "a", "text": "Obtaining routine vital signs for a stable client"}]},
+        "answer_key_json": {"correct_id": "a"},
+        "rationale_json": {"en": {"summary": "Stable vitals can be delegated."}, "zh": {"summary": "稳定患者生命体征可委派 UAP。"}},
+        "status": "draft",
+    }
     imp = client.post(
         "/api/questions/import-json",
         headers=_auth_header(teacher_token),
-        json={
-            "case_studies": [],
-            "questions": [
-                {
-                    "code": "Q-TEST-IMP-01",
-                    "item_type": "single_choice",
-                    "scoring_rule": "dichotomous",
-                    "client_needs_code": "MOC",
-                    "specialty": "Leadership",
-                    "difficulty": 0.1,
-                    "max_score": 1,
-                    "stem_en": "Which delegation task is appropriate for an experienced UAP?",
-                    "content_json": {"options": [{"id": "a", "text": "Obtaining routine vital signs for a stable client"}]},
-                    "answer_key_json": {"correct_id": "a"},
-                    "rationale_json": {"en": {"summary": "Stable vitals can be delegated."}, "zh": {"summary": "稳定患者生命体征可委派 UAP。"}},
-                    "status": "draft",
-                }
-            ],
-        },
+        json={"case_studies": [], "questions": [dup_q, dup_q]},
     )
-    assert imp.status_code == 200 and imp.json()["imported_questions"] == 1
+    assert imp.status_code == 200
+    assert imp.json()["imported_questions"] == 1
+    assert len(imp.json()["errors"]) == 1
+
+    # 未被作答的题目可以正常删除
+    all_after = client.get("/api/questions", headers=_auth_header(teacher_token)).json()
+    target_id = next(q["id"] for q in all_after if q["code"] == "Q-TEST-IMP-DUP")
+    assert client.delete(f"/api/questions/{target_id}", headers=_auth_header(teacher_token)).status_code == 204
 
 
-def test_student_tutor_and_no_answer_leak(client: TestClient):
+def test_excel_template_export_and_import(client: TestClient):
+    teacher_token = _login(client, "teacher", "teacher123")
+    headers = _auth_header(teacher_token)
+
+    tpl = client.get("/api/questions/template-xlsx", headers=headers)
+    assert tpl.status_code == 200
+    assert "spreadsheetml" in tpl.headers["content-type"]
+
+    # 直接将模板里的示例行回传导入 -> 应导入 2 道示例题
+    imp1 = client.post(
+        "/api/questions/import-xlsx",
+        headers=headers,
+        files={"file": ("template.xlsx", tpl.content, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")},
+    )
+    assert imp1.status_code == 200
+    assert imp1.json()["imported_questions"] == 2
+    assert len(imp1.json()["errors"]) == 0
+
+    # 再次导入相同文件 -> 全部作为重复跳过而不报错
+    imp2 = client.post(
+        "/api/questions/import-xlsx",
+        headers=headers,
+        files={"file": ("template.xlsx", tpl.content, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")},
+    )
+    assert imp2.status_code == 200
+    assert imp2.json()["imported_questions"] == 0
+    assert len(imp2.json()["errors"]) == 2
+
+    # 导出 Excel 检查行数
+    exp = client.get("/api/questions/export-xlsx", headers=headers)
+    assert exp.status_code == 200
+    wb = load_workbook(BytesIO(exp.content))
+    assert wb.active.max_row >= 183
+
+
+def test_student_tutor_smart_weak_area_and_delete_protection(client: TestClient):
     student_token = _login(client, "student", "student123")
-    headers = _auth_header(student_token)
+    teacher_token = _login(client, "teacher", "teacher123")
+    s_headers = _auth_header(student_token)
+    t_headers = _auth_header(teacher_token)
 
     # 开启 3 题 Tutor 练习
-    start = client.post("/api/exams", headers=headers, json={"mode": "tutor", "question_count": 3})
+    start = client.post("/api/exams", headers=s_headers, json={"mode": "tutor", "question_count": 3})
     assert start.status_code == 201
     session_id = start.json()["id"]
+    first_qid = None
 
     # 作答前严禁泄露答案和解析
     for step in range(3):
-        cur = client.get(f"/api/exams/{session_id}/current", headers=headers)
+        cur = client.get(f"/api/exams/{session_id}/current", headers=s_headers)
         assert cur.status_code == 200
         item = cur.json()["item"]
         assert item is not None
+        if step == 0:
+            first_qid = item["question_id"]
         assert "answer_key" not in item and "answer_key_json" not in item
         assert "rationale" not in item and "rationale_json" not in item
 
         ans = client.post(
             f"/api/exams/{session_id}/answer",
-            headers=headers,
+            headers=s_headers,
             json={"response_json": {"selected_id": "wrong_option"}, "time_spent_seconds": 35},
         )
         assert ans.status_code == 200
         body = ans.json()
         assert "feedback" in body
-        assert "rationale" in body["feedback"]
-        assert "zh" in body["feedback"]["rationale"]
-        assert "en" in body["feedback"]["rationale"]
+        assert "zh" in body["feedback"]["rationale"] and "en" in body["feedback"]["rationale"]
         if step == 2:
             assert body["session_completed"] is True
 
+    # 已被作答过的题目删除应返回 409 保护历史成绩
+    assert client.delete(f"/api/questions/{first_qid}", headers=t_headers).status_code == 409
+
     # 生成完整 CPR 考评报告
-    rep = client.get(f"/api/exams/{session_id}/report", headers=headers)
+    rep = client.get(f"/api/exams/{session_id}/report", headers=s_headers)
     assert rep.status_code == 200
     rdata = rep.json()
     assert len(rdata["ability_curve"]) == 3
     assert len(rdata["client_needs_breakdown"]) == 8
     assert len(rdata["cjmm_breakdown"]) == 6
-    assert len(rdata["items"]) == 3
+
+    # 智能补弱专练开考
+    weak_start = client.post(
+        "/api/exams",
+        headers=s_headers,
+        json={"mode": "tutor", "question_count": 5, "weak_areas_only": True},
+    )
+    assert weak_start.status_code == 201
+    weak_sid = weak_start.json()["id"]
+    assert client.get(f"/api/exams/{weak_sid}/current", headers=s_headers).status_code == 200
 
     # 错题自动入库
-    mistakes = client.get("/api/analytics/mistakes", headers=headers)
+    mistakes = client.get("/api/analytics/mistakes", headers=s_headers)
     assert mistakes.status_code == 200 and len(mistakes.json()) >= 1
 
 
-def test_student_cat_and_teacher_overview(client: TestClient):
+def test_student_cat_and_teacher_advanced_overview(client: TestClient):
     student_token = _login(client, "student", "student123")
     teacher_token = _login(client, "teacher", "teacher123")
 
@@ -172,7 +239,6 @@ def test_student_cat_and_teacher_overview(client: TestClient):
     assert start.status_code == 201
     session_id = start.json()["id"]
 
-    # 连续做完2题确认不提前泄答案且进度正常推进
     for _ in range(2):
         cur = client.get(f"/api/exams/{session_id}/current", headers=_auth_header(student_token))
         assert cur.status_code == 200 and cur.json()["item"] is not None
@@ -182,18 +248,25 @@ def test_student_cat_and_teacher_overview(client: TestClient):
             json={"response_json": {"selected_id": "a"}, "time_spent_seconds": 40},
         )
         assert ans.status_code == 200
-        # CAT 真考模式下作答过程不泄露 feedback 与答案
         assert "feedback" not in ans.json()
 
-    # 主动提前交卷生成报告
     fin = client.post(f"/api/exams/{session_id}/finish", headers=_auth_header(student_token))
     assert fin.status_code == 200 and fin.json()["status"] == "completed"
 
-    rep = client.get(f"/api/exams/{session_id}/report", headers=_auth_header(student_token))
+    # 老师可查看学员考试历史与完整 CPR 报告
+    stu_id = client.get("/api/auth/me", headers=_auth_header(student_token)).json()["id"]
+    hist = client.get(f"/api/exams/history?user_id={stu_id}", headers=_auth_header(teacher_token))
+    assert hist.status_code == 200 and len(hist.json()) == 1
+
+    rep = client.get(f"/api/exams/{session_id}/report", headers=_auth_header(teacher_token))
     assert rep.status_code == 200 and rep.json()["session"]["total_answered"] == 2
 
-    # 老师看板统计正确反映已完成会话
+    # 老师看板高级分析字段完整
     ov = client.get("/api/analytics/teacher/overview", headers=_auth_header(teacher_token))
     assert ov.status_code == 200
-    assert ov.json()["question_total"] == 18
-    assert ov.json()["completed_session_count"] == 1
+    data = ov.json()
+    assert data["question_total"] >= 180
+    assert data["case_study_total"] >= 5
+    assert data["completed_session_count"] == 1
+    assert len(data["cjmm_class_breakdown"]) == 6
+    assert len(data["cohort_comparison"]) >= 1

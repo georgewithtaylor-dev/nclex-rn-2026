@@ -9,6 +9,7 @@ import {
   Clock,
   Play,
   RotateCcw,
+  Sparkles,
   Target,
   TrendingUp,
 } from 'lucide-react';
@@ -34,6 +35,7 @@ export const StudentDashboard: React.FC = () => {
   // 教学模式配置
   const [tutorCount, setTutorCount] = useState(10);
   const [selectedCN, setSelectedCN] = useState('');
+  const [selectedSpecialty, setSelectedSpecialty] = useState('');
   const [starting, setStarting] = useState(false);
 
   const loadData = async () => {
@@ -60,16 +62,21 @@ export const StudentDashboard: React.FC = () => {
     loadData();
   }, []);
 
-  const startExam = async (mode: 'tutor' | 'readiness' | 'cat', mistakesOnly = false) => {
+  const startExam = async (
+    mode: 'tutor' | 'readiness' | 'cat',
+    options?: { mistakesOnly?: boolean; weakAreasOnly?: boolean }
+  ) => {
     setError('');
     setStarting(true);
     try {
       const body: Record<string, any> = { mode };
       if (mode === 'tutor') {
         body.question_count = tutorCount;
-        body.mistakes_only = mistakesOnly;
-        if (!mistakesOnly && selectedCN) {
-          body.client_needs_codes = [selectedCN];
+        body.mistakes_only = Boolean(options?.mistakesOnly);
+        body.weak_areas_only = Boolean(options?.weakAreasOnly);
+        if (!options?.mistakesOnly && !options?.weakAreasOnly) {
+          if (selectedCN) body.client_needs_codes = [selectedCN];
+          if (selectedSpecialty) body.specialties = [selectedSpecialty];
         }
       } else if (mode === 'readiness') {
         body.question_count = 85;
@@ -93,13 +100,22 @@ export const StudentDashboard: React.FC = () => {
           <div>
             <h1 className="text-2xl font-bold text-slate-900">学员备考中心</h1>
             <p className="text-sm text-slate-600 mt-1">
-              对齐 NCSBN 2026 年 4 月版考试大纲 · 当前已发布题目：
+              对齐 NCSBN 2026 年 4 月版考试大纲 · 当前已发布题库：
               <span className="font-semibold text-[#005A9C]">
-                {overview?.published_question_count ?? '-'} 道
+                {overview?.published_question_count ?? '-'} 道原创题
               </span>
-              （阶段一结构示范库）
+              {typeof overview?.published_case_study_count === 'number' &&
+                `（含 ${overview.published_case_study_count} 组 6 题 NGN 连贯病例）`}
             </p>
           </div>
+          <button
+            disabled={starting || loading}
+            onClick={() => startExam('tutor', { weakAreasOnly: true })}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold shadow-sm transition cursor-pointer disabled:opacity-50"
+          >
+            <Sparkles className="w-4 h-4" />
+            智能补弱专练（{tutorCount} 题）
+          </button>
         </div>
 
         {error && (
@@ -169,7 +185,7 @@ export const StudentDashboard: React.FC = () => {
                 日常教学刷题（Tutor Mode）
               </div>
               <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                边做边看 UWorld + Kaplan + Archer 三合一解析，支持一键切换中文解析。
+                边做边看 UWorld + Kaplan + Archer 三合一解析，支持一键切换中文解析、计算器与右键排除。
               </p>
 
               <div className="mt-4 space-y-2.5 text-sm">
@@ -189,15 +205,29 @@ export const StudentDashboard: React.FC = () => {
                   </select>
                 </div>
                 <div>
+                  <label className="text-xs text-slate-500">按临床专科筛选</label>
+                  <select
+                    value={selectedSpecialty}
+                    onChange={(e) => setSelectedSpecialty(e.target.value)}
+                    className="w-full mt-1 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-sm"
+                  >
+                    <option value="">全部专科</option>
+                    {overview?.available_specialties?.map((sp) => (
+                      <option key={sp} value={sp}>{sp}</option>
+                    ))}
+                  </select>
+                </div>
+                <div>
                   <label className="text-xs text-slate-500">练习题量</label>
                   <select
                     value={tutorCount}
                     onChange={(e) => setTutorCount(Number(e.target.value))}
                     className="w-full mt-1 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-sm"
                   >
-                    <option value={5}>5 题（快速体验）</option>
                     <option value={10}>10 题（日常一练）</option>
-                    <option value={18}>18 题（完整示范库）</option>
+                    <option value={25}>25 题（进阶专练）</option>
+                    <option value={50}>50 题（强化训练）</option>
+                    <option value={85}>85 题（全长刷题）</option>
                   </select>
                 </div>
               </div>
@@ -206,7 +236,7 @@ export const StudentDashboard: React.FC = () => {
             <div className="mt-4 flex gap-2">
               <button
                 disabled={starting || loading}
-                onClick={() => startExam('tutor', false)}
+                onClick={() => startExam('tutor')}
                 className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg bg-[#005A9C] hover:bg-[#00477d] text-white text-sm font-semibold transition cursor-pointer disabled:opacity-50"
               >
                 <Play className="w-4 h-4" />
@@ -214,7 +244,7 @@ export const StudentDashboard: React.FC = () => {
               </button>
               <button
                 disabled={starting || (overview?.unmastered_mistakes ?? 0) === 0}
-                onClick={() => startExam('tutor', true)}
+                onClick={() => startExam('tutor', { mistakesOnly: true })}
                 className="px-3 py-2 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-sm font-medium transition cursor-pointer disabled:opacity-40"
                 title="只练未掌握错题"
               >
@@ -231,10 +261,10 @@ export const StudentDashboard: React.FC = () => {
                 准备度评估（Readiness）
               </div>
               <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                仿 Archer Review 准备度模考：按 2026 大纲官方比例均衡出题（正式 85 题；当前题库不足时自动抽取全部可用题），交卷后统一看通过把握评级。
+                仿 Archer Review 85 题准备度模考：按 2026 大纲官方比例均衡抽题并穿插完整 NGN 病例，交卷后统一看通过把握评级与 PDF 成绩单。
               </p>
               <ul className="mt-4 text-xs text-slate-600 space-y-1.5">
-                <li>• 100% 英文界面，模拟真实机考氛围</li>
+                <li>• 100% 英文界面，配计算器、荧光笔与右键删除线</li>
                 <li>• 提交后不可退回修改上一题</li>
                 <li>• 交卷生成 4 档通过把握（极高/高/临界/偏低）</li>
               </ul>
@@ -245,7 +275,7 @@ export const StudentDashboard: React.FC = () => {
               className="mt-4 w-full flex items-center justify-center gap-1.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition cursor-pointer disabled:opacity-50"
             >
               <Award className="w-4 h-4" />
-              开始准备度评估
+              开始 85 题准备度评估
             </button>
           </div>
 
@@ -257,12 +287,12 @@ export const StudentDashboard: React.FC = () => {
                 全真 CAT 自适应模考
               </div>
               <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                核心 IRT/PCM 算法实时根据你的答题表现动态调整难度（遇强则强、遇弱则弱），完整穿插 NGN 6 题连贯病例，按 85–150 题 / 95% 置信区间 / 5 小时规则停考。
+                核心 IRT/PCM 算法实时根据你的答题表现动态调整难度（遇强则强、遇弱则弱），穿插 3 组共 18 道 NGN 连贯病例，严格按 85–150 题 / 95% 置信区间 / 5 小时停考。
               </p>
               <ul className="mt-4 text-xs text-slate-600 space-y-1.5">
                 <li>• 作答过程绝不泄露答案与当前能力值</li>
-                <li>• 考完输出能力波动折线图（对照及格线）</li>
-                <li>• 示范库阶段做完所有题会自动收尾出报告</li>
+                <li>• 考完输出带置信区间的能力曲线图（对照及格线）</li>
+                <li>• 支持 Pause 暂停、超时自动交卷</li>
               </ul>
             </div>
             <button
@@ -380,7 +410,7 @@ export const StudentDashboard: React.FC = () => {
               <h2 className="text-base font-bold text-slate-900">个人错题本</h2>
               {(overview?.unmastered_mistakes ?? 0) > 0 && (
                 <button
-                  onClick={() => startExam('tutor', true)}
+                  onClick={() => startExam('tutor', { mistakesOnly: true })}
                   className="text-xs px-2.5 py-1 rounded bg-amber-100 hover:bg-amber-200 text-amber-900 font-semibold cursor-pointer"
                 >
                   一键重练错题
