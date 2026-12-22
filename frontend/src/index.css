@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+@theme {
+  --color-nclex-blue: #005a9c;
+  --color-nclex-dark: #003e6b;
+  --color-nclex-light: #e8f2fa;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif;
+}

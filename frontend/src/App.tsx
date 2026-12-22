@@ -1,0 +1,80 @@
+import React from 'react';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { AuthProvider, useAuth } from './context/AuthContext';
+import { LoginPage } from './pages/LoginPage';
+import { StudentDashboard } from './pages/StudentDashboard';
+import { TeacherDashboard } from './pages/TeacherDashboard';
+import { ExamSessionPage } from './pages/ExamSessionPage';
+import { ExamReportPage } from './pages/ExamReportPage';
+
+const ProtectedRoute: React.FC<{ role?: 'teacher' | 'student'; children: React.ReactNode }> = ({
+  role,
+  children,
+}) => {
+  const { user, loading } = useAuth();
+  if (loading) {
+    return <div className="min-h-screen flex items-center justify-center text-slate-500">正在加载...</div>;
+  }
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
+  if (role && user.role !== role) {
+    return <Navigate to={user.role === 'teacher' ? '/teacher' : '/student'} replace />;
+  }
+  return <>{children}</>;
+};
+
+const RootRedirect: React.FC = () => {
+  const { user, loading } = useAuth();
+  if (loading) {
+    return <div className="min-h-screen flex items-center justify-center text-slate-500">正在加载...</div>;
+  }
+  if (!user) return <Navigate to="/login" replace />;
+  return <Navigate to={user.role === 'teacher' ? '/teacher' : '/student'} replace />;
+};
+
+export const App: React.FC = () => {
+  return (
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/login" element={<LoginPage />} />
+          <Route
+            path="/student"
+            element={
+              <ProtectedRoute>
+                <StudentDashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/teacher"
+            element={
+              <ProtectedRoute role="teacher">
+                <TeacherDashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/exam/:sessionId"
+            element={
+              <ProtectedRoute>
+                <ExamSessionPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/report/:sessionId"
+            element={
+              <ProtectedRoute>
+                <ExamReportPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route path="*" element={<RootRedirect />} />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
+  );
+};
+export default App;
