@@ -26,3 +26,4 @@
   - 老师：`teacher` / `teacher123`（王老师）
   - 学员：`student` / `student123`（林同学，班级：2026春季冲刺班）
 - 后端端口：`8000`；前端端口：`5173`（Vite 代理 `/api` 至 `http://127.0.0.1:8000`）
+- 一键启动：`一键启动.bat`（调用 `scripts/start_app.ps1`，支持 `-SelfTest` 自动启停自检；运行日志写入已忽略的 `backend/data/*.log`）

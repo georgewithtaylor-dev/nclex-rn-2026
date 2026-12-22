@@ -4,16 +4,24 @@
 
 ## 怎么启动体验（Windows 电脑）
 
-需要同时打开两个命令行窗口（一个管后台数据与算法，一个管网页界面）：
+### 推荐方式：双击一键启动
+直接双击项目根目录下的 **[一键启动.bat](file:///d:/AI%20Work/Antigravity%20Workspace/RN考试题库_Anti/一键启动.bat)** 即可：
+- 自动检查前后端依赖是否齐全（首次缺少时自动安装）
+- 自动同时启动后台服务（端口 `8000`）与网页界面（端口 `5173`）
+- 服务就绪后自动弹出默认浏览器打开登录页（`http://127.0.0.1:5173`）
+- 使用完毕后，在弹出的小黑窗里按 **Enter（回车）键** 即可一键安全关闭所有后台进程，不会残留占用端口
 
-### 1. 启动后台服务（第 1 个窗口）
+### 备用方式：手动打开两个命令行窗口
+如果一键脚本遇到拦截，也可以手动打开两个 PowerShell 窗口分别启动：
+
+#### 1. 启动后台服务（第 1 个窗口）
 ```powershell
 cd "d:\AI Work\Antigravity Workspace\RN考试题库_Anti\backend"
 uv run uvicorn app.main:app --reload --port 8000
 ```
 首次运行会自动创建本地数据库（`backend/data/nclex.db`），并写入体验账号与 **18 道原创高质量示范题**（含 1 组 6 题 NGN 连贯病例）。
 
-### 2. 启动网页界面（第 2 个窗口）
+#### 2. 启动网页界面（第 2 个窗口）
 ```powershell
 cd "d:\AI Work\Antigravity Workspace\RN考试题库_Anti\frontend"
 npm run dev
