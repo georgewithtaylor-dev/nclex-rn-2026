@@ -1,8 +1,8 @@
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, File, HTTPException, Query, Response, UploadFile, status
 from pydantic import ValidationError
-from sqlalchemy import or_, select
+from sqlalchemy import delete, func, or_, select
 from sqlalchemy.orm import Session
 
 from app.core.blueprint_2026 import (
@@ -14,7 +14,7 @@ from app.core.blueprint_2026 import (
 )
 from app.core.security import get_current_user, require_teacher
 from app.db.database import get_db
-from app.models.models import CaseStudy, Question, User
+from app.models.models import CaseStudy, ExamItem, MistakeRecord, Question, User
 from app.schemas.schemas import (
     BulkImportPayload,
     BulkImportResult,
@@ -25,6 +25,11 @@ from app.schemas.schemas import (
     QuestionStatusUpdate,
     QuestionTeacherOut,
     QuestionUpdate,
+)
+from app.services.excel_io import (
+    build_template_xlsx,
+    export_questions_xlsx,
+    import_questions_xlsx,
 )
 
 router = APIRouter(prefix="/api", tags=["题库与2026大纲"])
@@ -91,6 +96,51 @@ def export_questions_json(
     }
 
 
+@router.get("/questions/template-xlsx")
+def download_questions_template_xlsx(
+    _: Annotated[User, Depends(require_teacher)],
+) -> Response:
+    data = build_template_xlsx()
+    return Response(
+        content=data,
+        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        headers={"Content-Disposition": 'attachment; filename="nclex-rn-2026-template.xlsx"'},
+    )
+
+
+@router.get("/questions/export-xlsx")
+def export_questions_xlsx_endpoint(
+    _: Annotated[User, Depends(require_teacher)],
+    db: Annotated[Session, Depends(get_db)],
+) -> Response:
+    data = export_questions_xlsx(db)
+    return Response(
+        content=data,
+        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        headers={"Content-Disposition": 'attachment; filename="nclex-rn-2026-questions.xlsx"'},
+    )
+
+
+@router.post("/questions/import-xlsx", response_model=BulkImportResult)
+async def import_questions_xlsx_endpoint(
+    file: Annotated[UploadFile, File(...)],
+    teacher: Annotated[User, Depends(require_teacher)],
+    db: Annotated[Session, Depends(get_db)],
+) -> BulkImportResult:
+    if not file.filename or not file.filename.lower().endswith(".xlsx"):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="请上传 .xlsx 格式的 Excel 文件",
+        )
+    content = await file.read()
+    if len(content) > 10 * 1024 * 1024:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="文件体积不能超过 10MB",
+        )
+    return import_questions_xlsx(db, content, teacher.id)
+
+
 @router.post("/questions/import-json", response_model=BulkImportResult)
 def import_questions_json(
     payload: BulkImportPayload,
@@ -102,11 +152,11 @@ def import_questions_json(
     errors: list[dict[str, Any]] = []
 
     case_id_by_code = {c.code: c.id for c in db.scalars(select(CaseStudy)).all()}
+    existing_q_codes = set(db.scalars(select(Question.code)).all())
+    seen_codes: set[str] = set()
 
     for idx, case_data in enumerate(payload.case_studies):
-        existing_case = db.scalar(select(CaseStudy).where(CaseStudy.code == case_data.code))
-        if existing_case:
-            case_id_by_code[existing_case.code] = existing_case.id
+        if case_data.code in case_id_by_code:
             continue
         new_case = CaseStudy(
             code=case_data.code,
@@ -130,8 +180,8 @@ def import_questions_json(
             errors.append({"index": idx, "code": raw_q.get("code"), "error": exc.errors()})
             continue
 
-        if db.scalar(select(Question).where(Question.code == q_data.code)):
-            errors.append({"index": idx, "code": q_data.code, "error": "题目编号已存在，已跳过"})
+        if q_data.code in existing_q_codes or q_data.code in seen_codes:
+            errors.append({"index": idx, "code": q_data.code, "error": "题目编号已存在或本批次重复，已跳过"})
             continue
 
         resolved_case_id = q_data.case_study_id
@@ -170,6 +220,7 @@ def import_questions_json(
                 created_by=teacher.id,
             )
         )
+        seen_codes.add(q_data.code)
         imported_questions += 1
 
     db.commit()
@@ -307,6 +358,13 @@ def delete_question(
     q = db.get(Question, question_id)
     if not q:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="题目不存在")
+    used_count = db.scalar(select(func.count(ExamItem.id)).where(ExamItem.question_id == question_id)) or 0
+    if used_count > 0:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="该题已有学员作答记录，建议将状态设为“草稿”下架以保留历史成绩",
+        )
+    db.execute(delete(MistakeRecord).where(MistakeRecord.question_id == question_id))
     db.delete(q)
     db.commit()
 

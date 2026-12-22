@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { ArrowUp, ArrowDown } from 'lucide-react';
 
 interface QuestionRendererProps {
@@ -7,10 +7,11 @@ interface QuestionRendererProps {
   value: Record<string, any>;
   onChange: (nextVal: Record<string, any>) => void;
   disabled?: boolean;
+  itemKey?: string | number;
 }
 
 /**
- * 100% 英文真考交互渲染器，覆盖全部 11 种 NCLEX-RN / NGN 题型。
+ * 100% 英文真考交互渲染器，覆盖全部 11 种 NCLEX-RN / NGN 题型，并支持右键删除线排除干扰项。
  */
 export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
   itemType,
@@ -18,7 +19,22 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
   value,
   onChange,
   disabled = false,
+  itemKey,
 }) => {
+  const [struckIds, setStruckIds] = useState<string[]>([]);
+
+  useEffect(() => {
+    setStruckIds([]);
+  }, [itemKey]);
+
+  const toggleStrike = (e: React.MouseEvent, id: string) => {
+    e.preventDefault();
+    if (disabled) return;
+    setStruckIds((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+    );
+  };
+
   const effectiveType = itemType === 'trend' ? content?.sub_type || 'single_choice' : itemType;
 
   if (effectiveType === 'single_choice') {
@@ -26,15 +42,24 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
     const selectedId = value?.selected_id ?? '';
     return (
       <div className="space-y-2.5">
+        {!disabled && (
+          <p className="text-[11px] text-slate-500">
+            Tip: Right-click an option to cross it out (strikethrough).
+          </p>
+        )}
         {options.map((opt) => {
           const checked = selectedId === opt.id;
+          const struck = struckIds.includes(opt.id);
           return (
             <label
               key={opt.id}
+              onContextMenu={(e) => toggleStrike(e, opt.id)}
               className={`flex items-start gap-3 p-3.5 rounded-lg border transition ${
                 checked
                   ? 'border-[#005A9C] bg-[#e8f2fa]'
-                  : 'border-slate-200 bg-white hover:bg-slate-50'
+                  : struck
+                    ? 'border-slate-200 bg-slate-100/70'
+                    : 'border-slate-200 bg-white hover:bg-slate-50'
               } ${disabled ? 'cursor-default opacity-90' : 'cursor-pointer'}`}
             >
               <input
@@ -46,7 +71,13 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
                 onChange={() => onChange({ selected_id: opt.id })}
                 className="mt-1 accent-[#005A9C]"
               />
-              <span className="text-slate-900 leading-relaxed">{opt.text}</span>
+              <span
+                className={`leading-relaxed ${
+                  struck ? 'line-through text-slate-400' : 'text-slate-900'
+                }`}
+              >
+                {opt.text}
+              </span>
             </label>
           );
         })}
@@ -73,6 +104,11 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
 
     return (
       <div className="space-y-2.5">
+        {!disabled && (
+          <p className="text-[11px] text-slate-500">
+            Tip: Right-click an option to cross it out (strikethrough).
+          </p>
+        )}
         {typeof selectCount === 'number' && (
           <p className="text-xs font-medium text-[#005A9C] bg-blue-50 border border-blue-100 px-3 py-1.5 rounded">
             Selected {selectedIds.length} / {selectCount} required options.
@@ -80,13 +116,17 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
         )}
         {options.map((opt) => {
           const checked = selectedIds.includes(opt.id);
+          const struck = struckIds.includes(opt.id);
           return (
             <label
               key={opt.id}
+              onContextMenu={(e) => toggleStrike(e, opt.id)}
               className={`flex items-start gap-3 p-3.5 rounded-lg border transition ${
                 checked
                   ? 'border-[#005A9C] bg-[#e8f2fa]'
-                  : 'border-slate-200 bg-white hover:bg-slate-50'
+                  : struck
+                    ? 'border-slate-200 bg-slate-100/70'
+                    : 'border-slate-200 bg-white hover:bg-slate-50'
               } ${disabled ? 'cursor-default opacity-90' : 'cursor-pointer'}`}
             >
               <input
@@ -96,7 +136,13 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
                 onChange={() => toggle(opt.id)}
                 className="mt-1 accent-[#005A9C]"
               />
-              <span className="text-slate-900 leading-relaxed">{opt.text}</span>
+              <span
+                className={`leading-relaxed ${
+                  struck ? 'line-through text-slate-400' : 'text-slate-900'
+                }`}
+              >
+                {opt.text}
+              </span>
             </label>
           );
         })}
