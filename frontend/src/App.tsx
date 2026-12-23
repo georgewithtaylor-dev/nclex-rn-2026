@@ -1,5 +1,6 @@
 import React from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { IS_STATIC_MODE } from './api/client';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { LoginPage } from './pages/LoginPage';
 import { StudentDashboard } from './pages/StudentDashboard';
@@ -34,9 +35,10 @@ const RootRedirect: React.FC = () => {
 };
 
 export const App: React.FC = () => {
+  const Router = IS_STATIC_MODE ? HashRouter : BrowserRouter;
   return (
     <AuthProvider>
-      <BrowserRouter>
+      <Router>
         <Routes>
           <Route path="/login" element={<LoginPage />} />
           <Route
@@ -73,7 +75,7 @@ export const App: React.FC = () => {
           />
           <Route path="*" element={<RootRedirect />} />
         </Routes>
-      </BrowserRouter>
+      </Router>
     </AuthProvider>
   );
 };

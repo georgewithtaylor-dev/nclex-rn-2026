@@ -21,8 +21,11 @@
 - `MOC` 32 (17.8%) | `SIPC` 24 (13.3%) | `HPM` 16 (8.9%) | `PI_PSY` 16 (8.9%) | `BCC` 16 (8.9%) | `PPT` 29 (16.1%) | `RRP` 22 (12.2%) | `PA` 25 (13.9%)
 - 2026 新标签：`infection_prevention` 19、`unbiased_care` 10、`dignity_privacy` 16、`clinical_trend` 21、`multi_client_prioritization` 5
 
-## 5. 验证记录与默认配置
+## 5. 验证记录、在线地址与默认配置
+- **GitHub 仓库**：`https://github.com/georgewithtaylor-dev/nclex-rn-2026`（公开仓库，`master` 分支源码，`gh-pages` 分支静态发布）
+- **公开网页体验版**：`https://georgewithtaylor-dev.github.io/nclex-rn-2026/`（`VITE_STATIC_MODE=true` 浏览器端内置引擎 + `HashRouter`，含 180 题/5 病例/CAT/双语解析/JSON 导入导出，数据存于浏览器 `localStorage`；含 `Dockerfile` 与 `render.yaml` 供日后上云共享数据库）
 - 后端全量测试：`uv run --directory backend pytest -v` → **23 passed**（含 180 题全量评分回环与强/弱/临界全长 CAT 仿真）
+- 前端静态引擎校验：`verify_static_engine.mjs` → **180/180 满分与 0 分回环通过**，强 85 pass / 弱 85 fail / 临界 150 max_items_reached
 - 前端类型检查与构建：`npx --prefix frontend tsc --noEmit -p frontend/tsconfig.json && npm --prefix frontend run build` → 0 错误
 - 数据库无损升级与单进程托管验证：旧 18 题本地库自动升级至 **180 题 / 5 组病例**；`/` 返回 200，未知 `/api/*` 返回 404
 - 默认体验账号：老师 `teacher / teacher123`（王老师）；学员 `student / student123`（林同学）

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { BookOpen, ShieldCheck, GraduationCap, AlertCircle } from 'lucide-react';
+import { IS_STATIC_MODE } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 
 export const LoginPage: React.FC = () => {
@@ -104,6 +105,11 @@ export const LoginPage: React.FC = () => {
                 学员体验号
               </button>
             </div>
+            {IS_STATIC_MODE && (
+              <p className="mt-3 text-[11px] leading-relaxed text-slate-500 text-center bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-2">
+                公开网页体验版：全部 180 题、5 组病例与 CAT 算法均在浏览器本地运行，做题记录保存在当前设备浏览器中。
+              </p>
+            )}
           </div>
         </form>
       </div>

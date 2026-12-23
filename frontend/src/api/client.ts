@@ -1,4 +1,7 @@
+import { staticApiRequest } from '../static/staticBackend';
+
 const TOKEN_KEY = 'nclex_rn_token';
+export const IS_STATIC_MODE = import.meta.env.VITE_STATIC_MODE === 'true';
 
 export function getToken(): string | null {
   return localStorage.getItem(TOKEN_KEY);
@@ -13,6 +16,10 @@ export function setToken(token: string | null): void {
 }
 
 export async function apiRequest<T>(path: string, options: RequestInit = {}): Promise<T> {
+  if (IS_STATIC_MODE) {
+    return staticApiRequest<T>(path, options);
+  }
+
   const token = getToken();
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
@@ -45,6 +52,10 @@ export async function apiRequest<T>(path: string, options: RequestInit = {}): Pr
 }
 
 export async function apiDownloadFile(path: string, filename: string): Promise<void> {
+  if (IS_STATIC_MODE) {
+    await staticApiRequest<void>(path, { method: 'GET' });
+    return;
+  }
   const token = getToken();
   const headers: Record<string, string> = {};
   if (token) headers['Authorization'] = `Bearer ${token}`;
@@ -63,6 +74,9 @@ export async function apiDownloadFile(path: string, filename: string): Promise<v
 }
 
 export async function apiUploadForm<T>(path: string, formData: FormData): Promise<T> {
+  if (IS_STATIC_MODE) {
+    return staticApiRequest<T>(path, { method: 'POST' });
+  }
   const token = getToken();
   const headers: Record<string, string> = {};
   if (token) headers['Authorization'] = `Bearer ${token}`;
