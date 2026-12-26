@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" height="360" role="img" aria-label="Adult Burn Distribution Diagram">
+  <rect width="760" height="360" fill="#ffffff"/>
+  <text x="24" y="28" font-size="16" font-weight="700" fill="#0f172a" font-family="Arial, sans-serif">Adult Burn Assessment — Shaded Regions Indicate Deep Partial-Thickness Burns</text>
+  <text x="24" y="46" font-size="11" fill="#475569" font-family="Arial, sans-serif">Client weight: 70 kg | Shaded area = burned skin (calculate TBSA using Adult Rule of Nines)</text>
+
+  <!-- Anterior view (left) -->
+  <g transform="translate(130, 74)">
+    <text x="70" y="0" font-size="13" font-weight="700" text-anchor="middle" fill="#0f172a" font-family="Arial, sans-serif">ANTERIOR VIEW</text>
+    <!-- Head (unburned) -->
+    <ellipse cx="70" cy="36" rx="22" ry="25" fill="#f1f5f9" stroke="#334155" stroke-width="1.8"/>
+    <!-- Anterior Trunk (BURNED = shaded red-orange) -->
+    <rect x="42" y="66" width="56" height="96" rx="6" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
+    <text x="70" y="114" font-size="10" font-weight="700" text-anchor="middle" fill="#7c2d12" font-family="Arial, sans-serif">Anterior</text>
+    <text x="70" y="128" font-size="10" font-weight="700" text-anchor="middle" fill="#7c2d12" font-family="Arial, sans-serif">Trunk</text>
+    <!-- Client Right Arm (viewer's LEFT, BURNED) -->
+    <rect x="16" y="68" width="22" height="90" rx="10" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
+    <text x="27" y="116" font-size="9" font-weight="700" text-anchor="middle" fill="#7c2d12" transform="rotate(-90 27 116)" font-family="Arial, sans-serif">R Arm (Ant.)</text>
+    <!-- Client Left Arm (unburned) -->
+    <rect x="102" y="68" width="22" height="90" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="1.8"/>
+    <!-- Perineum (unburned) -->
+    <polygon points="62,162 78,162 70,176" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+    <!-- Client Right Leg (viewer's LEFT, BURNED anterior) -->
+    <rect x="44" y="166" width="24" height="106" rx="10" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
+    <text x="56" y="220" font-size="9" font-weight="700" text-anchor="middle" fill="#7c2d12" transform="rotate(-90 56 220)" font-family="Arial, sans-serif">R Leg (Ant.)</text>
+    <!-- Client Left Leg (unburned) -->
+    <rect x="72" y="166" width="24" height="106" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="1.8"/>
+  </g>
+
+  <!-- Posterior view (right) -->
+  <g transform="translate(360, 74)">
+    <text x="70" y="0" font-size="13" font-weight="700" text-anchor="middle" fill="#0f172a" font-family="Arial, sans-serif">POSTERIOR VIEW</text>
+    <!-- Head -->
+    <ellipse cx="70" cy="36" rx="22" ry="25" fill="#f1f5f9" stroke="#334155" stroke-width="1.8"/>
+    <!-- Posterior Trunk (unburned) -->
+    <rect x="42" y="66" width="56" height="96" rx="6" fill="#f1f5f9" stroke="#334155" stroke-width="1.8"/>
+    <!-- Client Right Arm posterior (viewer's RIGHT, BURNED -> full R arm!) -->
+    <rect x="102" y="68" width="22" height="90" rx="10" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
+    <text x="113" y="116" font-size="9" font-weight="700" text-anchor="middle" fill="#7c2d12" transform="rotate(-90 113 116)" font-family="Arial, sans-serif">R Arm (Post.)</text>
+    <!-- Client Left Arm posterior (unburned) -->
+    <rect x="16" y="68" width="22" height="90" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="1.8"/>
+    <!-- Legs (both posterior unburned) -->
+    <rect x="44" y="166" width="24" height="106" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="1.8"/>
+    <rect x="72" y="166" width="24" height="106" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="1.8"/>
+  </g>
+
+  <!-- Legend -->
+  <rect x="550" y="96" width="186" height="156" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="566" y="120" font-size="12" font-weight="700" fill="#0f172a" font-family="Arial, sans-serif">Legend</text>
+  <rect x="566" y="136" width="18" height="14" rx="3" fill="#fb923c" stroke="#9a3412" stroke-width="1.5"/>
+  <text x="592" y="147" font-size="11" fill="#334155" font-family="Arial, sans-serif">Deep partial-thickness</text>
+  <rect x="566" y="162" width="18" height="14" rx="3" fill="#f1f5f9" stroke="#334155" stroke-width="1.4"/>
+  <text x="592" y="173" font-size="11" fill="#334155" font-family="Arial, sans-serif">Unburned skin</text>
+  <text x="566" y="202" font-size="10.5" font-weight="700" fill="#0f172a" font-family="Arial, sans-serif">Affected zones:</text>
+  <text x="566" y="218" font-size="10.5" fill="#334155" font-family="Arial, sans-serif">• Entire right arm</text>
+  <text x="566" y="233" font-size="10.5" fill="#334155" font-family="Arial, sans-serif">• Entire anterior trunk</text>
+  <text x="566" y="248" font-size="10.5" fill="#334155" font-family="Arial, sans-serif">• Anterior right leg only</text>
+</svg>

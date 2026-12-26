@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 290" width="820" height="290" role="img" aria-label="Peripheral IV Site Assessment Comparison">
+  <rect width="820" height="290" fill="#ffffff"/>
+  <text x="24" y="28" font-size="16" font-weight="700" fill="#0f172a" font-family="Arial, sans-serif">Peripheral IV Complication Comparison — Bedside Assessment</text>
+
+  <!-- Panel A: Infiltration / Extravasation -->
+  <g transform="translate(28, 54)">
+    <rect width="368" height="214" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.6"/>
+    <text x="184" y="26" font-size="13" font-weight="700" text-anchor="middle" fill="#0369a1" font-family="Arial, sans-serif">Site A (Left Forearm — Vesicant Infusion)</text>
+    <!-- Forearm -->
+    <rect x="44" y="54" width="280" height="72" rx="34" fill="#f6d5c0" stroke="#a67c63" stroke-width="1.6"/>
+    <!-- Pale cool edematous swelling -->
+    <ellipse cx="188" cy="88" rx="64" ry="26" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <!-- Catheter -->
+    <line x1="120" y1="88" x2="180" y2="88" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="180" cy="88" r="3" fill="#0369a1"/>
+    <text x="20" y="152" font-size="11.5" font-weight="700" fill="#0f172a" font-family="Arial, sans-serif">Findings:</text>
+    <text x="20" y="170" font-size="11" fill="#334155" font-family="Arial, sans-serif">• Cool, blanched, taut, swollen tissue</text>
+    <text x="20" y="187" font-size="11" fill="#334155" font-family="Arial, sans-serif">• Burning pain; no blood return</text>
+    <text x="20" y="204" font-size="11" fill="#334155" font-family="Arial, sans-serif">• Slowed/stopped norepinephrine drip</text>
+  </g>
+
+  <!-- Panel B: Phlebitis -->
+  <g transform="translate(424, 54)">
+    <rect width="368" height="214" rx="12" fill="#fff7f7" stroke="#f87171" stroke-width="1.6"/>
+    <text x="184" y="26" font-size="13" font-weight="700" text-anchor="middle" fill="#b91c1c" font-family="Arial, sans-serif">Site B (Right Forearm — Antibiotic Drip)</text>
+    <!-- Forearm -->
+    <rect x="44" y="54" width="280" height="72" rx="34" fill="#f6d5c0" stroke="#a67c63" stroke-width="1.6"/>
+    <!-- Red warm palpable venous streak -->
+    <path d="M 164 88 L 288 88" stroke="#dc2626" stroke-width="10" stroke-linecap="round" stroke-opacity="0.72"/>
+    <path d="M 168 88 L 280 88" stroke="#991b1b" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Catheter -->
+    <line x1="116" y1="88" x2="170" y2="88" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>
+    <text x="20" y="152" font-size="11.5" font-weight="700" fill="#0f172a" font-family="Arial, sans-serif">Findings:</text>
+    <text x="20" y="170" font-size="11" fill="#334155" font-family="Arial, sans-serif">• Warm, erythematous streak along vein</text>
+    <text x="20" y="187" font-size="11" fill="#334155" font-family="Arial, sans-serif">• Firm, cord-like, tender palpable vein</text>
+    <text x="20" y="204" font-size="11" fill="#334155" font-family="Arial, sans-serif">• Minimal diffuse edema</text>
+  </g>
+</svg>
