@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 
 from app.core.blueprint_2026 import CJMM_STEPS, CLIENT_NEEDS_CATEGORIES, ITEM_TYPE_MAP
 from app.engines.cat_engine import PASSING_LOGIT
-from app.models.models import CaseStudy, ExamItem, ExamSession, MistakeRecord, Question, User
+from app.models.models import BookmarkRecord, CaseStudy, ExamItem, ExamSession, MistakeRecord, Question, User
 from app.services.exam_service import _merge_ehr_tabs
 
 _STOP_REASON_ZH = {
@@ -237,6 +237,13 @@ def build_student_overview(db: Session, user: User) -> dict[str, Any]:
             MistakeRecord.is_mastered.is_(False),
         )
     ) or 0
+    total_mistakes = db.scalar(
+        select(func.count(MistakeRecord.id)).where(MistakeRecord.user_id == user.id)
+    ) or 0
+    mastered_mistakes = max(0, int(total_mistakes) - int(unmastered_mistakes))
+    bookmark_count = db.scalar(
+        select(func.count(BookmarkRecord.id)).where(BookmarkRecord.user_id == user.id)
+    ) or 0
 
     published_count = db.scalar(
         select(func.count(Question.id)).where(Question.status == "published")
@@ -265,6 +272,9 @@ def build_student_overview(db: Session, user: User) -> dict[str, Any]:
             latest_completed.readiness_level if latest_completed else "pending", "待评估"
         ),
         "unmastered_mistakes": int(unmastered_mistakes),
+        "total_mistakes": int(total_mistakes),
+        "mastered_mistakes": int(mastered_mistakes),
+        "bookmark_count": int(bookmark_count),
         "published_question_count": int(published_count),
         "published_case_study_count": int(case_study_count),
         "available_specialties": specialties,

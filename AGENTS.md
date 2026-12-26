@@ -25,19 +25,21 @@ RN考试题库_Anti/
 │   │   ├── schemas/          # 接口数据校验模型
 │   │   ├── engines/          # NGN评分引擎、IRT/CAT自适应引擎
 │   │   ├── services/         # 考试流程、考评统计、Excel导入导出
-│   │   ├── question_bank/    # 180题原创JSON题库（cases/ 5组30题 + standalone/ 150题 + loader.py）
-│   │   ├── api/              # REST接口路由
-│   │   ├── seed_demo.py      # 幂等增量播种体验账号与180题库
+│   │   ├── question_bank/    # 360题原创JSON题库（cases/ 5组30题 + standalone/ 330题含24道图片题 + loader.py）
+│   │   ├── api/              # REST接口路由（含bookmarks/mistakes详情）
+│   │   ├── seed_demo.py      # 幂等增量播种体验账号与360题库
 │   │   └── main.py           # FastAPI入口（含可选单进程frontend/dist托管）
 │   └── tests/                # pytest自动化测试（含全量180题质检与CAT仿真）
 └── frontend/                 # React 19 + TypeScript + Vite + Tailwind CSS v4 + Recharts
     ├── package.json
+    ├── public/clinical-media/ # 21张原创心电图/胎心/护理SVG矢量图
     └── src/
         ├── api/              # 请求、上传、下载封装
-        ├── context/          # 登录状态管理
+        ├── context/          # 登录与中英文状态管理
         ├── types/            # TypeScript类型定义
-        ├── components/       # 布局、题型渲染器(含右键删除线)、计算器、解析面板、题目编辑器
-        └── pages/            # 登录、学员中心、考场(含荧光笔/暂停)、考评报告(可打印PDF)、老师后台
+        ├── static/           # 6000题分片内存静态引擎（仅用户态存localStorage）
+        ├── components/       # 布局、题型/图片渲染、计算器、无竖条直观解析、单题研读视图、编辑器
+        └── pages/            # 登录、学员中心、错题本、收藏本、考场、考评报告、老师后台
 ```
 
 ## 3. 常用命令
@@ -60,4 +62,5 @@ RN考试题库_Anti/
 ## 5. 文档与 Git 约定
 - 根目录仅保留 4 份简洁中文管理文档。
 - 按阶段提交 Git commit，前缀使用中文约定（`feat:`、`fix:`、`docs:`、`test:`）。
-- 禁止提交 `.db` 本地数据库、`.jwt_secret`、`node_modules/`、`.venv/`、`dist/`、`*.log`。
+- 公开站点采用双仓库隔离：`nclex-rn-2026` 主仓库保持 **Private**，`georgewithtaylor-dev.github.io` 仅托管编译后的纯静态网页成品（根路径 `/`）。
+- 禁止提交 `.db` 本地数据库、`.jwt_secret`、`node_modules/`、`.venv/`、`dist/`、`frontend/public/data/`、`*.log`。

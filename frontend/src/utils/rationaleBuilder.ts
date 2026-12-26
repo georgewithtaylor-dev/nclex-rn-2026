@@ -55,6 +55,22 @@ export interface MindMapData {
   takeaway: string;
 }
 
+export interface DiagnosisItem {
+  badge: string;
+  optionText: string;
+  reason: string;
+  kind: 'wrong_picked' | 'missed_correct' | 'correct';
+  extraLabel?: string;
+}
+
+export interface RationaleDiagnosis {
+  hasUserAttempt: boolean;
+  hasMistake: boolean;
+  wrongPicked: DiagnosisItem[];
+  missedCorrect: DiagnosisItem[];
+  winningCorrect: DiagnosisItem[];
+}
+
 export interface StructuredRationale {
   effectiveType: string;
   summary: string;
@@ -64,6 +80,7 @@ export interface StructuredRationale {
   clozePreview?: ClozePreviewSegment[];
   bowtieColumns?: BowtieColumn[];
   calculationOverview?: CalculationOverview;
+  diagnosis: RationaleDiagnosis;
   mindMap: MindMapData;
 }
 
@@ -663,6 +680,109 @@ export function buildStructuredRationale({
     .map((c) => conciseAnchor(c.explanation || c.optionText, 95))
     .filter(Boolean);
 
+  // 构造“一秒看懂对错”诊断数据
+  const wrongPicked: DiagnosisItem[] = [];
+  const missedCorrect: DiagnosisItem[] = [];
+  const winningCorrect: DiagnosisItem[] = [];
+
+  if (effectiveType === 'calculation' && calculationOverview) {
+    const unitSuffix = calculationOverview.unit ? ` ${calculationOverview.unit}` : '';
+    const answerText = `${calculationOverview.correctValue}${unitSuffix}`;
+    const explain =
+      optionCards[0]?.explanation ||
+      (lang === 'zh' ? '请核对单位换算与计算公式。' : 'Check unit conversion and dosage formula.');
+    winningCorrect.push({
+      badge: lang === 'zh' ? '答案' : 'Answer',
+      optionText: answerText,
+      reason: conciseAnchor(explain, 160),
+      kind: 'correct',
+    });
+    if (calculationOverview.isCorrect === false) {
+      wrongPicked.push({
+        badge: lang === 'zh' ? '你的输入' : 'Your Entry',
+        optionText: `${calculationOverview.userValue}${unitSuffix}`,
+        reason: conciseAnchor(
+          lang === 'zh'
+            ? `与标准答案 ${answerText} 不一致，请检查下方分步计算。`
+            : `Differs from the target value ${answerText}. Review the step-by-step calculation below.`,
+          160
+        ),
+        kind: 'wrong_picked',
+      });
+    }
+  } else {
+    for (const c of optionCards) {
+      if (c.userSelected === true && c.status === 'incorrect') {
+        wrongPicked.push({
+          badge: c.badge,
+          optionText: c.optionText,
+          reason: conciseAnchor(c.explanation, 150),
+          kind: 'wrong_picked',
+        });
+      } else if (c.userSelected === false && c.status === 'correct') {
+        missedCorrect.push({
+          badge: c.badge,
+          optionText: c.optionText,
+          reason: conciseAnchor(c.explanation, 150),
+          kind: 'missed_correct',
+        });
+      } else if (c.userSelected === undefined && c.userMatched === false) {
+        wrongPicked.push({
+          badge: c.badge,
+          optionText: c.optionText,
+          reason: conciseAnchor(c.explanation, 150),
+          kind: 'wrong_picked',
+          extraLabel: c.userLabel,
+        });
+      }
+
+      if (c.status === 'correct' || c.correctLabel || (effectiveType === 'ordered_response' && c.badge)) {
+        const displayText = c.correctLabel
+          ? `${c.optionText} → ${c.correctLabel}`
+          : c.optionText;
+        if (winningCorrect.length < 6) {
+          winningCorrect.push({
+            badge: c.badge,
+            optionText: displayText,
+            reason: conciseAnchor(c.explanation, 140),
+            kind: 'correct',
+          });
+        }
+      }
+    }
+
+    if (effectiveType === 'bowtie' && bowtieColumns && respProvided) {
+      for (const col of bowtieColumns) {
+        const colTitle = lang === 'zh' ? col.titleZh : col.titleEn;
+        for (const opt of col.options) {
+          if (opt.userSelected && !opt.isCorrect) {
+            wrongPicked.push({
+              badge: colTitle,
+              optionText: opt.text,
+              reason:
+                lang === 'zh'
+                  ? '该选项不属于此病情的最佳选择。'
+                  : 'This choice is not indicated for the identified condition.',
+              kind: 'wrong_picked',
+            });
+          } else if (!opt.userSelected && opt.isCorrect) {
+            missedCorrect.push({
+              badge: colTitle,
+              optionText: opt.text,
+              reason:
+                lang === 'zh'
+                  ? '该项属于此病情的必选答案。'
+                  : 'This choice is required for safe management.',
+              kind: 'missed_correct',
+            });
+          }
+        }
+      }
+    }
+  }
+
+  const hasMistake = wrongPicked.length > 0 || missedCorrect.length > 0;
+
   return {
     effectiveType,
     summary: String(block?.summary || '').trim(),
@@ -672,6 +792,13 @@ export function buildStructuredRationale({
     clozePreview,
     bowtieColumns,
     calculationOverview,
+    diagnosis: {
+      hasUserAttempt: respProvided,
+      hasMistake,
+      wrongPicked,
+      missedCorrect,
+      winningCorrect,
+    },
     mindMap: {
       centerTitle,
       cjmmLabel,

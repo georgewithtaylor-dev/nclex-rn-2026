@@ -8,6 +8,8 @@ import { StudentDashboard } from './pages/StudentDashboard';
 import { TeacherDashboard } from './pages/TeacherDashboard';
 import { ExamSessionPage } from './pages/ExamSessionPage';
 import { ExamReportPage } from './pages/ExamReportPage';
+import { MistakeBookPage } from './pages/MistakeBookPage';
+import { BookmarkBookPage } from './pages/BookmarkBookPage';
 
 const ProtectedRoute: React.FC<{ role?: 'teacher' | 'student'; children: React.ReactNode }> = ({
   role,
@@ -72,6 +74,22 @@ export const App: React.FC = () => {
             element={
               <ProtectedRoute>
                 <ExamReportPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/mistakes"
+            element={
+              <ProtectedRoute>
+                <MistakeBookPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/bookmarks"
+            element={
+              <ProtectedRoute>
+                <BookmarkBookPage />
               </ProtectedRoute>
             }
           />

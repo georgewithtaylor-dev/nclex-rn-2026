@@ -66,10 +66,15 @@ def _build_perfect_response(item_type: str, content: dict, answer_key: dict) -> 
     raise AssertionError(f"Unsupported type for perfect response builder: {eff}")
 
 
+from pathlib import Path
+
 def test_question_bank_volume_uniqueness_and_schema():
     cases, questions = load_question_bank()
     assert len(cases) >= 5, f"Expected >=5 case studies, got {len(cases)}"
-    assert len(questions) >= 180, f"Expected >=180 questions, got {len(questions)}"
+    assert len(questions) >= 360, f"Expected >=360 questions, got {len(questions)}"
+
+    media_root = Path(__file__).resolve().parent.parent.parent / "frontend" / "public"
+    media_item_count = 0
 
     case_codes = set()
     for cs in cases:
@@ -138,6 +143,18 @@ def test_question_bank_volume_uniqueness_and_schema():
     assert len(rule_seen) == 4, f"Missing scoring rules: {VALID_SCORING_RULES - rule_seen}"
     assert len(cjmm_seen) == 6, f"Missing CJMM steps: {VALID_CJMM_CODES - cjmm_seen}"
     assert {"unbiased_care", "infection_prevention", "dignity_privacy", "multi_client_prioritization", "clinical_trend"}.issubset(tags_seen)
+
+    # 临床图片题校验
+    for q in questions:
+        media = (q.get("content_json") or {}).get("media")
+        if media:
+            assert isinstance(media, list) and len(media) >= 1
+            media_item_count += 1
+            for m in media:
+                url = str(m.get("url", ""))
+                assert url.startswith("clinical-media/"), f"Unexpected media url in {q['code']}: {url}"
+                assert (media_root / url).is_file(), f"Missing media file for {q['code']}: {media_root / url}"
+    assert media_item_count >= 20, f"Expected >=20 visual media questions, got {media_item_count}"
 
 
 def test_question_bank_scoring_roundtrip_all_items():

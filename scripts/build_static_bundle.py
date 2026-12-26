@@ -1,5 +1,12 @@
-"""将 backend 模块化 180 题原创题库与 2026 大纲常量打包为前端静态 JSON 数据包。"""
+"""将 backend 模块化原创题库打包为支持 6000+ 题流畅加载的分片 JSON 数据包。
 
+输出至 frontend/public/data/：
+- manifest.json（版本、总题数、2026 大纲、病例分片与按子类切分的题目分片列表）
+- cases.json
+- q-<CODE>.json（若某子类超过 400 题，则自动拆分为 q-<CODE>-1.json, q-<CODE>-2.json, ...）
+"""
+
+from collections import defaultdict
 import json
 from pathlib import Path
 import sys
@@ -17,11 +24,47 @@ from app.core.blueprint_2026 import (  # noqa: E402
 )
 from app.question_bank.loader import load_question_bank  # noqa: E402
 
+BANK_VERSION = "2026-12-26-v3"
+MAX_ITEMS_PER_CHUNK = 400
+
 
 def main() -> None:
     cases, questions = load_question_bank()
-    bundle = {
-        "version": "nclex-rn-2026-static-v1",
+    out_dir = ROOT / "frontend" / "public" / "data"
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    # 清理旧的单片 question-bank.json 与历史分片
+    for stale in out_dir.glob("*.json"):
+        stale.unlink()
+
+    cases_sorted = sorted(cases, key=lambda c: str(c.get("code", "")))
+    cases_path = out_dir / "cases.json"
+    cases_path.write_text(json.dumps(cases_sorted, ensure_ascii=False), encoding="utf-8")
+
+    by_cn: dict[str, list[dict]] = defaultdict(list)
+    for q in questions:
+        by_cn[str(q.get("client_needs_code", "OTHER"))].append(q)
+
+    question_chunks: list[str] = []
+    for cn_code in sorted(by_cn.keys()):
+        items = sorted(by_cn[cn_code], key=lambda q: str(q.get("code", "")))
+        if len(items) <= MAX_ITEMS_PER_CHUNK:
+            fname = f"q-{cn_code}.json"
+            (out_dir / fname).write_text(json.dumps(items, ensure_ascii=False), encoding="utf-8")
+            question_chunks.append(fname)
+        else:
+            part = 1
+            for offset in range(0, len(items), MAX_ITEMS_PER_CHUNK):
+                slice_items = items[offset : offset + MAX_ITEMS_PER_CHUNK]
+                fname = f"q-{cn_code}-{part}.json"
+                (out_dir / fname).write_text(json.dumps(slice_items, ensure_ascii=False), encoding="utf-8")
+                question_chunks.append(fname)
+                part += 1
+
+    manifest = {
+        "bank_version": BANK_VERSION,
+        "total_cases": len(cases_sorted),
+        "total_questions": len(questions),
         "blueprint": {
             "effective_period": "2026-04-01 至 2029-03-31",
             "client_needs": CLIENT_NEEDS_CATEGORIES,
@@ -30,14 +73,17 @@ def main() -> None:
             "item_types": ITEM_TYPES,
             "scoring_rules": SCORING_RULES,
         },
-        "case_studies": cases,
-        "questions": questions,
+        "case_chunks": ["cases.json"],
+        "question_chunks": question_chunks,
     }
-    out_path = ROOT / "frontend" / "public" / "data" / "question-bank.json"
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(bundle, ensure_ascii=False), encoding="utf-8")
-    size_kb = out_path.stat().st_size / 1024
-    print(f"OK: {out_path} ({len(cases)} cases, {len(questions)} questions, {size_kb:.1f} KB)")
+    manifest_path = out_dir / "manifest.json"
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False), encoding="utf-8")
+
+    total_kb = sum(p.stat().st_size for p in out_dir.glob("*.json")) / 1024
+    print(
+        f"OK: {out_dir} ({len(cases_sorted)} cases, {len(questions)} questions, "
+        f"{len(question_chunks)} question chunks, total {total_kb:.1f} KB)"
+    )
 
 
 if __name__ == "__main__":

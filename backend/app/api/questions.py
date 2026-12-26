@@ -14,7 +14,7 @@ from app.core.blueprint_2026 import (
 )
 from app.core.security import get_current_user, require_teacher
 from app.db.database import get_db
-from app.models.models import CaseStudy, ExamItem, MistakeRecord, Question, User
+from app.models.models import BookmarkRecord, CaseStudy, ExamItem, MistakeRecord, Question, User
 from app.schemas.schemas import (
     BulkImportPayload,
     BulkImportResult,
@@ -365,6 +365,7 @@ def delete_question(
             detail="该题已有学员作答记录，建议将状态设为“草稿”下架以保留历史成绩",
         )
     db.execute(delete(MistakeRecord).where(MistakeRecord.question_id == question_id))
+    db.execute(delete(BookmarkRecord).where(BookmarkRecord.question_id == question_id))
     db.delete(q)
     db.commit()
 

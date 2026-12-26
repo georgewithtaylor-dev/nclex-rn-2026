@@ -146,3 +146,15 @@ class MistakeRecord(Base):
     last_wrong_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
 
     question: Mapped[Question] = relationship()
+
+
+class BookmarkRecord(Base):
+    __tablename__ = "bookmark_records"
+    __table_args__ = (UniqueConstraint("user_id", "question_id", name="uq_user_question_bookmark"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False, index=True)
+    question_id: Mapped[int] = mapped_column(ForeignKey("questions.id"), nullable=False, index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
+
+    question: Mapped[Question] = relationship()

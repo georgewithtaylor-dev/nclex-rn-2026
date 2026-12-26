@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
   BookA,
+  Bookmark,
   Calculator,
   ChevronRight,
   Clock,
@@ -19,6 +20,7 @@ import { CalculatorModal } from '../components/CalculatorModal';
 import { DictionaryModal } from '../components/DictionaryModal';
 import { EhrContentRenderer } from '../components/EhrContentRenderer';
 import { NursingTimeText } from '../components/NursingTimeText';
+import { QuestionMediaViewer } from '../components/QuestionMediaViewer';
 import { QuestionRenderer } from '../components/QuestionRenderer';
 import { RationalePanel } from '../components/RationalePanel';
 import { SelectionTranslator } from '../components/SelectionTranslator';
@@ -81,6 +83,8 @@ export const ExamSessionPage: React.FC = () => {
   const [translateMode, setTranslateMode] = useState(true);
   const [paused, setPaused] = useState(false);
   const [blankConfirmOpen, setBlankConfirmOpen] = useState(false);
+  const [bookmarkedIds, setBookmarkedIds] = useState<Set<number>>(new Set());
+  const [answeredCount, setAnsweredCount] = useState(0);
 
   const itemStartTimeRef = useRef<number>(Date.now());
   const pausedElapsedRef = useRef<number>(0);
@@ -165,6 +169,7 @@ export const ExamSessionPage: React.FC = () => {
         setResponseVal({});
       }
       setRemainingSec(data.remaining_seconds ?? 18000);
+      setAnsweredCount(data.answered_count ?? 0);
       itemStartTimeRef.current = Date.now();
     } catch (err: any) {
       setError(err.message || 'Failed to load item');
@@ -173,7 +178,35 @@ export const ExamSessionPage: React.FC = () => {
 
   useEffect(() => {
     loadCurrent();
+    apiRequest<{ question_ids: number[] }>('/api/bookmarks/ids')
+      .then((res) => setBookmarkedIds(new Set(res.question_ids || [])))
+      .catch(() => {});
   }, [sessionId]);
+
+  const toggleBookmark = async () => {
+    const qid = examState?.item?.question_id;
+    if (!qid) return;
+    const isSaved = bookmarkedIds.has(qid);
+    try {
+      if (isSaved) {
+        await apiRequest(`/api/bookmarks/${qid}`, { method: 'DELETE' });
+        setBookmarkedIds((prev) => {
+          const next = new Set(prev);
+          next.delete(qid);
+          return next;
+        });
+      } else {
+        await apiRequest(`/api/bookmarks/${qid}`, { method: 'POST' });
+        setBookmarkedIds((prev) => {
+          const next = new Set(prev);
+          next.add(qid);
+          return next;
+        });
+      }
+    } catch (err: any) {
+      setError(err.message || 'Bookmark update failed');
+    }
+  };
 
   useEffect(() => {
     if (paused || feedback || !examState?.item) return;
@@ -228,6 +261,7 @@ export const ExamSessionPage: React.FC = () => {
           time_spent_seconds: spentSec,
         }),
       });
+      setAnsweredCount(res.answered_count ?? answeredCount + 1);
       if (res.feedback) {
         setFeedback(res.feedback);
         setSessionCompletedAfterSubmit(res.session_completed);
@@ -261,10 +295,22 @@ export const ExamSessionPage: React.FC = () => {
   };
 
   const handleEndExam = async () => {
-    if (!window.confirm('End exam now and generate your score report?')) return;
+    if (answeredCount === 0) {
+      if (!window.confirm('No items answered yet. Discard this session and return to Dashboard?')) {
+        return;
+      }
+    } else if (!window.confirm('End exam now and generate your score report?')) {
+      return;
+    }
     try {
-      await apiRequest(`/api/exams/${sessionId}/finish`, { method: 'POST' });
-      navigate(`/report/${sessionId}`, { replace: true });
+      const res = await apiRequest<{ abandoned?: boolean; status: string }>(`/api/exams/${sessionId}/finish`, {
+        method: 'POST',
+      });
+      if (res.abandoned || res.status === 'abandoned') {
+        navigate('/student', { replace: true });
+      } else {
+        navigate(`/report/${sessionId}`, { replace: true });
+      }
     } catch (err: any) {
       setError(err.message || 'Finish failed');
     }
@@ -376,6 +422,24 @@ export const ExamSessionPage: React.FC = () => {
             <Eraser className="w-3.5 h-3.5" />
             Clear
           </button>
+          {item && (
+            <button
+              type="button"
+              onClick={toggleBookmark}
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded transition cursor-pointer ${
+                bookmarkedIds.has(item.question_id)
+                  ? 'bg-amber-400 text-slate-950 font-semibold'
+                  : 'bg-white/15 hover:bg-white/25 text-white'
+              }`}
+            >
+              <Bookmark
+                className={`w-3.5 h-3.5 ${
+                  bookmarkedIds.has(item.question_id) ? 'fill-slate-950' : ''
+                }`}
+              />
+              {bookmarkedIds.has(item.question_id) ? 'Bookmarked' : 'Bookmark'}
+            </button>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
@@ -460,6 +524,8 @@ export const ExamSessionPage: React.FC = () => {
                 >
                   <NursingTimeText text={item.stem_en} />
                 </div>
+
+                <QuestionMediaViewer media={item.content?.media} />
 
                 <QuestionRenderer
                   itemKey={item.exam_item_id}

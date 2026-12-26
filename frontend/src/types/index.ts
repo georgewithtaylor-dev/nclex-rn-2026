@@ -41,6 +41,12 @@ export interface BilingualRationale {
   zh?: RationaleLangBlock;
 }
 
+export interface QuestionMediaItem {
+  url: string;
+  caption?: string;
+  alt?: string;
+}
+
 export interface EhrTab {
   tab_name: string;
   content: string;
@@ -209,6 +215,9 @@ export interface StudentOverview {
   latest_readiness: string;
   latest_readiness_zh: string;
   unmastered_mistakes: number;
+  total_mistakes?: number;
+  mastered_mistakes?: number;
+  bookmark_count?: number;
   published_question_count: number;
   published_case_study_count?: number;
   available_specialties?: string[];
@@ -239,6 +248,43 @@ export interface MistakeItem {
   max_score: number;
   is_mastered: boolean;
   last_wrong_at: string;
+}
+
+export interface BookmarkItem {
+  id: number;
+  question_id: number;
+  code: string;
+  client_needs_code: string;
+  client_needs_zh: string;
+  specialty: string;
+  item_type: string;
+  item_type_zh: string;
+  stem_preview: string;
+  created_at: string;
+}
+
+export interface StudyQuestionDetail {
+  question_id: number;
+  code: string;
+  item_type: string;
+  item_type_zh: string;
+  scoring_rule: string;
+  client_needs_code: string;
+  client_needs_zh: string;
+  specialty: string;
+  cjmm_step: string | null;
+  max_score: number;
+  stem_en: string;
+  ehr_tabs: EhrTab[];
+  content: Record<string, any>;
+  answer_key: Record<string, any> | null;
+  rationale: BilingualRationale | null;
+  last_response: Record<string, any> | null;
+  last_earned_score: number | null;
+  wrong_count: number;
+  is_mastered: boolean | null;
+  is_bookmarked: boolean;
+  locked_in_active_exam: boolean;
 }
 
 export interface TeacherQuestion {

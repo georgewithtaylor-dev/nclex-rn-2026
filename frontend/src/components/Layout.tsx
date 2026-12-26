@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
+  AlertTriangle,
   BookA,
+  Bookmark,
   BookOpen,
   GraduationCap,
   Languages,
@@ -55,13 +57,29 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                     {lang === 'zh' ? '教研管理后台' : 'Teacher Portal'}
                   </Link>
                 ) : (
-                  <Link
-                    to="/student"
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded bg-white/15 hover:bg-white/25 transition"
-                  >
-                    <LayoutDashboard className="w-4 h-4" />
-                    {lang === 'zh' ? '学员中心' : 'Dashboard'}
-                  </Link>
+                  <>
+                    <Link
+                      to="/student"
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded bg-white/15 hover:bg-white/25 transition"
+                    >
+                      <LayoutDashboard className="w-4 h-4" />
+                      {lang === 'zh' ? '学员中心' : 'Dashboard'}
+                    </Link>
+                    <Link
+                      to="/mistakes"
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded bg-white/15 hover:bg-white/25 transition"
+                    >
+                      <AlertTriangle className="w-4 h-4" />
+                      {lang === 'zh' ? '错题本' : 'Mistakes'}
+                    </Link>
+                    <Link
+                      to="/bookmarks"
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded bg-white/15 hover:bg-white/25 transition"
+                    >
+                      <Bookmark className="w-4 h-4" />
+                      {lang === 'zh' ? '收藏本' : 'Bookmarks'}
+                    </Link>
+                  </>
                 )}
               </nav>
 

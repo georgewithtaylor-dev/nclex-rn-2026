@@ -250,6 +250,7 @@ class ExamCreateRequest(BaseModel):
     specialties: list[str] = Field(default_factory=list)
     cjmm_steps: list[str] = Field(default_factory=list)
     mistakes_only: bool = False
+    bookmarks_only: bool = False
     weak_areas_only: bool = False
     time_limit_seconds: int | None = Field(default=None, ge=60, le=36000)
 

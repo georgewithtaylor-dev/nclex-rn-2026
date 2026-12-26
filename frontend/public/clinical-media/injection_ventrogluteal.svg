@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 340" width="780" height="340" role="img" aria-label="Ventrogluteal Intramuscular Injection Landmarks">
+  <rect width="780" height="340" fill="#ffffff"/>
+  <text x="24" y="28" font-size="16" font-weight="700" fill="#0f172a" font-family="Arial, sans-serif">Intramuscular Injection Site — Anatomical Landmarks (Left Hip, Lateral View)</text>
+  <text x="24" y="46" font-size="11" fill="#475569" font-family="Arial, sans-serif">Right palm over greater trochanter; index finger toward ASIS; middle finger splayed toward iliac crest</text>
+
+  <!-- Hip silhouette -->
+  <path d="M 140 86 C 240 60, 410 70, 500 130 C 540 160, 535 245, 495 292 L 220 292 C 165 240, 120 155, 140 86 Z" fill="#fef3c7" fill-opacity="0.45" stroke="#475569" stroke-width="2"/>
+
+  <!-- Iliac crest arc -->
+  <path d="M 215 112 C 295 82, 410 88, 465 130" fill="none" stroke="#334155" stroke-width="3" stroke-dasharray="6 4"/>
+  <text x="345" y="84" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a" font-family="Arial, sans-serif">Iliac Crest</text>
+
+  <!-- Sciatic nerve (safe away from triangle) -->
+  <path d="M 455 170 C 448 215, 438 250, 428 292" fill="none" stroke="#d97706" stroke-width="4" stroke-dasharray="7 4"/>
+  <text x="488" y="254" font-size="10.5" font-weight="700" fill="#92400e" font-family="Arial, sans-serif">Sciatic Nerve</text>
+
+  <!-- Triangle (ASIS, Iliac Crest, Greater Trochanter) -->
+  <polygon points="242,130 375,112 315,232" fill="#0284c7" fill-opacity="0.22" stroke="#0369a1" stroke-width="2.5"/>
+
+  <!-- Landmarks -->
+  <circle cx="242" cy="130" r="8" fill="#005A9C"/>
+  <circle cx="375" cy="112" r="8" fill="#005A9C"/>
+  <circle cx="315" cy="232" r="10" fill="#0f172a"/>
+  <!-- Target injection center (center of V triangle) -->
+  <circle cx="310" cy="156" r="11" fill="#10b981" stroke="#065f46" stroke-width="2.2"/>
+  <line x1="303" y1="156" x2="317" y2="156" stroke="#ffffff" stroke-width="2.2"/>
+  <line x1="310" y1="149" x2="310" y2="163" stroke="#ffffff" stroke-width="2.2"/>
+
+  <!-- Callouts -->
+  <text x="150" y="135" font-size="11" font-weight="700" text-anchor="end" fill="#005A9C" font-family="Arial, sans-serif">Index Finger (ASIS)</text>
+  <line x1="156" y1="131" x2="233" y2="130" stroke="#005A9C" stroke-width="1.4"/>
+
+  <text x="488" y="116" font-size="11" font-weight="700" fill="#005A9C" font-family="Arial, sans-serif">Middle Finger (Iliac Crest)</text>
+  <line x1="384" y1="112" x2="480" y2="112" stroke="#005A9C" stroke-width="1.4"/>
+
+  <text x="200" y="238" font-size="11" font-weight="700" text-anchor="end" fill="#0f172a" font-family="Arial, sans-serif">Palm (Greater Trochanter)</text>
+  <line x1="206" y1="234" x2="304" y2="232" stroke="#0f172a" stroke-width="1.4"/>
+
+  <rect x="556" y="142" width="198" height="96" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="572" y="166" font-size="12" font-weight="700" fill="#065f46" font-family="Arial, sans-serif">Target Zone (Green +)</text>
+  <text x="572" y="186" font-size="10.5" fill="#064e3b" font-family="Arial, sans-serif">• Deep muscle layer</text>
+  <text x="572" y="203" font-size="10.5" fill="#064e3b" font-family="Arial, sans-serif">• Away from major nerves</text>
+  <text x="572" y="220" font-size="10.5" fill="#064e3b" font-family="Arial, sans-serif">• 90° Z-track needle angle</text>
+</svg>

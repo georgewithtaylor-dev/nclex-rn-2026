@@ -10,11 +10,12 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { ArrowLeft, CheckCircle2, Clock, Printer, Sparkles, XCircle } from 'lucide-react';
+import { ArrowLeft, Bookmark, CheckCircle2, Clock, Printer, Sparkles, XCircle } from 'lucide-react';
 import { apiRequest } from '../api/client';
 import { EhrContentRenderer } from '../components/EhrContentRenderer';
 import { Layout } from '../components/Layout';
 import { NursingTimeText } from '../components/NursingTimeText';
+import { QuestionMediaViewer } from '../components/QuestionMediaViewer';
 import { RationalePanel } from '../components/RationalePanel';
 import { SelectionTranslator } from '../components/SelectionTranslator';
 import { useAuth } from '../context/AuthContext';
@@ -40,12 +41,40 @@ export const ExamReportPage: React.FC = () => {
   const [expandedSeq, setExpandedSeq] = useState<number | null>(1);
   const [error, setError] = useState('');
   const [startingDrill, setStartingDrill] = useState(false);
+  const [bookmarkedIds, setBookmarkedIds] = useState<Set<number>>(new Set());
 
   useEffect(() => {
     apiRequest<ExamReport>(`/api/exams/${sessionId}/report`)
       .then((res) => setReport(res))
       .catch((err: any) => setError(err.message || (isZh ? '加载报告失败' : 'Failed to load report')));
+    apiRequest<{ question_ids: number[] }>('/api/bookmarks/ids')
+      .then((res) => setBookmarkedIds(new Set(res.question_ids || [])))
+      .catch(() => {});
   }, [sessionId]);
+
+  const toggleBookmark = async (e: React.MouseEvent, questionId: number) => {
+    e.stopPropagation();
+    const isSaved = bookmarkedIds.has(questionId);
+    try {
+      if (isSaved) {
+        await apiRequest(`/api/bookmarks/${questionId}`, { method: 'DELETE' });
+        setBookmarkedIds((prev) => {
+          const next = new Set(prev);
+          next.delete(questionId);
+          return next;
+        });
+      } else {
+        await apiRequest(`/api/bookmarks/${questionId}`, { method: 'POST' });
+        setBookmarkedIds((prev) => {
+          const next = new Set(prev);
+          next.add(questionId);
+          return next;
+        });
+      }
+    } catch (err: any) {
+      setError(err.message || (isZh ? '收藏操作失败' : 'Bookmark failed'));
+    }
+  };
 
   if (error) {
     return (
@@ -309,7 +338,29 @@ export const ExamReportPage: React.FC = () => {
                         </span>
                       )}
                     </div>
-                    <div className="flex items-center gap-3 text-xs">
+                    <div className="flex items-center gap-2.5 text-xs">
+                      <button
+                        type="button"
+                        onClick={(e) => toggleBookmark(e, it.question_id)}
+                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md border transition cursor-pointer ${
+                          bookmarkedIds.has(it.question_id)
+                            ? 'bg-amber-100 border-amber-300 text-amber-900 font-semibold'
+                            : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-100'
+                        }`}
+                      >
+                        <Bookmark
+                          className={`w-3 h-3 ${
+                            bookmarkedIds.has(it.question_id) ? 'fill-amber-500 text-amber-600' : ''
+                          }`}
+                        />
+                        {bookmarkedIds.has(it.question_id)
+                          ? isZh
+                            ? '已收藏'
+                            : 'Saved'
+                          : isZh
+                            ? '收藏'
+                            : 'Save'}
+                      </button>
                       <span className="text-slate-500">{it.time_spent_seconds}s</span>
                       <span
                         className={`font-semibold px-2 py-0.5 rounded ${
@@ -340,6 +391,7 @@ export const ExamReportPage: React.FC = () => {
                       <p className="text-sm font-medium text-slate-900 leading-relaxed">
                         <NursingTimeText text={it.stem_en} />
                       </p>
+                      <QuestionMediaViewer media={it.content?.media} />
                       <RationalePanel
                         rationale={it.rationale}
                         earnedScore={it.earned_score}

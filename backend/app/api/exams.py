@@ -85,12 +85,21 @@ def finish_exam(
     db: Annotated[Session, Depends(get_db)],
 ) -> dict[str, Any]:
     session = get_authorized_session(db, session_id, current_user)
-    session = finish_exam_session(db, session)
+    finished = finish_exam_session(db, session)
+    if finished is None:
+        return {
+            "session_id": session_id,
+            "status": "abandoned",
+            "abandoned": True,
+            "passing_result": None,
+            "stop_reason": "abandoned_empty",
+        }
     return {
-        "session_id": session.id,
-        "status": session.status,
-        "passing_result": session.passing_result,
-        "stop_reason": session.stop_reason,
+        "session_id": finished.id,
+        "status": finished.status,
+        "abandoned": False,
+        "passing_result": finished.passing_result,
+        "stop_reason": finished.stop_reason,
     }
 
 

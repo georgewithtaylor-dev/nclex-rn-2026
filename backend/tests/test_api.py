@@ -270,3 +270,81 @@ def test_student_cat_and_teacher_advanced_overview(client: TestClient):
     assert data["completed_session_count"] == 1
     assert len(data["cjmm_class_breakdown"]) == 6
     assert len(data["cohort_comparison"]) >= 1
+
+
+def test_bookmarks_mistake_detail_and_abandon_empty_exam(client: TestClient):
+    student_token = _login(client, "student", "student123")
+    headers = _auth_header(student_token)
+
+    # 1. 开考后 0 题直接点击 End Exam -> 放弃且不留空记录、不误判 PASS
+    empty_start = client.post("/api/exams", headers=headers, json={"mode": "tutor", "question_count": 5})
+    assert empty_start.status_code == 201
+    empty_sid = empty_start.json()["id"]
+    fin_empty = client.post(f"/api/exams/{empty_sid}/finish", headers=headers)
+    assert fin_empty.status_code == 200
+    assert fin_empty.json()["abandoned"] is True
+    assert fin_empty.json()["status"] == "abandoned"
+    assert fin_empty.json()["passing_result"] is None
+    assert client.get("/api/exams/history", headers=headers).json() == []
+    assert client.get(f"/api/exams/{empty_sid}/report", headers=headers).status_code == 404
+
+    # 2. 进行中考试收藏题目 -> 收藏详情应隐藏答案与解析防作弊
+    start = client.post("/api/exams", headers=headers, json={"mode": "tutor", "question_count": 2})
+    assert start.status_code == 201
+    sid = start.json()["id"]
+    cur_item = client.get(f"/api/exams/{sid}/current", headers=headers).json()["item"]
+    qid = cur_item["question_id"]
+
+    add_bm = client.post(f"/api/bookmarks/{qid}", headers=headers)
+    assert add_bm.status_code == 201 and add_bm.json()["bookmarked"] is True
+    assert qid in client.get("/api/bookmarks/ids", headers=headers).json()["question_ids"]
+
+    locked_detail = client.get(f"/api/bookmarks/{qid}", headers=headers)
+    assert locked_detail.status_code == 200
+    assert locked_detail.json()["locked_in_active_exam"] is True
+    assert locked_detail.json()["answer_key"] is None
+    assert locked_detail.json()["rationale"] is None
+
+    # 3. 故意答错该题进入错题本，结束后查看错题与收藏详情均应返回完整解析
+    ans = client.post(
+        f"/api/exams/{sid}/answer",
+        headers=headers,
+        json={"response_json": {"selected_id": "wrong"}, "time_spent_seconds": 12},
+    )
+    assert ans.status_code == 200
+    fin = client.post(f"/api/exams/{sid}/finish", headers=headers)
+    assert fin.status_code == 200 and fin.json()["abandoned"] is False
+
+    bm_detail = client.get(f"/api/bookmarks/{qid}", headers=headers)
+    assert bm_detail.status_code == 200
+    assert bm_detail.json()["locked_in_active_exam"] is False
+    assert bm_detail.json()["rationale"] is not None
+
+    mis_detail = client.get(f"/api/analytics/mistakes/{qid}", headers=headers)
+    assert mis_detail.status_code == 200
+    assert mis_detail.json()["code"] == cur_item["code"]
+    assert mis_detail.json()["is_bookmarked"] is True
+
+    # 手动标记已掌握 / 取消掌握
+    mark = client.patch(f"/api/analytics/mistakes/{qid}/mastered", headers=headers, json={"is_mastered": True})
+    assert mark.status_code == 200 and mark.json()["is_mastered"] is True
+
+    # 按收藏本组卷
+    bm_exam = client.post(
+        "/api/exams",
+        headers=headers,
+        json={"mode": "tutor", "question_count": 10, "bookmarks_only": True},
+    )
+    assert bm_exam.status_code == 201 and bm_exam.json()["target_count"] == 1
+    client.post(f"/api/exams/{bm_exam.json()['id']}/finish", headers=headers)
+
+    # 概览统计包含 bookmark_count / total_mistakes / mastered_mistakes
+    ov = client.get("/api/analytics/student/overview", headers=headers).json()
+    assert ov["bookmark_count"] == 1
+    assert ov["total_mistakes"] >= 1
+    assert ov["mastered_mistakes"] == 1
+
+    # 取消收藏
+    rm = client.delete(f"/api/bookmarks/{qid}", headers=headers)
+    assert rm.status_code == 200 and rm.json()["bookmarked"] is False
+    assert qid not in client.get("/api/bookmarks/ids", headers=headers).json()["question_ids"]

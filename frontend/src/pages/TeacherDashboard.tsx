@@ -28,6 +28,7 @@ import { EhrContentRenderer } from '../components/EhrContentRenderer';
 import { Layout } from '../components/Layout';
 import { NursingTimeText } from '../components/NursingTimeText';
 import { QuestionEditorModal } from '../components/QuestionEditorModal';
+import { QuestionMediaViewer } from '../components/QuestionMediaViewer';
 import { RationalePanel } from '../components/RationalePanel';
 import type {
   BlueprintMeta,
@@ -869,6 +870,7 @@ export const TeacherDashboard: React.FC = () => {
             <p className="text-sm font-medium text-slate-900 leading-relaxed mb-3">
               <NursingTimeText text={inspectQ.stem_en} />
             </p>
+            <QuestionMediaViewer media={inspectQ.content_json?.media} />
             <RationalePanel
               rationale={inspectQ.rationale_json}
               scoringRule={inspectQ.scoring_rule}

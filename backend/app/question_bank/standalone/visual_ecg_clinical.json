@@ -1,0 +1,2188 @@
+[
+  {
+    "code": "Q-IMG-001",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "PA",
+    "specialty": "Cardiovascular",
+    "cjmm_step": "analyze_cues",
+    "tags_2026_json": ["clinical_trend"],
+    "difficulty": -0.45,
+    "max_score": 1,
+    "stem_en": "A 68-year-old client arrives at the clinic reporting intermittent palpitations and mild fatigue that began 3 days ago. Vital signs are BP 124/76 mm Hg, RR 16/min, SpO2 97% on room air, and temperature 36.8°C. Based on the rhythm strip shown, which nursing action is the highest priority to prevent this client's most serious potential complication?",
+    "ehr_tabs_json": [
+      {
+        "tab_name": "History & Assessment",
+        "content": "Chief Complaint: Intermittent palpitations and fatigue x 3 days\nPMH: Hypertension, type 2 diabetes mellitus\nHome Meds: Lisinopril 10 mg PO daily, metformin 500 mg PO twice daily\nPhysical Exam: Radial pulse irregular at 60/min; apical pulse irregular at 68/min; no chest pain or dyspnea"
+      }
+    ],
+    "content_json": {
+      "media": [
+        {
+          "url": "clinical-media/ecg_afib.svg",
+          "caption": "Lead II telemetry strip recorded during the clinic visit.",
+          "alt": "A six-second Lead II electrocardiogram tracing showing narrow QRS complexes at irregular intervals without distinct atrial waves."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Verify symptom onset duration and notify the provider to evaluate the need for anticoagulation therapy"
+        },
+        {
+          "id": "b",
+          "text": "Prepare immediately for unsynchronized defibrillation at the bedside"
+        },
+        {
+          "id": "c",
+          "text": "Instruct the client to perform vigorous carotid sinus massage to restore regular pacing"
+        },
+        {
+          "id": "d",
+          "text": "Reassure the client that the finding is benign because the resting rate is below 100 beats/min"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "a"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "The strip demonstrates irregularly irregular narrow QRS complexes with absent distinct P waves and a fibrillatory baseline, consistent with atrial fibrillation (ventricular rate ~65–70 beats/min on this sample, with an apical-radial pulse deficit of 8 beats/min). Because onset is >48 hours (3 days) in a client with hypertension and diabetes (high CHA2DS2-VASc stroke risk), stasis of blood in the left atrium creates a major risk for thromboembolic ischemic stroke. Clarifying exact onset and notifying the provider to initiate anticoagulation evaluation is the top priority.",
+        "option_rationales": {
+          "a": "Correct. Atrial fibrillation lasting >48 hours significantly increases left atrial thrombus and ischemic stroke risk; confirming onset and prompting anticoagulation evaluation directly mitigates the most serious complication.",
+          "b": "Incorrect. Unsynchronized defibrillation is reserved for pulseless ventricular fibrillation or pulseless ventricular tachycardia, not hemodynamically stable atrial fibrillation.",
+          "c": "Incorrect. Carotid sinus massage is a provider-performed vagal maneuver used for certain supraventricular tachycardias and carries stroke risk if carotid plaque or atrial thrombus is present.",
+          "d": "Incorrect. Even rate-controlled atrial fibrillation (<100 beats/min) carries a substantial stroke risk and impairs atrial kick; it must never be dismissed as benign."
+        },
+        "clinical_decision_steps": [
+          "Identify irregularly irregular R-R intervals without discrete P waves alongside an apical-radial pulse deficit.",
+          "Confirm hemodynamic stability (BP 124/76, asymptomatic except fatigue) and note onset >48 hours plus stroke risk factors.",
+          "Prioritize stroke prevention via onset verification and provider notification for anticoagulation assessment."
+        ],
+        "educational_objective": "Even when rate-controlled, atrial fibrillation lasting longer than 48 hours poses a high risk of thromboembolic stroke and requires anticoagulation evaluation before elective rhythm conversion."
+      },
+      "zh": {
+        "summary": "心电图显示窄 QRS 波群节律绝对不齐（R-R 间期不等）、清晰 P 波消失、基线呈纤颤波，且心尖脉与桡动脉存在 8 次/分的脉搏短绌，符合心房颤动（房颤，本条图心室率约 65–70 次/分）。患者发病已 3 天（>48 小时）且合并高血压与糖尿病，左心耳易形成附壁血栓导致缺血性脑卒中。明确发病时间并立即通知医生评估抗凝治疗是预防最严重并发症的首要护理措施。",
+        "option_rationales": {
+          "a": "正确。持续 >48 小时的房颤显著增加左心房血栓及脑栓塞卒中风险，核实起病时间并联系医生评估抗凝可有效防范最致命的并发症。",
+          "b": "错误。非同步电除颤仅用于无脉室颤或无脉室速，血流动力学稳定的房颤严禁使用非同步除颤。",
+          "c": "错误。颈动脉窦按摩需由医生针对特定室上性心动过速操作，且患者存在血栓/斑块脱落致卒中风险，护士不应指导患者自行大力按摩。",
+          "d": "错误。即便心室率控制在 100 次/分以下，房颤仍因心房有效收缩丧失而伴随高卒中风险，绝不能视为良性表现。"
+        },
+        "clinical_decision_steps": [
+          "识别特征：绝对不齐的窄 QRS 节律、无清晰 P 波及脉搏短绌。",
+          "评估稳定性与风险：血压平稳但病程 >48 小时且合并卒中危险因素。",
+          "锁定优先行动：核实起病时长并通知医生启动抗凝评估。"
+        ],
+        "educational_objective": "心率已控制的房颤只要持续超过 48 小时，仍具有高血栓栓塞卒中风险，在择期复律前必须优先评估抗凝治疗。"
+      }
+    },
+    "status": "published",
+    "source_style": "qiyue_original"
+  },
+  {
+    "code": "Q-IMG-002",
+    "item_type": "matrix_multiple_choice",
+    "scoring_rule": "zero_one_partial",
+    "client_needs_code": "PA",
+    "specialty": "Cardiovascular",
+    "cjmm_step": "generate_solutions",
+    "tags_2026_json": ["multi_client_prioritization"],
+    "difficulty": 0.15,
+    "max_score": 4,
+    "stem_en": "A 61-year-old client with a 72-hour history of mild dyspnea and palpitations is placed on continuous telemetry, showing the Lead II tracing below. The client is alert and oriented with BP 118/74 mm Hg and SpO2 95% on room air. For each potential intervention, click to specify whether it is Indicated or Contraindicated.",
+    "ehr_tabs_json": [
+      {
+        "tab_name": "Admission Note",
+        "content": "Age: 61 years | Weight: 78 kg\nVitals: BP 118/74 mm Hg | RR 18/min | SpO2 95% RA | Temp 36.7°C\nSymptoms: Mild palpitations and exertional dyspnea for 72 hours; denies syncope or chest pain\nPMH: COPD, hypertension\nLabs: TSH 2.1 mIU/L, K+ 4.1 mEq/L, Mg2+ 2.0 mg/dL, Troponin I negative"
+      }
+    ],
+    "content_json": {
+      "media": [
+        {
+          "url": "clinical-media/ecg_aflutter.svg",
+          "caption": "Continuous Lead II telemetry strip obtained on admission.",
+          "alt": "A Lead II electrocardiogram tracing displaying regular QRS complexes separated by uniform repeating baseline deflections."
+        }
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "label": "Maintain continuous cardiac telemetry and perform frequent blood pressure and mental status checks"
+        },
+        {
+          "id": "r2",
+          "label": "Prepare to administer prescribed anticoagulation therapy and assess bleeding risk"
+        },
+        {
+          "id": "r3",
+          "label": "Perform immediate unsynchronized defibrillation at the bedside"
+        },
+        {
+          "id": "r4",
+          "label": "Encourage the client to drink high-caffeine energy beverages to stimulate myocardial contractility"
+        }
+      ],
+      "columns": [
+        {
+          "id": "c1",
+          "label": "Indicated"
+        },
+        {
+          "id": "c2",
+          "label": "Contraindicated"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_map": {
+        "r1": "c1",
+        "r2": "c1",
+        "r3": "c2",
+        "r4": "c2"
+      }
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "The tracing displays classic sawtooth flutter waves (regular atrial macro-reentry activity) with regular ventricular conduction (~62 beats/min), consistent with atrial flutter. Because the client is hemodynamically stable and symptoms have lasted 72 hours, care emphasizes ongoing monitoring for rate changes or decompensation and stroke-preventive anticoagulation, while avoiding dangerous unsynchronized shocks and adrenergic stimulants.",
+        "option_rationales": {
+          "r1": "Indicated. Atrial flutter conduction ratios can suddenly change (e.g., to 2:1 or 1:1), causing rapid ventricular response and hemodynamic instability; continuous telemetry and serial vitals are essential.",
+          "r2": "Indicated. Similar to atrial fibrillation, atrial flutter lasting >48 hours warrants anticoagulation to prevent thromboembolic stroke before elective cardioversion.",
+          "r3": "Contraindicated. Unsynchronized defibrillation is only for pulseless VF/VT and risks precipitating lethal ventricular fibrillation (R-on-T phenomenon) in a stable, conscious client.",
+          "r4": "Contraindicated. High-caffeine stimulants increase sympathetic tone, accelerating AV node conduction and risking rapid ventricular response."
+        },
+        "clinical_decision_steps": [
+          "Recognize uniform sawtooth baseline waves with regular ventricular response as atrial flutter.",
+          "Assess hemodynamic status (stable, BP 118/74) and symptom duration (72 hours).",
+          "Select telemetry surveillance and stroke-prevention anticoagulation; reject emergent unsynchronized shock and stimulants."
+        ],
+        "educational_objective": "Atrial flutter shares the same thromboembolic stroke prevention principles as atrial fibrillation and requires vigilant telemetry monitoring for sudden shifts in AV conduction ratio."
+      },
+      "zh": {
+        "summary": "心电图可见规则、呈典型锯齿状的心房扑动波（F 波），伴规则的心室下传（心室率约 62 次/分），符合心房扑动（房扑）。患者血流动力学稳定且病程已 72 小时，护理重点在于持续监测心率/房室传导比例是否突变及做好卒中预防抗凝准备，严禁对清醒稳定患者实施非同步除颤或给予兴奋性饮品。",
+        "option_rationales": {
+          "r1": "正确（应该采取）。房扑的房室传导比例可能突然变为 2:1 甚至 1:1 导致快速心室率及休克，必须持续心电监护并严密监测血压和意识。",
+          "r2": "正确（应该采取）。房扑持续 >48 小时与房颤遵循相同抗凝原则，需评估出血风险并按医嘱抗凝以预防脑卒中。",
+          "r3": "禁忌。非同步电除颤仅用于无脉室颤/无脉室速，用于清醒有脉房扑可能触发致命的 R-on-T 室颤。",
+          "r4": "禁忌。高咖啡因饮料可增强交感兴奋、加速房室结传导，诱发快速心室率或加重心律失常。"
+        },
+        "clinical_decision_steps": [
+          "识别规则锯齿波基线与规则 QRS 波群（房扑）。",
+          "确认患者稳定且发病达 72 小时（>48 小时血栓窗口）。",
+          "保留监测与抗凝措施，排除非同步除颤及咖啡因刺激。"
+        ],
+        "educational_objective": "房扑与房颤一样具有高血栓栓塞风险，除抗凝预防卒中外，还须警惕房室传导比例突然加速引发的血流动力学恶化。"
+      }
+    },
+    "status": "published",
+    "source_style": "qiyue_original"
+  },
+  {
+    "code": "Q-IMG-003",
+    "item_type": "ordered_response",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "PA",
+    "specialty": "Critical Care / Cardiovascular",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": ["clinical_trend"],
+    "difficulty": 0.2,
+    "max_score": 1,
+    "stem_en": "A telemetry alarm sounds for a 59-year-old client recovering from an inferior myocardial infarction. You enter the room and observe the rhythm strip shown below. On initial contact, the client is lethargic and diaphoretic with a weak palpable carotid pulse and BP 74/46 mm Hg. Place the following nursing actions in the correct priority sequence from first (top) to last (bottom).",
+    "ehr_tabs_json": [
+      {
+        "tab_name": "Acute Event Note",
+        "content": "Time: 0312\nDiagnosis: Day 2 post-inferior STEMI\nTelemetry: Sudden transition from sinus rhythm 78/min to regular wide-complex tachycardia (~182 beats/min)\nAssessment: Skin cool and clammy; drowsy but opens eyes to voice; faint carotid pulse palpable; BP 74/46 mm Hg; SpO2 89% on 2 L/min NC"
+      }
+    ],
+    "content_json": {
+      "media": [
+        {
+          "url": "clinical-media/ecg_vtach.svg",
+          "caption": "Lead II strip captured during the acute telemetry alarm.",
+          "alt": "A Lead II electrocardiogram tracing showing rapid, regular, wide-complex waveforms across the strip."
+        }
+      ],
+      "options": [
+        {
+          "id": "s1",
+          "text": "Verify the client's responsiveness and palpate a central (carotid) pulse rather than relying solely on the monitor"
+        },
+        {
+          "id": "s2",
+          "text": "Activate the rapid response team and call immediately for the crash cart and defibrillator"
+        },
+        {
+          "id": "s3",
+          "text": "Confirm signs of hemodynamic instability (hypotension, altered mentation, SpO2, chest pain) to guide unstable protocol"
+        },
+        {
+          "id": "s4",
+          "text": "Apply defibrillator pads, engage SYNCHRONIZED mode, and verify prescribed sedation prior to cardioversion"
+        },
+        {
+          "id": "s5",
+          "text": "Reassess the cardiac rhythm, central pulse, blood pressure, and level of consciousness immediately after shock delivery"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_order": ["s1", "s2", "s3", "s4", "s5"]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "The tracing depicts monomorphic wide-complex ventricular tachycardia (VT, ~182 beats/min). Always assess the client FIRST (responsiveness and pulse) because loose leads can mimic VT and pulse presence splits ACLS into pulseless CPR/defibrillation vs. unstable VT with a pulse (synchronized cardioversion). With a weak carotid pulse, hypotension (74/46), and lethargy, immediate team activation, instability confirmation, synchronized cardioversion (with sedation if feasible), and post-shock reassessment follow in sequence.",
+        "option_rationales": {
+          "s1": "Step 1: Assess the client directly before treating a monitor waveform; pulse presence determines the entire ACLS pathway.",
+          "s2": "Step 2: Call for emergency backup and the defibrillator/crash cart immediately so airway, IV, and electrical therapy arrive without delay.",
+          "s3": "Step 3: Document/confirm unstable features (BP 74/46, lethargy, hypoxemia) because unstable VT with a pulse demands immediate synchronized cardioversion rather than delayed antiarrhythmics.",
+          "s4": "Step 4: Place pads, switch ON the SYNCHRONIZED button (to avoid R-on-T ventricular fibrillation), and administer sedation per order without delaying emergent shock if deteriorating.",
+          "s5": "Step 5: Evaluate outcome immediately after shock delivery by verifying rhythm conversion, pulse strength, BP, and mental status."
+        },
+        "clinical_decision_steps": [
+          "Treat the patient, not just the strip: check responsiveness and carotid pulse first.",
+          "Differentiate unstable VT WITH a pulse from pulseless VT.",
+          "Activate help, confirm instability, deliver SYNCHRONIZED cardioversion, and reassess perfusion."
+        ],
+        "educational_objective": "For ventricular tachycardia, ALWAYS check a pulse first: pulseless VT requires immediate CPR and unsynchronized defibrillation, whereas unstable VT with a pulse requires synchronized cardioversion."
+      },
+      "zh": {
+        "summary": "心电图呈规则的宽大畸形单形性室性心动过速（室速，约 182 次/分）。任何报警均应先“看人再看机器”，通过检查意识和颈动脉搏动区分“无脉室速（立即 CPR + 非同步除颤）”与“有脉不稳定室速（同步电复律）”。该患者尚有微弱颈动脉搏动但低血压且嗜睡，应按“评估意识与脉搏 → 呼救启动应急团队/推除颤仪 → 确认血流动力学不稳定指标 → 贴电极片、开启同步模式并酌情镇静复律 → 复律后立即复查心律与生命体征”顺序执行。",
+        "option_rationales": {
+          "s1": "第 1 步：电极脱落可能伪装成室速，必须首先触诊颈动脉并评估意识，明确有无脉搏以决定急救分支。",
+          "s2": "第 2 步：立即启动快速反应/急救团队并呼唤除颤仪与抢救车，确保人员与电复律设备迅速到位。",
+          "s3": "第 3 步：确认不稳定表现（BP 74/46、嗜睡、低氧），由此锁定需紧急同步电复律而非单纯缓慢静推抗心律失常药。",
+          "s4": "第 4 步：贴片并务必开启“同步（SYNCHRONIZED）”模式以防止 R-on-T 诱发室颤，并在不延误抢救的前提下按医嘱给予镇静。",
+          "s5": "第 5 步：放电后立即重新评估心律、颈动脉搏动、血压和意识状态以评价复律效果。"
+        },
+        "clinical_decision_steps": [
+          "先评估患者（意识+脉搏），切忌盲目按心电波形处置。",
+          "依据“有脉但休克”锁定不稳定室速路径。",
+          "呼叫团队 → 确认不稳定 → 同步电复律 → 评估复律后灌注。"
+        ],
+        "educational_objective": "室速急救铁律：先摸脉搏——无脉室速用 CPR 加非同步电除颤，有脉且不稳定者行同步电复律。"
+      }
+    },
+    "status": "published",
+    "source_style": "qiyue_original"
+  },
+  {
+    "code": "Q-IMG-004",
+    "item_type": "ordered_response",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "PA",
+    "specialty": "Critical Care / Emergency",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": ["multi_client_prioritization"],
+    "difficulty": -0.35,
+    "max_score": 1,
+    "stem_en": "A telemetry alarm activates in a client's room, showing the chaotic waveform below. You arrive at the bedside and see the client slumped motionless against the pillow. Place the priority ACLS resuscitation steps in the exact order from first (top) to last (bottom).",
+    "ehr_tabs_json": [
+      {
+        "tab_name": "Code Monitor",
+        "content": "Time: 1428\nLocation: Step-down cardiac unit, Room 412\nObservation: Client unresponsive to firm shoulder tap and shouting; no normal breathing noted; carotid pulse absent after a 6-second check"
+      }
+    ],
+    "content_json": {
+      "media": [
+        {
+          "url": "clinical-media/ecg_vfib.svg",
+          "caption": "Continuous Lead II bedside monitor strip during the code event.",
+          "alt": "A Lead II electrocardiogram tracing showing chaotic, irregular, varying-amplitude undulations with no identifiable QRS complexes."
+        }
+      ],
+      "options": [
+        {
+          "id": "v1",
+          "text": "Confirm unresponsiveness, absent normal breathing, and absent carotid pulse (taking no more than 10 seconds)"
+        },
+        {
+          "id": "v2",
+          "text": "Activate Code Blue and direct a team member to bring the defibrillator/crash cart immediately"
+        },
+        {
+          "id": "v3",
+          "text": "Begin immediate high-quality chest compressions (100–120/min, depth 2–2.4 in / 5–6 cm)"
+        },
+        {
+          "id": "v4",
+          "text": "Apply defibrillator pads as soon as the defibrillator arrives and verify the shockable rhythm"
+        },
+        {
+          "id": "v5",
+          "text": "Call 'All clear,' deliver an unsynchronized defibrillation shock, and resume chest compressions immediately"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_order": ["v1", "v2", "v3", "v4", "v5"]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "The tracing shows coarse ventricular fibrillation (VF)—chaotic, uncoordinated ventricular depolarization producing zero cardiac output. Survival depends on rapid recognition (≤10 seconds), activating Code Blue, starting high-quality CPR immediately while awaiting the defibrillator, delivering an unsynchronized shock as soon as pads are applied and rhythm confirmed, and instantly resuming CPR without pausing to recheck a pulse.",
+        "option_rationales": {
+          "v1": "Step 1: Verify cardiac arrest rapidly (unresponsive, no breathing, no carotid pulse in ≤10 seconds) so care starts promptly without delaying compressions.",
+          "v2": "Step 2: Summon the Code Blue team and defibrillator early because defibrillation is the definitive treatment for VF.",
+          "v3": "Step 3: Initiate high-quality chest compressions right away to maintain coronary and cerebral perfusion until the defibrillator is ready.",
+          "v4": "Step 4: Place pads onto bare dry skin (clearing oxygen sources) and confirm the shockable VF rhythm.",
+          "v5": "Step 5: Ensure everyone is clear, deliver an UNSYNCHRONIZED shock (synchronized mode fails to detect VF R-waves), and resume compressions immediately for 2 minutes before the next rhythm check."
+        },
+        "clinical_decision_steps": [
+          "Identify chaotic pulseless rhythm as ventricular fibrillation.",
+          "Execute BLS chain promptly: verify arrest (≤10 s) → call Code Blue → start CPR.",
+          "Deliver unsynchronized defibrillation promptly and resume CPR immediately post-shock."
+        ],
+        "educational_objective": "Ventricular fibrillation is a pulseless shockable emergency requiring immediate high-quality CPR, unsynchronized defibrillation, and instant resumption of chest compressions after each shock."
+      },
+      "zh": {
+        "summary": "心电图呈完全无序、振幅形态不等的颤动波，无正常 P-QRS-T 波形，为心室颤动（室颤），心输出量为零。救治遵循生命链原则：≤10 秒确认无反应/无正常呼吸/无颈动脉搏动 → 立即启动 Code Blue 并呼叫除颤仪 → 立刻开始高质量胸外按压（100–120 次/分，深度 5–6 cm） → 除颤仪到达即贴片确认可除颤心律 → 清场后给予非同步电除颤并立刻恢复胸外按压。",
+        "option_rationales": {
+          "v1": "第 1 步：10 秒内快速确认心搏骤停（意识、呼吸、颈动脉搏动），避免长时间摸脉延误按压。",
+          "v2": "第 2 步：尽早激活急救团队并呼唤除颤仪，因为早期除颤是室颤恢复自主循环的关键。",
+          "v3": "第 3 步：在除颤仪到来前立刻进行高质量胸外按压以维持心脑最低灌注。",
+          "v4": "第 4 步：尽快粘贴除颤电极片并确认可除颤心律（室颤）。",
+          "v5": "第 5 步：高声确认全员离床并移开供氧源，实施非同步电除颤（同步模式无法识别无序室颤波而拒不放电），放电后零等待继续 CPR 2 分钟。"
+        },
+        "clinical_decision_steps": [
+          "识别无脉、混乱颤动波形为室颤。",
+          "按 ACLS 顺序：确认骤停 → 呼叫团队与设备 → 立即按压。",
+          "非同步除颤后立即无缝衔接胸外按压。"
+        ],
+        "educational_objective": "室颤属可除颤的无脉骤停心律，必须第一时间高质量 CPR、尽快非同步电除颤，且除颤后立即恢复按压切勿停顿摸脉。"
+      }
+    },
+    "status": "published",
+    "source_style": "qiyue_original"
+  },
+  {
+    "code": "Q-IMG-005",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "PA",
+    "specialty": "Critical Care / Pharmacology",
+    "cjmm_step": "prioritize_hypotheses",
+    "tags_2026_json": ["clinical_trend"],
+    "difficulty": 0.45,
+    "max_score": 1,
+    "stem_en": "A client admitted with pneumonia and severe alcohol use disorder experiences a brief syncopal episode while receiving IV azithromycin and haloperidol. The telemetry strip below was recorded during the event. Between runs, the client is awake with a pulse, BP 102/64 mm Hg, and a baseline QTc of 548 ms. Which IV medication should the nurse anticipate administering FIRST?",
+    "ehr_tabs_json": [
+      {
+        "tab_name": "Labs & MAR",
+        "content": "Baseline QTc: 548 ms (Ref: <450–460 ms)\nSerum Magnesium: 1.2 mg/dL (Ref: 1.7–2.2 mg/dL)\nSerum Potassium: 3.3 mEq/L (Ref: 3.5–5.0 mEq/L)\nActive IV Medications: Azithromycin 500 mg daily, haloperidol 5 mg IV PRN agitation"
+      }
+    ],
+    "content_json": {
+      "media": [
+        {
+          "url": "clinical-media/ecg_torsades.svg",
+          "caption": "Lead II telemetry tracing captured during the acute syncopal episode.",
+          "alt": "A Lead II electrocardiogram tracing showing polymorphic wide complexes whose amplitude waxes and wanes around the baseline."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Magnesium sulfate 2 g IV over 15 minutes"
+        },
+        {
+          "id": "b",
+          "text": "Amiodarone 150 mg IV bolus over 10 minutes"
+        },
+        {
+          "id": "c",
+          "text": "Adenosine 6 mg rapid IV push"
+        },
+        {
+          "id": "d",
+          "text": "Atropine 1 mg IV push"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "a"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "The strip displays classic polymorphic ventricular tachycardia twisting around the isoelectric line (Torsades de Pointes), triggered by marked QT prolongation (QTc 548 ms) from azithromycin, haloperidol, hypomagnesemia (1.2 mg/dL), and hypokalemia (3.3 mEq/L). First-line pharmacologic therapy is IV magnesium sulfate (1–2 g IV), even when serum magnesium is normal, alongside stopping all QT-prolonging drugs and repleting potassium.",
+        "option_rationales": {
+          "a": "Correct. IV magnesium sulfate is the definitive first-line medication for Torsades de Pointes; it suppresses early afterdepolarizations and prevents recurrent twisting runs (give defibrillation immediately if the client becomes pulseless).",
+          "b": "Incorrect. Amiodarone is a Class III antiarrhythmic that further prolongs the QT interval and can worsen Torsades de Pointes.",
+          "c": "Incorrect. Adenosine treats regular narrow-complex supraventricular tachycardia (SVT), not polymorphic ventricular tachycardia.",
+          "d": "Incorrect. Atropine treats symptomatic bradycardia; it is not the first-line agent to suppress Torsades de Pointes in a client who is awake between runs (overdrive pacing may be used by cardiology for pause-dependent refractory cases)."
+        },
+        "clinical_decision_steps": [
+          "Recognize waxing-and-waning polymorphic QRS complexes twisting around baseline as Torsades de Pointes.",
+          "Link QT-prolonging triggers (azithromycin + haloperidol + low Mg2+/K+ + QTc 548 ms).",
+          "Administer first-line IV magnesium sulfate and hold all offending QT-prolonging agents."
+        ],
+        "educational_objective": "Torsades de Pointes is a QT-prolongation polymorphic VT treated first-line with IV magnesium sulfate (plus immediate unsynchronized defibrillation if pulseless) while discontinuing QT-prolonging medications such as azithromycin and haloperidol."
+      },
+      "zh": {
+        "summary": "心电图呈振幅和极性周期性围绕基线“扭转”的多形性宽大畸形室速，即尖端扭转型室性心动过速（Torsades de Pointes）。结合阿奇霉素与氟哌啶醇（均延长 QT 间期）、低镁（1.2 mg/dL）、低钾（3.3 mEq/L）及 QTc 548 ms，首选一线静脉药物为硫酸镁 1–2 g 静注，同时立即停用致 QT 延长药物并积极补钾（若转为无脉则立即非同步除颤）。",
+        "option_rationales": {
+          "a": "正确。静脉硫酸镁是尖端扭转型室速的首选特效药，可抑制早期后除极并阻止反复发作（即使血镁正常仍推荐应用）。",
+          "b": "错误。胺碘酮会进一步延长 QT 间期，反而可能诱发或加重尖端扭转型室速。",
+          "c": "错误。腺苷仅适用于规则窄 QRS 室上性心动过速（SVT），对多形性室速无效且危险。",
+          "d": "错误。阿托品用于症状性心动过缓，并非纠正尖端扭转型室速及膜电活动不稳的首选药物。"
+        },
+        "clinical_decision_steps": [
+          "识别围绕基线周期性扭转的多形性室速（尖端扭转型室速）。",
+          "追查诱因：阿奇霉素、氟哌啶醇、低镁低钾及 QTc 显著延长。",
+          "首选静脉硫酸镁并立即停用所有延长 QT 间期的药物。"
+        ],
+        "educational_objective": "尖端扭转型室速（QT 延长相关）首选静脉硫酸镁治疗（无脉时立即除颤），并严禁盲目使用胺碘酮等延长 QT 的药物。"
+      }
+    },
+    "status": "published",
+    "source_style": "qiyue_original"
+  },
+  {
+    "code": "Q-IMG-006",
+    "item_type": "bowtie",
+    "scoring_rule": "zero_one_partial",
+    "client_needs_code": "PA",
+    "specialty": "Critical Care / Cardiovascular",
+    "cjmm_step": "generate_solutions",
+    "tags_2026_json": ["clinical_trend"],
+    "difficulty": 0.65,
+    "max_score": 5,
+    "stem_en": "Complete the Bow-Tie diagram for this 72-year-old client presenting with syncope and severe hypotension. Review the EHR and telemetry strip below, then select 1 Condition Most Likely, 2 Actions to Take, and 2 Parameters to Monitor.",
+    "ehr_tabs_json": [
+      {
+        "tab_name": "ED Triage & Vitals",
+        "content": "Chief Complaint: Recurrent dizziness and one witnessed syncopal episode\nVitals: BP 78/46 mm Hg | HR 33/min (radial) | RR 22/min | SpO2 92% on 2 L/min NC\nExam: Pale, cool extremities; drowsy but arousable; bilateral crackles at lung bases\nTelemetry Findings: Regular atrial waves marching independently of slow, regular, wide ventricular escape beats (~33/min)"
+      }
+    ],
+    "content_json": {
+      "media": [
+        {
+          "url": "clinical-media/ecg_chb.svg",
+          "caption": "Lead II rhythm strip obtained in the emergency department during symptomatic bradycardia.",
+          "alt": "A Lead II electrocardiogram tracing showing slow, regular ventricular complexes occurring approximately every 1.8 seconds with independent regular atrial waves visible across the baseline."
+        }
+      ],
+      "condition_prompt": "Condition Most Likely (Select 1)",
+      "actions_prompt": "Actions to Take (Select 2)",
+      "parameters_prompt": "Parameters to Monitor (Select 2)",
+      "conditions": [
+        {
+          "id": "chb",
+          "text": "Complete (third-degree) atrioventricular block"
+        },
+        {
+          "id": "wenckebach",
+          "text": "Mobitz type I (Wenckebach) AV block"
+        },
+        {
+          "id": "svt",
+          "text": "Supraventricular tachycardia (SVT)"
+        },
+        {
+          "id": "afib",
+          "text": "Controlled atrial fibrillation"
+        }
+      ],
+      "actions": [
+        {
+          "id": "tcp",
+          "text": "Apply transcutaneous pacing (TCP) pads immediately and initiate pacing per protocol"
+        },
+        {
+          "id": "sedation_prep",
+          "text": "Administer prescribed analgesia/sedation for pacing discomfort and prepare for emergent transvenous pacing"
+        },
+        {
+          "id": "metoprolol",
+          "text": "Administer IV metoprolol to slow atrial rate and improve coordination"
+        },
+        {
+          "id": "carotid",
+          "text": "Perform vigorous bilateral carotid sinus massage"
+        }
+      ],
+      "parameters": [
+        {
+          "id": "mech_cap",
+          "text": "Mechanical capture (palpable pulse matching paced QRS complexes) and blood pressure"
+        },
+        {
+          "id": "loc_skin",
+          "text": "Level of consciousness, pacing-related pain, and skin integrity beneath the pads"
+        },
+        {
+          "id": "lipids",
+          "text": "Daily fasting lipid panel"
+        },
+        {
+          "id": "hba1c",
+          "text": "Weekly hemoglobin A1c level"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "condition_id": "chb",
+      "action_ids": ["tcp", "sedation_prep"],
+      "parameter_ids": ["mech_cap", "loc_skin"]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "The tracing demonstrates complete AV dissociation: regular P waves march independently across slow, regular, wide escape QRS complexes (~33 beats/min). With BP 78/46, syncope, and pulmonary crackles, this is symptomatic complete (third-degree) AV block. Because wide-complex infra-nodal escape blocks respond poorly to atropine alone, immediate transcutaneous pacing (TCP) with analgesia/sedation and preparation for transvenous pacing is critical. Always confirm BOTH electrical capture (spike + QRS on monitor) and mechanical capture (palpable pulse matching the paced rate + improved BP).",
+        "option_rationales": {
+          "condition": "Independent P waves and slow regular wide QRS (~33/min) define complete (third-degree) AV block. Mobitz I shows progressive PR prolongation with dropped beats; SVT is fast (>150/min); AFib lacks distinct P waves and is irregularly irregular.",
+          "actions": "TCP is the rapid life-saving bridge for symptomatic third-degree block, accompanied by analgesia/sedation (since pacing stimuli cause painful skeletal muscle contraction) and preparation for definitive transvenous/permanent pacing. Metoprolol worsens block fatally, and carotid massage worsens bradycardia/asystole.",
+          "parameters": "Mechanical capture (matching femoral/carotid pulse — NOT radial alone due to muscle twitching near chest pads) plus BP verifies true perfusion; LOC, pain, and skin burns monitor safety and comfort. Lipids and A1c are irrelevant to acute shock."
+        },
+        "clinical_decision_steps": [
+          "Spot AV dissociation (P waves marching independently of slow ~33/min wide escape QRS) = complete heart block.",
+          "Prioritize immediate electrical rescue (TCP + analgesia/transvenous prep) over beta-blockers or vagal maneuvers.",
+          "Verify true perfusion via mechanical pulse capture, BP, and improving mentation while protecting skin/comfort."
+        ],
+        "educational_objective": "Symptomatic complete (third-degree) AV block requires immediate transcutaneous pacing as a bridge to transvenous/permanent pacing, confirming mechanical capture via a palpable central pulse rather than monitor spikes alone."
+      },
+      "zh": {
+        "summary": "心电图可见规则的 P 波与缓慢规则的宽大室性逸搏 QRS 波群（约 33 次/分）完全无关（房室分离），伴有晕厥、BP 78/46 及肺底湿啰音，为危重症状性三度（完全性）房室传导阻滞。由于宽 QRS 逸搏通常位于房室结以下，单纯阿托品疗效差，应立即实施经皮心脏起搏（TCP）、给予镇痛/镇静并准备急诊经静脉起搏。关键在于同时确认“电夺获（钉波后紧跟 QRS）”和“机械夺获（可触及与起搏心率一致的脉搏及血压回升）”。",
+        "option_rationales": {
+          "condition": "P 波与 QRS 完全各自规则跳动（房室分离，心室率约 33 次/分）是三度房室阻滞的典型特征；一度/二度 I 型均有部分关联，SVT 心率快，房颤绝对不齐且无 P 波。",
+          "actions": "立即贴经皮起搏片起搏是挽救低灌注休克的桥梁措施；起搏电流会诱发胸壁肌肉剧烈疼痛收缩，需给予镇痛镇静并同步准备经静脉起搏。美托洛尔和颈动脉窦按摩会致心脏停搏。",
+          "parameters": "机械夺获（匹配脉搏，注意避开起搏肌肉抽动干扰，优先触诊股动脉/颈动脉）与血压直接反映心排血量改善；意识状态、疼痛及电极片下皮肤灼伤监测保证安全舒适。"
+        },
+        "clinical_decision_steps": [
+          "识别房室分离（P 与缓慢宽 QRS 毫无关系）= 三度房室传导阻滞。",
+          "立刻启用经皮起搏（TCP）并辅以镇痛镇静，筹备经静脉起搏。",
+          "核实机械夺获（动脉搏动+血压）与意识改善，关注疼痛及皮肤。"
+        ],
+        "educational_objective": "症状性三度房室阻滞须立即启动经皮起搏过渡至经静脉/永久起搏，并必须通过动脉搏动确认“机械夺获”，绝不能仅看屏幕上的起搏钉波。"
+      }
+    },
+    "status": "published",
+    "source_style": "qiyue_original"
+  },
+  {
+    "code": "Q-IMG-007",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "PA",
+    "specialty": "Critical Care / Renal",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": ["clinical_trend"],
+    "difficulty": 0.35,
+    "max_score": 1,
+    "stem_en": "A client with acute kidney injury and oliguria has the Lead V3 tracing shown below and a STAT serum potassium level of 7.1 mEq/L. The provider enters four medication prescriptions simultaneously. Which prescription should the nurse administer FIRST?",
+    "ehr_tabs_json": [
+      {
+        "tab_name": "STAT Labs",
+        "content": "Serum Potassium: 7.1 mEq/L (Ref: 3.5–5.0 mEq/L)\nSerum Creatinine: 5.8 mg/dL | Urine Output: 12 mL/hr\nBlood Glucose: 112 mg/dL | pH: 7.28 | HCO3-: 17 mEq/L\nVitals: BP 104/62 mm Hg | HR 50/min | SpO2 96% RA"
+      }
+    ],
+    "content_json": {
+      "media": [
+        {
+          "url": "clinical-media/ecg_hyperkalemia.svg",
+          "caption": "Lead V3 rhythm strip obtained during evaluation of oliguria.",
+          "alt": "A Lead V3 electrocardiogram tracing showing widened QRS complexes followed by tall, narrow, peaked T waves at a slow regular rate."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Calcium gluconate 1 g IV infused slowly over 2–5 minutes with continuous telemetry"
+        },
+        {
+          "id": "b",
+          "text": "Regular insulin 10 units IV push followed immediately by 25 g of D50W IV"
+        },
+        {
+          "id": "c",
+          "text": "Albuterol 10 mg via continuous nebulizer"
+        },
+        {
+          "id": "d",
+          "text": "Sodium zirconium cyclosilicate 10 g PO suspension"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "a"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "The tracing shows hallmark signs of severe cardiotoxic hyperkalemia: widened QRS complexes and tall, narrow, peaked T waves at a bradycardic rate (~50 beats/min). With K+ 7.1 mEq/L and acute ECG changes, preventing lethal ventricular fibrillation or asystole takes absolute precedence. IV calcium gluconate stabilizes myocardial excitability within 1–3 minutes (even though it does not lower serum K+), making it the FIRST drug to give.",
+        "option_rationales": {
+          "a": "Correct. Whenever hyperkalemia causes ECG changes (peaked T waves, widened QRS, PR prolongation), IV calcium gluconate is the #1 immediate priority to antagonize potassium's effect on cardiac membrane potential within minutes.",
+          "b": "Incorrect as FIRST action. Regular insulin + D50W is administered SECOND to shift potassium intracellularly (onset ~15–30 minutes); protect the heart first.",
+          "c": "Incorrect as FIRST action. High-dose nebulized albuterol is an adjunct intracellular shifter taking 15–30 minutes to act.",
+          "d": "Incorrect as FIRST action. Oral potassium binders eliminate potassium via the GI tract over hours and cannot prevent imminent cardiac arrest."
+        },
+        "clinical_decision_steps": [
+          "Identify widened QRS + tall peaked T waves + K+ 7.1 mEq/L as cardiotoxic hyperkalemia.",
+          "Apply the 1-2-3 priority sequence: 1) Stabilize heart (IV calcium) → 2) Shift K+ (insulin + D50W / albuterol) → 3) Remove K+ (binder / dialysis).",
+          "Infuse calcium gluconate slowly over 2–5 min with continuous cardiac monitoring."
+        ],
+        "educational_objective": "When severe hyperkalemia produces ECG changes (peaked T waves, widened QRS), always administer IV calcium gluconate FIRST to protect the myocardium before initiating potassium-shifting or potassium-eliminating therapies."
+      },
+      "zh": {
+        "summary": "心电图呈典型致命高钾血症表现：QRS 波群明显增宽、T 波高尖窄耸，伴心率偏慢（约 50 次/分）。在血钾 7.1 mEq/L 且已出现心脏毒性心电改变时，预防室颤或心脏停搏压倒一切。静脉葡萄糖酸钙可在 1–3 分钟内稳定心肌细胞膜电位（虽不直接降血钾），是必须第一个给予的药物。",
+        "option_rationales": {
+          "a": "正确。凡高钾合并心电图改变，静脉葡萄糖酸钙永远排第一，数分钟内即可“护心”防止骤停；须在心电监护下缓慢静注 2–5 分钟。",
+          "b": "错误（排第二）。普通胰岛素 + D50W 约 15–30 分钟起效将钾转入细胞内，应在“护心”后紧接着执行。",
+          "c": "错误。雾化高剂量沙丁胺醇是辅助转钾手段，起效较慢且不能立即稳定心肌膜电位。",
+          "d": "错误。口服钾结合剂需数小时通过肠道排钾，无法解救迫在眉睫的心律失常风险。"
+        },
+        "clinical_decision_steps": [
+          "结合少尿 AKI、血钾 7.1 及 T 波高尖/QRS 增宽判断为危重高钾血症。",
+          "牢记高钾急救顺序：①护心（钙剂）→ ②转钾（胰岛素+糖/沙丁胺醇）→ ③排钾（结合剂/透析）。",
+          "首要静注葡萄糖酸钙（2–5 分钟缓慢给药并持续心电监护）。"
+        ],
+        "educational_objective": "只要高钾血症出现心电图毒性改变（T 波高尖、QRS 增宽），必须最先静注葡萄糖酸钙稳定心肌，随后再转钾与排钾。"
+      }
+    },
+    "status": "published",
+    "source_style": "qiyue_original"
+  },
+  {
+    "code": "Q-IMG-008",
+    "item_type": "sata",
+    "scoring_rule": "plus_minus",
+    "client_needs_code": "PA",
+    "specialty": "Critical Care / Cardiovascular",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": ["multi_client_prioritization"],
+    "difficulty": 0.05,
+    "max_score": 4,
+    "stem_en": "A 56-year-old client arrives at the emergency department with 30 minutes of crushing substernal chest pressure radiating to the left jaw and diaphoresis. The anterior precordial tracing is displayed below. Which nursing actions should the nurse implement? Select all that apply.",
+    "ehr_tabs_json": [
+      {
+        "tab_name": "ED Assessment",
+        "content": "Time of Arrival: 0910 | Symptom Onset: 0840\nPain: 9/10 crushing substernal pressure with nausea and diaphoresis\nVitals: BP 142/86 mm Hg | HR 48/min | RR 22/min | SpO2 88% on room air\nMedications/History: Denies PDE-5 inhibitor use; no GI bleed history; no drug allergies; percutaneous coronary intervention (PCI) lab available onsite"
+      }
+    ],
+    "content_json": {
+      "media": [
+        {
+          "url": "clinical-media/ecg_stemi.svg",
+          "caption": "Anterior precordial tracing recorded within 5 minutes of emergency department arrival.",
+          "alt": "A precordial electrocardiogram strip showing pronounced upward displacement of the ST segment following each QRS complex."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Activate the cardiac catheterization lab immediately for emergent primary PCI (goal first medical contact-to-balloon ≤90 minutes)"
+        },
+        {
+          "id": "b",
+          "text": "Administer chewable non-enteric-coated aspirin 325 mg after confirming no allergy or active bleeding"
+        },
+        {
+          "id": "c",
+          "text": "Apply supplemental oxygen to raise and maintain SpO2 ≥90%"
+        },
+        {
+          "id": "d",
+          "text": "Administer sublingual nitroglycerin as prescribed and reassess pain and blood pressure"
+        },
+        {
+          "id": "e",
+          "text": "Administer IV tissue plasminogen activator (tPA) routinely prior to consulting the onsite PCI team"
+        },
+        {
+          "id": "f",
+          "text": "Allow the client to ambulate to the restroom before establishing IV access and telemetry"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_ids": ["a", "b", "c", "d"]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Marked ST-segment elevation in anterior precordial leads (V2–V4) with crushing chest pressure and diaphoresis indicates acute anterior ST-elevation myocardial infarction (STEMI). Because PCI is available onsite, rapid cath lab activation (target ≤90 min door-to-balloon), antiplatelet therapy (chewable aspirin 325 mg), oxygen ONLY because SpO2 is 88% (<90%), and nitroglycerin (no PDE-5 inhibitors, adequate BP) are indicated. Fibrinolytics are reserved when timely PCI cannot be performed and contraindications are cleared; ambulation dangerously increases myocardial oxygen demand.",
+        "option_rationales": {
+          "a": "Correct. Primary PCI is the preferred reperfusion strategy for acute STEMI when available within 90 minutes of first medical contact (door-to-balloon).",
+          "b": "Correct. Chewable aspirin 162–325 mg inhibits platelet aggregation rapidly and reduces STEMI mortality.",
+          "c": "Correct. Current AHA guidelines recommend supplemental oxygen specifically when SpO2 is <90% (this client is 88%), avoiding unnecessary hyperoxia.",
+          "d": "Correct. Sublingual nitroglycerin reduces preload and myocardial oxygen demand while dilating coronary vessels; BP is 142/86 and PDE-5 inhibitors are ruled out (note: always stay vigilant for hypotension if heart rate is slow).",
+          "e": "Incorrect. When timely primary PCI is available onsite, fibrinolytics (tPA) are NOT given routinely and carry significant hemorrhagic stroke risk.",
+          "f": "Incorrect. Bedrest and immediate IV access/telemetry are essential; ambulation spikes myocardial oxygen consumption and risks lethal arrhythmia or arrest."
+        },
+        "clinical_decision_steps": [
+          "Recognize pronounced ST elevation in leads V2–V4 + crushing chest pain = acute anterior STEMI.",
+          "Trigger time-critical reperfusion (primary PCI lab activation ≤90 min).",
+          "Execute safe MONA bundle elements (O2 only for SpO2 <90%, chewable aspirin, nitroglycerin after PDE-5/BP check)."
+        ],
+        "educational_objective": "Acute anterior STEMI demands immediate primary PCI activation (≤90 min goal), chewable aspirin, nitroglycerin after safety screening, and targeted oxygen therapy when SpO2 is below 90%."
+      },
+      "zh": {
+        "summary": "前壁胸导联（V2–V4）ST 段显著抬高伴剧烈压榨性胸痛和大汗，确诊急性前壁 ST 段抬高型心肌梗死（STEMI）。院内具备 PCI 条件时，应立即启动导管室争取 90 分钟内急诊 PCI，给予嚼服阿司匹林 325 mg，因血氧仅 88%（<90%）予以吸氧，并在排除 PDE-5 抑制剂且血压充足后给予舌下含服硝酸甘油。院内可及时行 PCI 时不常规溶栓；患者绝不可下床行走。",
+        "option_rationales": {
+          "a": "正确。急诊直接 PCI 是院内具备条件时 STEMI 首选再灌注手段（目标进门至球囊扩张 ≤90 分钟）。",
+          "b": "正确。排除过敏及活动性出血后嚼服非肠溶阿司匹林 162–325 mg 可快速抑制血小板聚集，降低死亡率。",
+          "c": "正确。按 AHA 指南，仅在 SpO2 <90% 时给予氧疗（本例 88%），目标维持 ≥90%，避免过度高氧。",
+          "d": "正确。患者血压 142/86 且无 PDE-5 抑制剂史，舌下硝酸甘油可扩冠降前负荷、缓解缺血胸痛，用药后须复测血压与疼痛。",
+          "e": "错误。本院可及时行急诊 PCI，不应常规先行静脉溶栓（tPA），否则显著增加颅内出血风险。",
+          "f": "错误。患者必须绝对卧床并立即建立静脉通路和心电监护，下床活动会剧增心肌耗氧并诱发恶性心律失常。"
+        },
+        "clinical_decision_steps": [
+          "识别 V2–V4 ST 段显著抬高伴压榨痛 = 急性前壁 STEMI。",
+          "第一时间启动急诊直接 PCI 通道（≤90 分钟目标）。",
+          "按指征落实阿司匹林、硝酸甘油（先查血压及 PDE-5 史）与缺氧（SpO2 <90%）吸氧。"
+        ],
+        "educational_objective": "院内有条件时急性 STEMI 优先 90 分钟内行急诊 PCI，结合嚼服阿司匹林、安全核查后含服硝酸甘油，以及 SpO2 <90% 时的靶向氧疗。"
+      }
+    },
+    "status": "published",
+    "source_style": "qiyue_original"
+  },
+  {
+    "code": "Q-IMG-009",
+    "item_type": "sata",
+    "scoring_rule": "plus_minus",
+    "client_needs_code": "PA",
+    "specialty": "Cardiovascular",
+    "cjmm_step": "analyze_cues",
+    "tags_2026_json": ["clinical_trend"],
+    "difficulty": -0.3,
+    "max_score": 3,
+    "stem_en": "A 66-year-old hospitalized client suddenly reports lightheadedness and cold sweats. Telemetry shows the tracing below, with BP 82/50 mm Hg and SpO2 93% on room air. Which nursing actions are appropriate? Select all that apply.",
+    "ehr_tabs_json": [
+      {
+        "tab_name": "Vital Signs & MAR",
+        "content": "BP: 82/50 mm Hg (baseline 126/78) | HR: 38/min | RR: 18/min | SpO2: 93% RA\nSymptoms: Diaphoresis, dizziness, mild confusion\nScheduled Meds: Metoprolol succinate 50 mg PO due at 0900 (current time 0845); diltiazem ER 120 mg PO daily\nIV Access: Patent 20-gauge peripheral IV in left forearm"
+      }
+    ],
+    "content_json": {
+      "media": [
+        {
+          "url": "clinical-media/ecg_sinus_brady.svg",
+          "caption": "Lead II rhythm strip recorded at the onset of dizziness.",
+          "alt": "A Lead II electrocardiogram tracing showing slow, evenly spaced narrow QRS complexes preceded uniformly by a single P wave."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Administer IV atropine 1 mg bolus as prescribed per symptomatic bradycardia protocol"
+        },
+        {
+          "id": "b",
+          "text": "Place transcutaneous pacing equipment on standby at the bedside in case atropine is ineffective"
+        },
+        {
+          "id": "c",
+          "text": "Hold upcoming doses of metoprolol and diltiazem pending urgent provider review"
+        },
+        {
+          "id": "d",
+          "text": "Assist the client to stand and walk down the hallway to raise the heart rate"
+        },
+        {
+          "id": "e",
+          "text": "Administer IV diltiazem to prolong ventricular filling time and boost cardiac output"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_ids": ["a", "b", "c"]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "The tracing displays regular sinus bradycardia (~38 beats/min) with uniform 1:1 P-wave-to-QRS conduction. Because the client exhibits end-organ hypoperfusion (BP 82/50, diaphoresis, dizziness, mild confusion), this is symptomatic bradycardia. Per updated ACLS guidelines, administer IV atropine 1 mg first-line (repeat every 3–5 min up to 3 mg max), prepare transcutaneous pacing standby, and hold negative chronotropic medications (metoprolol, diltiazem).",
+        "option_rationales": {
+          "a": "Correct. Current ACLS symptomatic bradycardia dosing starts at 1 mg IV atropine (updated from legacy 0.5 mg), repeated every 3–5 min up to a maximum total dose of 3 mg.",
+          "b": "Correct. If atropine fails to restore adequate heart rate and perfusion, transcutaneous pacing (or dopamine/epinephrine infusion) is the next immediate step.",
+          "c": "Correct. Beta-blockers and non-dihydropyridine calcium channel blockers suppress SA/AV node conduction and would worsen life-threatening bradycardia and shock.",
+          "d": "Incorrect. Standing or ambulating a hypotensive, dizzy client creates extreme risk for syncope, falls, and cerebral hypoperfusion.",
+          "e": "Incorrect. IV diltiazem further slows the heart rate and reduces contractility, risking cardiovascular collapse."
+        },
+        "clinical_decision_steps": [
+          "Identify regular 1:1 slow rhythm (~38/min) as sinus bradycardia.",
+          "Determine hemodynamic significance: hypotension + diaphoresis + confusion = symptomatic bradycardia.",
+          "Execute ACLS first-line atropine 1 mg IV, stage TCP standby, and hold rate-lowering medications."
+        ],
+        "educational_objective": "Symptomatic sinus bradycardia (hypotension, altered mentation, shock) is treated first-line with IV atropine 1 mg (max 3 mg), pacing standby, and holding AV-nodal blocking medications."
+      },
+      "zh": {
+        "summary": "心电图呈节律规则的缓慢窦性心律（约 38 次/分），每个 QRS 波前均有固定形态 P 波（1:1 房室传导），为窦性心动过缓。结合低血压（82/50）、大汗、头晕及轻度意识模糊，属“症状性心动过缓”。按最新 ACLS 指南，首选静脉阿托品 1 mg（每 3–5 分钟可重复，总量 ≤3 mg），床旁备妥经皮起搏设备，并立即暂缓 β 受体阻滞剂与非二氢吡啶钙拮抗剂。",
+        "option_rationales": {
+          "a": "正确。最新 ACLS 指南推荐症状性心动过缓首选阿托品 1 mg 静推（已由旧版 0.5 mg 上调），最大累积剂量 3 mg。",
+          "b": "正确。若阿托品疗效不佳，须立即启用床旁备妥的经皮起搏（或泵注多巴胺/肾上腺素）。",
+          "c": "正确。美托洛尔和地尔硫䓬均抑制窦房结/房室结传导，继续给药将加剧休克甚至心脏停搏。",
+          "d": "错误。让低血压头晕患者站立行走极易导致晕厥摔伤及脑灌注骤降。",
+          "e": "错误。静脉地尔硫䓬会进一步减慢心率、抑制心肌收缩，属致命禁忌。"
+        },
+        "clinical_decision_steps": [
+          "识别 1:1 规则慢心律（约 38 次/分）= 窦性心动过缓。",
+          "结合低血压、大汗、意识模糊判定为症状性（需急救而非仅观察）。",
+          "静推阿托品 1 mg、床旁备起搏、暂缓降心率药物。"
+        ],
+        "educational_objective": "症状性窦性心动过缓应按 ACLS 指南首剂静脉注射阿托品 1 mg（总量上限 3 mg），备好经皮起搏并暂停 β 阻滞剂及钙通道阻滞剂。"
+      }
+    },
+    "status": "published",
+    "source_style": "qiyue_original"
+  },
+  {
+    "code": "Q-IMG-010",
+    "item_type": "bowtie",
+    "scoring_rule": "zero_one_partial",
+    "client_needs_code": "PA",
+    "specialty": "Critical Care / Cardiovascular",
+    "cjmm_step": "evaluate_outcomes",
+    "tags_2026_json": ["clinical_trend"],
+    "difficulty": 0.55,
+    "max_score": 5,
+    "stem_en": "A 76-year-old client with a permanent ventricular demand (VVI) pacemaker set at 60 pulses/min reports sudden fatigue and lightheadedness. Review the EHR and telemetry tracing below, then complete the Bow-Tie diagram by selecting 1 Condition Most Likely, 2 Actions to Take, and 2 Parameters to Monitor.",
+    "ehr_tabs_json": [
+      {
+        "tab_name": "Telemetry & Device Note",
+        "content": "Device: Permanent VVI pacemaker, base rate 60 pulses/min\nCurrent Symptoms: Fatigue, mild dizziness; BP 86/54 mm Hg; radial pulse 42/min\nChest X-ray (pending): Rule out lead dislodgment; generator pocket clean and intact without erythema\nStrip Observation: Regular pacing spikes occur roughly every 1.05 seconds; spikes near 2.2 s and 4.3 s are followed by a flat baseline without a wide QRS complex"
+      }
+    ],
+    "content_json": {
+      "media": [
+        {
+          "url": "clinical-media/ecg_pacemaker_ftc.svg",
+          "caption": "Lead II strip obtained during evaluation of a client with a ventricular demand pacemaker.",
+          "alt": "A Lead II electrocardiogram tracing showing evenly spaced vertical pacing spikes; five spikes precede wide QRS complexes while two spikes are followed by a flat horizontal line."
+        }
+      ],
+      "condition_prompt": "Condition Most Likely (Select 1)",
+      "actions_prompt": "Actions to Take (Select 2)",
+      "parameters_prompt": "Parameters to Monitor (Select 2)",
+      "conditions": [
+        {
+          "id": "ftc",
+          "text": "Pacemaker failure to capture (intermittent)"
+        },
+        {
+          "id": "fts",
+          "text": "Pacemaker failure to sense (undersensing)"
+        },
+        {
+          "id": "normal_vvi",
+          "text": "Normal VVI demand pacing function"
+        },
+        {
+          "id": "ftf",
+          "text": "Pacemaker failure to fire (no spikes emitted)"
+        }
+      ],
+      "actions": [
+        {
+          "id": "assess_tcp",
+          "text": "Check central pulse, BP, and mentation immediately, and place transcutaneous pacing pads at bedside"
+        },
+        {
+          "id": "reposition_notify",
+          "text": "Notify the cardiologist urgently, inspect external equipment/connections if applicable, and reposition client onto the left side"
+        },
+        {
+          "id": "beta_blocker",
+          "text": "Administer IV metoprolol to suppress competing intrinsic beats"
+        },
+        {
+          "id": "reassure_spikes",
+          "text": "Reassure the client that pacing spikes alone confirm adequate cardiac output and resume routine checks"
+        }
+      ],
+      "parameters": [
+        {
+          "id": "spike_qrs",
+          "text": "Continuous telemetry confirming each pacemaker spike is immediately followed by a wide QRS complex"
+        },
+        {
+          "id": "pulse_bp",
+          "text": "Palpable pulse rate matching the paced rate (mechanical capture), blood pressure, and mental status"
+        },
+        {
+          "id": "psa",
+          "text": "Annual prostate-specific antigen trend"
+        },
+        {
+          "id": "stool_cal",
+          "text": "Fecal occult blood screening"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "condition_id": "ftc",
+      "action_ids": ["assess_tcp", "reposition_notify"],
+      "parameter_ids": ["spike_qrs", "pulse_bp"]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "The tracing shows regular pacemaker spikes emitted ~1.05 seconds apart, but two spikes (at ~2.2 s and ~4.3 s) are followed by flat baseline with NO QRS complex—classic intermittent failure to capture. Failure to capture results from lead dislodgment, battery depletion, output set too low, fibrosis, or electrolyte imbalance/ischemia, dropping effective pulse to 42/min and causing hypotension (86/54). Assess perfusion, stage transcutaneous pacing backup, turn client to the left side (promotes endocardial contact), notify cardiology immediately (likely needs output increase or lead revision), and verify both electrical and mechanical capture.",
+        "option_rationales": {
+          "condition": "Pacemaker spikes present WITHOUT a following QRS complex = failure to capture. Failure to fire has absent spikes; failure to sense fires inappropriately on top of native beats (R-on-T risk).",
+          "actions": "Assessing perfusion + placing backup TCP pads protects the client immediately from asystole; repositioning to the left lateral position may improve lead-wall contact while urgent cardiology notification enables output/lead adjustment. Beta-blockers worsen bradycardia, and spikes alone do NOT equal perfusion.",
+          "parameters": "Each spike followed by a QRS proves electrical capture; matching pulse/BP/mentation proves mechanical capture and systemic perfusion."
+        },
+        "clinical_decision_steps": [
+          "Inspect every spike: spikes at ~2.2 s and ~4.3 s lack following QRS = failure to capture.",
+          "Protect circulation immediately (assess pulse/BP, TCP pads ready, left-side positioning, notify provider).",
+          "Monitor restoration of both electrical (spike + QRS) and mechanical (pulse + BP) capture."
+        ],
+        "educational_objective": "When pacing spikes appear without a subsequent QRS complex (failure to capture), assess perfusion immediately, prepare backup transcutaneous pacing, reposition onto the left side, and notify cardiology to evaluate output and lead position."
+      },
+      "zh": {
+        "summary": "心电图可见规律起搏钉波（间隔约 1.05 秒），其中约 2.2 秒和 4.3 秒处的两枚起搏钉波后呈平直基线、无宽大 QRS 波紧随，属典型间歇性“夺获失败（failure to capture）”。常见于电极移位、电池耗竭、输出能量不足、心肌纤维化或电解质紊乱，导致实际有效脉率跌至 42 次/分并伴低血压（86/54）。应立即评估灌注并备经皮起搏、协助左侧卧位（利电极接触心内膜）、紧急通知心内科调参或重置电极，并监测电与机械双重夺获。",
+        "option_rationales": {
+          "condition": "有起搏钉波但无紧随 QRS = 夺获失败；无钉波为起搏/发放失败；钉波落于自身心搏或 T 波上为感知失败。",
+          "actions": "评估脉搏血压意识并备经皮起搏防止突然停搏；左侧卧位可暂改善电极贴壁，立即通知心内科处理能量/导线问题。美托洛尔加重心动过缓，仅见钉波绝不代表有效射血。",
+          "parameters": "钉波后紧跟宽 QRS 验证电夺获；脉率与起搏率一致且血压/意识改善验证机械夺获。"
+        },
+        "clinical_decision_steps": [
+          "逐一核查钉波：2.2 s 与 4.3 s 处钉波未产生 QRS = 夺获失败。",
+          "立刻保命准备（评估灌注、备 TCP、左侧卧位、紧急报告医生）。",
+          "复核电夺获（钉波+QRS）与机械夺获（脉搏+血压）是否恢复。"
+        ],
+        "educational_objective": "起搏钉波后未出现 QRS 波即“夺获失败”，需立即评估灌注、备经皮起搏、协助左侧卧位并通知心内科排查输出电压与导线位置。"
+      }
+    },
+    "status": "published",
+    "source_style": "qiyue_original"
+  },
+  {
+    "code": "Q-IMG-011",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "RRP",
+    "specialty": "Cardiovascular / Critical Care",
+    "cjmm_step": "recognize_cues",
+    "tags_2026_json": ["clinical_trend"],
+    "difficulty": 0.1,
+    "max_score": 1,
+    "stem_en": "A client who experienced an anterior myocardial infarction 18 hours ago reports sudden fluttering palpitations in the chest. Telemetry displays the tracing shown below. Which action should the nurse take FIRST?",
+    "ehr_tabs_json": [
+      {
+        "tab_name": "Post-MI Trend",
+        "content": "Time: 18 hours post-PCI to LAD\n0600: Occasional isolated ectopic beats (1–2/min) | BP 118/74 | K+ 3.9 mEq/L\n0900: Every third beat appears early, wide, and bizarre | Reports fluttering sensation; no baseline vital signs entered yet for 0900\nMorning Mg2+: 1.5 mg/dL (Ref: 1.7–2.2 mg/dL)"
+      }
+    ],
+    "content_json": {
+      "media": [
+        {
+          "url": "clinical-media/ecg_pvc_trigeminy.svg",
+          "caption": "Lead II telemetry strip recorded when the client reported palpitations.",
+          "alt": "A Lead II electrocardiogram tracing showing two normal narrow QRS complexes followed repeatedly by one early, wide, downward-deflected waveform."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Assess the client's blood pressure, SpO2, level of consciousness, and chest pain while checking recent electrolytes"
+        },
+        {
+          "id": "b",
+          "text": "Silence the telemetry alarm and chart the finding as a normal post-MI recovery rhythm"
+        },
+        {
+          "id": "c",
+          "text": "Administer IV adenosine 6 mg rapid push immediately"
+        },
+        {
+          "id": "d",
+          "text": "Encourage deep coughing followed by oral acetaminophen for chest fluttering"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "a"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "The strip displays premature ventricular contraction (PVC) trigeminy—two normal sinus beats followed by one early, wide, bizarre PVC repeating across the tracing. Following acute MI, escalating PVCs signal heightened ventricular irritability caused by ongoing ischemia, hypoxemia, or low potassium/magnesium (note Mg2+ 1.5 mg/dL here) and can degenerate into ventricular tachycardia or fibrillation. The FIRST nursing step is a rapid bedside assessment (BP, SpO2, LOC, ischemic pain) alongside checking electrolytes before notifying the provider.",
+        "option_rationales": {
+          "a": "Correct. Nursing process prioritizes immediate bedside hemodynamic and symptom assessment (ischemia/perfusion) plus reviewing reversible triggers (hypoxemia, low K+/Mg2+) to give complete SBAR data to the provider.",
+          "b": "Incorrect. Escalating PVCs in trigeminy after an acute anterior MI are a warning sign of worsening myocardial irritability, NOT benign recovery; silencing alarms is unsafe.",
+          "c": "Incorrect. Adenosine is used for narrow-complex supraventricular tachycardia, not ventricular ectopy (PVCs).",
+          "d": "Incorrect. Acetaminophen does not address ventricular irritability or myocardial ischemia."
+        },
+        "clinical_decision_steps": [
+          "Identify repeating pattern of 2 sinus beats + 1 early wide bizarre beat = PVC trigeminy.",
+          "Note high-risk post-MI context and low serum magnesium (1.5 mg/dL).",
+          "Perform immediate bedside perfusion/ischemia assessment and review electrolytes first."
+        ],
+        "educational_objective": "Escalating PVCs (such as trigeminy) after acute MI signal ventricular irritability from ischemia, hypoxia, or electrolyte depletion (low K+/Mg2+); assess perfusion and chest pain FIRST before escalating care."
+      },
+      "zh": {
+        "summary": "心电图呈典型室性早搏（PVC）三联律：每 2 个正常窦性心搏后紧跟 1 个提前出现、宽大畸形的负向室性早搏。急性心梗后 18 小时室早明显增多提示心肌电不稳（缺血、缺氧或低钾/低镁——本例血镁仅 1.5 mg/dL），有恶化为室速/室颤风险。护士第一步应立即床旁评估血压、血氧、意识与胸痛等缺血/灌注表现，并同步核查电解质，随后及时向医生汇报。",
+        "option_rationales": {
+          "a": "正确。先评估患者血流动力学与缺血症状并核查可逆诱因（低钾/低镁/缺氧），是向医生发出精准 SBAR 汇报前的首要步骤。",
+          "b": "错误。心梗后室早升级为三联律属危险预警信号，绝非正常现象，严禁关闭监护报警。",
+          "c": "错误。腺苷用于窄 QRS 室上性心动过速，不用于治疗室性早搏。",
+          "d": "错误。对乙酰氨基酚无法消除心肌缺血或室性心律失常诱因。"
+        },
+        "clinical_decision_steps": [
+          "识别“2 正常 + 1 宽大早搏”循环规律 = 室早三联律。",
+          "结合心梗后 18 小时及低镁（1.5 mg/dL）判定高危电不稳。",
+          "首选评估血压/血氧/胸痛/意识及核查电解质。"
+        ],
+        "educational_objective": "急性心梗后新发频发室早或三联律提示心肌激惹（缺血/低氧/低钾低镁），护士应第一时间评估灌注与缺血症状并核查电解质。"
+      }
+    },
+    "status": "published",
+    "source_style": "qiyue_original"
+  },
+  {
+    "code": "Q-IMG-012",
+    "item_type": "sata",
+    "scoring_rule": "plus_minus",
+    "client_needs_code": "RRP",
+    "specialty": "Pharmacology / Cardiovascular",
+    "cjmm_step": "analyze_cues",
+    "tags_2026_json": ["clinical_trend"],
+    "difficulty": 0.4,
+    "max_score": 4,
+    "stem_en": "An 80-year-old client taking digoxin and furosemide for chronic heart failure reports nausea, poor appetite, and yellow-green halos around bedside lights. Review the 48-hour trend and Lead II strip below. Which nursing actions are appropriate? Select all that apply.",
+    "ehr_tabs_json": [
+      {
+        "tab_name": "48-Hour Trend",
+        "content": "Day -2: Cr 1.1 mg/dL | eGFR 61 | K+ 4.1 mEq/L | Apical HR 74/min | No GI symptoms\nDay -1: Cr 1.6 mg/dL | eGFR 40 | K+ 3.4 mEq/L | Apical HR 62/min | Mild anorexia\nToday:  Cr 2.2 mg/dL | eGFR 27 | K+ 2.9 mEq/L | Apical HR 54/min | Nausea, yellow-green visual halos\nMedications: Digoxin 0.25 mg PO daily (next dose due in 30 min), furosemide 40 mg PO BID"
+      }
+    ],
+    "content_json": {
+      "media": [
+        {
+          "url": "clinical-media/ecg_digoxin_pvcs.svg",
+          "caption": "Lead II strip recorded during morning rounds while client reported visual disturbances.",
+          "alt": "A Lead II electrocardiogram tracing showing narrow complexes with scooped ST segments alternating repeatedly with wide premature ventricular waveforms."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Hold the upcoming dose of digoxin immediately and notify the provider"
+        },
+        {
+          "id": "b",
+          "text": "Check STAT serum digoxin level, serum potassium, and renal function (creatinine/eGFR)"
+        },
+        {
+          "id": "c",
+          "text": "Place the client on continuous cardiac telemetry to watch for worsening ventricular arrhythmias or AV block"
+        },
+        {
+          "id": "d",
+          "text": "Anticipate preparing digoxin immune Fab if severe or life-threatening arrhythmia develops"
+        },
+        {
+          "id": "e",
+          "text": "Administer an extra IV dose of furosemide 40 mg now to flush excess digoxin out through the urine"
+        },
+        {
+          "id": "f",
+          "text": "Administer the scheduled digoxin dose early to suppress the premature ventricular beats"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_ids": ["a", "b", "c", "d"]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Classic digoxin toxicity is present: anorexia/nausea, xanthopsia (yellow-green halos), apical HR 54/min (<60), ventricular bigeminy with scooped ST segments on telemetry, worsened by acute renal decline (Cr 1.1→2.2, impairing digoxin clearance) and furosemide-induced hypokalemia (K+ 4.1→2.9 mEq/L, which enhances digoxin binding to Na+/K+-ATPase). Hold digoxin immediately, draw STAT digoxin/K+/Cr levels, initiate telemetry, and anticipate digoxin immune Fab antidote for life-threatening toxicity.",
+        "option_rationales": {
+          "a": "Correct. Holding digoxin (especially with HR <60 and toxicity signs) prevents further toxic accumulation while alerting the provider urgently.",
+          "b": "Correct. Confirming digoxin concentration alongside K+ (hypokalemia sensitizes myocardium; acute overdose can cause hyperkalemia) and renal clearance guides therapy and antidote dosing.",
+          "c": "Correct. Digoxin toxicity can rapidly progress from PVCs/bigeminy to ventricular tachycardia, ventricular fibrillation, or complete AV block.",
+          "d": "Correct. Digoxin immune Fab (ovine) is the specific reversal antidote for severe arrhythmias, unstable bradycardia, end-organ dysfunction, or hyperkalemia (>5.0–5.5 mEq/L in acute toxicity).",
+          "e": "Incorrect. Loop diuretics cause additional potassium loss, which severely worsens digoxin toxicity and arrhythmia risk.",
+          "f": "Incorrect. Giving additional digoxin is dangerous and may precipitate lethal ventricular fibrillation or complete heart block."
+        },
+        "clinical_decision_steps": [
+          "Cluster classic triad: GI (nausea/anorexia) + visual halos + bradycardia/PVCs (bigeminy with scooped ST).",
+          "Identify underlying trend drivers: rising creatinine (reduced renal excretion) + falling K+ (furosemide).",
+          "Hold digoxin, check STAT digoxin/K+/renal panel, start telemetry, and prepare for Fab antidote if severe."
+        ],
+        "educational_objective": "Digoxin toxicity is precipitated by declining renal function and hypokalemia; recognize GI symptoms, yellow-green halos, bradycardia, and PVCs early, hold the dose, verify digoxin/K+/creatinine levels, monitor telemetry, and anticipate digoxin immune Fab."
+      },
+      "zh": {
+        "summary": "患者呈现典型地高辛中毒表现：恶心纳差、黄绿视（视物晕圈）、心尖搏动 54 次/分（<60），心电图呈 ST 段鱼钩样压低伴频发室早二联律；更叠加肾功能急剧恶化（Cr 1.1→2.2，排泄减少）与呋塞米致低钾（K+ 4.1→2.9 mEq/L，增强地高辛与 Na+/K+-ATP 酶结合）。须立即停服地高辛、通知医生、急查地高辛浓度/血钾/肾功能、持续心电监护，并备妥地高辛免疫 Fab 抗体以防致命心律失常。",
+        "option_rationales": {
+          "a": "正确。出现中毒症状且心率 <60 次/分必须立即暂停地高辛并紧急报告医生。",
+          "b": "正确。急查地高辛血药浓度、血钾及肌酐/eGFR，明确中毒程度并指导补钾或解毒剂剂量。",
+          "c": "正确。室早二联律极易恶化为室速、室颤或完全性房室传导阻滞，必须持续监护。",
+          "d": "正确。地高辛免疫 Fab 是严重或危及生命地高辛中毒的特异性解毒剂。",
+          "e": "错误。加推呋塞米会进一步加重低钾血症，急剧放大地高辛心脏毒性。",
+          "f": "错误。继续给予地高辛可能直接诱发致命性室颤或心脏停搏。"
+        },
+        "clinical_decision_steps": [
+          "整合三大预警：胃肠道症状 + 黄绿视 + 心动过缓/ST 鱼钩样改变伴室早。",
+          "剖析恶化趋势：肌酐飙升（排泄受阻）+ 血钾骤降（毒性倍增）。",
+          "落实停药、查血、持续监护与准备 Fab 特效解毒。"
+        ],
+        "educational_objective": "肾功能减退与低钾血症极易诱发地高辛中毒；出现消化道不适、黄绿视及心动过缓/室早时须立即停药、查地高辛/血钾/肾功并警惕使用免疫 Fab 解毒。"
+      }
+    },
+    "status": "published",
+    "source_style": "qiyue_original"
+  },
+  {
+    "code": "Q-IMG-013",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "RRP",
+    "specialty": "Med-Surg / Respiratory",
+    "cjmm_step": "analyze_cues",
+    "tags_2026_json": ["clinical_trend"],
+    "difficulty": -0.35,
+    "max_score": 1,
+    "stem_en": "Four hours after chest tube insertion for a spontaneous pneumothorax, the nurse observes the three-chamber drainage system depicted below. Which interpretation and immediate nursing action are correct?",
+    "ehr_tabs_json": [
+      {
+        "tab_name": "Respiratory Assessment",
+        "content": "Time: 4 hours post-insertion (right lateral chest tube)\nVitals: BP 124/78 mm Hg | HR 88/min | RR 20/min | SpO2 95% on 2 L/min NC\nExam: Chest dressing dry, intact, and occlusive; diminished breath sounds right upper lobe; no subcutaneous emphysema\nDrainage Unit: Collection 65 mL serosanguinous/4 hr | Prescribed suction -20 cm H2O with gentle bubbling"
+      }
+    ],
+    "content_json": {
+      "media": [
+        {
+          "url": "clinical-media/chest_tube_3chamber.svg",
+          "caption": "Bedside diagram documenting observations of the three-chamber chest drainage unit.",
+          "alt": "Diagram of a three-chamber chest tube system showing 65 mL serosanguinous output in the collection chamber, continuous vigorous bubbling without tidaling in the water-seal chamber, and gentle steady bubbling in the wet suction control chamber."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "The continuous vigorous bubbling in the water-seal chamber indicates an air leak; systematically inspect all tubing connections from the dressing outward and notify the provider if unresolved"
+        },
+        {
+          "id": "b",
+          "text": "The continuous bubbling in both water-seal and suction chambers is completely expected for 48 hours and requires only routine documentation"
+        },
+        {
+          "id": "c",
+          "text": "Increase wall suction pressure to -40 cm H2O immediately to eliminate bubbling in the water-seal chamber"
+        },
+        {
+          "id": "d",
+          "text": "The collection chamber output of 65 mL over 4 hours indicates acute hemorrhage requiring emergent thoracotomy"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "a"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Gentle, steady bubbling in the wet SUCTION CONTROL chamber is normal. By contrast, CONTINUOUS VIGOROUS bubbling in the WATER-SEAL chamber signifies an air leak (either external loose connection/cracked tubing/dressing leak or internal bronchopleural/persistent pleural leak). Systematically inspect all connections from the insertion site outward (briefly checking if bubbling stops when temporarily occluding segments only per facility policy without prolonged clamping) and notify the provider if the leak persists or respiratory status worsens.",
+        "option_rationales": {
+          "a": "Correct. Continuous vigorous bubbling in the water-seal chamber is abnormal and signals an air leak requiring systematic troubleshooting from the client outward plus provider notification if persistent.",
+          "b": "Incorrect. Intermittent bubbling during expiration/coughing is expected while a pneumothorax evacuates, NOT continuous vigorous nonstop bubbling.",
+          "c": "Incorrect. Wall suction pressure does NOT fix an air leak; in wet suction systems, the water column depth (-20 cm H2O) regulates negative pressure, and cranking suction higher only causes rapid evaporation and noise.",
+          "d": "Incorrect. Hemorrhage warning threshold is typically >70–100 mL/hr of bright red blood (or sudden surge). Here, 65 mL serosanguinous fluid over 4 hours (~16 mL/hr) is well within normal limits."
+        },
+        "clinical_decision_steps": [
+          "Separate normal vs abnormal chambers: gentle suction bubbling = normal; continuous vigorous water-seal bubbling = air leak.",
+          "Check collection volume rate: 65 mL / 4 hr (~16 mL/hr) serosanguinous = acceptable.",
+          "Inspect connections systematically from dressing to unit and notify provider if leak persists."
+        ],
+        "educational_objective": "Gentle bubbling in the suction control chamber is expected, whereas continuous vigorous bubbling in the water-seal chamber signals an air leak requiring systematic inspection of connections and provider notification."
+      },
+      "zh": {
+        "summary": "湿式负压控制腔内“轻柔持续冒泡”属正常现象；但水封腔内“剧烈、连续不断冒泡”且无潮汐波动则提示系统或胸膜腔存在漏气（air leak）。应自患者伤口敷料处向外逐段排查连接处是否松动、破裂或敷料不密闭，若排查后仍持续漏气须通知医生评估支气管胸膜瘘或胸管移位。",
+        "option_rationales": {
+          "a": "正确。水封腔持续剧烈冒泡即为漏气征象，应从穿刺口向外逐一检查管路密封性，无法消除时报告医生。",
+          "b": "错误。气胸排气期仅在呼气/咳嗽时出现“间歇性”冒泡，持续剧烈冒泡属于异常漏气。",
+          "c": "错误。湿式负压瓶由水柱高度（-20 cm H2O）决定负压，盲目调高墙壁负压无法堵住漏气，只会加速水分蒸发与噪音。",
+          "d": "错误。胸腔引流警戒值一般为鲜血 >70–100 mL/hr，本例 4 小时共 65 mL（约 16 mL/hr）淡血性液在正常范围内。"
+        },
+        "clinical_decision_steps": [
+          "区分两腔冒泡：负压腔轻柔冒泡=正常；水封腔剧烈连续冒泡=漏气。",
+          "核查引流量速度：65 mL/4 h（~16 mL/h）属正常。",
+          "由患者端向引流瓶端逐段排查密封性，持续不解及时报告医生。"
+        ],
+        "educational_objective": "胸管三腔观察口诀：负压腔轻柔冒泡正常，水封腔持续剧烈冒泡提示漏气，须自近端向远端逐段排查并报告医生。"
+      }
+    },
+    "status": "published",
+    "source_style": "qiyue_original"
+  },
+  {
+    "code": "Q-IMG-014",
+    "item_type": "sata",
+    "scoring_rule": "zero_one_partial",
+    "client_needs_code": "RRP",
+    "specialty": "Med-Surg / Respiratory",
+    "cjmm_step": "generate_solutions",
+    "tags_2026_json": ["infection_prevention"],
+    "difficulty": 0.55,
+    "max_score": 3,
+    "stem_en": "Review the same bedside chest tube drainage observation shown below. Which 3 nursing actions should the nurse strictly AVOID because they pose a risk of tension pneumothorax, retrograde infection, or bleeding? Select 3.",
+    "ehr_tabs_json": [
+      {
+        "tab_name": "Safety Alert",
+        "content": "Diagnosis: Spontaneous pneumothorax with right-sided chest tube on -20 cm H2O wet suction\nObservation: Continuous vigorous bubbling in water-seal chamber; absent tidaling; 65 mL serosanguinous drainage over past 4 hours\nClient Status: Scheduled for portable chest X-ray and hallway transfer in 30 minutes"
+      }
+    ],
+    "content_json": {
+      "select_count": 3,
+      "media": [
+        {
+          "url": "clinical-media/chest_tube_3chamber.svg",
+          "caption": "Three-chamber chest drainage unit observed 4 hours after insertion.",
+          "alt": "Diagram of a three-chamber chest drainage unit with 65 mL collection output, continuous vigorous bubbling in the water-seal chamber, and gentle bubbling in the suction chamber."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Clamping the chest tube continuously during transport to prevent fluid movement"
+        },
+        {
+          "id": "b",
+          "text": "Raising the drainage unit above the level of the client's chest when lifting the client onto a stretcher"
+        },
+        {
+          "id": "c",
+          "text": "Aggressively stripping or milking the chest tubing to force tidaling to resume"
+        },
+        {
+          "id": "d",
+          "text": "Keeping sterile water and occlusive petrolatum gauze immediately accessible at the bedside"
+        },
+        {
+          "id": "e",
+          "text": "Inspecting tubing connections and insertion dressing from the client outward for dislodgment or tears"
+        },
+        {
+          "id": "f",
+          "text": "Monitoring respiratory rate, SpO2, breath sounds, and palpating around the site for subcutaneous emphysema"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_ids": ["a", "b", "c"]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Safe chest tube management forbids prolonged clamping (especially with an active air leak, which traps air inside the pleura and rapidly causes life-threatening tension pneumothorax), raising the unit above chest level (backflow of contaminated fluid into the pleural space causing empyema/infection), and aggressive stripping/milking (creates dangerously high transient negative intrathoracic pressure causing tissue trauma/bleeding).",
+        "option_rationales": {
+          "a": "Correct (AVOID). Clamping a chest tube with an active air leak traps escaping air in the pleural space and triggers fatal tension pneumothorax. Routine clamping during transport is strictly contraindicated.",
+          "b": "Correct (AVOID). Always keep the drainage unit BELOW chest level to maintain gravity drainage and prevent retrograde backflow of fluid and bacteria into the pleural space (empyema).",
+          "c": "Correct (AVOID). Aggressive stripping/milking generates extreme negative pressure (up to -400 cm H2O), injuring lung tissue and provoking fresh bleeding without reliably resolving leaks.",
+          "d": "Incorrect (SAFE/REQUIRED). Sterile water (to submerge a disconnected distal end) and occlusive petrolatum gauze (taped on 3 sides if the tube pulls out of the chest) must remain at the bedside.",
+          "e": "Incorrect (SAFE/REQUIRED). Methodical inspection from dressing to unit locates loose external connections safely.",
+          "f": "Incorrect (SAFE/REQUIRED). Ongoing respiratory and subcutaneous emphysema checks catch worsening pneumothorax early."
+        },
+        "clinical_decision_steps": [
+          "Focus carefully on the negative stem: pick 3 unsafe actions to AVOID.",
+          "Recall the classic chest tube 'Never' triad: never clamp routinely/during active leak, never lift above chest, never aggressively strip/milk.",
+          "Confirm bedside emergency supplies, inspection, and respiratory checks are required safe care."
+        ],
+        "educational_objective": "Never clamp a chest tube with an active air leak or during transport (tension pneumothorax), never lift the unit above chest level (infection/backflow), and never aggressively strip or milk the tubing (tissue trauma)."
+      },
+      "zh": {
+        "summary": "注意题干为反向否定问法（选出 3 项必须避免的危险操作）。胸管安全护理三大禁忌：① 严禁在漏气或转运途中常规夹闭胸管（气体滞留胸膜腔可迅速演变为致命张力性气胸）；② 严禁将引流瓶抬高过胸部水平（污染液体反流入胸膜腔引发脓胸感染）；③ 严禁暴力捋管/挤捏胸管（瞬间产生极高负压撕伤肺组织与出血）。",
+        "option_rationales": {
+          "a": "正确（应避免）。存在持续漏气时夹闭胸管会让空气无处排出，极易诱发张力性气胸致休克死亡。",
+          "b": "正确（应避免）。引流系统必须始终低于胸部平面，抬高会导致引流液和细菌逆流引发脓胸。",
+          "c": "正确（应避免）。强行捋管/挤捏会产生极高瞬时负压（可达 -400 cm H2O），损伤肺组织并引发出血。",
+          "d": "错误（属于正确必做）。床旁常备无菌水（管路脱开时紧急水封）与凡士林纱布（胸管脱出时三边固定）。",
+          "e": "错误（属于正确必做）。自穿刺处向外逐段排查管路连接处安全可靠。",
+          "f": "错误（属于正确必做）。监测呼吸、血氧、呼吸音与皮下气肿可早期发现气胸恶化。"
+        },
+        "clinical_decision_steps": [
+          "审清否定词“AVOID / 严格避免”，限定选 3 项。",
+          "锁定胸管护理三大禁忌：禁常规夹闭、禁高于胸部、禁暴力捋管。",
+          "确认床旁应急备物、排查连接与呼吸评估均属安全规范操作。"
+        ],
+        "educational_objective": "胸管三大禁忌：活动性漏气或转运时禁夹闭（防张力性气胸）、引流瓶禁高于胸部（防逆行感染）、禁暴力捋管（防肺损伤出血）。"
+      }
+    },
+    "status": "published",
+    "source_style": "qiyue_original"
+  },
+  {
+    "code": "Q-IMG-015",
+    "item_type": "calculation",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "RRP",
+    "specialty": "Critical Care / Burn Care",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": ["clinical_trend"],
+    "difficulty": 0.25,
+    "max_score": 1,
+    "stem_en": "A 70-kg adult arrives in the emergency department immediately after a house fire with deep partial-thickness burns in the shaded areas shown on the Adult Rule of Nines diagram below. Using the Parkland formula (4 mL × weight in kg × %TBSA) with half of the 24-hour Lactated Ringer's volume infused over the first 8 hours, calculate the IV pump infusion rate (mL/hr) for the FIRST 8 hours. Record your answer as a whole number.",
+    "ehr_tabs_json": [
+      {
+        "tab_name": "Burn Resuscitation Order",
+        "content": "Client Weight: 70 kg\nBurn Depth: Deep partial-thickness (second-degree)\nTime of Injury: 10 minutes prior to arrival\nFluid Ordered: Lactated Ringer's per Parkland formula (4 mL × kg × %TBSA); administer 50% in the first 8 hours from injury time and 50% over the next 16 hours\nTarget Urine Output: 0.5 mL/kg/hr (at least 35 mL/hr for this client)"
+      }
+    ],
+    "content_json": {
+      "media": [
+        {
+          "url": "clinical-media/rule_of_nines_adult.svg",
+          "caption": "Adult anterior and posterior body diagram documenting shaded burn areas.",
+          "alt": "Anterior and posterior adult body diagram with shaded regions covering the entire right arm (anterior and posterior), entire anterior trunk, and anterior right leg only; client weight 70 kg."
+        }
+      ],
+      "unit": "mL/hr",
+      "placeholder": "Enter rate in mL/hr"
+    },
+    "answer_key_json": {
+      "correct_value": 630,
+      "tolerance": 1
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Step 1: Calculate %TBSA using the Adult Rule of Nines from the shaded areas: entire right arm (anterior 4.5% + posterior 4.5% = 9%) + entire anterior trunk (18%) + anterior right leg only (9%) = 36% TBSA. Step 2: Calculate 24-hour Parkland volume: 4 mL × 70 kg × 36 = 10,080 mL. Step 3: Infuse half over the first 8 hours: 10,080 mL ÷ 2 = 5,040 mL. Step 4: Divide by 8 hours: 5,040 mL ÷ 8 hr = 630 mL/hr.",
+        "option_rationales": {
+          "formula": "Adult Rule of Nines: Entire R arm (9%) + Entire anterior trunk (18%) + Anterior R leg (9%) = 36% TBSA. Parkland 24-hr total = 4 × 70 × 36 = 10,080 mL.",
+          "steps": "First 8 hours = 10,080 ÷ 2 = 5,040 mL. Hourly pump rate (first 8 hr) = 5,040 ÷ 8 = 630 mL/hr. (Remaining 5,040 mL runs over the next 16 hr = 315 mL/hr; titrate actual rate to urine output ≥0.5 mL/kg/hr = 35 mL/hr.)"
+        },
+        "clinical_decision_steps": [
+          "Sum ONLY shaded areas carefully using Adult Rule of Nines (9 + 18 + 9 = 36% TBSA; notice the posterior right leg is NOT burned!).",
+          "Compute 24-hour Parkland total: 4 × 70 × 36 = 10,080 mL.",
+          "Halve for first 8 hours (5,040 mL) and divide by 8 hours = 630 mL/hr."
+        ],
+        "educational_objective": "Calculate %TBSA accurately by checking both anterior and posterior views, apply Parkland (4 mL × kg × %TBSA), give 50% in the first 8 hours counted from TIME OF INJURY, and titrate fluid resuscitation to urine output."
+      },
+      "zh": {
+        "summary": "第 1 步（九分法算面积）：整个右臂（前面 4.5% + 后面 4.5% = 9%）+ 整个前躯干（18%）+ 仅右腿前面（9%）= 36% TBSA（注意右腿背面未烧伤！）。第 2 步（Parkland 24h 总量）：4 × 70 kg × 36 = 10,080 mL。第 3 步（前 8h 输入总量一半）：10,080 ÷ 2 = 5,040 mL。第 4 步（前 8h 输液速度）：5,040 ÷ 8 = 630 mL/hr。",
+        "option_rationales": {
+          "formula": "成人九分法：右整臂 9% + 前躯干 18% + 右前腿 9% = 36%。24h 补液总量 = 4 × 70 × 36 = 10,080 mL。",
+          "steps": "前 8h 给总量的一半：5,040 mL；÷ 8 小时 = 630 mL/hr。（后 16h 给 5,040 mL 即 315 mL/hr，实际临床需按尿量 ≥35 mL/hr 动态滴定。）"
+        },
+        "clinical_decision_steps": [
+          "双面核对阴影区计算烧伤面积：9% + 18% + 9% = 36%。",
+          "代入公式求 24h 总量：4 × 70 × 36 = 10,080 mL。",
+          "取一半除 8 小时得泵速：5,040 ÷ 8 = 630 mL/hr。"
+        ],
+        "educational_objective": "成人烧伤补液先正反面核准九分法面积，再用 Parkland 公式（4×kg×%TBSA），前 8 小时自受伤时刻起算输注总量一半并据尿量滴定。"
+      }
+    },
+    "status": "published",
+    "source_style": "qiyue_original"
+  },
+  {
+    "code": "Q-IMG-016",
+    "item_type": "sata",
+    "scoring_rule": "plus_minus",
+    "client_needs_code": "RRP",
+    "specialty": "Maternal-Newborn (OB)",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": ["clinical_trend"],
+    "difficulty": 0.0,
+    "max_score": 4,
+    "stem_en": "A laboring client at 39 weeks' gestation receiving an IV oxytocin infusion for augmentation develops the electronic fetal monitoring strip shown below. Cervical examination shows 6 cm dilation and 0 station. Which priority nursing interventions should the nurse implement? Select all that apply.",
+    "ehr_tabs_json": [
+      {
+        "tab_name": "Labor Flowsheet",
+        "content": "Gestation: 39+2 weeks, G2P1 | Cervix: 6 cm / 80% / 0 station\nOxytocin: 8 milliunits/min IV via pump (running)\nContractions: Every 2–3 minutes, lasting 70 seconds, moderate-to-strong intensity\nFHR Baseline: ~142 bpm; recurring gradual decelerations beginning after the peak of contractions with nadir (~105 bpm) returning well after contraction ends\nMaternal Vitals: BP 98/62 mm Hg | HR 96/min | SpO2 94% RA"
+      }
+    ],
+    "content_json": {
+      "media": [
+        {
+          "url": "clinical-media/fhr_late_decel.svg",
+          "caption": "External fetal heart rate and TOCO strip recorded during active labor.",
+          "alt": "A 10-minute electronic fetal monitoring tracing with a top fetal heart rate line showing gradual dips occurring after the peaks of uterine contractions shown on the bottom TOCO line."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Discontinue (turn off) the IV oxytocin infusion immediately"
+        },
+        {
+          "id": "b",
+          "text": "Reposition the client to a lateral (left or right side-lying) position"
+        },
+        {
+          "id": "c",
+          "text": "Administer an isotonic IV fluid bolus (e.g., Lactated Ringer's) per intrauterine resuscitation protocol"
+        },
+        {
+          "id": "d",
+          "text": "Notify the obstetric provider promptly with SBAR findings and prepare for possible operative delivery if unresolved"
+        },
+        {
+          "id": "e",
+          "text": "Increase the oxytocin infusion rate to expedite delivery and shorten active labor"
+        },
+        {
+          "id": "f",
+          "text": "Coach the client to push forcefully with each contraction while awaiting full dilation"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_ids": ["a", "b", "c", "d"]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "The tracing displays repetitive late decelerations (gradual onset AFTER the peak of contractions, delayed nadir and return after contraction ends), signaling uteroplacental insufficiency and potential fetal hypoxemia/acidemia. Priority intrauterine resuscitation includes immediately stopping oxytocin to reduce uterine tone, repositioning side-lying to relieve aortocaval compression, administering an isotonic IV fluid bolus to expand maternal intravascular volume (BP 98/62), and notifying the obstetric provider promptly (also considering supplemental oxygen per facility protocol if indicated).",
+        "option_rationales": {
+          "a": "Correct. Stopping oxytocin immediately decreases uterine contraction frequency and duration, restoring intervillous blood flow and fetal oxygenation.",
+          "b": "Correct. Lateral positioning relieves inferior vena cava/aortic compression, improving uteroplacental perfusion.",
+          "c": "Correct. An isotonic crystalloid bolus (e.g., 500–1000 mL LR) improves maternal cardiac output and placental perfusion, especially with borderline BP 98/62.",
+          "d": "Correct. Repetitive late decelerations require timely provider evaluation and readiness for expedited/cesarean delivery if resuscitation fails.",
+          "e": "Incorrect. Increasing oxytocin causes stronger, more frequent contractions, worsening placental hypoperfusion and fetal hypoxia.",
+          "f": "Incorrect. Pushing at 6 cm risks cervical edema/laceration and further increases intrauterine pressure and fetal hypoxia."
+        },
+        "clinical_decision_steps": [
+          "Match nadir to contraction curve: gradual dip starting AFTER contraction peak = late deceleration (uteroplacental insufficiency).",
+          "Stop the offending uterine stimulant (oxytocin) immediately.",
+          "Perform intrauterine resuscitation (lateral position, IV fluid bolus) and notify provider with SBAR."
+        ],
+        "educational_objective": "Late decelerations indicate uteroplacental insufficiency; immediately stop oxytocin, reposition side-lying, give an isotonic IV fluid bolus, and notify the obstetric provider promptly."
+      },
+      "zh": {
+        "summary": "胎监图显示宫缩峰值“之后”才开始出现缓慢下降、最低谷（约 105 bpm）和恢复均滞后于宫缩结束的晚期减速（late decelerations），提示子宫胎盘灌注不足与潜在胎儿缺氧。首要宫内复苏措施包括：立即关闭催产素以减轻宫缩压力、协助侧卧位解除下腔静脉压迫、快速滴注等渗晶体液（乳酸林格氏液）扩容改善胎盘血流（本例血压偏低 98/62），并迅速通知产科医生备好必要时紧急剖宫产/助产。",
+        "option_rationales": {
+          "a": "正确。立即停用催产素可放松子宫平滑肌、延长宫缩间歇，迅速恢复绒毛间隙血流与胎儿供氧。",
+          "b": "正确。左侧或右侧卧位可解除增大的子宫对下腔静脉/腹主动脉压迫，提升胎盘灌注。",
+          "c": "正确。等渗晶体液快速补液提升母体循环血量与心输出量，尤其适合偏低血压（98/62）。",
+          "d": "正确。反复晚期减速若复苏无改善可能需尽快终止妊娠，必须及时 SBAR 通知产科医生。",
+          "e": "错误。上调催产素会加重过强/过频宫缩，直接导致胎儿严重缺氧窒息。",
+          "f": "错误。宫口仅开 6 cm 且存在胎盘供血不足时指导用力屏气易致宫颈撕裂并加剧胎儿酸中毒。"
+        },
+        "clinical_decision_steps": [
+          "对照宫缩曲线：下降滞后于宫缩峰值 = 晚期减速（胎盘灌注不足）。",
+          "第一时间停掉催产素。",
+          "实施侧卧位与晶体液扩容宫内复苏，立即通知产科医生。"
+        ],
+        "educational_objective": "晚期减速提示子宫胎盘功能不全：立刻停催产素、侧卧位、等渗静脉扩容，并立即报告产科医生评估是否需急诊终止妊娠。"
+      }
+    },
+    "status": "published",
+    "source_style": "qiyue_original"
+  },
+  {
+    "code": "Q-IMG-017",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "HPM",
+    "specialty": "Maternal-Newborn (OB)",
+    "cjmm_step": "analyze_cues",
+    "tags_2026_json": [],
+    "difficulty": -0.5,
+    "max_score": 1,
+    "stem_en": "A client in active labor at 7 cm dilation is monitored externally with the tracing shown below. Maternal vital signs are stable and contractions occur every 3 minutes. Which nursing action is most appropriate?",
+    "ehr_tabs_json": [
+      {
+        "tab_name": "Labor Note",
+        "content": "Gestation: 38+6 weeks, G1P0 | Cervix: 7 cm / 90% / +1 station\nContractions: Every 3 min, lasting 60 sec, moderate\nFHR Strip: Baseline ~141 bpm; uniform gradual dips mirror each contraction (onset at start of contraction, nadir ~111 bpm at peak, return to baseline as contraction ends)\nMaternal Vitals: BP 118/74 | HR 82/min | Temp 36.9°C"
+      }
+    ],
+    "content_json": {
+      "media": [
+        {
+          "url": "clinical-media/fhr_early_decel.svg",
+          "caption": "External ultrasound and TOCO strip recorded during active labor.",
+          "alt": "A 10-minute electronic fetal monitoring tracing displaying gradual, symmetrical fetal heart rate dips that directly mirror the onset, peak, and end of the uterine contractions below."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Document the finding as an expected benign pattern caused by fetal head compression and continue routine monitoring"
+        },
+        {
+          "id": "b",
+          "text": "Prepare the operating room immediately for an emergent cesarean birth"
+        },
+        {
+          "id": "c",
+          "text": "Place the client in a steep knee-chest position and insert a sterile gloved hand to lift the presenting part"
+        },
+        {
+          "id": "d",
+          "text": "Administer IV terbutaline immediately to halt uterine contractions"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "a"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Smooth, symmetric decelerations that mirror contractions (beginning with contraction onset, nadir aligning with peak, returning to baseline when the contraction ends) are classic early decelerations. They result from benign vagal stimulation caused by fetal head compression during cervical dilation and fetal descent (+1 station at 7 cm). No emergency intervention is needed—simply document and continue routine maternal-fetal surveillance.",
+        "option_rationales": {
+          "a": "Correct. Early decelerations reflect physiologic fetal head compression (VEAL CHOP: Early = Head compression), require NO acute intervention, and warrant routine documentation and ongoing assessment.",
+          "b": "Incorrect. Emergent cesarean delivery is indicated for unresolved Category III/late/prolonged decelerations indicating fetal hypoxia, not benign early decelerations.",
+          "c": "Incorrect. Knee-chest position with manual elevation of the presenting part is reserved for visible/palpable umbilical cord prolapse.",
+          "d": "Incorrect. Terbutaline is a tocolytic used for uterine tachysystole with nonreassuring fetal tracing; contractions here are normal (every 3 min)."
+        },
+        "clinical_decision_steps": [
+          "Compare timing: onset, nadir, and recovery directly mirror contractions = early deceleration.",
+          "Link physiology (head compression → vagal reflex during active labor/descent).",
+          "Choose reassurance, documentation, and continued routine monitoring."
+        ],
+        "educational_objective": "Early decelerations mirror uterine contractions symmetrically due to benign fetal head compression; they require documentation and routine ongoing monitoring rather than emergency intervention."
+      },
+      "zh": {
+        "summary": "胎监图显示平滑对称、与宫缩曲线“镜像对应”的减速（随宫缩开始而降、最低谷 ~111 bpm 与宫缩峰同步、宫缩结束即恢复至基线 ~141 bpm），为典型早期减速（early decelerations）。此为宫口开大 7 cm、胎头下降（+1）受压引发的良性迷走神经反射，无需紧急抢救，只需准确记录并继续常规母胎监测。",
+        "option_rationales": {
+          "a": "正确。早期减速源自生理性胎头受压（口诀：早对头），属良性表现，记录并常规继续观察即可。",
+          "b": "错误。急诊剖宫产用于不可逆转的 III 类胎监、反复晚期/延长减速等缺氧征象。",
+          "c": "错误。膝胸卧位配合手托先露仅用于显性/隐性脐带脱垂。",
+          "d": "错误。特布他林用于宫缩过频伴胎心异常时的宫缩抑制，本例每 3 分钟一次宫缩完全正常。"
+        },
+        "clinical_decision_steps": [
+          "核对时序：起、谷、止与宫缩完全镜像吻合 = 早期减速。",
+          "对应机制：活跃期胎头受压引发良性迷走反射。",
+          "选择记录并常规继续监测，避免过度医疗干预。"
+        ],
+        "educational_objective": "早期减速与宫缩曲线镜像对称，源自良性胎头受压，无需急诊干预，只需记录并继续常规监测。"
+      }
+    },
+    "status": "published",
+    "source_style": "qiyue_original"
+  },
+  {
+    "code": "Q-IMG-018",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "HPM",
+    "specialty": "Maternal-Newborn (OB)",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": [],
+    "difficulty": 0.1,
+    "max_score": 1,
+    "stem_en": "A client in the second stage of labor has the electronic fetal monitoring strip displayed below. The decelerations drop abruptly to ~82 bpm and occur at varying times relative to the uterine contractions. Which nursing action should the nurse take FIRST?",
+    "ehr_tabs_json": [
+      {
+        "tab_name": "Second-Stage Flowsheet",
+        "content": "Gestation: 40+0 weeks, G1P0 | Membranes ruptured 2 hours ago (clear fluid)\nCervix: Complete (10 cm), +2 station\nFHR Baseline: ~143 bpm with abrupt V-shaped drops to ~82 bpm lasting 30–40 sec, inconsistent timing with contractions\nVitals: BP 122/76 | HR 90/min | Temp 37.0°C"
+      }
+    ],
+    "content_json": {
+      "media": [
+        {
+          "url": "clinical-media/fhr_variable_decel.svg",
+          "caption": "External fetal heart rate and TOCO tracing obtained during second-stage labor.",
+          "alt": "A 10-minute electronic fetal monitoring tracing showing abrupt, sharp V-shaped fetal heart rate drops occurring inconsistently relative to the uterine contractions below."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Reposition the client (e.g., side-to-side, hands-and-knees, or Trendelenburg) to relieve umbilical cord compression"
+        },
+        {
+          "id": "b",
+          "text": "Turn the client flat supine and apply steady fundal pressure to speed delivery"
+        },
+        {
+          "id": "c",
+          "text": "Document as benign fetal sleep cycle and turn off the fetal monitor for 30 minutes"
+        },
+        {
+          "id": "d",
+          "text": "Prepare the client for routine immediate discharge with outpatient follow-up"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "a"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Abrupt, V-shaped decelerations occurring inconsistently relative to contractions (dropping steeply from ~143 bpm to ~82 bpm) represent variable decelerations caused by transient umbilical cord compression. Because the fetus is experiencing mechanical cord pressure, the FIRST action is maternal repositioning (side-to-side, knee-chest, or hands-and-knees) to shift pressure off the cord, followed by assessing for cord prolapse if severe/unresolved and provider notification (and considering amnioinfusion if recurrent earlier in labor).",
+        "option_rationales": {
+          "a": "Correct. Maternal repositioning is the immediate first-line nursing intervention for variable decelerations to relieve cord compression (VEAL CHOP: Variable = Cord compression).",
+          "b": "Incorrect. Flat supine positioning worsens aortocaval compression, and fundal pressure is unsafe and increases risk of uterine rupture and fetal injury.",
+          "c": "Incorrect. Fetal sleep causes minimal-to-absent variability without sharp drops to 82 bpm; disconnecting monitoring delays detection of worsening cord compromise.",
+          "d": "Incorrect. The client is in active second-stage labor (10 cm, +2 station) with ruptured membranes and variable decelerations; discharge is inappropriate."
+        },
+        "clinical_decision_steps": [
+          "Spot abrupt V-shaped drops independent of contraction timing = variable deceleration.",
+          "Identify underlying cause: umbilical cord compression (also assess for prolapse if membranes ruptured).",
+          "Take immediate first action: reposition the mother to lift pressure off the cord."
+        ],
+        "educational_objective": "Variable decelerations (abrupt V-shaped drops varying with contractions) signify umbilical cord compression; reposition the client FIRST to relieve cord pressure and inspect for cord prolapse if persistent."
+      },
+      "zh": {
+        "summary": "胎监图呈骤然下降、V 型陡降（从 ~143 bpm 急跌至 ~82 bpm）且与宫缩无固定时序关系的变异减速（variable decelerations），提示脐带受压（口诀：变对脐）。已破膜且第二产程出现时，第一步应立即改变孕妇体位（左右交替侧卧、膝胸位或俯卧四肢着地）以解除脐带受压；若持续不缓解还需阴道检查排查隐性/显性脐带脱垂并通知医生。",
+        "option_rationales": {
+          "a": "正确。改变体位是应对变异减速最快捷、首选的一线护理措施，旨在立即移开胎体对脐带的压迫。",
+          "b": "错误。平仰卧会加重下腔静脉压迫，而宫底加压（fundal pressure）属危险禁区，可致子宫破裂与胎儿损伤。",
+          "c": "错误。胎儿睡眠周期仅表现为变异度轻微减弱，绝不会急降至 82 bpm；停机监护会延误重度缺氧发现。",
+          "d": "错误。孕妇已开全（10 cm、+2）且已破膜并伴变异减速，绝无可能出院。"
+        },
+        "clinical_decision_steps": [
+          "识别陡降 V 型且与宫缩时序无关 = 变异减速。",
+          "对应机制：脐带受压（已破膜需兼防脐带脱垂）。",
+          "首要措施：立即变换孕妇体位解除压迫。"
+        ],
+        "educational_objective": "变异减速（陡降 V 型、与宫缩无固定关系）提示脐带受压，护理第一动作是立即协助变换孕妇体位解除压迫。"
+      }
+    },
+    "status": "published",
+    "source_style": "qiyue_original"
+  },
+  {
+    "code": "Q-IMG-019",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "HPM",
+    "specialty": "Maternal-Newborn (OB)",
+    "cjmm_step": "evaluate_outcomes",
+    "tags_2026_json": [],
+    "difficulty": -0.3,
+    "max_score": 1,
+    "stem_en": "A client at 34 weeks' gestation attends an outpatient prenatal visit for a routine 20-minute nonstress test (NST). Review the tracing below. How should the nurse interpret this finding?",
+    "ehr_tabs_json": [
+      {
+        "tab_name": "NST Summary",
+        "content": "Gestation: 34+1 weeks, G1P0\nIndications: Routine maternal monitoring (diet-controlled gestational diabetes)\nTest Window: 20 minutes | Baseline FHR: ~140 bpm | Moderate variability\nNotable Peaks: Two distinct transient increases peaking near ~168 bpm, each lasting ≥15 seconds, with no decelerations and minimal uterine irritability"
+      }
+    ],
+    "content_json": {
+      "media": [
+        {
+          "url": "clinical-media/fhr_accelerations.svg",
+          "caption": "Twenty-minute outpatient nonstress test tracing at 34 weeks' gestation.",
+          "alt": "An outpatient fetal heart rate tracing showing a steady baseline around 140 bpm with two smooth upward peaks reaching above 165 bpm and a flat uterine activity line."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Reactive NST indicating reassuring fetal oxygenation and well-being; document and review routine prenatal precautions"
+        },
+        {
+          "id": "b",
+          "text": "Nonreactive NST requiring immediate vibroacoustic stimulation and a biophysical profile"
+        },
+        {
+          "id": "c",
+          "text": "Category III fetal tracing necessitating emergent transfer to labor and delivery for cesarean birth"
+        },
+        {
+          "id": "d",
+          "text": "Fetal tachycardia suggesting maternal fever or chorioamnionitis"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "a"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "At ≥32 weeks' gestation, a REACTIVE NST requires at least two accelerations rising ≥15 beats/min above baseline and lasting ≥15 seconds within a 20-minute window (the 15×15 rule). Here baseline is ~140 bpm, moderate variability is present, no decelerations appear, and two peaks reach ~168 bpm (+28 bpm) for ≥15 seconds—confirming reassuring intact neurologic/oxygenation status (reactive NST).",
+        "option_rationales": {
+          "a": "Correct. Meeting the 15×15 criterion at 34 weeks with normal baseline (110–160 bpm), moderate variability, and zero decelerations defines a reactive, reassuring NST.",
+          "b": "Incorrect. A nonreactive NST occurs when accelerations fail to meet 15×15 (or 10×10 before 32 weeks) after extended monitoring up to 40 minutes.",
+          "c": "Incorrect. Category III tracings show absent variability with recurrent late/variable decelerations, bradycardia, or sinusoidal pattern—none are present here.",
+          "d": "Incorrect. Fetal tachycardia is a BASELINE >160 bpm sustained ≥10 minutes, not brief transient accelerations above 160 bpm."
+        },
+        "clinical_decision_steps": [
+          "Verify gestational age ≥32 weeks → apply 15×15 rule (10×10 if <32 weeks).",
+          "Confirm baseline (~140 bpm, normal 110–160), ≥2 accelerations peaking ~168 bpm, moderate variability, and no decelerations.",
+          "Interpret as reactive NST reassuring fetal well-being."
+        ],
+        "educational_objective": "For gestations ≥32 weeks, a reactive NST requires at least two FHR accelerations of ≥15 bpm above baseline lasting ≥15 seconds within 20 minutes, indicating reassuring fetal oxygenation."
+      },
+      "zh": {
+        "summary": "孕周 ≥32 周时，无应激试验（NST）“反应型（Reactive）”的判定标准为 20 分钟内至少出现 2 次胎心加速，每次较基线升高 ≥15 bpm 且持续 ≥15 秒（即 15×15 法则；<32 周为 10×10）。本例基线约 140 bpm、中度变异、无减速，且出现两次达 ~168 bpm（+28 bpm）的明显加速峰，符合反应型 NST，提示胎儿氧合及神经调节良好。",
+        "option_rationales": {
+          "a": "正确。孕 34 周满足 15×15 标准且基线正常、无减速，属于令人放心的反应型 NST，记录并做好常规产检宣教即可。",
+          "b": "错误。延长至 40 分钟仍不达标才属无反应型，才需进一步生物物理评分（BPP）等。",
+          "c": "错误。III 类胎监需见变异消失伴反复晚期/变异减速、心动过缓或正弦波，与本图完全相反。",
+          "d": "错误。胎儿心动过速指基线持续 ≥10 分钟超过 160 bpm，短暂加速峰超过 160 bpm 属正常良性现象。"
+        },
+        "clinical_decision_steps": [
+          "核对孕周 ≥32 周 → 适用 15×15 加速法则。",
+          "确认基线正常（~140 bpm）、两次明显加速峰、无减速。",
+          "判读为反应型 NST（胎儿状况良好）。"
+        ],
+        "educational_objective": "孕 ≥32 周 NST 反应型标准为 20 分钟内 ≥2 次加速（上升 ≥15 bpm、持续 ≥15 秒），代表胎儿氧合良好。"
+      }
+    },
+    "status": "published",
+    "source_style": "qiyue_original"
+  },
+  {
+    "code": "Q-IMG-020",
+    "item_type": "sata",
+    "scoring_rule": "plus_minus",
+    "client_needs_code": "HPM",
+    "specialty": "Maternal-Newborn (OB)",
+    "cjmm_step": "generate_solutions",
+    "tags_2026_json": ["unbiased_care", "dignity_privacy"],
+    "difficulty": 0.35,
+    "max_score": 4,
+    "stem_en": "Following completion of the reassuring outpatient NST shown below, the nurse prepares trauma-informed, respectful discharge teaching for the 34-week expectant client regarding home fetal well-being monitoring. Which statements should the nurse include? Select all that apply.",
+    "ehr_tabs_json": [
+      {
+        "tab_name": "Prenatal Teaching Context",
+        "content": "Gestation: 34+1 weeks, G1P0 | Result: Reactive NST today\nClient Note: Expresses mild anxiety about monitoring at home and prefers having her sister present during visits\nLanguage/Literacy: Prefers clear plain-language instructions and visual handouts"
+      }
+    ],
+    "content_json": {
+      "media": [
+        {
+          "url": "clinical-media/fhr_accelerations.svg",
+          "caption": "Outpatient nonstress test tracing reviewed with the client prior to discharge.",
+          "alt": "A 20-minute fetal heart rate tracing showing a baseline near 140 bpm with two smooth upward accelerations and a flat uterine activity line."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Count distinct fetal movements (kick counts) daily at a similar quiet time, and contact the clinic promptly if fewer than 10 movements occur in 2 hours"
+        },
+        {
+          "id": "b",
+          "text": "Report warning signs immediately, including vaginal bleeding, fluid leakage, regular preterm contractions, or severe headache with visual changes"
+        },
+        {
+          "id": "c",
+          "text": "If the fetus seems quiet during a kick-count session, have a snack or cool water and rest on your side while continuing to count"
+        },
+        {
+          "id": "d",
+          "text": "Reassure the client that during future visits the nurse will ask permission before exposing the abdomen and welcome her chosen support person"
+        },
+        {
+          "id": "e",
+          "text": "Explain that one reactive NST guarantees fetal safety for the remainder of pregnancy, so home kick counts are unnecessary"
+        },
+        {
+          "id": "f",
+          "text": "Advise restricting oral fluids after noon so the fetus moves more frequently during evening checks"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_ids": ["a", "b", "c", "d"]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Safe prenatal health promotion combines evidence-based home fetal surveillance with trauma-informed, culturally respectful care. Teach the 10-kicks-in-2-hours rule, clear red-flag symptoms (bleeding, ROM, preterm labor, preeclampsia signs), practical stimulation strategies (snack/cool water + side-lying rest), and dignity/privacy assurances (consent before abdominal touch/exposure, welcoming chosen support persons). A single reactive NST only reflects fetal status at that moment—never for the rest of pregnancy—and maternal dehydration harms uteroplacental flow.",
+        "option_rationales": {
+          "a": "Correct. Daily kick counts (goal ≥10 distinct movements within 2 hours) detect decreased fetal movement early for timely evaluation.",
+          "b": "Correct. Vaginal bleeding, leaking fluid, regular contractions (<37 wk), and severe headache/vision changes (preeclampsia) require urgent assessment.",
+          "c": "Correct. Fetal sleep cycles last ~20–40 min; hydration, a light snack, and lateral resting encourage fetal activity and improve placental flow.",
+          "d": "Correct. Asking consent prior to physical touch/exposure and honoring the client's chosen support person uphold trauma-informed care, dignity, and privacy while reducing anxiety.",
+          "e": "Incorrect. A reactive NST reflects current fetal status only (typically reassuring for ~1 week in high-risk pregnancies, never the entire remainder of gestation).",
+          "f": "Incorrect. Restricting fluids causes maternal dehydration, lowering intravascular volume and risking uterine irritability and decreased fetal perfusion."
+        },
+        "clinical_decision_steps": [
+          "Pair clear plain-language kick-count education (10 in 2 hr + red flags) with practical side-lying hydration tips.",
+          "Incorporate trauma-informed dignity/privacy practices (permission before touch, support person choice).",
+          "Reject false reassurance (one NST ≠ whole pregnancy) and harmful fluid restriction."
+        ],
+        "educational_objective": "Reinforce home fetal kick counts (≥10 movements in 2 hours), obstetric warning signs, lateral hydration during sleepy periods, and trauma-informed respectful care even after a reassuring reactive NST."
+      },
+      "zh": {
+        "summary": "反应型 NST 宣教须结合循证居家监测与创伤知情、尊重隐私的关怀：教会每日安静时段数胎动（2 小时内至少 10 次）、识别紧急预警信号（出血、破水、规律早产宫缩、剧烈头痛伴视力改变）、胎儿安静期可饮凉水/加餐并侧卧再数，同时明确承诺今后产检在接触/暴露腹部前先征得同意并尊重其陪伴人选择。单次 NST 仅反映当时胎儿状态，不能担保整个孕期；限制饮水会加重脱水与宫缩风险。",
+        "option_rationales": {
+          "a": "正确。每日固定时段数胎动（2 小时内 <10 次立即联系医院）能早期发现胎动减少异常。",
+          "b": "正确。阴道出血、破水、早产规律宫缩及子痫前期头痛/视觉改变均须立即就医。",
+          "c": "正确。胎儿睡眠周期约 20–40 分钟，喝凉水/吃点心并侧卧有助于改善胎盘血流与唤醒胎动。",
+          "d": "正确。检查前征求许可、保护隐私并欢迎患者信赖的陪伴者（姐姐）在场，践行无偏见与创伤知情护理。",
+          "e": "错误。单次反应型 NST 仅代表检查当下氧合良好，绝不能保证整个剩余孕期无风险。",
+          "f": "错误。限水会引发脱水、降低胎盘灌注并诱发假性或早产宫缩。"
+        },
+        "clinical_decision_steps": [
+          "落实通俗化居家胎动宣教（2 小时 10 次）与危急预警症状。",
+          "融入尊严与隐私保护（先征得许可、尊重陪伴意愿）。",
+          "排除“一次正常保全程”误区及有害限水建议。"
+        ],
+        "educational_objective": "即便当日 NST 呈反应型，仍需做好每日胎动计数（2 小时 ≥10 次）、产科预警症状、侧卧饮水与尊重隐私的创伤知情宣教。"
+      }
+    },
+    "status": "published",
+    "source_style": "qiyue_original"
+  },
+  {
+    "code": "Q-IMG-021",
+    "item_type": "cloze_dropdown",
+    "scoring_rule": "zero_one_partial",
+    "client_needs_code": "BCC",
+    "specialty": "Fundamentals / Wound Care",
+    "cjmm_step": "generate_solutions",
+    "tags_2026_json": ["infection_prevention"],
+    "difficulty": -0.4,
+    "max_score": 3,
+    "stem_en": "Review the cross-sectional sacral wound diagram below for an immobilized older adult, then complete the clinical documentation and care-plan statement by selecting the best option for each dropdown.",
+    "ehr_tabs_json": [
+      {
+        "tab_name": "Wound Assessment",
+        "content": "Location: Sacrum | Dimensions: 3.8 cm × 2.9 cm × 1.1 cm deep\nWound Bed: Red granulation with minimal yellow slough; subcutaneous adipose tissue visible; fascia, muscle, and sacral bone intact and NOT exposed\nPeriwound: Intact, mildly erythematous margins; no foul odor or fluctuance\nLabs: Albumin 2.7 g/dL (Ref: 3.5–5.0 g/dL) | Prealbumin 11 mg/dL (low)"
+      }
+    ],
+    "content_json": {
+      "media": [
+        {
+          "url": "clinical-media/pressure_injury_stages.svg",
+          "caption": "Cross-sectional diagram illustrating sacral tissue layer depth.",
+          "alt": "Cross-sectional skin diagram showing epidermis, dermis, subcutaneous fat, muscle/fascia, and bone; a crater extends through epidermis and dermis into subcutaneous fat with granulation and minimal slough while muscle/fascia and bone remain unexposed."
+        }
+      ],
+      "template": "Based on the depth of tissue loss shown, the nurse classifies this lesion as a {b1} pressure injury. The priority local care strategy is {b2}, supported by a nutritional plan emphasizing increased {b3}.",
+      "blanks": [
+        {
+          "id": "b1",
+          "options": [
+            {"id": "s1", "text": "Stage 1"},
+            {"id": "s2", "text": "Stage 2"},
+            {"id": "s3", "text": "Stage 3"},
+            {"id": "s4", "text": "Stage 4"},
+            {"id": "unstage", "text": "Unstageable"}
+          ]
+        },
+        {
+          "id": "b2",
+          "options": [
+            {"id": "dry", "text": "leaving the wound uncovered to dry and form a firm scab"},
+            {"id": "moist", "text": "maintaining moist wound healing with a protective dressing and offloading pressure at least every 2 hours"},
+            {"id": "h2o2", "text": "irrigating twice daily with full-strength hydrogen peroxide"},
+            {"id": "scrape", "text": "vigorous dry gauze scrubbing to remove pink granulation tissue"}
+          ]
+        },
+        {
+          "id": "b3",
+          "options": [
+            {"id": "sugar", "text": "simple refined sugars"},
+            {"id": "satfat", "text": "saturated dietary fats"},
+            {"id": "protein", "text": "protein, calories, vitamin C, and zinc"},
+            {"id": "na_rest", "text": "sodium and strict fluid restriction"}
+          ]
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_map": {
+        "b1": "s3",
+        "b2": "moist",
+        "b3": "protein"
+      }
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Full-thickness skin loss reaching subcutaneous adipose tissue—with minimal slough visible and fascia/muscle/bone intact and NOT exposed—defines a Stage 3 pressure injury. Evidence-based management requires moist wound healing (e.g., foam/hydrocolloid/alginate depending on exudate), frequent pressure offloading/repositioning (at least q2h in bed), gentle normal saline cleansing, and targeted nutrition rich in protein, calories, vitamin C, zinc, and fluids (note low albumin 2.7 / prealbumin 11).",
+        "option_rationales": {
+          "b1": "Stage 3 involves full-thickness loss exposing adipose tissue without visible muscle, tendon, ligament, cartilage, or bone. Stage 1 = nonblanchable intact skin; Stage 2 = partial thickness into dermis only; Stage 4 = exposed muscle/bone; Unstageable = base completely obscured by slough/eschar.",
+          "b2": "Moist wound healing protects fragile granulation tissue and promotes epithelial migration, paired with q2h offloading and turning. Open air drying, full-strength hydrogen peroxide (cytotoxic to fibroblasts), and scrubbing granulation delay healing.",
+          "b3": "Protein, adequate calories, vitamin C (collagen synthesis), and zinc support cellular repair and immunity—critical with albumin 2.7 g/dL and prealbumin 11 mg/dL."
+        },
+        "clinical_decision_steps": [
+          "Read tissue depth accurately: fat exposed + intact muscle/bone = Stage 3 (minimal slough does NOT make it unstageable).",
+          "Select moist wound healing + pressure redistribution q2h; reject cytotoxic peroxide or harsh scrubbing.",
+          "Match healing nutrition needs (protein, calories, vitamin C, zinc) to low prealbumin/albumin."
+        ],
+        "educational_objective": "Stage 3 pressure injuries show full-thickness loss into subcutaneous fat without exposed muscle or bone; prioritize moist wound healing, regular offloading, and nutrition rich in protein, calories, vitamin C, and zinc."
+      },
+      "zh": {
+        "summary": "图解显示全层皮肤缺损已达皮下脂肪层，基底可见肉芽组织与少量腐肉，但筋膜/肌肉与骶骨完整且“未外露”，符合 3 期（Stage 3）压力性损伤。护理重点为：维持湿性愈合环境（按渗液量选用敷料并配合生理盐水温和清洗）、至少每 2 小时减压翻身，以及加强蛋白质、热量、维生素 C、锌和水分支持（本例白蛋白 2.7、前白蛋白 11 提示营养不良）。",
+        "option_rationales": {
+          "b1": "3 期可见皮下脂肪而无肌肉/骨骼外露（仅有少量腐肉仍可见创面深度，不属于无法分期）；1 期皮肤完整不褪色红斑，2 期仅累及真皮，4 期暴露肌肉/肌腱/骨骼，无法分期则是创基被腐肉/焦痂完全遮盖。",
+          "b2": "湿性愈合保护新生肉芽并加速上皮爬行，配合每 2 小时减压翻身。敞开结痂、高浓度双氧水（杀伤成纤维细胞）与擦洗肉芽均会延缓愈合。",
+          "b3": "蛋白、热量、维生素 C（胶原合成）与锌是组织修复的核心原料。"
+        },
+        "clinical_decision_steps": [
+          "依组织层次定级：达皮下脂肪、肌肉骨骼未外露 = 3 期压力性损伤。",
+          "锁定局部原则：湿性愈合 + 至少每 2 小时减压。",
+          "针对低前白蛋白/白蛋白强化蛋白、维生素 C、锌营养。"
+        ],
+        "educational_objective": "3 期压力性损伤表现为全层皮肤缺损达皮下脂肪但未露肌骨；核心管理为湿性愈合、规律减压与高蛋白/维 C/锌营养支持。"
+      }
+    },
+    "status": "published",
+    "source_style": "qiyue_original"
+  },
+  {
+    "code": "Q-IMG-022",
+    "item_type": "sata",
+    "scoring_rule": "plus_minus",
+    "client_needs_code": "BCC",
+    "specialty": "Fundamentals / Medication Administration",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": ["dignity_privacy", "infection_prevention"],
+    "difficulty": 0.35,
+    "max_score": 4,
+    "stem_en": "A nurse prepares to administer 2.5 mL of an irritating intramuscular medication into the client's left hip using the anatomical landmark guide shown below. Which nursing actions reflect safe, respectful technique? Select all that apply.",
+    "ehr_tabs_json": [
+      {
+        "tab_name": "Medication Order",
+        "content": "Medication: Haloperidol decanoate 2.5 mL deep IM (viscous, irritating solution)\nOrder Note: Use ventrogluteal site with Z-track technique\nClient Comfort: Alert, anxious about privacy in a semiprivate room"
+      }
+    ],
+    "content_json": {
+      "media": [
+        {
+          "url": "clinical-media/injection_ventrogluteal.svg",
+          "caption": "Anatomical guide illustrating hand placement on the client's left hip (lateral view).",
+          "alt": "Lateral view diagram of a left hip showing a palm positioned over the greater trochanter, index finger pointing to the anterior superior iliac spine, middle finger splayed toward the iliac crest, and a target zone marked in the center of the V away from the sciatic nerve."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Pull the privacy curtain, position the client comfortably side-lying, and drape so only the immediate hip landmark area is exposed"
+        },
+        {
+          "id": "b",
+          "text": "Pull the skin and subcutaneous tissue laterally 2.5–3.5 cm (1–1.5 in) with the nondominant hand before inserting the needle at a 90° angle (Z-track)"
+        },
+        {
+          "id": "c",
+          "text": "Inject the medication slowly (approximately 10 seconds per mL), wait 10 seconds after completion, withdraw the needle smoothly, and then release the skin"
+        },
+        {
+          "id": "d",
+          "text": "Confirm the target needle entry sits in the center of the V-triangle formed between the index and middle fingers, away from the sciatic nerve"
+        },
+        {
+          "id": "e",
+          "text": "Massage the injection site briskly for 60 seconds after needle removal to speed absorption"
+        },
+        {
+          "id": "f",
+          "text": "Switch to the dorsogluteal site because it avoids major nerves and safely holds larger irritating volumes"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_ids": ["a", "b", "c", "d"]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "The ventrogluteal site is the safest preferred IM landmark for adults and larger/irritating volumes (up to 3–4 mL) because it offers thick gluteus medius/minimus muscle free of major nerves and blood vessels (specifically well away from the sciatic nerve). Use the right palm on the LEFT greater trochanter (heel of hand), point the index finger toward the ASIS, splay the middle finger toward the iliac crest, and inject at 90° into the center of the V using Z-track technique while protecting client dignity and privacy.",
+        "option_rationales": {
+          "a": "Correct. Pulling the curtain and draping appropriately protect dignity and privacy in a semiprivate room while relaxed side-lying positioning reduces muscle tension and pain.",
+          "b": "Correct. Displacing skin laterally 2.5–3.5 cm before a 90° IM entry seals the needle track afterward, locking irritating medication deep inside the muscle.",
+          "c": "Correct. Slow instillation (~10 sec/mL) plus a 10-second pause allows tissue dispersion before removing the needle and releasing the displaced skin to prevent leakage/staining.",
+          "d": "Correct. The center of the V-triangle safely targets gluteal muscle well anterior/superior to the sciatic nerve and superior gluteal artery.",
+          "e": "Incorrect. NEVER massage after a Z-track injection—massaging forces irritating medication back up into subcutaneous tissue, causing pain, necrosis, or permanent skin staining.",
+          "f": "Incorrect. The dorsogluteal site is NO LONGER recommended due to high risk of sciatic nerve injury, vascular puncture, and inconsistent subcutaneous thickness."
+        },
+        "clinical_decision_steps": [
+          "Verify opposite-hand landmark rule: RIGHT hand on LEFT hip (palm = greater trochanter, index = ASIS, middle = iliac crest).",
+          "Protect privacy/dignity with curtain and selective draping.",
+          "Execute Z-track: displace → 90° entry → slow inject → wait 10 s → withdraw → release skin (NO massage)."
+        ],
+        "educational_objective": "The ventrogluteal site is the safest adult IM location away from the sciatic nerve; pair opposite-hand V-triangle landmarking with respectful draping and Z-track technique (never massage afterward)."
+      },
+      "zh": {
+        "summary": "臀中/小肌所在的臀外侧腹侧区（ventrogluteal）远离坐骨神经与大血管，是成人大剂量及刺激性肌内注射（最多 3–4 mL）最安全的首选部位。定位左髋用右手掌根（异侧手规则）压大转子、食指指髂前上棘（ASIS）、中指沿髂嵴展开呈 V 形，于三角中央 90° 进针并采用 Z-track（Z 字形）阻滞技术，同时做好拉帘与局部遮盖以保护隐私尊严。",
+        "option_rationales": {
+          "a": "正确。半私密病房须拉好隔帘并仅暴露注射区以维护尊严隐私，侧卧放松可降低肌肉紧张与痛感。",
+          "b": "正确。进针前将皮肤/皮下组织侧拉 2.5–3.5 cm 并垂直 90° 刺入，可利用组织回弹封住针道防止刺激性药液渗出。",
+          "c": "正确。缓慢推注（约 10 秒/mL）后停顿 10 秒再拔针、最后松开皮肤，确保药液在深部肌肉充分扩散。",
+          "d": "正确。V 形三角中心位于安全深层肌群内，远离坐骨神经及臀上动脉。",
+          "e": "错误。Z-track 注射后严禁揉按部位，否则会将刺激性/深色药液挤入皮下组织导致剧痛、硬结或永久色素沉着。",
+          "f": "错误。传统臀大肌后外侧（dorsogluteal）因坐骨神经损伤和脂肪过厚风险高，已不再推荐。"
+        },
+        "clinical_decision_steps": [
+          "牢记异侧手定位：左髋用右手掌（大转子）+ 食指（ASIS）+ 中指（髂嵴）。",
+          "落实拉帘与最小范围暴露，保护患者尊严。",
+          "规范 Z-track：侧拉 → 90° 进针 → 慢推 → 等 10 秒 → 拔针 → 松皮（禁揉按）。"
+        ],
+        "educational_objective": "臀外侧（ventrogluteal）远离坐骨神经是成人首选肌注部位；注射刺激性药液时应结合保护隐私的遮盖与 Z-track 技术，且拔针后严禁按揉。"
+      }
+    },
+    "status": "published",
+    "source_style": "qiyue_original"
+  },
+  {
+    "code": "Q-IMG-023",
+    "item_type": "matrix_multiple_choice",
+    "scoring_rule": "zero_one_partial",
+    "client_needs_code": "PPT",
+    "specialty": "Pharmacology / Critical Care",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": ["infection_prevention"],
+    "difficulty": 0.1,
+    "max_score": 5,
+    "stem_en": "During morning rounds, a nurse inspects two separate peripheral IV sites in the same client as shown below (Site A: left forearm infusing norepinephrine; Site B: right forearm infusing an IV antibiotic). Match each nursing action to Site A Only, Site B Only, or Both Sites.",
+    "ehr_tabs_json": [
+      {
+        "tab_name": "IV Access Flowsheet",
+        "content": "Site A (Left Forearm, 20G): Norepinephrine 8 mcg/min infusing temporarily pending central line placement | Cool, blanched, taut swollen skin, burning pain, no blood return, drip slowed\nSite B (Right Forearm, 20G): Cefazolin intermittent IV antibiotic infusion | Warm, red linear streak along vein, tender cord-like palpable vein, minimal diffuse swelling\nMAP: 66 mm Hg (central venous catheter team arriving in 5 minutes)"
+      }
+    ],
+    "content_json": {
+      "media": [
+        {
+          "url": "clinical-media/iv_extravasation_vs_phlebitis.svg",
+          "caption": "Side-by-side bedside comparison of two peripheral IV forearm sites.",
+          "alt": "Comparison diagram with Site A showing pale, cool, swollen tissue around a catheter on a left forearm during a vasopressor drip, and Site B showing a warm, red streak along a firm cord-like vein on a right forearm during an antibiotic drip."
+        }
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "label": "Stop the offending infusion through that catheter immediately"
+        },
+        {
+          "id": "r2",
+          "label": "Leave the catheter temporarily in place to aspirate residual drug and infiltrate phentolamine around the site per protocol"
+        },
+        {
+          "id": "r3",
+          "label": "Remove the catheter promptly, apply a warm moist compress, and restart IV access in an unaffected vein"
+        },
+        {
+          "id": "r4",
+          "label": "Elevate the affected extremity (per protocol) and document site size, appearance, and exact medication infused"
+        },
+        {
+          "id": "r5",
+          "label": "Monitor closely for skin blanching/necrosis and transition the infusion to central or verified large-vein access"
+        }
+      ],
+      "columns": [
+        {
+          "id": "c1",
+          "label": "Site A Only"
+        },
+        {
+          "id": "c2",
+          "label": "Site B Only"
+        },
+        {
+          "id": "c3",
+          "label": "Both Sites"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_map": {
+        "r1": "c3",
+        "r2": "c1",
+        "r3": "c2",
+        "r4": "c3",
+        "r5": "c1"
+      }
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Site A exhibits vesicant EXTRAVASATION (norepinephrine leaking into tissue: cool, blanched, taut edema, burning pain, no blood return), risking severe ischemic tissue necrosis; stop the drip, leave the catheter momentarily to aspirate/disconnect and infiltrate the specific alpha-blocker antidote phentolamine (warm/moist per unit protocol, monitor for necrosis, urgently establish alternate access to maintain MAP). Site B exhibits PHLEBITIS (warm erythematous streak, firm tender cord-like vein): stop the drip, remove the catheter immediately, apply a warm moist compress, restart in an unaffected vein, elevate, and document.",
+        "option_rationales": {
+          "r1": "Both Sites. The very first action for BOTH extravasation and phlebitis is to halt the infusion immediately to prevent further tissue or venous damage.",
+          "r2": "Site A Only. For vasopressor (norepinephrine) extravasation, temporarily retain the catheter to aspirate residual drug and infiltrate phentolamine (antidote reversing alpha-1 vasoconstriction) before removing the cannula.",
+          "r3": "Site B Only. Phlebitis requires immediate catheter removal, warm moist compress for comfort/vasodilation, and a brand-new IV site elsewhere (leaving the catheter in promotes infection/thrombosis).",
+          "r4": "Both Sites. Elevation reduces edema (after antidote infiltration as directed) and thorough documentation (drug, concentration, time, site circumference/color) tracks healing and safety.",
+          "r5": "Site A Only. Norepinephrine causes intense local vasoconstriction leading to sloughing/necrosis and must ideally infuse via a central venous line (or temporary large proximal vein with frequent checks)."
+        },
+        "clinical_decision_steps": [
+          "Differentiate visually: cool/blanched/swollen + vasopressor = extravasation (Site A); warm/red streak/cord = phlebitis (Site B).",
+          "Shared actions: stop infusion immediately, elevate limb, document thoroughly.",
+          "Specific actions: Site A = aspirate + phentolamine + monitor necrosis + central line; Site B = pull catheter + warm compress + restart elsewhere."
+        ],
+        "educational_objective": "Norepinephrine extravasation (cool, blanched, swollen) requires stopping the drip, retaining the catheter briefly to aspirate/infiltrate phentolamine, and monitoring for necrosis, whereas phlebitis (warm red cord) requires immediate removal, warm compresses, and a new IV site."
+      },
+      "zh": {
+        "summary": "左侧 A 位点为发疱性血管活性药（去甲肾上腺素）外渗（extravasation）：皮肤冰凉、苍白、紧绷肿胀、烧灼痛、无回血，易引发局部缺血坏死；须停输、暂留导管回抽残余药液并按规局部浸润特异性解毒剂酚妥拉明（phentolamine），密切监测坏死并尽快转为中心静脉给药。右侧 B 位点为静脉炎（phlebitis）：温热、沿静脉走行的红线、触及硬条索压痛；须停输、立即拔管、热湿敷并于未受累静脉重建通路。",
+        "option_rationales": {
+          "r1": "双侧均需。无论外渗还是静脉炎，首要动作都是立即停止该管路输液。",
+          "r2": "仅 A 位点。去甲肾上腺素外渗需先暂留针头回抽残液，并按医嘱局部多点注射 α 阻滞剂酚妥拉明逆转局部血管剧烈收缩，随后再拔管。",
+          "r3": "仅 B 位点。静脉炎应立即拔除导管、热湿敷缓解炎症不适并在未受累部位重建通路，留管会增加感染与血栓风险。",
+          "r4": "双侧均需。适当抬高患肢可减轻水肿，详尽记录红肿范围、时间与药物信息便于后续对比评估。",
+          "r5": "仅 A 位点。去甲肾上腺素强缩血管易致皮肤发白坏死，须严密追踪并尽快过渡至中心静脉或近端大静脉。"
+        },
+        "clinical_decision_steps": [
+          "图解鉴别：冰凉苍白肿胀 + 升压药 = 外渗（A）；温热红线硬条索 = 静脉炎（B）。",
+          "共同措施：立刻停输、抬高患肢、完整记录。",
+          "个体区别：A 留管回抽 + 酚妥拉明 + 防坏死/转中心静脉；B 立刻拔管 + 热湿敷 + 换静脉重穿。"
+        ],
+        "educational_objective": "去甲肾上腺素外渗须停输、暂留针回抽并浸润解毒剂酚妥拉明，严防组织坏死；静脉炎则须立即拔管、热湿敷并另选静脉穿刺。"
+      }
+    },
+    "status": "published",
+    "source_style": "qiyue_original"
+  },
+  {
+    "code": "Q-IMG-024",
+    "item_type": "sata",
+    "scoring_rule": "plus_minus",
+    "client_needs_code": "PPT",
+    "specialty": "Pharmacology / Critical Care",
+    "cjmm_step": "prioritize_hypotheses",
+    "tags_2026_json": ["clinical_trend"],
+    "difficulty": 0.6,
+    "max_score": 4,
+    "stem_en": "A client with acute kidney injury has serum potassium 7.0 mEq/L, blood glucose 118 mg/dL, and the Lead V3 strip shown below. While coordinating emergency orders with the provider, which statements accurately reflect safe high-alert medication therapy for this client? Select all that apply.",
+    "ehr_tabs_json": [
+      {
+        "tab_name": "Medication Safety Check",
+        "content": "Labs: K+ 7.0 mEq/L | Glucose 118 mg/dL | Cr 6.0 mg/dL | pH 7.26\nIV Access: Single 20G peripheral line (second IV line currently being placed)\nPending Prescriptions: IV calcium gluconate, IV regular insulin + D50W, sodium bicarbonate consideration, oral sodium zirconium cyclosilicate"
+      }
+    ],
+    "content_json": {
+      "media": [
+        {
+          "url": "clinical-media/ecg_hyperkalemia.svg",
+          "caption": "Lead V3 rhythm strip recorded alongside the STAT electrolyte panel.",
+          "alt": "A Lead V3 electrocardiogram tracing showing widened QRS complexes and tall peaked T waves at a slow regular ventricular rate."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "IV calcium gluconate stabilizes the cardiac membrane within 1–3 minutes but does NOT lower serum potassium concentration"
+        },
+        {
+          "id": "b",
+          "text": "IV regular insulin (not glargine or NPH) must be paired with dextrose (D50W) when baseline glucose is <250 mg/dL to shift potassium intracellularly without severe hypoglycemia"
+        },
+        {
+          "id": "c",
+          "text": "Calcium gluconate must NOT be infused through the same IV lumen simultaneously with sodium bicarbonate because insoluble precipitate can form"
+        },
+        {
+          "id": "d",
+          "text": "Oral potassium binders (e.g., sodium zirconium cyclosilicate) remove total body potassium more slowly over hours than insulin shifts it"
+        },
+        {
+          "id": "e",
+          "text": "Subcutaneous insulin glargine is preferred over IV regular insulin because its peakless 24-hour profile lowers potassium more rapidly"
+        },
+        {
+          "id": "f",
+          "text": "Administer IV calcium gluconate undiluted as a rapid 10-second IV push to stop arrhythmias instantaneously"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_ids": ["a", "b", "c", "d"]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Safe high-alert pharmacology in cardiotoxic hyperkalemia (peaked T waves, widened QRS) demands exact knowledge of mechanism, insulin formulation, IV compatibility, and push rate: calcium gluconate stabilizes myocardium rapidly (1–3 min, infused slowly over 2–5 min with telemetry; never co-infused with sodium bicarbonate due to calcium carbonate precipitation) WITHOUT lowering serum K+; IV REGULAR insulin shifts K+ intracellularly and requires D50W protection when baseline glucose <250 mg/dL (plus serial glucose checks for 4–6 hours, especially in renal failure!); binders/diuretics/dialysis actually eliminate K+ from the body.",
+        "option_rationales": {
+          "a": "Correct. Calcium gluconate raises the threshold potential to stabilize myocardium for ~30–60 min while leaving serum K+ unchanged, so shifting and elimination orders must follow immediately.",
+          "b": "Correct. ONLY IV regular (short-acting) insulin shifts K+ rapidly; with baseline glucose 118 mg/dL (<250), co-administer dextrose (D50W) and monitor blood glucose closely because renal impairment delays insulin clearance.",
+          "c": "Correct. Calcium salts and sodium bicarbonate are Y-site incompatible (forming chalky calcium carbonate precipitate that can occlude lines or embolize); use separate IV lines or flush thoroughly.",
+          "d": "Correct. Oral GI binders remove total body potassium slowly over hours; they cannot replace emergent calcium/insulin stabilization.",
+          "e": "Incorrect. Long-acting subcutaneous glargine has slow onset with no acute peak and is ineffective/unsafe for emergency hyperkalemia.",
+          "f": "Incorrect. Rapid 10-second IV push of calcium can provoke severe bradycardia, hypotension, or cardiac arrest; infuse slowly over 2–5 minutes under continuous telemetry."
+        },
+        "clinical_decision_steps": [
+          "Separate roles of high-alert drugs: stabilize (Ca gluconate) ≠ shift (regular IV insulin + D50W) ≠ eliminate (binder/dialysis).",
+          "Enforce IV safety: separate line/flush for Ca gluconate vs sodium bicarbonate; slow 2–5 min infusion on telemetry.",
+          "Prevent delayed hypoglycemia in AKI by pairing IV regular insulin with D50W and tracking serial glucoses."
+        ],
+        "educational_objective": "In severe hyperkalemia, infuse IV calcium gluconate slowly over 2–5 min separately from sodium bicarbonate to protect the myocardium without lowering K+, pair ONLY IV regular insulin with D50W (baseline glucose <250 mg/dL), and use binders/dialysis to remove total body potassium."
+      },
+      "zh": {
+        "summary": "高钾危象的高警示用药必须精准掌握药理机制、胰岛素剂型、静脉配伍禁忌与推注速度：葡萄糖酸钙在 1–3 分钟内稳定心肌但“不降血钾”，须在心电监护下缓慢输注 2–5 分钟且严禁与碳酸氢钠同管滴注（防沉淀）；仅可静脉使用短效普通胰岛素（regular）快速转钾，且当血糖 <250 mg/dL（本例 118）时须配伍 D50W 防低血糖（肾衰清除慢更须连测 4–6 小时血糖）；口服钾结合剂/利尿/透析方能真正排出体内总钾。",
+        "option_rationales": {
+          "a": "正确。钙剂仅拮抗高钾对心肌膜电位的毒性（维持约 30–60 分钟），本身不改变血清钾数值。",
+          "b": "正确。应急降钾只能用短效普通胰岛素静脉给药，不可用长效甘精或 NPH；基线血糖 118 <250 mg/dL 须合用 D50W 防严重低血糖。",
+          "c": "正确。葡萄糖酸钙与碳酸氢钠配伍禁忌，混合会生成不溶性碳酸钙沉淀阻塞导管甚至致栓塞，必须分管或充分冲管。",
+          "d": "正确。口服环硅酸锆钠等结合剂经肠道慢速排钾（需数小时），无法替代护心与快速转钾急救。",
+          "e": "错误。皮下长效甘精胰岛素无高峰且起效慢，不适用于急性高钾急救。",
+          "f": "错误。10 秒内快速静推钙剂易致严重心动过缓、低血压甚至心脏骤停，必须 2–5 分钟缓慢静注并监护。"
+        },
+        "clinical_decision_steps": [
+          "理清三类高警示药机制：护心（钙）≠ 转钾（普通胰岛素+糖）≠ 排钾（结合剂/透析）。",
+          "把关静脉安全：钙剂禁与碳酸氢钠同管，须 2–5 分钟慢滴且心电监护。",
+          "肾衰胰岛素清除减慢，联用 D50W 并持续追踪血糖防迟发低血糖。"
+        ],
+        "educational_objective": "重度高钾高警示用药铁律：葡萄糖酸钙 2–5 分钟慢注且与碳酸氢钠分管（护心不降钾）；仅静脉普通胰岛素联用 D50W 转钾；钾结合剂/透析负责最终排钾。"
+      }
+    },
+    "status": "published",
+    "source_style": "qiyue_original"
+  }
+]

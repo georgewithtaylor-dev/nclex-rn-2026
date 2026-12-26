@@ -1,0 +1,3364 @@
+[
+  {
+    "code": "Q-HPM-101",
+    "item_type": "sata",
+    "scoring_rule": "plus_minus",
+    "client_needs_code": "HPM",
+    "specialty": "Maternal-Newborn (OB)",
+    "cjmm_step": "evaluate_outcomes",
+    "tags_2026_json": [
+      "infection_prevention"
+    ],
+    "difficulty": -0.5,
+    "max_score": 4,
+    "stem_en": "A nurse evaluates nutrition and food-safety teaching for a client who is 10 weeks pregnant with her first child. Which client statements indicate a correct understanding of prenatal health promotion? Select all that apply.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "I will take my prenatal vitamin with 600 mcg of folic acid daily to help prevent neural tube defects."
+        },
+        {
+          "id": "b",
+          "text": "I should drink a glass of orange juice when taking my iron supplement instead of milk."
+        },
+        {
+          "id": "c",
+          "text": "I can safely eat cold deli turkey sandwiches straight from the refrigerator as long as they are fresh."
+        },
+        {
+          "id": "d",
+          "text": "I will ask my partner to clean the cat litter box daily while I am pregnant."
+        },
+        {
+          "id": "e",
+          "text": "I will avoid unpasteurized soft cheeses such as queso fresco and brie during pregnancy."
+        },
+        {
+          "id": "f",
+          "text": "I should increase my intake of swordfish and king mackerel to three servings weekly for omega-3 fats."
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_ids": [
+        "a",
+        "b",
+        "d",
+        "e"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Prenatal nutrition emphasizes adequate folic acid (600 mcg/day) to prevent neural tube defects, iron paired with vitamin C for optimal absorption, and avoidance of Listeria (cold deli meats, unpasteurized soft cheeses), toxoplasmosis (cat litter), and high-mercury fish.",
+        "option_rationales": {
+          "a": "Correct: Pregnant clients need 600 mcg/day of folic acid (at least 400 mcg pre-conception and during early pregnancy) to reduce neural tube defect risk.",
+          "b": "Correct: Vitamin C (ascorbic acid) enhances non-heme iron absorption, whereas calcium in milk, antacids, tea, and coffee inhibits absorption.",
+          "c": "Incorrect: Cold ready-to-eat deli meats can harbor Listeria monocytogenes even when refrigerated; they must be heated until steaming hot (165 F / 74 C).",
+          "d": "Correct: Avoiding direct contact with cat feces prevents Toxoplasma gondii infection, which can cross the placenta and cause severe fetal harm.",
+          "e": "Correct: Unpasteurized milk and soft cheeses increase Listeria risk, which is linked to miscarriage, stillbirth, and neonatal sepsis.",
+          "f": "Incorrect: Swordfish, king mackerel, shark, and tilefish are high in mercury and should be avoided; low-mercury fish like salmon (2-3 servings/week) are preferred."
+        },
+        "clinical_decision_steps": [
+          "Step 1: Identify essential prenatal micronutrients (folic acid 600 mcg/day, iron + vitamin C).",
+          "Step 2: Screen for teratogenic foodborne and zoonotic exposures (Listeria, Toxoplasma, methylmercury)."
+        ],
+        "educational_objective": "Teach pregnant clients to pair iron with vitamin C, take 600 mcg folic acid daily, avoid cat litter and high-mercury fish, and heat deli meats or avoid unpasteurized soft cheeses to prevent listeriosis."
+      },
+      "zh": {
+        "summary": "孕期营养健康促进的核心包括：每日补充 600 mcg 叶酸预防神经管畸形、铁剂配合维生素 C 促进吸收，并严格避免李斯特菌（冷熟食肉类、未经巴氏杀菌软奶酪）、弓形虫（猫砂）及高汞鱼类。",
+        "option_rationales": {
+          "a": "正确：孕期需每日摄入 600 mcg 叶酸（备孕及孕早期至少 400 mcg），以降低胎儿神经管畸形风险。",
+          "b": "正确：橙汁中的维生素 C 可促进铁剂吸收，而牛奶中的钙、制酸剂、茶和咖啡均会抑制铁吸收。",
+          "c": "错误：冷藏即食冷切肉类仍可能携带李斯特菌（耐冷生长），孕妇食用前必须加热至滚烫冒蒸汽（74°C / 165°F）。",
+          "d": "正确：请伴侣清理猫砂可避免接触猫粪中的刚地弓形虫卵囊，防止经胎盘传播致胎儿畸形或流产。",
+          "e": "正确：未经巴氏消毒的牛奶及软奶酪（如 queso fresco、brie）易污染李斯特菌，可能导致流产、死产或新生儿败血症。",
+          "f": "错误：剑鱼、王鲭、鲨鱼及方头鱼含汞量极高，孕期应禁用；应选择三文鱼等低汞鱼类（每周 2–3 份）。"
+        },
+        "clinical_decision_steps": [
+          "第 1 步：确认孕期关键营养素原则（叶酸 600 mcg/日、铁剂 + 维 C、避钙/茶）。",
+          "第 2 步：排查食源性与人畜共患感染及毒物风险（李斯特菌、弓形虫、甲基汞）。"
+        ],
+        "educational_objective": "孕期核心饮食禁忌：避冷切肉/未巴氏杀菌软奶酪（防李斯特菌）、避猫砂（防弓形虫）、避高汞鱼；铁剂送维 C 不送奶，叶酸每日 600 mcg。"
+      }
+    },
+    "source_style": "qiyue_original",
+    "status": "published"
+  },
+  {
+    "code": "Q-HPM-102",
+    "item_type": "calculation",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "HPM",
+    "specialty": "Maternal-Newborn (OB)",
+    "cjmm_step": "analyze_cues",
+    "tags_2026_json": [],
+    "difficulty": 0.2,
+    "max_score": 1,
+    "stem_en": "A client with regular 28-day menstrual cycles attends a prenatal clinic visit on August 19, 2026. She reports that the first day of her last menstrual period (LMP) was March 4, 2026. Based on the exact calendar interval from the LMP (2026 is not a leap year), what is the client's gestational age in completed weeks? Enter a whole number only.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "unit": "weeks",
+      "placeholder": "Enter whole number"
+    },
+    "answer_key_json": {
+      "correct_value": 24,
+      "tolerance": 0.1
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Calculating exact days elapsed from the first day of the LMP (March 4, 2026) through the clinic date (August 19, 2026) yields 168 days, which equals exactly 24 completed weeks of gestation.",
+        "option_rationales": {
+          "march": "Remaining days in March after March 4 (31 - 4): 27 days.",
+          "april_july": "April (30) + May (31) + June (30) + July (31) = 122 days.",
+          "august": "Days elapsed in August through August 19: 19 days.",
+          "total_weeks": "Total days = 27 + 122 + 19 = 168 days; 168 / 7 = 24 completed weeks.",
+          "naegele_note": "Naegele's rule check: March 4 - 3 months + 7 days + 1 year gives an approximate EDB of December 11, 2026 (note: exact 280-day EDB from March 4, 2026 is December 9, 2026 due to 31-day months)."
+        },
+        "clinical_decision_steps": [
+          "Step 1: Count remaining days in the LMP month plus full intervening months and days in the visit month.",
+          "Step 2: Divide total elapsed days by 7 to obtain completed weeks of gestation (168 / 7 = 24 weeks)."
+        ],
+        "educational_objective": "Gestational age is counted from the first day of the LMP in completed weeks (total days divided by 7), while Naegele's rule (LMP - 3 mo + 7 d + 1 yr) provides the approximate 40-week EDB."
+      },
+      "zh": {
+        "summary": "从末次月经（LMP）第一天（2026 年 3 月 4 日）精确计算至就诊日（2026 年 8 月 19 日）共经过 168 天，折合整整 **24 孕周**。",
+        "option_rationales": {
+          "march": "3 月剩余天数：31 - 4 = 27 天。",
+          "april_july": "4 月（30 天）+ 5 月（31 天）+ 6 月（30 天）+ 7 月（31 天）= 122 天。",
+          "august": "8 月已过天数：19 天。",
+          "total_weeks": "总天数 = 27 + 122 + 19 = 168 天；168 ÷ 7 = 24 周。",
+          "naegele_note": "Naegele 法则参考：3 月 4 日减 3 个月加 7 天加 1 年 ≈ 2026 年 12 月 11 日（因部分月份 31 天，严格 280 天预产期为 2026 年 12 月 9 日）。"
+        },
+        "clinical_decision_steps": [
+          "第 1 步：逐月累加 LMP 当月剩余天数、中间完整月份天数及就诊当月天数。",
+          "第 2 步：总天数除以 7 得到准确已完成孕周数（168 ÷ 7 = 24 周）。"
+        ],
+        "educational_objective": "孕周从 LMP 第一天起算（总天数 ÷ 7）；Naegele 法则用于估算约 40 周预产期（LMP - 3 月 + 7 天 + 1 年），二者在产检中常联合核对。"
+      }
+    },
+    "source_style": "qiyue_original",
+    "status": "published"
+  },
+  {
+    "code": "Q-HPM-103",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "HPM",
+    "specialty": "Maternal-Newborn (OB)",
+    "cjmm_step": "analyze_cues",
+    "tags_2026_json": [],
+    "difficulty": 0.5,
+    "max_score": 1,
+    "stem_en": "A client at 26 weeks gestation completed a two-step gestational diabetes mellitus (GDM) screening after an abnormal 1-hour 50-g glucose challenge test. Review the diagnostic 3-hour 100-g oral glucose tolerance test (OGTT) results in the chart. Which nursing action is most appropriate next?",
+    "ehr_tabs_json": [
+      {
+        "tab_name": "Prenatal Lab Results (26 Weeks)",
+        "content": "1-hr 50-g GCT (non-fasting): 158 mg/dL (elevated; threshold >= 140 mg/dL)\n3-hr 100-g OGTT (Carpenter-Coustan criteria):\n  Fasting: 98 mg/dL (ref < 95)\n  1-hour: 186 mg/dL (ref < 180)\n  2-hour: 150 mg/dL (ref < 155)\n  3-hour: 132 mg/dL (ref < 140)"
+      }
+    ],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Reassure the client that GDM is ruled out because the 2-hour and 3-hour results are within reference limits"
+        },
+        {
+          "id": "b",
+          "text": "Initiate teaching on self-monitoring of blood glucose and refer for medical nutrition therapy as first-line management"
+        },
+        {
+          "id": "c",
+          "text": "Prepare the client to start high-dose basal-bolus insulin immediately before discussing dietary modifications"
+        },
+        {
+          "id": "d",
+          "text": "Instruct the client to repeat the 3-hour 100-g OGTT at 32 weeks gestation to confirm the trend"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "b"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Under the two-step Carpenter-Coustan diagnostic criteria for the 3-hour 100-g OGTT, two or more elevated values diagnose GDM. This client has elevated fasting (98 mg/dL, >=95) and 1-hour (186 mg/dL, >=180) levels, confirming GDM; first-line treatment is medical nutrition therapy, cleared physical activity, and home blood glucose monitoring.",
+        "option_rationales": {
+          "a": "Incorrect: Only two elevated values are required for a GDM diagnosis; normal 2-hour and 3-hour readings do not exclude GDM.",
+          "b": "Correct: Lifestyle therapy (medical nutrition therapy, exercise as cleared) and self-monitoring of blood glucose (SMBG) are the first-line interventions for newly diagnosed GDM.",
+          "c": "Incorrect: Insulin is added if glycemic targets (fasting <95, 1-hr <140, 2-hr <120 mg/dL) are not achieved through nutrition and exercise; it is not initiated at high doses before lifestyle counseling.",
+          "d": "Incorrect: The diagnostic criteria are already met, so repeating the OGTT delays essential maternal-fetal management."
+        },
+        "clinical_decision_steps": [
+          "Step 1: Compare each 3-hour 100-g OGTT value against Carpenter-Coustan cutoffs (95 / 180 / 155 / 140 mg/dL).",
+          "Step 2: Count abnormal values (fasting and 1-hour = 2 abnormal values -> confirms GDM).",
+          "Step 3: Initiate first-line nonpharmacologic care (MNT, exercise, SMBG)."
+        ],
+        "educational_objective": "Two or more abnormal Carpenter-Coustan values on a 3-hour 100-g OGTT (fasting >=95, 1-hr >=180, 2-hr >=155, 3-hr >=140 mg/dL) diagnose GDM; initiate medical nutrition therapy and SMBG first."
+      },
+      "zh": {
+        "summary": "按二步法 3 小时 100 g 口服糖耐量试验（OGTT）Carpenter-Coustan 标准，**≥2 项超标**即可确诊妊娠期糖尿病（GDM）。本例空腹（98≥95）与 1 小时（186≥180）两项升高，确诊 GDM，一线措施为医学营养治疗、适度运动及居家血糖自我监测（SMBG）。",
+        "option_rationales": {
+          "a": "错误：只需任意 ≥2 项达到或超过阈值即可确诊，2 小时与 3 小时正常不能排除 GDM。",
+          "b": "正确：新确诊 GDM 的一线干预为营养师饮食管理（MNT）、安全运动及规律监测空腹/餐后血糖。",
+          "c": "错误：仅在饮食与运动未能达标（空腹 <95、餐后 1h <140、餐后 2h <120）时才加用胰岛素，而非直接上大剂量基础-餐时胰岛素。",
+          "d": "错误：目前已满足确诊标准，延迟复测会增加巨大儿、子痫前期及新生儿低血糖风险。"
+        },
+        "clinical_decision_steps": [
+          "第 1 步：逐项比对 Carpenter-Coustan 界值（空腹 95 / 1h 180 / 2h 155 / 3h 140 mg/dL）。",
+          "第 2 步：计数异常项（本例 2 项超标 -> 确诊 GDM）。",
+          "第 3 步：启动一线非药物管理与血糖监测，必要时后续升阶胰岛素。"
+        ],
+        "educational_objective": "3 小时 100g OGTT 有 ≥2 项异常（95/180/155/140）即确诊 GDM；一线首选营养治疗 + 运动 + 血糖监测，产后 4–12 周复查 75g OGTT。"
+      }
+    },
+    "source_style": "qiyue_original",
+    "status": "published"
+  },
+  {
+    "code": "Q-HPM-104",
+    "item_type": "sata",
+    "scoring_rule": "zero_one_partial",
+    "client_needs_code": "HPM",
+    "specialty": "Maternal-Newborn (OB)",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": [
+      "infection_prevention"
+    ],
+    "difficulty": -0.4,
+    "max_score": 3,
+    "stem_en": "A nurse is caring for a term newborn immediately after an uncomplicated vaginal delivery. Which THREE interventions are appropriate for routine newborn prophylaxis and thermoregulation? Select three options.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "select_count": 3,
+      "options": [
+        {
+          "id": "a",
+          "text": "Apply a thin ribbon of 0.5% erythromycin ophthalmic ointment from the inner canthus to the outer canthus of each eye."
+        },
+        {
+          "id": "b",
+          "text": "Dry the newborn thoroughly, remove wet linens, and place skin-to-skin on the parent's chest with a dry blanket and cap."
+        },
+        {
+          "id": "c",
+          "text": "Administer the routine newborn vitamin K injection into the deltoid muscle using a 1-inch needle."
+        },
+        {
+          "id": "d",
+          "text": "Delay the first immersion bath for at least 6 to 24 hours to support temperature stability and vernix absorption."
+        },
+        {
+          "id": "e",
+          "text": "Position the open radiant bassinet directly beside an uninsulated exterior window for fresh air circulation."
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_ids": [
+        "a",
+        "b",
+        "d"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Immediate newborn care prioritizes preventing ophthalmia neonatorum with 0.5% erythromycin ointment (inner to outer canthus) and preventing cold stress (evaporation, convection, conduction, radiation) via thorough drying, skin-to-skin contact, and delaying the first bath.",
+        "option_rationales": {
+          "a": "Correct: 0.5% erythromycin ophthalmic ointment applied inner-to-outer canthus within 1 hour prevents gonococcal ophthalmia neonatorum.",
+          "b": "Correct: Drying removes moisture (preventing evaporation), replacing wet linens prevents conduction, and skin-to-skin contact with a cap stabilizes temperature and bonding.",
+          "c": "Incorrect: Newborn IM injections (vitamin K, HepB) are administered in the vastus lateralis muscle (mid-outer thigh) with a 5/8-inch needle—never the underdeveloped deltoid.",
+          "d": "Correct: Delaying the first bath 6-24 hours reduces hypothermia and hypoglycemia risk and preserves protective vernix caseosa.",
+          "e": "Incorrect: Placing the bassinet near a cold exterior window accelerates radiative and convective heat loss, triggering cold stress, hypoglycemia, and metabolic acidosis."
+        },
+        "clinical_decision_steps": [
+          "Step 1: Verify infection prophylaxis technique (erythromycin inner-to-outer canthus) and safe IM site (vastus lateralis).",
+          "Step 2: Address all four mechanisms of newborn heat loss (evaporation, conduction, convection, radiation)."
+        ],
+        "educational_objective": "Prevent newborn cold stress by drying immediately, placing skin-to-skin with a cap, delaying the first bath, and keeping cribs away from drafts/windows; apply erythromycin inner to outer canthus."
+      },
+      "zh": {
+        "summary": "新生儿即时护理两大核心：一是预防性使用 0.5% 红霉素眼膏（内眦向外眦涂抹）预防淋菌性新生儿眼炎；二是立即擦干、母婴皮肤接触并延迟首次沐浴，防止冷应激（低体温、低血糖、代谢性酸中毒）。",
+        "option_rationales": {
+          "a": "正确：出生后 1 小时内由内眦向外眦涂抹 0.5% 红霉素眼膏，可预防淋球菌性眼炎。",
+          "b": "正确：彻底擦干并撤除湿巾防止蒸发与传导散热，肌肤接触加戴帽可稳定体温并促进亲子依恋。",
+          "c": "错误：新生儿肌注（维生素 K、乙肝疫苗）必须选择**股外侧肌**（5/8 英寸针头），三角肌发育不成熟严禁使用。",
+          "d": "正确：延迟首次沐浴 6–24 小时可降低低体温与低血糖风险，并保留保护性胎脂。",
+          "e": "错误：将婴儿床置于外窗旁会加速辐射与对流散热，诱发新生儿冷应激。"
+        },
+        "clinical_decision_steps": [
+          "第 1 步：核对感染预防与注射安全（红霉素眼膏内→外；肌注仅限股外侧肌）。",
+          "第 2 步：对照四种散热机制（蒸发、传导、对流、辐射）采取保暖措施。"
+        ],
+        "educational_objective": "新生儿保暖口诀：擦干换湿、肌肤接触、戴帽延浴、避窗避风；红霉素眼膏内眦→外眦，肌注只选股外侧肌。"
+      }
+    },
+    "source_style": "qiyue_original",
+    "status": "published"
+  },
+  {
+    "code": "Q-HPM-105",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "HPM",
+    "specialty": "Maternal-Newborn (OB)",
+    "cjmm_step": "prioritize_hypotheses",
+    "tags_2026_json": [
+      "clinical_trend"
+    ],
+    "difficulty": 0.6,
+    "max_score": 1,
+    "stem_en": "A nurse reviews the trended assessment data of a term newborn delivered vaginally at 0000 to a mother with blood type O positive. Which action should the nurse take FIRST based on the 1400 findings?",
+    "ehr_tabs_json": [
+      {
+        "tab_name": "Newborn Assessment Trend",
+        "content": "0400 (4 hr old): T 36.8 C | HR 138 | RR 44 | Skin: pink, no jaundice | Breastfed 15 min\n0900 (9 hr old): T 36.7 C | HR 142 | RR 46 | Skin: slight scleral icterus | Weak latch\n1400 (14 hr old): T 36.6 C | HR 150 | RR 48 | Skin: visible yellow discoloration over face and upper chest | Lethargic, difficult to arouse for feeding | Direct Coombs: Pending"
+      }
+    ],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Document this as expected physiologic jaundice and place the crib near a sunny window"
+        },
+        {
+          "id": "b",
+          "text": "Notify the provider immediately to obtain a stat serum bilirubin level and prepare for phototherapy"
+        },
+        {
+          "id": "c",
+          "text": "Apply mineral oil to the newborn's skin before initiating overhead phototherapy to prevent dryness"
+        },
+        {
+          "id": "d",
+          "text": "Withhold breastfeeding for 48 hours and administer plain sterile water between feedings"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "b"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Jaundice appearing within the first 24 hours of life (here at 14 hours) with lethargy and poor feeding is ALWAYS pathologic hyperbilirubinemia (commonly ABO/Rh hemolytic disease in an O-positive mother) and requires urgent provider notification, stat total/direct bilirubin testing, and prompt phototherapy to prevent acute bilirubin encephalopathy (kernicterus).",
+        "option_rationales": {
+          "a": "Incorrect: Physiologic jaundice appears AFTER 24 hours (typically days 2-3). Direct sunlight is unsafe and ineffective for pathologic hyperbilirubinemia.",
+          "b": "Correct: Early-onset jaundice (<24 hours) plus lethargy signals pathologic hyperbilirubinemia; immediate escalation, bilirubin lab, and phototherapy readiness prevent neurotoxicity.",
+          "c": "Incorrect: Never apply lotions, creams, or oils during phototherapy because they absorb light energy and can cause thermal skin burns.",
+          "d": "Incorrect: Frequent feeding (every 2-3 hours with breast milk or formula) accelerates stooling and bilirubin excretion; plain water is never given to newborns and risks hyponatremia."
+        },
+        "clinical_decision_steps": [
+          "Step 1: Compare onset timing against the 24-hour rule (onset at 14 hr = pathologic, not physiologic).",
+          "Step 2: Recognize red flags for escalating bilirubin toxicity (cephalo-caudal spread + lethargy/poor feeding).",
+          "Step 3: Escalate STAT for serum bilirubin, Coombs result, and phototherapy with eye/gonadal protection."
+        ],
+        "educational_objective": "Jaundice before 24 hours of life is always pathologic; notify the provider STAT for serum bilirubin and phototherapy, avoid skin lotions/oils, shield eyes/gonads, and feed frequently."
+      },
+      "zh": {
+        "summary": "出生 **24 小时内**出现的黄疸（本例 14 小时即波及面部与上胸）并伴嗜睡、吃奶差，**一律属于病理性高胆红素血症**（O 型血母亲常见 ABO 溶血），必须立即通知医生急查胆红素并准备光疗，以防胆红素脑病（核黄疸）。",
+        "option_rationales": {
+          "a": "错误：生理性黄疸在出生 24 小时后（通常第 2–3 天）才出现；且严禁以隔窗晒太阳替代正规光疗。",
+          "b": "正确：早期黄疸伴精神萎靡属于急症预警，应立即汇报医生、急查血清总/直胆红素与溶血指标并准备光疗。",
+          "c": "错误：光疗期间严禁涂抹乳液、霜剂或婴儿油，以免吸收光热导致皮肤灼伤。",
+          "d": "错误：应每 2–3 小时频繁喂奶促进排便以排出胆红素；严禁给新生儿喂白开水（易致低钠血症）。"
+        },
+        "clinical_decision_steps": [
+          "第 1 步：对照 24 小时法则判别性质（14 小时即黄染 = 病理性黄疸）。",
+          "第 2 步：捕捉神经毒性警示趋势（黄疸下行进展 + 嗜睡、吸吮差）。",
+          "第 3 步：立即升级汇报并完善光疗防护（遮眼、遮会阴、不涂油、勤喂养）。"
+        ],
+        "educational_objective": "新生儿黄疸金律：24 小时内必为病理性；立即急报查胆红素并启动光疗，光疗遮眼护性腺、禁用护肤油、勤喂促排便。"
+      }
+    },
+    "source_style": "qiyue_original",
+    "status": "published"
+  },
+  {
+    "code": "Q-HPM-106",
+    "item_type": "matrix_multiple_choice",
+    "scoring_rule": "zero_one_partial",
+    "client_needs_code": "HPM",
+    "specialty": "Pediatrics",
+    "cjmm_step": "recognize_cues",
+    "tags_2026_json": [],
+    "difficulty": 0.1,
+    "max_score": 4,
+    "stem_en": "A pediatric nurse is reviewing psychosocial development during well-child visits. For each child's observed behavior, select the single Erikson developmental stage that it BEST represents.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "rows": [
+        {
+          "id": "r1",
+          "label": "A 22-month-old insists on holding her own spoon, repeatedly says \"No!\" when dressed, and plays side by side with another child without sharing toys."
+        },
+        {
+          "id": "r2",
+          "label": "A 4-year-old builds an imaginary spaceship from cardboard boxes, asks endless \"why\" questions, and believes a stomachache happened because he was angry at his sister."
+        },
+        {
+          "id": "r3",
+          "label": "An 8-year-old proudly displays a completed science poster and feels discouraged when her project does not earn a ribbon like her classmates' projects."
+        },
+        {
+          "id": "r4",
+          "label": "A 15-year-old experiments with different music styles, values peer group approval strongly, and debates career plans for the future."
+        }
+      ],
+      "columns": [
+        {
+          "id": "autonomy",
+          "label": "Autonomy vs. Shame & Doubt"
+        },
+        {
+          "id": "initiative",
+          "label": "Initiative vs. Guilt"
+        },
+        {
+          "id": "industry",
+          "label": "Industry vs. Inferiority"
+        },
+        {
+          "id": "identity",
+          "label": "Identity vs. Role Confusion"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_map": {
+        "r1": "autonomy",
+        "r2": "initiative",
+        "r3": "industry",
+        "r4": "identity"
+      }
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Matching age-specific behaviors to Erikson's psychosocial stages guides therapeutic communication, play, and parental counseling across childhood and adolescence.",
+        "option_rationales": {
+          "r1": "Autonomy vs. Shame & Doubt (1-3 years, toddler): Negativism (\"No!\"), self-feeding, and parallel play reflect emerging independence.",
+          "r2": "Initiative vs. Guilt (3-6 years, preschool): Imaginative associative play, curiosity, and magical thinking (feeling guilty that anger caused illness) are hallmarks of this stage.",
+          "r3": "Industry vs. Inferiority (6-12 years, school-age): Mastery of tasks, school projects, and sensitivity to peer comparison drive self-worth.",
+          "r4": "Identity vs. Role Confusion (12-18 years, adolescent): Peer affiliation, self-expression, and future career exploration define identity formation."
+        },
+        "clinical_decision_steps": [
+          "Step 1: Anchor each client by age group (toddler, preschool, school-age, adolescent).",
+          "Step 2: Link core behavioral cues (parallel play, magical thinking, mastery/competition, peer identity) to the corresponding Erikson crisis."
+        ],
+        "educational_objective": "Erikson pediatric map: Toddler (1-3) = Autonomy/parallel play; Preschool (3-6) = Initiative/magical thinking; School-age (6-12) = Industry/task mastery; Adolescent (12-18) = Identity/peer focus."
+      },
+      "zh": {
+        "summary": "将儿童及青少年典型行为准确匹配至埃里克森（Erikson）心理社会发展阶段，有助于护士开展适龄沟通、游戏安抚与家长育儿指导。",
+        "option_rationales": {
+          "r1": "自主对羞怯与怀疑（1–3 岁幼儿）：爱说“不”、坚持自己拿勺子、平行游戏（各玩各的）是典型自主性萌芽表现。",
+          "r2": "主动对内疚（3–6 岁学龄前）：充满想象力的假装游戏、不断追问为什么及“魔幻思维”（以为生病是生气引起的惩罚）为该阶段特征。",
+          "r3": "勤奋对自卑（6–12 岁学龄期）：重视完成科学作品与同伴竞争结果，成功感建立自信，挫折易产生自卑。",
+          "r4": "自我同一性对角色混乱（12–18 岁青少年）：强烈重视同伴认同、探索不同风格及规划未来职业方向。"
+        },
+        "clinical_decision_steps": [
+          "第 1 步：锁定各行年龄段（幼儿、学龄前、学龄、青少年）。",
+          "第 2 步：对照标志性心理行为（平行游戏、魔幻思维、成就竞争、同伴认同）匹配对应阶段。"
+        ],
+        "educational_objective": "Erikson 速记：1–3 幼儿自主（平行游戏）；3–6 学龄前主动（魔幻思维）；6–12 学龄勤奋（比赛成就）；12–18 青少年同一性（同伴认同）。"
+      }
+    },
+    "source_style": "qiyue_original",
+    "status": "published"
+  },
+  {
+    "code": "Q-HPM-107",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "HPM",
+    "specialty": "Pediatrics",
+    "cjmm_step": "recognize_cues",
+    "tags_2026_json": [],
+    "difficulty": -0.5,
+    "max_score": 1,
+    "stem_en": "A nurse performs developmental milestone screenings at a pediatric primary care clinic. Which infant finding requires prompt referral for further developmental evaluation?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A 2-month-old infant smiles responsively at a caregiver's voice and cries when hungry."
+        },
+        {
+          "id": "b",
+          "text": "A 6-month-old infant rolls from back to abdomen and sits briefly while leaning forward on both hands."
+        },
+        {
+          "id": "c",
+          "text": "A 4-month-old infant has pronounced head lag when pulled to a sitting position and keeps both hands tightly fisted."
+        },
+        {
+          "id": "d",
+          "text": "A 9-month-old infant transfers a block from one hand to the other and babbles consonant-vowel strings."
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "c"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Head control should be well established by 4 months of age with minimal or no head lag when pulled to sit, and hands should open to grasp objects. Persistent pronounced head lag and tightly fisted hands at 4 months are motor red flags requiring prompt evaluation for neuromuscular or cerebral disorders.",
+        "option_rationales": {
+          "a": "Incorrect: A social smile and crying for needs are expected developmental milestones at 2 months.",
+          "b": "Incorrect: Rolling over and sitting in a tripod position (leaning on hands) are normal at 6 months.",
+          "c": "Correct: Marked head lag and persistent palmar fisting at 4 months are abnormal red flags indicating possible hypotonia, cerebral palsy, or developmental delay.",
+          "d": "Incorrect: Hand-to-hand object transfer (typically 6-7 months) and babbling (6-9 months) are age-appropriate at 9 months."
+        },
+        "clinical_decision_steps": [
+          "Step 1: Compare each infant's gross/fine motor or social finding against standard age milestones.",
+          "Step 2: Flag persistent head lag and fisting beyond 3-4 months for early intervention referral."
+        ],
+        "educational_objective": "Head control is expected by 4 months; persistent marked head lag or tightly fisted hands at 4 months requires prompt developmental evaluation."
+      },
+      "zh": {
+        "summary": "婴儿至 **4 月龄**应具备良好抬头与头部控制能力（拉坐时头不后仰），双手应自然张开抓握。若 4 月龄仍存在明显**头后仰（head lag）**及双手紧握拳，属于运动发育红色预警，需及时转诊排查神经肌肉或脑部发育异常。",
+        "option_rationales": {
+          "a": "错误：2 月龄出现社会性微笑与因饥饿哭闹均属正常里程碑。",
+          "b": "错误：6 月龄会翻身及双手支撑三脚架式独坐属于正常发育。",
+          "c": "正确：4 月龄拉坐仍明显头后仰且持续紧握拳为异常预警，提示可能存在肌张力低下、脑瘫或发育迟缓。",
+          "d": "错误：9 月龄会双手传递积木（6–7 月出现）及发出辅元音咿呀语均在正常范围内。"
+        },
+        "clinical_decision_steps": [
+          "第 1 步：将各月龄大运动、精细运动及社交表现与标准里程碑逐一核对。",
+          "第 2 步：识别 4 月龄仍头后仰/持续握拳这一早期神经发育警报并转诊。"
+        ],
+        "educational_objective": "儿科里程碑必考红线：4 月龄头应稳（拉坐无明显后仰）、拳应松；若仍头后仰或紧握拳必须尽早评估转诊。"
+      }
+    },
+    "source_style": "qiyue_original",
+    "status": "published"
+  },
+  {
+    "code": "Q-HPM-108",
+    "item_type": "sata",
+    "scoring_rule": "plus_minus",
+    "client_needs_code": "HPM",
+    "specialty": "Adult Health / Preventive",
+    "cjmm_step": "generate_solutions",
+    "tags_2026_json": [
+      "infection_prevention"
+    ],
+    "difficulty": 0.7,
+    "max_score": 3,
+    "stem_en": "A public health nurse is screening adult and pediatric clients before administering live attenuated vaccines (MMR and varicella). Which clients have a TRUE contraindication or require deferral of the live vaccine today? Select all that apply.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A 29-year-old client who received a unit of packed red blood cells and IV immune globulin (IVIG) 3 weeks ago"
+        },
+        {
+          "id": "b",
+          "text": "A healthy 15-month-old toddler with a mild runny nose and temperature of 37.3 C (99.1 F) whose parent is 20 weeks pregnant"
+        },
+        {
+          "id": "c",
+          "text": "A 32-year-old client currently taking oral prednisone 40 mg daily for 4 weeks for severe autoimmune vasculitis"
+        },
+        {
+          "id": "d",
+          "text": "A postpartum client who is exclusively breastfeeding her healthy 6-week-old newborn"
+        },
+        {
+          "id": "e",
+          "text": "A 24-year-old client with a negative serum beta-hCG who plans to attempt pregnancy next week"
+        },
+        {
+          "id": "f",
+          "text": "An 18-month-old child with a documented mild hive reaction after eating scrambled eggs"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_ids": [
+        "a",
+        "c",
+        "e"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Live attenuated vaccines (MMR, varicella) are contraindicated in pregnancy (or within 28 days of planned conception) and severe immunosuppression (e.g., prednisone >=20 mg/day for >=14 days), and must be deferred after recent blood products or IVIG because passive antibodies neutralize vaccine virus replication.",
+        "option_rationales": {
+          "a": "Correct (defer): Recent IVIG or blood products contain passive antibodies that interfere with live vaccine response; MMR/varicella must be deferred 3-11 months depending on the product and dose.",
+          "b": "Incorrect (safe): Mild URI without moderate-to-severe illness is NOT a contraindication, and vaccinating a child with MMR/varicella is safe when a household member is pregnant (does not transmit infection).",
+          "c": "Correct (contraindicated): High-dose systemic corticosteroids (prednisone >=20 mg/day for >=14 days) cause severe immunosuppression and increase risk of disseminated vaccine-strain infection.",
+          "d": "Incorrect (safe): Breastfeeding is NOT a contraindication to MMR or varicella vaccination for the parent or infant.",
+          "e": "Correct (defer/avoid): Clients receiving MMR or varicella must avoid pregnancy for at least 4 weeks (28 days) after vaccination due to theoretical fetal risk from live attenuated virus.",
+          "f": "Incorrect (safe): Egg allergy is NOT a contraindication to MMR vaccine, which is cultured in chick embryo fibroblasts rather than egg protein."
+        },
+        "clinical_decision_steps": [
+          "Step 1: Screen for true live-vaccine barriers: pregnancy/conception <28 days, high-dose steroids/immunosuppression, and recent blood/IVIG products.",
+          "Step 2: Separate false contraindications (mild cold, breastfeeding, pregnant household contact, egg allergy with MMR)."
+        ],
+        "educational_objective": "Defer or avoid live vaccines (MMR/varicella) for pregnancy (<28 days pre-conception), severe immunosuppression (prednisone >=20 mg/day x >=14 d), or recent IVIG/blood products—not mild URI, breastfeeding, egg allergy, or pregnant household contacts."
+      },
+      "zh": {
+        "summary": "减毒活疫苗（MMR、水痘）的真正禁忌或延迟情形包括：**妊娠或 28 天内计划怀孕**、**严重免疫抑制**（如泼尼松 ≥20 mg/日连用 ≥14 天），以及**近期输血或静脉免疫球蛋白（IVIG）**（被动抗体会中和活疫苗病毒导致免疫失败）。",
+        "option_rationales": {
+          "a": "正确（需推迟）：近期输注红细胞或 IVIG 含被动抗体，会削弱减毒活疫苗应答；需依制品与剂量推迟 3–11 个月。",
+          "b": "错误（可接种）：轻度上呼吸道感染无高热并非禁忌；且家庭成员怀孕不影响幼儿接种 MMR/水痘（不会传染孕妇）。",
+          "c": "正确（禁忌）：大剂量糖皮质激素（泼尼松 ≥20 mg/日且 ≥14 天）致严重免疫抑制，活疫苗可引发播散性感染。",
+          "d": "错误（可接种）：母乳喂养不是产妇或婴儿接种 MMR/水痘疫苗的禁忌证。",
+          "e": "正确（禁忌/推迟）：接种 MMR 或水痘活疫苗后须严格避孕至少 **4 周（28 天）**，下周即备孕者不应接种。",
+          "f": "错误（可接种）：鸡蛋过敏不是 MMR 疫苗禁忌（MMR 在鸡胚成纤维细胞培养，不含大量卵蛋白）。"
+        },
+        "clinical_decision_steps": [
+          "第 1 步：严查活疫苗三大真禁忌/推迟项：孕/28 天内备孕、重度免疫抑制、近期输血/IVIG。",
+          "第 2 步：排除高频伪禁忌陷阱（轻感冒、哺乳期、家有孕妇、鸡蛋过敏打 MMR）。"
+        ],
+        "educational_objective": "MMR/水痘活疫苗三大红线：孕及 28 天内备孕禁用、大剂量激素（≥20 mg/d×≥14 d）禁用、近期输血/IVIG 推迟 3–11 月。"
+      }
+    },
+    "source_style": "qiyue_original",
+    "status": "published"
+  },
+  {
+    "code": "Q-HPM-109",
+    "item_type": "cloze_dropdown",
+    "scoring_rule": "zero_one_partial",
+    "client_needs_code": "HPM",
+    "specialty": "Adult Health / Preventive",
+    "cjmm_step": "generate_solutions",
+    "tags_2026_json": [],
+    "difficulty": 0.0,
+    "max_score": 3,
+    "stem_en": "A nurse prepares individualized cancer-screening education based on current U.S. Preventive Services Task Force (USPSTF) guidelines for adult wellness visits. Complete the statement using the drop-down menus.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "template": "For average-risk individuals ages 30 to 65 years, cervical cancer screening using high-risk HPV (hrHPV) testing alone is repeated every {b1}; for adults ages 50 to 80 years with a 20 pack-year smoking history who currently smoke or quit within 15 years, lung cancer screening uses {b2}; and for men ages 55 to 69 years, prostate cancer screening with PSA testing should be based on {b3}.",
+      "blanks": [
+        {
+          "id": "b1",
+          "options": [
+            {
+              "id": "1y",
+              "text": "1 year"
+            },
+            {
+              "id": "3y",
+              "text": "3 years"
+            },
+            {
+              "id": "5y",
+              "text": "5 years"
+            },
+            {
+              "id": "10y",
+              "text": "10 years"
+            }
+          ]
+        },
+        {
+          "id": "b2",
+          "options": [
+            {
+              "id": "cxr",
+              "text": "annual chest radiograph (CXR)"
+            },
+            {
+              "id": "ldct",
+              "text": "annual low-dose computed tomography (LDCT)"
+            },
+            {
+              "id": "sputum",
+              "text": "biennial sputum cytology"
+            },
+            {
+              "id": "pet",
+              "text": "PET-CT every 5 years"
+            }
+          ]
+        },
+        {
+          "id": "b3",
+          "options": [
+            {
+              "id": "mandate",
+              "text": "mandatory routine screening for all men starting at age 55"
+            },
+            {
+              "id": "sdm",
+              "text": "individualized shared decision-making after discussing benefits and harms"
+            },
+            {
+              "id": "age75",
+              "text": "deferring screening until age 75 years"
+            },
+            {
+              "id": "dre_only",
+              "text": "annual digital rectal examination alone"
+            }
+          ]
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_map": {
+        "b1": "5y",
+        "b2": "ldct",
+        "b3": "sdm"
+      }
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Evidence-based USPSTF adult screening matches the modality and interval to risk: hrHPV testing alone every 5 years (ages 30-65), annual LDCT for eligible high-risk smoking history (ages 50-80, >=20 pack-years, current or quit <=15 years), and shared decision-making for PSA screening in men ages 55-69.",
+        "option_rationales": {
+          "b1": "Ages 30-65 may undergo Pap cytology alone every 3 years, OR hrHPV testing alone every 5 years, OR co-testing (Pap + hrHPV) every 5 years.",
+          "b2": "Annual low-dose CT (LDCT) reduces lung cancer mortality in eligible high-risk adults; chest radiographs and sputum cytology are NOT recommended for screening.",
+          "b3": "PSA screening carries risks of false positives, biopsy complications, and overtreatment, so men ages 55-69 engage in shared decision-making (USPSTF Grade C); routine screening is NOT recommended at age >=70 (Grade D)."
+        },
+        "clinical_decision_steps": [
+          "Step 1: Verify cervical hrHPV interval (5 yr vs cytology-only 3 yr).",
+          "Step 2: Apply high-risk lung screening modality (annual LDCT for 50-80 yr, >=20 pack-yr).",
+          "Step 3: Apply Grade C shared decision-making for PSA screening (ages 55-69)."
+        ],
+        "educational_objective": "USPSTF highlights: hrHPV alone q5y (ages 30-65); annual LDCT for lung cancer (ages 50-80, >=20 pack-years, current or quit <=15 yr); PSA screening via shared decision-making (ages 55-69)."
+      },
+      "zh": {
+        "summary": "依据最新 USPSTF 指南：30–65 岁宫颈癌单查高危型 HPV（hrHPV）间隔为 **5 年**；50–80 岁、≥20 包年吸烟史（在吸或戒烟 ≤15 年）肺癌筛查推荐**每年低剂量螺旋 CT（LDCT）**；55–69 岁男性前列腺癌 PSA 筛查采用**共同决策（shared decision-making）**。",
+        "option_rationales": {
+          "b1": "30–65 岁女性可选：单做 Pap 细胞学每 3 年、单做 hrHPV 每 5 年、或联合检测每 5 年。",
+          "b2": "仅每年低剂量 CT（LDCT）可降低高危人群肺癌死亡率；胸片和痰细胞学均不作为常规筛查。",
+          "b3": "PSA 筛查存在假阳性、穿刺并发症及过度治疗风险，因此 55–69 岁男性应充分权衡利弊后共同决策（≥70 岁不推荐常规筛查）。"
+        },
+        "clinical_decision_steps": [
+          "第 1 步：区分宫颈筛查间隔（单 Pap 3 年，hrHPV 或联合 5 年）。",
+          "第 2 步：锁定肺癌筛查金标准（年度 LDCT，而非胸片）。",
+          "第 3 步：牢记 55–69 岁 PSA 筛查强调个体化共同决策。"
+        ],
+        "educational_objective": "USPSTF 三大高频点：hrHPV 每 5 年（30–65 岁）、高危肺癌每年 LDCT（50–80 岁且≥20 包年）、PSA 共同决策（55–69 岁）。"
+      }
+    },
+    "source_style": "qiyue_original",
+    "status": "published"
+  },
+  {
+    "code": "Q-HPM-110",
+    "item_type": "ordered_response",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "HPM",
+    "specialty": "Adult Health / Preventive",
+    "cjmm_step": "analyze_cues",
+    "tags_2026_json": [],
+    "difficulty": 0.2,
+    "max_score": 1,
+    "stem_en": "A primary care nurse evaluates five different clients who smoke cigarettes using the Transtheoretical Model (Stages of Change). Arrange the client statements from the EARLIEST stage (precontemplation) to the MOST ADVANCED stage (maintenance).",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "action",
+          "text": "I threw away my ashtrays 3 weeks ago and have been wearing my nicotine patch every day without smoking."
+        },
+        {
+          "id": "maintenance",
+          "text": "I have been smoke-free for 10 months now, and I use walking after dinner whenever cravings come up."
+        },
+        {
+          "id": "precontemplation",
+          "text": "Smoking helps me relax after work, and I have no intention of quitting anytime soon."
+        },
+        {
+          "id": "preparation",
+          "text": "I picked next Monday as my quit date and asked the pharmacy about nicotine lozenges."
+        },
+        {
+          "id": "contemplation",
+          "text": "I know smoking is hurting my breathing, so I am thinking about trying to quit within the next 6 months."
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_order": [
+        "precontemplation",
+        "contemplation",
+        "preparation",
+        "action",
+        "maintenance"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "The Transtheoretical Model progresses through five sequential stages: precontemplation (no intent to change), contemplation (ambivalence/intent within 6 months), preparation (concrete plan within 1 month), action (active behavior change <6 months), and maintenance (sustained change >=6 months).",
+        "option_rationales": {
+          "precontemplation": "Stage 1 — Precontemplation: Does not see smoking as a priority problem and has no intent to quit within 6 months.",
+          "contemplation": "Stage 2 — Contemplation: Acknowledges harms and considers quitting within the next 6 months, though ambivalent.",
+          "preparation": "Stage 3 — Preparation: Sets a specific quit date (typically within 30 days) and gathers cessation tools.",
+          "action": "Stage 4 — Action: Actively stopped smoking for less than 6 months (here, 3 weeks) and removed cues.",
+          "maintenance": "Stage 5 — Maintenance: Sustained smoke-free behavior for 6 months or longer (here, 10 months) with relapse-prevention coping."
+        },
+        "clinical_decision_steps": [
+          "Step 1: Anchor time frames (no plan -> within 6 mo -> within 1 mo with quit date -> <6 mo active -> >=6 mo sustained).",
+          "Step 2: Order statements strictly from precontemplation through maintenance."
+        ],
+        "educational_objective": "Stages of Change timeline: Precontemplation (no intent) -> Contemplation (<6 mo intent) -> Preparation (plan/quit date <30 d) -> Action (<6 mo changed) -> Maintenance (>=6 mo sustained)."
+      },
+      "zh": {
+        "summary": "跨理论行为改变模式（Stages of Change）依次为：**前意向期**（无戒烟意愿）→ **意向期**（6 个月内考虑）→ **准备期**（1 个月内定好戒烟日并备工具）→ **行动期**（已戒烟 <6 个月）→ **维持期**（持续戒烟 ≥6 个月）。",
+        "option_rationales": {
+          "precontemplation": "第 1 阶段（前意向期）：认为吸烟能放松，近期毫无戒烟打算。",
+          "contemplation": "第 2 阶段（意向期）：认识到危害，打算在未来 6 个月内尝试戒烟。",
+          "preparation": "第 3 阶段（准备期）：已确定下周一为戒烟日并咨询尼古丁含片等工具。",
+          "action": "第 4 阶段（行动期）：已丢弃烟灰缸并坚持贴片戒烟 3 周（<6 个月）。",
+          "maintenance": "第 5 阶段（维持期）：已无烟 10 个月（≥6 个月）且具备防复吸应对策略。"
+        },
+        "clinical_decision_steps": [
+          "第 1 步：抓住关键时间词（无意愿 → 6 月内想 → 定好近期日期 → 已改 <6 月 → 保持 ≥6 月）。",
+          "第 2 步：按顺序排列 5 个阶段陈述。"
+        ],
+        "educational_objective": "行为改变五期时间轴：前意向（不想）→ 意向（6 月内想）→ 准备（30 天内行动/定日期）→ 行动（<6 月）→ 维持（≥6 月防复吸）。"
+      }
+    },
+    "source_style": "qiyue_original",
+    "status": "published"
+  },
+  {
+    "code": "Q-HPM-111",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "HPM",
+    "specialty": "Adult Health / Preventive",
+    "cjmm_step": "generate_solutions",
+    "tags_2026_json": [],
+    "difficulty": -0.3,
+    "max_score": 1,
+    "stem_en": "A 56-year-old postmenopausal client asks how to lower her risk for osteoporosis after learning her mother had a hip fracture. Which lifestyle recommendation provides the MOST direct protection for bone mineral density?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Swim leisurely laps in a heated pool four times weekly as the primary exercise"
+        },
+        {
+          "id": "b",
+          "text": "Perform weight-bearing and resistance exercises alongside adequate calcium (1,200 mg/day) and vitamin D intake"
+        },
+        {
+          "id": "c",
+          "text": "Eliminate all dairy foods and rely solely on high-protein meat diets to strengthen bones"
+        },
+        {
+          "id": "d",
+          "text": "Take a daily calcium supplement simultaneously with iron and caffeine to boost mineral retention"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "b"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Mechanical loading from weight-bearing exercises (e.g., brisk walking, stair climbing, dancing) and resistance training stimulates osteoblasts to preserve bone mineral density, especially when combined with 1,200 mg/day calcium (postmenopausal women), adequate vitamin D, and tobacco/excess alcohol avoidance.",
+        "option_rationales": {
+          "a": "Incorrect: Swimming and stationary cycling are non-weight-bearing; while excellent for cardiovascular fitness and joint pain, they do not apply skeletal loading to prevent osteoporosis.",
+          "b": "Correct: Weight-bearing and resistance training plus calcium (1,200 mg/day for women >50) and vitamin D directly support bone remodeling and strength.",
+          "c": "Incorrect: Eliminating dairy without alternatives reduces calcium intake, and excessive animal protein/sodium increases urinary calcium excretion.",
+          "d": "Incorrect: Caffeine promotes calcium excretion, and calcium interferes with iron absorption; calcium supplements should be taken in divided doses (<=500-600 mg at a time) separate from iron."
+        },
+        "clinical_decision_steps": [
+          "Step 1: Distinguish weight-bearing exercise (walking, resistance) from non-weight-bearing exercise (swimming).",
+          "Step 2: Pair skeletal loading with calcium (1,200 mg/day) + vitamin D and avoid bone-depleting habits."
+        ],
+        "educational_objective": "Prevent osteoporosis with weight-bearing/resistance exercise (not swimming alone), 1,200 mg/day calcium + vitamin D, smoking cessation, and limiting caffeine/alcohol."
+      },
+      "zh": {
+        "summary": "负重运动（快走、爬楼梯、跳舞）及抗阻训练可施加机械应力刺激成骨细胞活性，配合绝经后女性每日 **1,200 mg 钙**与充足**维生素 D**，是预防骨质疏松症最直接有效的生活方式措施。",
+        "option_rationales": {
+          "a": "错误：游泳属于**非负重运动**，虽护关节促心肺，但不能有效提高骨密度来预防骨质疏松。",
+          "b": "正确：负重与抗阻训练联合足量钙（>50 岁女性 1,200 mg/日）及维 D 直接维护骨密度。",
+          "c": "错误：剔除乳制品会减少钙摄入，过多动物蛋白及高钠还会增加尿钙流失。",
+          "d": "错误：咖啡因增加钙排泄，且钙会阻碍铁吸收；补钙应分次服用（单次 ≤500–600 mg）并与铁剂错开。"
+        },
+        "clinical_decision_steps": [
+          "第 1 步：辨析负重运动（步行/抗阻）与非负重运动（游泳/骑车）。",
+          "第 2 步：结合绝经后钙（1,200 mg/d）+ 维 D 补充并规避咖啡因与铁钙同服误区。"
+        ],
+        "educational_objective": "防骨松必选负重/抗阻运动（非游泳！），配每日 1,200 mg 钙（单次 ≤500–600 mg）+ 维生素 D，戒烟限酒限咖啡。"
+      }
+    },
+    "source_style": "qiyue_original",
+    "status": "published"
+  },
+  {
+    "code": "Q-HPM-112",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "HPM",
+    "specialty": "Gerontology",
+    "cjmm_step": "prioritize_hypotheses",
+    "tags_2026_json": [
+      "unbiased_care",
+      "clinical_trend"
+    ],
+    "difficulty": 0.8,
+    "max_score": 1,
+    "stem_en": "A geriatric clinic nurse evaluates a 79-year-old client whose family attributes her worsening balance, dry mouth, and daytime confusion to \"just getting old.\" Review the trended clinic chart. Which action should the nurse prioritize?",
+    "ehr_tabs_json": [
+      {
+        "tab_name": "Functional & Medication Trend",
+        "content": "6 months ago: Timed Up and Go (TUG) 10 sec | Independent in ADLs | Meds: lisinopril 10 mg PO daily, cholecalciferol 1,000 IU daily\n3 months ago: TUG 13 sec | 1 near-fall at night | Added: oxybutynin 5 mg PO twice daily for urgency\nToday: TUG 18 sec (high fall risk >= 12 sec) | Daytime forgetfulness, constipation, dry mouth | Added OTC: diphenhydramine 50 mg PO nightly for sleep, zolpidem 5 mg PO PRN"
+      }
+    ],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Reassure the family that memory lapses, slow gait, and constipation are inevitable parts of normal aging"
+        },
+        {
+          "id": "b",
+          "text": "Collaborate with the provider and pharmacist to discontinue or taper potentially inappropriate Beers Criteria medications"
+        },
+        {
+          "id": "c",
+          "text": "Recommend permanent adult briefs and advise the client to stop walking outside to prevent fractures"
+        },
+        {
+          "id": "d",
+          "text": "Increase the nightly diphenhydramine dose to reduce daytime fatigue from disrupted sleep"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "b"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "The client's worsening TUG time (10 -> 13 -> 18 seconds), constipation, dry mouth, and confusion directly parallel the addition of strong anticholinergics (oxybutynin, OTC diphenhydramine) and a sedative-hypnotic (zolpidem)—all flagged by the AGS Beers Criteria. Correcting polypharmacy rather than dismissing decline as \"normal aging\" reflects safe, age-unbiased care.",
+        "option_rationales": {
+          "a": "Incorrect: Dismissing reversible iatrogenic decline as \"normal aging\" reflects ageism and delays intervention for high-risk fall and delirium causes.",
+          "b": "Correct: Collaborative deprescribing/review of Beers Criteria agents (diphenhydramine, zolpidem, oxybutynin) targets the root cause of anticholinergic toxicity and fall risk.",
+          "c": "Incorrect: Permanent briefs and restricting mobility accelerate deconditioning, incontinence, isolation, and loss of autonomy.",
+          "d": "Incorrect: Increasing diphenhydramine dangerously amplifies anticholinergic burden, delirium, urinary retention, and injurious falls."
+        },
+        "clinical_decision_steps": [
+          "Step 1: Correlate functional trend (TUG 10 -> 18 sec) and symptoms (confusion, dry mouth, constipation) with newly added drugs.",
+          "Step 2: Recognize Beers Criteria anticholinergics and Z-drugs (diphenhydramine, oxybutynin, zolpidem).",
+          "Step 3: Reject ageist assumptions and advocate for pharmacist/provider medication reconciliation and deprescribing."
+        ],
+        "educational_objective": "Do not attribute worsening gait (TUG >=12 sec), confusion, or anticholinergic symptoms to normal aging; review and deprescribe Beers Criteria medications such as diphenhydramine, zolpidem, and oxybutynin."
+      },
+      "zh": {
+        "summary": "患者 TUG 步态测试由 10 秒恶化至 18 秒（≥12 秒属高跌倒风险），同时新发口干、便秘及日间意识模糊，时间线与加用强抗胆碱能药物（奥昔布宁、非处方苯海拉明）及镇静催眠药（唑吡坦）高度吻合。这些均属于 AGS **Beers 标准**警示高危药物，护士须反对“老了自然如此”的年龄偏见并推动药学重整与减停药。",
+        "option_rationales": {
+          "a": "错误：将可逆的药源性功能衰退归咎于“正常衰老”属于年龄偏见，会延误跌倒与谵妄干预。",
+          "b": "正确：联合医生与药师评估减停 Beers 标准高危药物，直击抗胆碱毒性与跌倒根源。",
+          "c": "错误：长期使用纸尿裤并限制户外行走会加速废用性肌萎缩、依赖与尊严受损。",
+          "d": "错误：增加苯海拉明剂量会严重加重抗胆碱负荷、谵妄、尿潴留与骨折跌倒风险。"
+        },
+        "clinical_decision_steps": [
+          "第 1 步：将功能趋势（TUG 10→18 s）与症状（口干/便秘/迷糊）对齐至新增药物时间轴。",
+          "第 2 步：锁定 Beers 标准高危药（苯海拉明、奥昔布宁、唑吡坦）。",
+          "第 3 步：摒弃年龄刻板印象，启动多学科处方精简（deprescribing）。"
+        ],
+        "educational_objective": "老年人步态恶化（TUG ≥12 s）与意识模糊切忌归为“正常衰老”；优先排查并减停苯海拉明、唑吡坦、奥昔布宁等 Beers 标准药物。"
+      }
+    },
+    "source_style": "qiyue_original",
+    "status": "published"
+  },
+  {
+    "code": "Q-PSY-101",
+    "item_type": "matrix_multiple_choice",
+    "scoring_rule": "zero_one_partial",
+    "client_needs_code": "PI_PSY",
+    "specialty": "Mental Health",
+    "cjmm_step": "evaluate_outcomes",
+    "tags_2026_json": [],
+    "difficulty": -0.4,
+    "max_score": 5,
+    "stem_en": "A nursing preceptor reviews five nurse-to-client statements recorded during inpatient mental health admission interviews. For each statement, indicate whether it is Therapeutic or Nontherapeutic.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "rows": [
+        {
+          "id": "r1",
+          "label": "\"You seem overwhelmed since receiving the test results. Would you like to talk about what worries you most?\""
+        },
+        {
+          "id": "r2",
+          "label": "\"Why did you stop taking your mood stabilizer when you know it keeps you out of the hospital?\""
+        },
+        {
+          "id": "r3",
+          "label": "\"Don't cry—everything is going to turn out completely fine once you start treatment.\""
+        },
+        {
+          "id": "r4",
+          "label": "Sitting quietly beside a grieving client for a minute while maintaining open posture and gentle eye contact."
+        },
+        {
+          "id": "r5",
+          "label": "\"Speaking of being tired, did you get a chance to look at the cafeteria lunch menu yet?\""
+        }
+      ],
+      "columns": [
+        {
+          "id": "therapeutic",
+          "label": "Therapeutic"
+        },
+        {
+          "id": "nontherapeutic",
+          "label": "Nontherapeutic"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_map": {
+        "r1": "therapeutic",
+        "r2": "nontherapeutic",
+        "r3": "nontherapeutic",
+        "r4": "therapeutic",
+        "r5": "nontherapeutic"
+      }
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Therapeutic communication centers on the client using reflection, open-ended questions, and intentional silence; nontherapeutic blocks include asking 'why' (creates defensiveness), offering false reassurance, and changing the subject.",
+        "option_rationales": {
+          "r1": "Therapeutic: Combines making observations/reflecting feelings with an open-ended invitation to explore the client's concerns.",
+          "r2": "Nontherapeutic: Asking 'why' sounds accusatory and forces the client into a defensive justification.",
+          "r3": "Nontherapeutic: Offering false reassurance dismisses the client's genuine fear and makes promises the nurse cannot guarantee.",
+          "r4": "Therapeutic: Intentional silence conveys presence, acceptance, and space for emotional processing without rushing the client.",
+          "r5": "Nontherapeutic: Changing the subject abruptly blocks emotional exploration and signals discomfort with the client's feelings."
+        },
+        "clinical_decision_steps": [
+          "Step 1: Check whether each response keeps the focus on the client's emotions and invites dialogue.",
+          "Step 2: Flag classic communication blocks ('why', false reassurance, topic changing)."
+        ],
+        "educational_objective": "Use reflection, open-ended questions, and therapeutic silence; avoid 'why' questions, false reassurance, and changing the subject."
+      },
+      "zh": {
+        "summary": "治疗性沟通以患者为中心，常用情绪反映、开放式提问与有意识的沉默；非治疗性沟通障碍包括追问“为什么”（引发防御）、虚假安慰以及转移话题。",
+        "option_rationales": {
+          "r1": "治疗性：先反映并点出观察到的情绪，再以开放式提问邀请患者倾诉最担忧的问题。",
+          "r2": "非治疗性：质问“为什么”带有指责感，易迫使患者辩解或产生抵触心理。",
+          "r3": "非治疗性：“一切都会好起来的”属于虚假安慰，否定患者真实痛苦且做出无法保证的承诺。",
+          "r4": "治疗性：静静陪伴与开放姿态是有意识的治疗性沉默，给予哀伤患者表达与消化的空间。",
+          "r5": "非治疗性：突然转向午餐菜单属于转移话题，打断患者情绪表达。"
+        },
+        "clinical_decision_steps": [
+          "第 1 步：判断回应是否聚焦于患者情绪并鼓励进一步沟通。",
+          "第 2 步：精准识别三大沟通雷区（“为什么”、虚假安慰、转移话题）。"
+        ],
+        "educational_objective": "治疗性沟通优选反映 + 开放提问 + 沉默陪伴；严禁追问“为什么”、虚假保证与生硬转移话题。"
+      }
+    },
+    "source_style": "qiyue_original",
+    "status": "published"
+  },
+  {
+    "code": "Q-PSY-102",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "PI_PSY",
+    "specialty": "Mental Health",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": [],
+    "difficulty": -0.3,
+    "max_score": 1,
+    "stem_en": "Two days after a below-the-knee amputation for severe peripheral arterial disease, a client looks away from the residual limb and says softly, \"I don't even recognize myself anymore. My life as a carpenter is completely over.\" Which nursing response is MOST therapeutic?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "\"At least you survived the surgery; many people go through far worse illnesses than this.\""
+        },
+        {
+          "id": "b",
+          "text": "\"You should start thinking positively—prosthetics are amazing nowadays and you will be back to work quickly.\""
+        },
+        {
+          "id": "c",
+          "text": "\"It sounds like this loss feels devastating and you are worried about what it means for your future. Tell me more about what is on your mind.\""
+        },
+        {
+          "id": "d",
+          "text": "\"Have you told your supervisor at work that you might need to switch to a desk job instead?\""
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "c"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Following acute limb loss, clients grieve both body image and role identity. The most therapeutic initial response validates/reflects the emotional pain and uses an open-ended invitation without minimizing the loss, giving premature advice, or offering false reassurance.",
+        "option_rationales": {
+          "a": "Incorrect: Minimizing feelings by comparing suffering invalidates the client's grief.",
+          "b": "Incorrect: 'You should' offers unsolicited advice combined with false reassurance about returning to heavy carpentry work quickly.",
+          "c": "Correct: Accurately reflects grief over body image and occupational identity, then invites the client to share feelings openly.",
+          "d": "Incorrect: Jumping immediately to problem-solving/job changes bypasses the client's emotional grief process."
+        },
+        "clinical_decision_steps": [
+          "Step 1: Identify the client's core emotional theme (loss of body integrity and occupational identity).",
+          "Step 2: Select the response that validates feelings before problem-solving."
+        ],
+        "educational_objective": "When a client expresses grief or altered body image, validate and reflect the emotion using open-ended exploration before offering advice or solutions."
+      },
+      "zh": {
+        "summary": "截肢术后患者常同时经历体像改变与职业身份丧失的双重哀伤。最具治疗性的回应是**先接纳并反映情绪痛苦**，再用开放式语言鼓励倾诉，而非淡化痛苦、说教安慰或过早跳入职业规划。",
+        "option_rationales": {
+          "a": "错误：拿他人更惨的经历作比较会否定并淡化患者当下的真实悲痛。",
+          "b": "错误：“你应该积极思考”属于强加说教，且保证能很快恢复木工工作属于虚假安慰。",
+          "c": "正确：准确反映患者的失落感与未来担忧，并用开放式邀请支持其进一步表达。",
+          "d": "错误：患者正处急性哀伤期，立即讨论转岗文职跳过了情绪处理阶段。"
+        },
+        "clinical_decision_steps": [
+          "第 1 步：提炼患者表达的核心情绪（体像丧失与职业认同危机）。",
+          "第 2 步：遵循“先共情反映、后探讨方案”的原则选出最佳回应。"
+        ],
+        "educational_objective": "面对体像改变或重大丧失时，首选反映情绪 + 开放式倾诉邀请，避免说教、淡化比较与过早给建议。"
+      }
+    },
+    "source_style": "qiyue_original",
+    "status": "published"
+  },
+  {
+    "code": "Q-PSY-103",
+    "item_type": "ordered_response",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "PI_PSY",
+    "specialty": "Mental Health / Safety",
+    "cjmm_step": "prioritize_hypotheses",
+    "tags_2026_json": [],
+    "difficulty": 0.6,
+    "max_score": 1,
+    "stem_en": "During an evening medication pass on a general medical unit, an admitted client quietly says, \"I hid two bottles of extra-strength pills in my backpack and plan to take them all once my roommate falls asleep.\" Arrange the nurse's actions in the safest priority sequence.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "notify_team",
+          "text": "Notify the attending provider and psychiatric consultation service urgently to obtain formal suicide precaution orders and treatment adjustments."
+        },
+        {
+          "id": "stay_1to1",
+          "text": "Stay with the client continuously and call for another staff member to initiate uninterrupted 1:1 visual observation."
+        },
+        {
+          "id": "safety_plan",
+          "text": "Once the acute crisis stabilizes, collaborate with the client on a written coping and crisis safety plan with trusted contacts and hotline resources."
+        },
+        {
+          "id": "assess_risk",
+          "text": "Directly assess the specificity of the plan, immediate intent, lethality of the method, and whether any substances have already been taken."
+        },
+        {
+          "id": "remove_means",
+          "text": "With security/staff assistance per policy, safely search the room and backpack to remove the hidden pills and all other self-harm hazards."
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_order": [
+        "stay_1to1",
+        "assess_risk",
+        "remove_means",
+        "notify_team",
+        "safety_plan"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Immediate physical safety comes first in an acute suicidal crisis with a stated plan and accessible means: never leave the client alone (initiate 1:1 observation), directly assess intent/lethality/prior ingestion, secure the environment by removing lethal means, escalate urgently to the provider for formal orders, and complete collaborative safety planning only after acute stabilization.",
+        "option_rationales": {
+          "stay_1to1": "Step 1: Never leave a client with imminent suicidal intent alone; continuous 1:1 visual observation is the immediate lifesaving priority.",
+          "assess_risk": "Step 2: Direct inquiry clarifies immediate intent, lethality, plan specificity, and whether the client has already ingested any pills (requiring emergency toxicology/medical intervention).",
+          "remove_means": "Step 3: Eliminating the accessible pills, cords, sharps, and ligature risks removes immediate lethal means from the environment.",
+          "notify_team": "Step 4: Urgent provider/psychiatry notification ensures formal suicide precaution orders, medical evaluation, and ongoing crisis management.",
+          "safety_plan": "Step 5: Collaborative crisis safety planning (not an ineffective 'no-suicide contract') is completed once acute imminent danger is stabilized."
+        },
+        "clinical_decision_steps": [
+          "Step 1: Establish continuous physical safety (1:1 visual observation) before leaving the bedside.",
+          "Step 2: Assess imminent risk/prior ingestion and secure lethal means from the room.",
+          "Step 3: Escalate for formal orders now; save collaborative written safety planning for after acute stabilization."
+        ],
+        "educational_objective": "Acute suicide crisis sequence: stay/1:1 observation -> assess plan/means/lethality/ingestion -> remove hazards -> notify provider urgently -> collaborate on safety plan (never rely on a no-suicide contract)."
+      },
+      "zh": {
+        "summary": "面临有明确计划且持有致死工具的急性自杀危机时，首要原则是**绝不让患者独处**：立即启动一对一（1:1）持续视线看护 → 直接评估计划具体性、意图、致死性及是否已服药 → 按规定移除危险物品 → 紧急汇报医生与精神科会诊 → 危机稳定后共同制定安全计划（而非签署无效的“不自杀承诺书”）。",
+        "option_rationales": {
+          "stay_1to1": "第 1 步：立即陪伴患者并呼叫支援启动不间断 1:1 视觉看护，绝对不可单独离开。",
+          "assess_risk": "第 2 步：直接评估自杀意图、方式致死性及是否已提前吞服药物（决定是否需急诊洗胃/解毒）。",
+          "remove_means": "第 3 步：在安保/同事协助下安全清查背包与病房，移除藏匿药物及其他自伤隐患。",
+          "notify_team": "第 4 步：紧急通知主管医生与精神科会诊，下达正式防自杀医嘱并调整治疗。",
+          "safety_plan": "第 5 步：待急性风险控制稳定后，与患者共同制订危机应对安全计划及紧急联络方式。"
+        },
+        "clinical_decision_steps": [
+          "第 1 步：第一秒锁死人身安全（1:1 不离人）。",
+          "第 2 步：评估致死风险/是否已服药，并迅速清除环境中致死物品。",
+          "第 3 步：立即升级汇报团队，待稳定后再完成书面安全计划。"
+        ],
+        "educational_objective": "急性自杀干预顺序：不离人 1:1 → 评意图/致死性/已服药 → 清除危险物 → 急报团队 → 稳定后制定安全计划（弃用“不自杀承诺书”）。"
+      }
+    },
+    "source_style": "qiyue_original",
+    "status": "published"
+  },
+  {
+    "code": "Q-PSY-104",
+    "item_type": "sata",
+    "scoring_rule": "plus_minus",
+    "client_needs_code": "PI_PSY",
+    "specialty": "Mental Health",
+    "cjmm_step": "generate_solutions",
+    "tags_2026_json": [],
+    "difficulty": 0.1,
+    "max_score": 3,
+    "stem_en": "A client admitted with severe major depressive disorder exhibits anhedonia, psychomotor retardation, early-morning awakening, and minimal speech. Which nursing interventions are MOST appropriate? Select all that apply.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Offer simple, concrete choices such as, \"Would you prefer the blue shirt or the gray shirt today?\""
+        },
+        {
+          "id": "b",
+          "text": "Schedule brief, structured daily activities with one-on-one nurse encouragement rather than demanding group debates."
+        },
+        {
+          "id": "c",
+          "text": "Maintain close safety monitoring if the client shows a sudden, unexplained surge in energy and cheerfulness after days of despair."
+        },
+        {
+          "id": "d",
+          "text": "Reassure the client enthusiastically that keeping busy in high-energy competitive games will quickly cure the depression."
+        },
+        {
+          "id": "e",
+          "text": "Wait silently for the client to initiate all meals and hygiene independently so autonomy is never pressured."
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_ids": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Care for severe depression accommodates slowed cognition and low energy by giving simple concrete choices, structuring short manageable routines, and heightening suicide vigilance when mood or energy abruptly lifts (the client may now have the energy to carry out a plan).",
+        "option_rationales": {
+          "a": "Correct: Severe depression impairs concentration and decision-making; simple two-option choices preserve dignity without overwhelming the client.",
+          "b": "Correct: Brief, predictable activities with supportive presence prevent isolation without inducing failure from demanding tasks.",
+          "c": "Correct: A sudden unexplained mood improvement or energy surge (especially early in antidepressant therapy) is a classic warning sign of imminent suicide risk because energy returns before hopelessness resolves.",
+          "d": "Incorrect: Overly cheerful minimization and competitive high-energy tasks overwhelm severely depressed clients and worsen feelings of inadequacy.",
+          "e": "Incorrect: Clients with psychomotor retardation often cannot initiate self-care alone; nurses must gently assist and cue meals, fluids, and hygiene."
+        },
+        "clinical_decision_steps": [
+          "Step 1: Match interventions to low energy and impaired executive function (simple choices, brief structured tasks).",
+          "Step 2: Maintain vigilance for the paradox of returning energy triggering higher suicide-action risk."
+        ],
+        "educational_objective": "In severe depression, offer simple concrete choices, provide brief structured activities, assist with basic needs, and increase suicide monitoring if energy suddenly spikes."
+      },
+      "zh": {
+        "summary": "重度抑郁发作伴精神运动性迟滞患者的护理应顺应其低能量与注意力受损特点：提供简单具体的二选一、安排简短有结构的日常活动，并在患者出现**突然无明显原因的情绪好转或精力骤增**时高度警惕自杀风险（执行力恢复而绝望感未消）。",
+        "option_rationales": {
+          "a": "正确：重度抑郁者难以做复杂决定，给出具体二选一可减少挫败感并保留尊严。",
+          "b": "正确：简短、规律、一对一支持的活动能逐步打破退缩，避免高强度辩论造成压力。",
+          "c": "正确：重度抑郁后突然莫名轻松或精力大增（尤其刚启动抗抑郁药时）常提示已下定自杀决心且具备行动力，属高危预警！",
+          "d": "错误：过度亢奋地劝说及竞争性活动会让患者感到更无能和不被理解。",
+          "e": "错误：精神运动性迟滞者常无力主动进食洗漱，护士必须主动温和协助并鼓励摄入水分与营养。"
+        },
+        "clinical_decision_steps": [
+          "第 1 步：针对低精力与认知迟缓采取“简化选择 + 短时结构化活动”。",
+          "第 2 步：牢记“精力骤升 = 自杀实施高危期”的评估警戒线。"
+        ],
+        "educational_objective": "重度抑郁护理要点：简单具体选择、简短规律活动、主动协助进食卫生；一旦精力或情绪突然反常抬升，立即升级自杀防护！"
+      }
+    },
+    "source_style": "qiyue_original",
+    "status": "published"
+  },
+  {
+    "code": "Q-PSY-105",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "PI_PSY",
+    "specialty": "Mental Health",
+    "cjmm_step": "generate_solutions",
+    "tags_2026_json": [],
+    "difficulty": -0.5,
+    "max_score": 1,
+    "stem_en": "A client admitted with bipolar I disorder in an acute manic episode sleeps only 2 hours per night, paces continuously down the hallway, speaks loudly with flight of ideas, and has lost 2.3 kg (5 lb) in 5 days. Which dietary and environmental plan is MOST appropriate?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Escort the client to the busy main dining room for a three-course meal with coffee to encourage socializing"
+        },
+        {
+          "id": "b",
+          "text": "Provide high-calorie portable finger foods and fluids frequently in a calm, low-stimulation setting"
+        },
+        {
+          "id": "c",
+          "text": "Place the client in a competitive table-tennis tournament to burn off excess physical energy before dinner"
+        },
+        {
+          "id": "d",
+          "text": "Withhold snacks between meals so the client will feel hungry enough to sit still for scheduled meals"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "b"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Acute mania creates extreme caloric expenditure, dehydration risk, and inability to sit still. Offering high-calorie, high-protein portable finger foods (e.g., peanut butter sandwich, cheese cubes, banana, smoothie) plus fluids in a low-stimulation environment meets physiologic survival needs safely.",
+        "option_rationales": {
+          "a": "Incorrect: Busy dining areas overstimulate the client, and caffeine worsens agitation, tachycardia, and insomnia.",
+          "b": "Correct: Portable high-calorie finger foods and fluids accommodate constant pacing while a quiet, low-stimulation environment reduces escalating agitation.",
+          "c": "Incorrect: Competitive activities heighten stimulation and mania; brief noncompetitive walks with staff are safer if activity is needed.",
+          "d": "Incorrect: Withholding snacks risks exhaustion, dehydration, and severe nutritional deficit in a hyperactive manic client."
+        },
+        "clinical_decision_steps": [
+          "Step 1: Prioritize physiologic exhaustion/dehydration (ABC/Maslow) during acute mania.",
+          "Step 2: Choose portable nutrition (finger foods) + low-stimulation milieu over stimulants or competition."
+        ],
+        "educational_objective": "For acute bipolar mania, provide high-calorie portable finger foods, frequent fluids, rest periods, and a calm low-stimulation environment—avoid caffeine and competitive games."
+      },
+      "zh": {
+        "summary": "双相障碍急性躁狂期患者能量消耗极大、脱水风险高且无法静坐进餐。最佳护理方案是在**低刺激安静环境**中频繁提供**高热量便携式手抓食物（finger foods）**及足量液体（如花生酱三明治、奶酪块、香蕉、奶昔）。",
+        "option_rationales": {
+          "a": "错误：嘈杂餐厅会加重刺激，咖啡因会加剧激越、心动过速及失眠。",
+          "b": "正确：便携高热量食物配合低刺激环境，既顺应来回踱步又保障基础营养与水合。",
+          "c": "错误：竞技类比赛会进一步刺激情绪升级；如需耗能宜安排工作人员陪同的简短非竞争性散步。",
+          "d": "错误：扣留加餐会迅速导致体力衰竭、脱水及低血糖等危险。"
+        },
+        "clinical_decision_steps": [
+          "第 1 步：以生理安全优先（防营养耗竭与脱水）。",
+          "第 2 步：锁定躁狂期金标准组合：便携高热量手抓食 + 补液 + 低刺激环境。"
+        ],
+        "educational_objective": "躁狂急性期护理口诀：手抓高热勤补液，安静低刺激促休息，禁咖啡因禁竞技。"
+      }
+    },
+    "source_style": "qiyue_original",
+    "status": "published"
+  },
+  {
+    "code": "Q-PSY-106",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "PI_PSY",
+    "specialty": "Mental Health",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": [],
+    "difficulty": 0.0,
+    "max_score": 1,
+    "stem_en": "A client admitted with paranoid schizophrenia refuses a hospital lunch tray and states anxiously, \"The kitchen staff replaced my food with poison, and my stomach has metal gears inside it!\" Which nursing response is MOST appropriate?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "\"That is impossible—your stomach is completely normal and nobody in this hospital would ever poison you.\""
+        },
+        {
+          "id": "b",
+          "text": "\"I will taste your tray first and ask the chef to switch shifts so they cannot touch your food again.\""
+        },
+        {
+          "id": "c",
+          "text": "\"I understand that feels frightening to you. I do not see any poison here, and I can offer you sealed prepackaged food or unopened containers while we sit together.\""
+        },
+        {
+          "id": "d",
+          "text": "\"Why do you think the kitchen staff would want to hurt you specifically? Tell me every detail about the metal gears.\""
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "c"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Fixed delusions cannot be argued away with logic, nor should the nurse reinforce them by agreeing or asking for elaborate details. The therapeutic approach acknowledges the client's underlying fear, gently presents reality without confrontation, offers practical safety reassurance (sealed/prepackaged food), and redirects to reality-based support.",
+        "option_rationales": {
+          "a": "Incorrect: Directly arguing with a fixed delusion entrenches defensiveness and breaks therapeutic trust.",
+          "b": "Incorrect: Tasting the food and removing staff reinforces the false belief that poisoning is plausible.",
+          "c": "Correct: Validates the emotion (fear), calmly states non-confrontational reality, and meets nutrition safely using sealed prepackaged food items.",
+          "d": "Incorrect: Probing elaborate details about the delusion strengthens focus on fixed false beliefs rather than grounding the client."
+        },
+        "clinical_decision_steps": [
+          "Step 1: Apply the delusion rule: neither argue with nor validate/reinforce the false belief.",
+          "Step 2: Validate the emotion (fear/anxiety), state reality gently, and solve nutrition pragmatically (sealed containers)."
+        ],
+        "educational_objective": "For paranoid or somatic delusions, validate the feeling (never argue or reinforce the delusion), calmly present reality, and offer practical trust-building choices such as sealed prepackaged foods."
+      },
+      "zh": {
+        "summary": "面对固定妄想（被害妄想/躯体妄想），护理铁律是**既不争辩反驳，也不认同强化或深挖细节**。正确做法是接纳背后的恐惧情绪、温和陈述现实，并以务实方式保障进食（提供密封独立包装食品）。",
+        "option_rationales": {
+          "a": "错误：直接用逻辑反驳妄想会激怒患者或加深不信任感。",
+          "b": "错误：替患者试吃及调离厨师相当于变相认同“投毒可能存在”，强化了妄想。",
+          "c": "正确：先共情恐惧，温和说明自己未看到毒物，并提供密封未开封食品解决进食需求。",
+          "d": "错误：追问“金属齿轮”细节会让患者更沉溺于妄想内容，不利于回归现实。"
+        },
+        "clinical_decision_steps": [
+          "第 1 步：紧守妄想沟通原则：不争辩、不附和、不深挖。",
+          "第 2 步：共情恐惧 + 温和呈现现实 + 密封食物务实保障营养。"
+        ],
+        "educational_objective": "被害/躯体妄想护理：接纳恐惧情绪、不争不附和、温和呈现实相；怀疑投毒时提供未开封密封包装食品。"
+      }
+    },
+    "source_style": "qiyue_original",
+    "status": "published"
+  },
+  {
+    "code": "Q-PSY-107",
+    "item_type": "sata",
+    "scoring_rule": "zero_one_partial",
+    "client_needs_code": "PI_PSY",
+    "specialty": "Mental Health",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": [],
+    "difficulty": -0.4,
+    "max_score": 3,
+    "stem_en": "A hospitalized client suddenly develops a severe panic attack with diaphoresis, trembling, HR 128/min, and shouts, \"I can't breathe, I'm going to lose my mind!\" Which THREE nursing interventions should be implemented immediately? Select three options.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "select_count": 3,
+      "options": [
+        {
+          "id": "a",
+          "text": "Remain physically present with the client and guide them to a quiet area with minimal sensory stimulation."
+        },
+        {
+          "id": "b",
+          "text": "Use a calm, steady tone with brief, concrete sentences such as, \"I am here with you. You are safe.\""
+        },
+        {
+          "id": "c",
+          "text": "Coach the client through slow, paced diaphragmatic breathing (inhale gently, slow prolonged exhale) and simple sensory grounding."
+        },
+        {
+          "id": "d",
+          "text": "Leave the client alone in the room for 15 minutes with the door shut so they can regain control privately."
+        },
+        {
+          "id": "e",
+          "text": "Review a detailed pamphlet on cognitive-behavioral therapy restructuring triggers while the client is hyperventilating."
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_ids": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "During severe-to-panic level anxiety, the client's perceptual field narrows dramatically and cognitive learning is blocked. Priority interventions are staying present in a quiet setting, using calm short sentences, and guiding slow breathing/grounding—never leaving the client alone or attempting complex teaching.",
+        "option_rationales": {
+          "a": "Correct: Staying present prevents abandonment terror, and reducing stimuli helps lower autonomic arousal.",
+          "b": "Correct: Short, simple, calm phrases match the client's narrowed perceptual field during panic.",
+          "c": "Correct: Paced diaphragmatic breathing counters hyperventilation/respiratory alkalosis while grounding brings focus back to the present.",
+          "d": "Incorrect: Never leave a client in acute panic alone; isolation escalates terror and safety risk.",
+          "e": "Incorrect: Teaching and CBT exploration must wait until anxiety drops to mild-to-moderate levels; the client cannot process complex info during panic."
+        },
+        "clinical_decision_steps": [
+          "Step 1: Match intervention intensity to panic-level narrowed perception (safety, presence, short phrases).",
+          "Step 2: Reverse physiologic hyperventilation with slow paced breathing and grounding before any education."
+        ],
+        "educational_objective": "During an acute panic attack: stay with the client, reduce stimuli, speak in short calm sentences, and guide slow breathing—never leave alone or teach complex material."
+      },
+      "zh": {
+        "summary": "急性惊恐发作时患者感知范围极度窄化、无法吸收复杂信息。首选护理行动是**陪伴在旁并移至安静环境**、**使用简短平稳的安抚语句**、**引导缓慢腹式呼吸及感官着陆（grounding）**；严禁独留患者或趁机宣教。",
+        "option_rationales": {
+          "a": "正确：持续陪伴可消除失控孤立感，减少声光刺激有助于平复交感神经亢奋。",
+          "b": "正确：简短、具体、平稳的句子最契合惊恐期窄化的注意力。",
+          "c": "正确：引导慢吸慢呼可纠正过度通气与呼吸性碱中毒，着陆技术帮助聚焦当下安全环境。",
+          "d": "错误：严禁将急性惊恐患者独自关在房间里，会加剧濒死恐惧与安全风险。",
+          "e": "错误：认知重建等宣教必须等焦虑降至轻中度后再进行，惊恐高峰期宣教完全无效。"
+        },
+        "clinical_decision_steps": [
+          "第 1 步：紧扣惊恐期感知窄化特点（陪伴、减刺激、短句）。",
+          "第 2 步：以慢呼吸和着陆法稳定生理唤醒，宣教一律延后。"
+        ],
+        "educational_objective": "惊恐发作急护三件套：不离人、简短稳句、慢呼吸着陆；禁独处、禁高峰期做宣教。"
+      }
+    },
+    "source_style": "qiyue_original",
+    "status": "published"
+  },
+  {
+    "code": "Q-PSY-108",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "PI_PSY",
+    "specialty": "Mental Health / Abuse & Legal",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": [],
+    "difficulty": 0.1,
+    "max_score": 1,
+    "stem_en": "A military veteran with chronic post-traumatic stress disorder (PTSD) is admitted for elective knee surgery. Whenever staff enter quietly from behind or flick the fluorescent lights abruptly, the client gasps, tenses rigidly, and shouts defensively. Which trauma-informed nursing action is MOST appropriate?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Knock, announce name and role, enter within the client's line of sight, ask permission before touching, and explain each step before acting"
+        },
+        {
+          "id": "b",
+          "text": "Dim the room completely, slip in silently while checking vitals, and avoid speaking so the client is not disturbed"
+        },
+        {
+          "id": "c",
+          "text": "Firmly close the door behind the nurse and stand between the client and the exit to reassure the client of privacy"
+        },
+        {
+          "id": "d",
+          "text": "Request routine physical restraints at night to prevent accidental injury during hypervigilant startle episodes"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "a"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Trauma-informed care for PTSD emphasizes psychological safety, predictability, choice, and control. Knocking, announcing identity, staying visible (never approaching from behind), asking permission prior to physical contact, and narrating steps reduce startle triggers and hypervigilance.",
+        "option_rationales": {
+          "a": "Correct: Predictability, transparency, visible approach, and asking consent before touch restore perceived safety and control.",
+          "b": "Incorrect: Entering silently in the dark directly triggers startle reflexes and perceived ambush threats in PTSD.",
+          "c": "Incorrect: Blocking the exit or shutting the door tightly can make a trauma survivor feel trapped, intensifying fight-or-flight arousal.",
+          "d": "Incorrect: Restraints re-traumatize PTSD clients, strip autonomy, and escalate agitation."
+        },
+        "clinical_decision_steps": [
+          "Step 1: Identify environmental and interpersonal triggers (sudden lights, surprise touch, unseen approach, feeling trapped).",
+          "Step 2: Apply core trauma-informed principles (predictability, transparency, choice/consent, clear exit path)."
+        ],
+        "educational_objective": "Trauma-informed care for PTSD: knock and announce yourself, approach within line of sight, explain steps, ask permission before touching, and avoid blocking exits or sneaking up silently."
+      },
+      "zh": {
+        "summary": "针对创伤后应激障碍（PTSD）患者的**创伤知情护理（trauma-informed care）**核心在于可预测性、知情同意与控制感：敲门通告身份、在视线内走近、操作前逐步说明并征得同意再触碰，可显著降低惊跳与高警觉反应。",
+        "option_rationales": {
+          "a": "正确：透明告知、视线内靠近及触碰前征询许可，帮助患者恢复安全感与掌控感。",
+          "b": "错误：摸黑无声靠近极易诱发伏击联想与强烈惊跳防御反应。",
+          "c": "错误：紧闭房门并挡住出口会使创伤幸存者产生被困感，激发战逃反应。",
+          "d": "错误：身体约束会造成严重二次创伤，属于极度不恰当且违背伦理的措施。"
+        },
+        "clinical_decision_steps": [
+          "第 1 步：识别惊跳诱因（突兀强光、背后悄近、未经许可触碰、出口被堵）。",
+          "第 2 步：运用创伤知情原则（可预测、留视野、先征询、留出口）。"
+        ],
+        "educational_objective": "PTSD 创伤知情护理：敲门自报身份、视线内靠近、触碰前征询许可、操作前分步说明，绝不摸黑潜入或堵住出口。"
+      }
+    },
+    "source_style": "qiyue_original",
+    "status": "published"
+  },
+  {
+    "code": "Q-PSY-109",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "PI_PSY",
+    "specialty": "Mental Health",
+    "cjmm_step": "generate_solutions",
+    "tags_2026_json": [],
+    "difficulty": 0.2,
+    "max_score": 1,
+    "stem_en": "A client admitted with severe obsessive-compulsive disorder (OCD) repeatedly flips the room light switch and checks the door latch 30 times each morning, resulting in reddened, cracked knuckles and delayed morning medications. Which nursing plan is MOST therapeutic during the first week of hospitalization?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Physically lock the light switch panel immediately on day 1 so the client cannot perform the ritual"
+        },
+        {
+          "id": "b",
+          "text": "Perform the lock-and-switch checks for the client each morning to save time and protect the client's hands"
+        },
+        {
+          "id": "c",
+          "text": "Initially allow designated time for the ritual while protecting skin integrity, then gradually collaborate to set limits and teach anxiety-coping skills"
+        },
+        {
+          "id": "d",
+          "text": "Remind the client firmly that checking the latch 30 times is illogical and ask them to stop right away"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "c"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Compulsive rituals temporarily neutralize intense anxiety. Abruptly blocking them early in care provokes unbearable panic, while performing them for the client reinforces the cycle. Best practice allows structured time for the ritual initially (keeping skin/safety protected), then gradually negotiates shorter limits as coping strategies develop.",
+        "option_rationales": {
+          "a": "Incorrect: Abruptly prohibiting the ritual on day 1 triggers severe acute panic because the client lacks alternate coping skills.",
+          "b": "Incorrect: Participating in or performing the ritual for the client reinforces compulsive dependence and worsens OCD long term.",
+          "c": "Correct: Balances immediate anxiety containment and skin safety with gradual, collaborative response prevention and coping skills.",
+          "d": "Incorrect: Clients with OCD usually already recognize the behavior is irrational; pointing out logic causes shame without relieving the compulsion."
+        },
+        "clinical_decision_steps": [
+          "Step 1: Protect immediate safety (skin breakdown, timely meds) without inducing panic.",
+          "Step 2: Apply staged OCD care: allow scheduled time initially -> protect skin/teach relaxation -> gradually shorten limits."
+        ],
+        "educational_objective": "For OCD rituals, allow scheduled time initially and protect physical safety/skin, then gradually limit the ritual as coping skills increase—never abruptly block or perform it for the client."
+      },
+      "zh": {
+        "summary": "强迫行为旨在暂时缓解剧烈焦虑。住院初期**严禁强行粗暴打断**（会诱发重度惊恐），也**不可代为执行仪式**（会强化强迫循环）。最佳方案是初期安排固定时间允许执行并保护皮肤安全，随后逐步协商缩时并训练应对焦虑技巧。",
+        "option_rationales": {
+          "a": "错误：入院首日强行封锁开关会剥夺患者唯一缓冲机制，引发极端惊恐发作。",
+          "b": "错误：护士代为检查门锁开关会强化强迫行为循环，不利于康复。",
+          "c": "正确：兼顾急性期防惊恐与皮肤保护，再循序渐进联合患者制定限时与替代放松策略。",
+          "d": "错误：大多数强迫症患者明知行为不合理但无法自控，批评“不合逻辑”只会加深羞耻感。"
+        },
+        "clinical_decision_steps": [
+          "第 1 步：守住皮肤与用药安全，同时避免骤停仪式引爆惊恐。",
+          "第 2 步：遵循三步法则：初期留定时 → 教替代减压 → 逐步缩时限。"
+        ],
+        "educational_objective": "OCD 强迫仪式护理：初期允许定时执行 + 保护受损皮肤，随后逐步协商缩短；既不骤停封堵，也不代做强化。"
+      }
+    },
+    "source_style": "qiyue_original",
+    "status": "published"
+  },
+  {
+    "code": "Q-PSY-110",
+    "item_type": "sata",
+    "scoring_rule": "plus_minus",
+    "client_needs_code": "PI_PSY",
+    "specialty": "Mental Health",
+    "cjmm_step": "generate_solutions",
+    "tags_2026_json": [],
+    "difficulty": 0.5,
+    "max_score": 3,
+    "stem_en": "A client with borderline personality disorder tells the day-shift nurse, \"You are the only one here who actually cares about me! The night nurse hates me and lied about my discharge date.\" Which nursing actions maintain therapeutic boundaries and prevent staff splitting? Select all that apply.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Acknowledge the client's frustration calmly while stating objectively that all team members follow the same individualized care plan."
+        },
+        {
+          "id": "b",
+          "text": "Communicate the interaction clearly during brief interdisciplinary team huddles so all shifts enforce consistent limits and messaging."
+        },
+        {
+          "id": "c",
+          "text": "Offer to double-check the written discharge plan together neutrally without criticizing the night-shift nurse."
+        },
+        {
+          "id": "d",
+          "text": "Promise the client that you will personally handle all future discussions so they never have to interact with the night nurse again."
+        },
+        {
+          "id": "e",
+          "text": "Agree to keep the complaint a secret between you and the client to preserve a trusting bond."
+        },
+        {
+          "id": "f",
+          "text": "Tell the client bluntly that manipulative comments will result in immediate loss of unit privileges."
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_ids": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Splitting (idealizing one staff member while devaluing another) is a hallmark defense in borderline personality disorder. Consistent team-wide communication, neutral non-punitive validation, transparent written plans, and firm boundaries protect both the client and treatment cohesion.",
+        "option_rationales": {
+          "a": "Correct: Validates emotion without endorsing splitting and reinforces unified team care.",
+          "b": "Correct: Frequent interdisciplinary team huddles align limits, expectations, and communication across all shifts to eliminate splitting gaps.",
+          "c": "Correct: Reviewing factual written documentation neutrally redirects anxiety to reality without attacking colleagues.",
+          "d": "Incorrect: Taking over colleagues' roles reinforces idealization/devaluation and severely fractures unit consistency.",
+          "e": "Incorrect: Keeping secrets violates professional boundaries and directly enables splitting.",
+          "f": "Incorrect: Punitive threats escalate abandonment fears, anger, and self-harm risk rather than setting calm matter-of-fact limits."
+        },
+        "clinical_decision_steps": [
+          "Step 1: Recognize splitting behavior (idealizing day nurse vs devaluing night nurse).",
+          "Step 2: Counter with neutral empathy, factual clarity, and tight cross-shift team consistency."
+        ],
+        "educational_objective": "Prevent splitting in borderline personality disorder with calm neutral validation, consistent team-wide limits, frequent shift huddles, and zero secrecy or favoritism."
+      },
+      "zh": {
+        "summary": "“分裂”（把一方理想化、把另一方贬低）是边缘型人格障碍的典型防御机制。护士应对关键在于**情绪接纳但态度中立**、**跨班次团队信息同步与界限一致**、以及**回到书面事实**，杜绝偏袒、保密或惩罚性威胁。",
+        "option_rationales": {
+          "a": "正确：先接纳沮丧情绪，同时客观说明全团队执行同一套治疗计划，不陷入分裂阵营。",
+          "b": "正确：多学科简短交接碰头可统一各班次话术与规则界限，消除被分裂的缝隙。",
+          "c": "正确：中立地核对书面出院计划，既澄清事实又不贬低夜班同事。",
+          "d": "错误：包揽同事沟通任务会助长理想化/贬低分裂循环。",
+          "e": "错误：答应为患者保守秘密破坏专业界限并直接纵容分裂行为。",
+          "f": "错误：威胁取消特权属惩罚性沟通，会触发被遗弃感、愤怒甚至自伤风险。"
+        },
+        "clinical_decision_steps": [
+          "第 1 步：识别分裂信号（捧白班踩夜班）。",
+          "第 2 步：以“中立接纳 + 核实书面计划 + 跨班次统一界限”破解分裂。"
+        ],
+        "educational_objective": "边缘型人格分裂应对：态度中立、跨班次规则一致、勤开团队碰头会；严禁包庇偏袒、严禁替患者保密、严禁惩罚恐吓。"
+      }
+    },
+    "source_style": "qiyue_original",
+    "status": "published"
+  },
+  {
+    "code": "Q-PSY-111",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "PI_PSY",
+    "specialty": "Mental Health",
+    "cjmm_step": "analyze_cues",
+    "tags_2026_json": [],
+    "difficulty": 0.4,
+    "max_score": 1,
+    "stem_en": "A client has visited primary care six times in 3 months for persistent abdominal cramping and headaches. Extensive labs, imaging, and endoscopy are normal, yet the client remains genuinely distressed and anxious about having a hidden fatal disease. Which nursing intervention aligns BEST with caring for somatic symptom disorder?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Explain plainly that the symptoms are imaginary and all in the client's head so unnecessary visits will stop"
+        },
+        {
+          "id": "b",
+          "text": "Acknowledge the client's physical discomfort as real, schedule brief regular visits independent of new symptoms, and teach stress-coping strategies"
+        },
+        {
+          "id": "c",
+          "text": "Advocate for repeating full-body CT imaging at every appointment to reassure the client that nothing was missed"
+        },
+        {
+          "id": "d",
+          "text": "Spend extended 1-hour sessions each week reviewing every bodily sensation in detail to validate the client's concern"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "b"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "In somatic symptom disorder, the physical distress is genuinely experienced (not feigned or imagined). Best practice validates the distress, schedules brief, consistent follow-up visits independent of symptom spikes (reducing secondary reinforcement), avoids repetitive invasive testing without new objective findings, and gently shifts focus toward adaptive stress coping.",
+        "option_rationales": {
+          "a": "Incorrect: The client is genuinely suffering, not faking; dismissing symptoms as 'in your head' destroys rapport and worsens doctor-shopping.",
+          "b": "Correct: Validates genuine discomfort while detaching attention from new complaints through predictable brief visits and coping skills.",
+          "c": "Incorrect: Repeating unnecessary diagnostic imaging reinforces health anxiety, increases radiation/iatrogenic harm, and fuels reassurance-seeking.",
+          "d": "Incorrect: Prolonged focus on every bodily sensation reinforces somatic preoccupation and secondary gain."
+        },
+        "clinical_decision_steps": [
+          "Step 1: Remember that somatic symptoms are real experiences—NOT malingering.",
+          "Step 2: Break symptom-seeking reinforcement via scheduled brief visits + avoid repeat unnecessary tests + build coping skills."
+        ],
+        "educational_objective": "For somatic symptom disorder, acknowledge discomfort as real, schedule brief routine visits unrelated to new symptoms, avoid unnecessary repeat testing, and redirect toward stress-coping strategies."
+      },
+      "zh": {
+        "summary": "躯体症状障碍患者的躯体痛苦是**真实体验**而非装病。核心护理策略是承认不适真实存在、安排与新症状无关的**简短定期随访**（减少强化）、避免无新客观体征的重复侵入性检查，并逐步引导压力应对。",
+        "option_rationales": {
+          "a": "错误：说“都是你幻想出来的”会彻底破坏护患信任并促使患者不断辗转就医。",
+          "b": "正确：既接纳真实感受，又通过固定简短随访切断“靠加重症状换取关注”的强化回路，并教授减压技巧。",
+          "c": "错误：反复进行无指征 CT 检查不仅增加辐射与医疗伤害，还会强化健康焦虑与反复求证行为。",
+          "d": "错误：每周长时间详谈每一个躯体细节会加深对身体感觉的过度关注。"
+        },
+        "clinical_decision_steps": [
+          "第 1 步：区分躯体症状障碍与装病——痛苦真实存在。",
+          "第 2 步：运用“接纳感受 + 固定简短随访 + 避免重复检查 + 引导应对”组合策略。"
+        ],
+        "educational_objective": "躯体症状障碍护理：承认痛苦真实存在，安排独立于新症状的简短定期随访，避免无指征重复检查，聚焦减压与功能恢复。"
+      }
+    },
+    "source_style": "qiyue_original",
+    "status": "published"
+  },
+  {
+    "code": "Q-PSY-112",
+    "item_type": "bowtie",
+    "scoring_rule": "zero_one_partial",
+    "client_needs_code": "PI_PSY",
+    "specialty": "Mental Health / Eating Disorders",
+    "cjmm_step": "prioritize_hypotheses",
+    "tags_2026_json": [
+      "clinical_trend"
+    ],
+    "difficulty": 0.9,
+    "max_score": 5,
+    "stem_en": "A 21-year-old client admitted with severe restrictive anorexia nervosa (BMI 14.2 kg/m2) is receiving rapid enteral nutritional rehabilitation. Review the trended EHR panel and complete the bow-tie diagram by selecting ONE condition most likely, TWO priority actions to take, and TWO parameters to monitor.",
+    "ehr_tabs_json": [
+      {
+        "tab_name": "Refeeding Trend (Hospital Days 1-4)",
+        "content": "Day 1 (admission): PO4 3.4 mg/dL | K+ 3.9 mEq/L | Mg2+ 2.0 mg/dL | HR 54 | Wt 38.6 kg | No edema | A&Ox4\nDay 3 (feeds escalated to 2,200 kcal/day): PO4 2.1 mg/dL | K+ 3.2 mEq/L | Mg2+ 1.6 mg/dL | HR 88 | Wt 39.8 kg | Trace ankle edema\nDay 4 (today): PO4 1.4 mg/dL (critical low) | K+ 2.8 mEq/L | Mg2+ 1.3 mg/dL | HR 118 with frequent PVCs | RR 26 | Wt 41.2 kg | 2+ bilateral pedal edema | New weakness & mild confusion"
+      }
+    ],
+    "content_json": {
+      "condition_prompt": "Condition Most Likely (Select 1)",
+      "actions_prompt": "Actions to Take (Select 2)",
+      "parameters_prompt": "Parameters to Monitor (Select 2)",
+      "conditions": [
+        {
+          "id": "refeeding",
+          "text": "Refeeding syndrome"
+        },
+        {
+          "id": "serotonin",
+          "text": "Serotonin syndrome"
+        },
+        {
+          "id": "hypercalcemia",
+          "text": "Acute hypercalcemia"
+        },
+        {
+          "id": "nms",
+          "text": "Neuroleptic malignant syndrome"
+        }
+      ],
+      "actions": [
+        {
+          "id": "slow_feeds",
+          "text": "Hold or significantly reduce the caloric refeeding rate and notify the provider immediately"
+        },
+        {
+          "id": "tele_replace",
+          "text": "Initiate continuous cardiac telemetry and administer prescribed phosphorus, potassium, magnesium, and thiamine replacement"
+        },
+        {
+          "id": "boost_kcal",
+          "text": "Increase enteral feeding to 3,000 kcal/day to promote faster weight stabilization"
+        },
+        {
+          "id": "furosemide_only",
+          "text": "Administer high-dose IV furosemide alone without checking electrolytes"
+        }
+      ],
+      "parameters": [
+        {
+          "id": "lytes_gluc",
+          "text": "Serial serum phosphorus, potassium, magnesium, and blood glucose levels"
+        },
+        {
+          "id": "cardiac_fluid",
+          "text": "Cardiac rhythm, daily weight, strict I&O/edema, and respiratory/neuromuscular status"
+        },
+        {
+          "id": "hba1c",
+          "text": "Hemoglobin A1c every week"
+        },
+        {
+          "id": "amylase",
+          "text": "Serum amylase and lipase every 2 hours"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "condition_id": "refeeding",
+      "action_ids": [
+        "slow_feeds",
+        "tele_replace"
+      ],
+      "parameter_ids": [
+        "lytes_gluc",
+        "cardiac_fluid"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Rapid carbohydrate refeeding in severe malnutrition triggers an insulin surge that drives phosphorus, potassium, and magnesium intracellularly, causing hallmark hypophosphatemia (1.4 mg/dL), hypokalemia (2.8), hypomagnesemia (1.3), sodium/fluid retention (2.6 kg gain + 2+ edema in 3 days), cardiac dysrhythmias (PVCs), tachypnea, weakness, and delirium.",
+        "option_rationales": {
+          "condition": "Refeeding syndrome is confirmed by severe progressive drops in PO4, K+, and Mg2+, rapid fluid-weight gain with edema, PVCs, weakness, and confusion after aggressive calorie escalation in anorexia nervosa.",
+          "actions": "Holding/reducing feeds stops the insulin-driven electrolyte shift; continuous telemetry plus prescribed PO4/K+/Mg2+ and thiamine replacement prevents fatal dysrhythmias, Wernicke encephalopathy, and respiratory arrest. Increasing calories worsens the crisis; furosemide alone dangerously depletes K+/Mg2+ further.",
+          "parameters": "Frequent monitoring of PO4, K+, Mg2+, glucose, ECG rhythm, fluid balance (daily weight/I&O/edema), and neuromuscular/respiratory status tracks life-threatening complications and recovery."
+        },
+        "clinical_decision_steps": [
+          "Step 1: Spot the classic Day 1 -> Day 4 biochemical drop (PO4 3.4->1.4, K+ 3.9->2.8, Mg2+ 2.0->1.3) + fluid surge (+2.6 kg/edema) + PVCs.",
+          "Step 2: Halt/slow caloric escalation and initiate telemetry + electrolyte + thiamine replacement.",
+          "Step 3: Trend serial electrolytes/glucose, ECG rhythm, fluid overload, and respiratory/neurologic function."
+        ],
+        "educational_objective": "Refeeding syndrome presents within days of aggressive nutrition with hypophosphatemia, hypokalemia, hypomagnesemia, fluid overload/edema, and dysrhythmias; slow feeds immediately, start telemetry, replace electrolytes + thiamine, and trend labs/I&O."
+      },
+      "zh": {
+        "summary": "重度营养不良（BMI 14.2）快速高热量复食会诱发胰岛素激增，迫使磷、钾、镁大量向细胞内转移，引起**再喂养综合征（Refeeding Syndrome）**：标志性三低（低磷 1.4、低钾 2.8、低镁 1.3）、水钠潴留（3 天暴增 2.6 kg 及双下肢凹陷性水肿）、室早、呼吸急促与意识模糊。",
+        "option_rationales": {
+          "condition": "再喂养综合征：完美契合神经性厌食快速加量复食后出现的磷/钾/镁急剧下跌、短期体重暴涨水肿及心律失常。",
+          "actions": "暂停/下调热量输入可阻断胰岛素驱动的离子内移；持续心电监护联合补磷/钾/镁及硫胺素（维 B1）可预防致死性心律失常与 Wernicke 脑病。继续加量热量会致命恶化；单用呋塞米会进一步加重低钾低镁。",
+          "parameters": "密集复查血清磷/钾/镁/血糖，并监测心电节律、每日体重/出入量/水肿及呼吸神经肌肉状态，及时捕捉并发症与治疗反应。"
+        },
+        "clinical_decision_steps": [
+          "第 1 步：捕捉第 1→4 天典型趋势：三低电解质（磷/钾/镁）+ 迅速水肿增重 + 室早。",
+          "第 2 步：立即放慢或暂停喂养、接心电监护并按医嘱补磷/钾/镁及硫胺素。",
+          "第 3 步：连续追踪电解质/血糖、ECG、体液负荷及呼吸神经状态。"
+        ],
+        "educational_objective": "再喂养综合征核心记忆：三低（磷、钾、镁低）+ 水肿心衰/室早 + 呼吸肌无力；立即减慢复食 + 监护 + 补电解质与硫胺素！"
+      }
+    },
+    "source_style": "qiyue_original",
+    "status": "published"
+  },
+  {
+    "code": "Q-PSY-113",
+    "item_type": "cloze_dropdown",
+    "scoring_rule": "zero_one_partial",
+    "client_needs_code": "PI_PSY",
+    "specialty": "Mental Health / Substance Use",
+    "cjmm_step": "analyze_cues",
+    "tags_2026_json": [],
+    "difficulty": 0.6,
+    "max_score": 3,
+    "stem_en": "An emergency department nurse is differentiating acute substance withdrawal and intoxication syndromes across three clients. Complete the clinical summary using the drop-down menus.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "template": "A client with yawning, lacrimation, piloerection, and diarrhea 18 hours after the last heroin use should be scored serially using the {b1} tool; a client presenting with dilated pupils, diaphoresis, BP 182/106 mm Hg, and chest pain after methamphetamine use is experiencing {b2}; and a client who abruptly stopped chronic high-dose alprazolam faces the highest acute risk for {b3}.",
+      "blanks": [
+        {
+          "id": "b1",
+          "options": [
+            {
+              "id": "cows",
+              "text": "COWS (Clinical Opiate Withdrawal Scale)"
+            },
+            {
+              "id": "ciwa",
+              "text": "CIWA-Ar (Clinical Institute Withdrawal Assessment for Alcohol)"
+            },
+            {
+              "id": "gad7",
+              "text": "GAD-7 (Generalized Anxiety Disorder scale)"
+            },
+            {
+              "id": "cage",
+              "text": "CAGE screening questionnaire"
+            }
+          ]
+        },
+        {
+          "id": "b2",
+          "options": [
+            {
+              "id": "stim",
+              "text": "acute stimulant intoxication (sympathomimetic crisis)"
+            },
+            {
+              "id": "opioid_od",
+              "text": "opioid overdose"
+            },
+            {
+              "id": "benzo_intox",
+              "text": "benzodiazepine intoxication"
+            },
+            {
+              "id": "chol",
+              "text": "cholinergic toxicity"
+            }
+          ]
+        },
+        {
+          "id": "b3",
+          "options": [
+            {
+              "id": "seizures",
+              "text": "life-threatening generalized seizures and delirium"
+            },
+            {
+              "id": "pinpoint",
+              "text": "pinpoint-pupil respiratory arrest alone"
+            },
+            {
+              "id": "eps",
+              "text": "acute dystonic oculogyric crisis"
+            },
+            {
+              "id": "mild",
+              "text": "mild temporary yawning without vital sign changes"
+            }
+          ]
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_map": {
+        "b1": "cows",
+        "b2": "stim",
+        "b3": "seizures"
+      }
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Distinguishing substance syndromes guides urgent safety and tool selection: opioid withdrawal (flu-like signs, piloerection, diarrhea, lacrimation) uses COWS; stimulant intoxication causes adrenergic surge (mydriasis, HTN, chest pain); and abrupt benzodiazepine withdrawal—like alcohol withdrawal—can trigger fatal seizures and delirium.",
+        "option_rationales": {
+          "b1": "COWS quantifies opioid withdrawal severity (yawning, lacrimation, piloerection, GI upset, pupil dilation) to guide buprenorphine/clonidine protocols. CIWA-Ar is for alcohol withdrawal; CAGE screens for lifetime alcohol misuse.",
+          "b2": "Methamphetamine triggers sympathetic surge—mydriasis, diaphoresis, tachycardia, hypertension, chest pain, and hyperthermia. Opioid overdose presents with pinpoint pupils and bradypnea.",
+          "b3": "Abrupt cessation of chronic CNS depressants (benzodiazepines such as alprazolam, or alcohol) removes GABA inhibition and causes potentially fatal generalized seizures, autonomic instability, and delirium."
+        },
+        "clinical_decision_steps": [
+          "Step 1: Match assessment tool to substance class (opioids -> COWS; alcohol -> CIWA-Ar).",
+          "Step 2: Differentiate sympathomimetic intoxication (dilated pupils, HTN) from depressant overdose (pinpoint pupils, low RR).",
+          "Step 3: Recognize lethal withdrawal classes (alcohol and benzodiazepines -> seizures/delirium)."
+        ],
+        "educational_objective": "Opioid withdrawal = COWS (uncomfortable, rarely fatal); stimulant intoxication = dilated pupils/HTN/chest pain; benzodiazepine & alcohol withdrawal = life-threatening seizures and delirium."
+      },
+      "zh": {
+        "summary": "精准辨析物质戒断与中毒综合征至关重要：阿片戒断（哈欠、流泪、竖毛、腹泻）使用 **COWS** 评分；兴奋剂中毒表现交感亢进（扩瞳、高血压、胸痛）；而**苯二氮䓬类**（如阿普唑仑）与酒精骤停一样，最危险的并发症是**致命性全面性癫痫发作与谵妄**。",
+        "option_rationales": {
+          "b1": "COWS 专门用于量化阿片类戒断严重度（哈欠、流泪、起鸡皮疙瘩、腹泻等）以指导丁丙诺啡/可乐定治疗；CIWA-Ar 用于酒精戒断；CAGE 仅用于筛查饮酒问题。",
+          "b2": "甲基苯丙胺（冰毒）致典型拟交感危象：瞳孔散大、大汗、高血压、胸痛与高热；而阿片中毒为针尖样瞳孔与呼吸抑制。",
+          "b3": "长期大剂量苯二氮䓬突然停药会使 GABA 抑制骤失，可引发致命性癫痫持续状态、自主神经风暴与谵妄。"
+        },
+        "clinical_decision_steps": [
+          "第 1 步：配对评估量表（阿片→COWS；酒精→CIWA-Ar）。",
+          "第 2 步：对照瞳孔与生命体征（散大+高血压=兴奋剂；针尖+慢呼吸=阿片中毒）。",
+          "第 3 步：牢记“会要命的戒断”：酒精与苯二氮䓬→癫痫/谵妄。"
+        ],
+        "educational_objective": "阿片戒断看 COWS（难受少致命）；兴奋剂中毒扩瞳高血压胸痛；苯二氮䓬/酒精骤停警惕致命癫痫与谵妄！"
+      }
+    },
+    "source_style": "qiyue_original",
+    "status": "published"
+  },
+  {
+    "code": "Q-PSY-114",
+    "item_type": "sata",
+    "scoring_rule": "plus_minus",
+    "client_needs_code": "PI_PSY",
+    "specialty": "Mental Health / Abuse & Legal",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": [
+      "dignity_privacy",
+      "unbiased_care"
+    ],
+    "difficulty": 0.1,
+    "max_score": 3,
+    "stem_en": "A client with limited English proficiency presents to the emergency department with forearm bruises in different stages of healing. The client's partner answers every question quickly and insists on staying in the room to translate. Which nursing actions are MOST appropriate for suspected intimate partner violence (IPV)? Select all that apply.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Arrange to interview the client privately without the partner present and use a certified medical interpreter."
+        },
+        {
+          "id": "b",
+          "text": "Ask direct, nonjudgmental screening questions and reassure the client that the abuse is never their fault."
+        },
+        {
+          "id": "c",
+          "text": "Collaborate on a safety plan (emergency cash, important documents, safe contact, code word) and provide confidential IPV hotline resources."
+        },
+        {
+          "id": "d",
+          "text": "Confront the partner firmly in front of the client about the inconsistent injury explanation."
+        },
+        {
+          "id": "e",
+          "text": "Refuse to discharge the client until they promise to permanently leave the partner today."
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_ids": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Suspected IPV requires private screening away from the partner (using a certified medical interpreter—never the partner), nonjudgmental direct questions, safety planning tailored to the client's readiness, and objective documentation with consent. Confronting the partner or pressuring a competent adult to leave immediately can escalate lethal violence.",
+        "option_rationales": {
+          "a": "Correct: Partners must NEVER interpret or remain during abuse screening; a private interview with a qualified medical interpreter protects safety and honest disclosure.",
+          "b": "Correct: Direct, nonjudgmental questions open safe disclosure while preserving dignity and relieving self-blame.",
+          "c": "Correct: Safety planning prepares the client practically (documents, money, trusted person, discreet resources) without overriding autonomy.",
+          "d": "Incorrect: Confronting the partner can trigger severe retaliatory violence after leaving the hospital.",
+          "e": "Incorrect: Leaving an abusive relationship is the highest-risk period for homicide; pressuring or coercing a competent adult undermines safety and autonomy."
+        },
+        "clinical_decision_steps": [
+          "Step 1: Separate client from partner safely and secure a certified medical interpreter.",
+          "Step 2: Screen nonjudgmentally and prioritize practical safety planning over confrontation or coercion."
+        ],
+        "educational_objective": "For suspected IPV, interview privately without the partner using a certified medical interpreter, ask direct nonjudgmental questions, and develop a safety plan—never confront the partner or force immediate separation."
+      },
+      "zh": {
+        "summary": "怀疑亲密伴侣暴力（IPV）时，必须确保**与伴侣隔离单独访谈**并使用**专业医学翻译**（绝不可由伴侣代译！），采用不带评判的直接提问，尊重自主权开展安全计划（应急现金、证件、安全暗号与热线）。当面对质伴侣或强迫立即离开反而会触发致死性报复。",
+        "option_rationales": {
+          "a": "正确：单独私密访谈 + 持证医学翻译是保障隐私、安全与真实沟通的底线。",
+          "b": "正确：直接且无评判的提问有助于建立信任，明确告诉患者受暴绝不是其过错。",
+          "c": "正确：实用安全计划（备证件/现金/可靠联系人/求助暗号/隐蔽热线）在尊重患者节奏的前提下提升逃生安全。",
+          "d": "错误：在病房当面对质伴侣极易引发离院后的剧烈报复性暴力。",
+          "e": "错误：强行离开施暴者往往是凶杀风险最高阶段；不能胁迫具有决策能力的成年患者立刻分手。"
+        },
+        "clinical_decision_steps": [
+          "第 1 步：创造无伴侣私密空间 + 启用专业医学翻译。",
+          "第 2 步：无偏见直接筛查 + 共建逃生安全计划，绝不当面对质或强迫。"
+        ],
+        "educational_objective": "IPV 护理红线：隔离伴侣私下问诊 + 专业翻译；无评判提问 + 共制逃生计划；严禁对质施暴者、严禁强迫立即分手。"
+      }
+    },
+    "source_style": "qiyue_original",
+    "status": "published"
+  },
+  {
+    "code": "Q-PSY-115",
+    "item_type": "matrix_multiple_choice",
+    "scoring_rule": "zero_one_partial",
+    "client_needs_code": "PI_PSY",
+    "specialty": "Mental Health",
+    "cjmm_step": "analyze_cues",
+    "tags_2026_json": [],
+    "difficulty": 0.0,
+    "max_score": 5,
+    "stem_en": "A geriatric mental health nurse is differentiating delirium, dementia, and depression (pseudodementia) in older adult clients. For each clinical characteristic, select the single condition with which it is MOST classically associated.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "rows": [
+        {
+          "id": "r1",
+          "label": "Abrupt onset over hours to days with fluctuating consciousness and worsening attention at night, often triggered by UTI or electrolyte imbalance"
+        },
+        {
+          "id": "r2",
+          "label": "Slow, insidious progression over months to years with alert level of consciousness early on and irreversible memory loss"
+        },
+        {
+          "id": "r3",
+          "label": "Frequently answers cognitive test questions with \"I don't know\" without trying and expresses persistent sadness or guilt"
+        },
+        {
+          "id": "r4",
+          "label": "Often makes up plausible-sounding answers (confabulation) or minimizes deficits while attempting to answer memory questions"
+        },
+        {
+          "id": "r5",
+          "label": "Generally reversible when the underlying medical cause, hypoxia, infection, or offending medication is promptly treated"
+        }
+      ],
+      "columns": [
+        {
+          "id": "delirium",
+          "label": "Delirium"
+        },
+        {
+          "id": "dementia",
+          "label": "Dementia"
+        },
+        {
+          "id": "depression",
+          "label": "Depression (Pseudodementia)"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_map": {
+        "r1": "delirium",
+        "r2": "dementia",
+        "r3": "depression",
+        "r4": "dementia",
+        "r5": "delirium"
+      }
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Differentiating the '3 Ds' prevents missed medical emergencies: delirium is acute, fluctuating, alters attention/consciousness, and is reversible once the underlying cause is treated; dementia is chronic, progressive, alert early, and marked by confabulation/deficits; depression (pseudodementia) features hopeless mood and 'I don't know' responses.",
+        "option_rationales": {
+          "r1": "Delirium: Acute onset (hours-days), fluctuating attention/LOC (worse at night), and medical trigger (UTI, hypoxia, drugs) are classic hallmarks.",
+          "r2": "Dementia: Gradual, progressive decline over months-years with preserved alertness until late stages.",
+          "r3": "Depression (pseudodementia): Clients frequently say 'I don't know' quickly due to low motivation/energy and express distressing mood complaints.",
+          "r4": "Dementia: Clients try hard to answer and often confabulate or conceal memory gaps rather than complaining of them.",
+          "r5": "Delirium: Treat the underlying trigger (infection, dehydration, electrolyte shift, Beers meds) and delirium typically resolves."
+        },
+        "clinical_decision_steps": [
+          "Step 1: Compare onset/course (acute fluctuating = delirium; chronic progressive = dementia).",
+          "Step 2: Check test-taking style ('I don't know' = depression; confabulation/hiding gaps = dementia).",
+          "Step 3: Prioritize reversibility—always rule out delirium first as a medical emergency."
+        ],
+        "educational_objective": "The 3 Ds: Delirium = acute, fluctuating, altered attention, reversible medical emergency; Dementia = slow progressive, alert early, confabulation; Depression = 'I don't know', sadness, treatable."
+      },
+      "zh": {
+        "summary": "鉴别老年“3D”可避免漏诊急症：**谵妄（Delirium）**起病急、波动大、意识/注意力障碍且病因解除后**可逆**；**痴呆（Dementia）**慢性进行性加重、早期清醒且常**虚构掩饰（confabulation）**；**抑郁假性痴呆（Depression）**常直接答“不知道”并伴显著悲伤情绪。",
+        "option_rationales": {
+          "r1": "谵妄：数小时至数天急起、昼轻夜重波动、常由尿路感染/电解质紊乱/缺氧等躯体病因诱发。",
+          "r2": "痴呆：数月至数年隐匿进展、早期意识清晰但记忆力不可逆衰退。",
+          "r3": "抑郁（假性痴呆）：因动力低、无望感，面对认知测验常敷衍答“不知道”并流露悲伤内疚。",
+          "r4": "痴呆：常努力作答但答非所问、虚构情节（confabulation）以掩饰记忆缺损。",
+          "r5": "谵妄：属于内科急症，一旦及时纠正感染、脱水、电解质失衡或高危药，多可逆转。"
+        },
+        "clinical_decision_steps": [
+          "第 1 步：对比起病与波动（急起波动=谵妄；慢起渐进=痴呆）。",
+          "第 2 步：对比答题风格（说“不知道”=抑郁；编造掩饰=痴呆）。",
+          "第 3 步：牢记谵妄优先当急症排查可逆病因。"
+        ],
+        "educational_objective": "3D 鉴别：谵妄=急/波动/可逆急症；痴呆=慢/清醒/虚构掩饰；抑郁=说“不知道”/悲伤可治。"
+      }
+    },
+    "source_style": "qiyue_original",
+    "status": "published"
+  },
+  {
+    "code": "Q-PSY-116",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "PI_PSY",
+    "specialty": "Mental Health / Equitable Care",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": [
+      "unbiased_care",
+      "dignity_privacy"
+    ],
+    "difficulty": -0.6,
+    "max_score": 1,
+    "stem_en": "A client newly diagnosed with terminal pancreatic cancer tells the nurse, \"If I donate everything I own and pray harder at dawn, maybe God will give me one more year to attend my daughter's wedding.\" The client also asks for a private space to perform a cultural healing prayer ritual with a spiritual advisor. Which nursing response demonstrates the BEST culturally humble, unbiased grief support?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Explain gently that bargaining cannot alter cancer biology and advise the client to move straight into acceptance"
+        },
+        {
+          "id": "b",
+          "text": "Recognize this as the bargaining stage of grief, offer empathetic presence, and ask how the team can safely arrange a private space for the requested spiritual ritual"
+        },
+        {
+          "id": "c",
+          "text": "Decline the outside spiritual advisor because hospital policy restricts comfort rituals to mainstream clergy only"
+        },
+        {
+          "id": "d",
+          "text": "Share the nurse's own religious beliefs with the client to suggest an alternate way to find peace"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "b"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "According to Kübler-Ross, bargaining ('If I do X, maybe I get more time') is a normal grief response rather than a strict linear mistake. Culturally humble, unbiased care supports grief without forcing linear stages, respects client dignity, and accommodates safe spiritual/cultural rituals requested by the client.",
+        "option_rationales": {
+          "a": "Incorrect: Grief stages are not strictly linear; pushing acceptance dismisses normal bargaining and invalidates emotional coping.",
+          "b": "Correct: Accurately identifies bargaining, provides empathetic presence, and equitably accommodates the client's chosen spiritual ritual safely and privately.",
+          "c": "Incorrect: Restricting spiritual care to 'mainstream' traditions violates equity and unbiased care standards.",
+          "d": "Incorrect: Nurses must never impose their personal religious beliefs onto clients during vulnerable moments."
+        },
+        "clinical_decision_steps": [
+          "Step 1: Identify Kübler-Ross bargaining ('If I..., maybe I get one more year').",
+          "Step 2: Apply unbiased, culturally humble spiritual care—facilitate safe private rituals without imposing personal beliefs."
+        ],
+        "educational_objective": "Recognize Kübler-Ross bargaining as normal non-linear grief; deliver unbiased, dignified spiritual care by facilitating safe requested rituals without imposing personal beliefs."
+      },
+      "zh": {
+        "summary": "依据库伯勒-罗斯（Kübler-Ross）哀伤理论，“如果我多祈祷/捐献，也许能多活一年参加女儿婚礼”属于正常的**讨价还价（bargaining）**阶段。无偏见、尊重尊严的跨文化护理应接纳非线性的哀伤过程，并安全、私密地协助安排患者选择的宗教/文化仪式。",
+        "option_rationales": {
+          "a": "错误：哀伤五阶段并非死板线性顺序，催促患者“直接接受”会否定正常应对过程。",
+          "b": "正确：准确识别讨价还价阶段并予以共情陪伴，同时公平协助安排私密安全的精神祈祷仪式。",
+          "c": "错误：将灵性关怀限制在所谓“主流宗教”违背无偏见护理与平等就医原则。",
+          "d": "错误：护士严禁在患者脆弱时期强加个人宗教信仰。"
+        },
+        "clinical_decision_steps": [
+          "第 1 步：识别哀伤阶段（“如果……也许能……”= 讨价还价）。",
+          "第 2 步：践行无偏见灵性关怀——安全尊重并协助患者选择的仪式，不强加个人信仰。"
+        ],
+        "educational_objective": "识别库伯勒-罗斯“讨价还价”为正常非线性哀伤；践行无偏见灵性护理，协助安全私密仪式，严禁强加护士个人信仰。"
+      }
+    },
+    "source_style": "qiyue_original",
+    "status": "published"
+  },
+  {
+    "code": "Q-BCC-101",
+    "item_type": "matrix_multiple_choice",
+    "scoring_rule": "zero_one_partial",
+    "client_needs_code": "BCC",
+    "specialty": "Fundamentals / Pain Assessment",
+    "cjmm_step": "recognize_cues",
+    "tags_2026_json": [],
+    "difficulty": -0.4,
+    "max_score": 4,
+    "stem_en": "A float nurse is caring for four hospitalized clients who require pain reassessment. For each client, select the single MOST appropriate pain assessment tool.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "rows": [
+        {
+          "id": "r1",
+          "label": "An 18-month-old nonverbal toddler crying and kicking after a bilateral myringotomy"
+        },
+        {
+          "id": "r2",
+          "label": "A 5-year-old preschooler who is shy about numbers after forearm fracture splinting"
+        },
+        {
+          "id": "r3",
+          "label": "An alert, oriented 38-year-old adult 6 hours after laparoscopic cholecystectomy"
+        },
+        {
+          "id": "r4",
+          "label": "An 86-year-old client with advanced dementia who grimaces and moans during repositioning and cannot self-report"
+        }
+      ],
+      "columns": [
+        {
+          "id": "flacc",
+          "label": "FLACC Scale"
+        },
+        {
+          "id": "faces",
+          "label": "Wong-Baker FACES"
+        },
+        {
+          "id": "numeric",
+          "label": "Numeric Rating Scale (0-10)"
+        },
+        {
+          "id": "painad",
+          "label": "PAINAD / Behavioral Scale"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_map": {
+        "r1": "flacc",
+        "r2": "faces",
+        "r3": "numeric",
+        "r4": "painad"
+      }
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Pain assessment tools must match developmental age, cognitive status, and verbal ability: FLACC for infants/toddlers (2 mo-7 yr or nonverbal children), Wong-Baker FACES for preschoolers/children >=3 yr who can point to facial expressions, Numeric 0-10 for cognitively intact older children/adults, and PAINAD for nonverbal adults with advanced dementia.",
+        "option_rationales": {
+          "r1": "FLACC Scale (Face, Legs, Activity, Cry, Consolability): Validated observational tool for nonverbal infants and young children (2 months to 7 years).",
+          "r2": "Wong-Baker FACES: Ideal self-report tool for young children age 3+ who understand pictures of smiling-to-crying faces better than abstract numbers.",
+          "r3": "Numeric Rating Scale (0-10): Gold-standard self-report scale for alert, cognitively intact older children and adults.",
+          "r4": "PAINAD (Pain Assessment in Advanced Dementia): Structured behavioral scale assessing breathing, negative vocalization, facial expression, body language, and consolability in nonverbal dementia."
+        },
+        "clinical_decision_steps": [
+          "Step 1: Assess each client's ability to self-report (self-report is gold standard whenever possible).",
+          "Step 2: Match developmental/cognitive level to the validated age-appropriate tool."
+        ],
+        "educational_objective": "Match pain scales to ability: FLACC = nonverbal infant/toddler; Wong-Baker FACES = verbal child >=3 yr; Numeric 0-10 = alert adult/older child; PAINAD = nonverbal advanced dementia."
+      },
+      "zh": {
+        "summary": "疼痛评估工具须匹配年龄、认知与表达能力（凡能主诉者以自评为金标准）：婴幼儿/不能表达儿童用 **FLACC**；≥3 岁学龄前儿童用 **Wong-Baker 面部表情量表**；清醒成人用 **0–10 数字评分（NRS）**；重度失智无表达成人用 **PAINAD 行为量表**。",
+        "option_rationales": {
+          "r1": "FLACC 量表（面部、下肢、活动、哭闹、安抚性）：适用于 2 个月–7 岁无法自评的婴幼儿观察评估。",
+          "r2": "Wong-Baker 面部表情量表：适合 ≥3 岁、尚不熟悉数字但能通过笑哭脸表达疼痛程度的儿童。",
+          "r3": "数字评分量表（0–10）：意识清晰、理解力正常的成人与大龄儿童首选自评工具。",
+          "r4": "PAINAD（晚期痴呆疼痛评估）：通过呼吸、发声、表情、肢体与安抚反应评估无法表达的失智老人。"
+        },
+        "clinical_decision_steps": [
+          "第 1 步：先判断患者是否具备自评能力（能自评优先自评）。",
+          "第 2 步：按发育阶段与认知水平精准匹配对应验证量表。"
+        ],
+        "educational_objective": "疼痛量表口诀：婴幼 FLACC、学龄前 FACES、清醒成人 0–10、重度痴呆 PAINAD。"
+      }
+    },
+    "source_style": "qiyue_original",
+    "status": "published"
+  },
+  {
+    "code": "Q-BCC-102",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "BCC",
+    "specialty": "Fundamentals / Pain Assessment",
+    "cjmm_step": "generate_solutions",
+    "tags_2026_json": [],
+    "difficulty": -0.5,
+    "max_score": 1,
+    "stem_en": "An adult client twisted an ankle 4 hours ago while jogging and presents with moderate swelling, warmth, and throbbing pain. Neurovascular checks are intact. Which nonpharmacologic comfort measure should the nurse recommend FIRST?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Apply a dry heating pad on high directly over the ankle for 45 minutes"
+        },
+        {
+          "id": "b",
+          "text": "Place a cloth-wrapped cold pack over the ankle for 15 to 20 minutes while elevating the extremity"
+        },
+        {
+          "id": "c",
+          "text": "Massage the swollen ankle vigorously for 10 minutes to disperse accumulated fluid"
+        },
+        {
+          "id": "d",
+          "text": "Tape an unwrapped bag of crushed ice directly to the bare skin until the toes turn pale"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "b"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "During the acute inflammatory phase of soft-tissue injury (first 24-48 hours), cold therapy induces local vasoconstriction to decrease edema, inflammation, and nerve conduction velocity—always wrapped in a barrier cloth for 15-20 minutes at a time alongside elevation.",
+        "option_rationales": {
+          "a": "Incorrect: Heat causes vasodilation, worsening acute bleeding, edema, and pain in the first 24-48 hours; high heat for 45 min also risks thermal burns.",
+          "b": "Correct: Cloth-wrapped cold therapy for 15-20 minutes plus elevation safely reduces acute swelling, warmth, and pain.",
+          "c": "Incorrect: Vigorous massage worsens acute soft-tissue trauma, microbleeding, and edema.",
+          "d": "Incorrect: Direct ice contact on bare skin risks frostbite/tissue ischemia, and pale toes indicate dangerously impaired perfusion."
+        },
+        "clinical_decision_steps": [
+          "Step 1: Identify injury phase (4 hours post-injury = acute inflammatory phase).",
+          "Step 2: Apply cold therapy safely (barrier cloth, 15-20 min limit, elevate limb, inspect skin)."
+        ],
+        "educational_objective": "For acute injuries (first 24-48 hours), use cloth-wrapped cold packs for 15-20 minutes plus elevation—never direct ice, heat, or vigorous massage."
+      },
+      "zh": {
+        "summary": "软组织急性损伤 **24–48 小时内**应选用**冷敷**（毛巾包裹冰袋每次 15–20 分钟）并抬高患肢，通过局部血管收缩减轻水肿、渗血与疼痛。",
+        "option_rationales": {
+          "a": "错误：急性期热敷会扩张血管加重肿胀出血，且高温敷 45 分钟易烫伤。",
+          "b": "正确：毛巾隔层冷敷 15–20 分钟配合抬高患肢，安全有效消肿止痛。",
+          "c": "错误：急性肿胀期用力按摩会加剧微血管撕裂、出血与炎症水肿。",
+          "d": "错误：冰袋直贴裸露皮肤可致冻伤，足趾苍白提示严重缺血损害。"
+        },
+        "clinical_decision_steps": [
+          "第 1 步：判别伤后时期（4 小时 = 急性炎症期）。",
+          "第 2 步：规范执行冷敷安全边界（隔布、限时 15–20 min、抬高、查末梢）。"
+        ],
+        "educational_objective": "急性扭伤 24–48 小时内冷敷（隔巾 15–20 min + 抬高），禁直接贴冰、禁热敷、禁猛揉；慢性僵硬肌痉挛才考虑热敷。"
+      }
+    },
+    "source_style": "qiyue_original",
+    "status": "published"
+  },
+  {
+    "code": "Q-BCC-103",
+    "item_type": "sata",
+    "scoring_rule": "plus_minus",
+    "client_needs_code": "BCC",
+    "specialty": "Fundamentals / Dignity & Privacy",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": [
+      "dignity_privacy",
+      "infection_prevention"
+    ],
+    "difficulty": -0.3,
+    "max_score": 3,
+    "stem_en": "A nurse prepares to insert an indwelling urinary catheter and subsequently change an ostomy pouch for an alert client sharing a semi-private room while a roommate's visitors sit nearby. Which actions BEST uphold client dignity and privacy? Select all that apply.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Pull the privacy curtain completely around the bed, close the room door as feasible, and drape the client so only the exact working area is exposed."
+        },
+        {
+          "id": "b",
+          "text": "Explain each step gently, request verbal consent before uncovering the client, and ask the client before allowing any student observers to attend."
+        },
+        {
+          "id": "c",
+          "text": "Dispose of soiled ostomy supplies promptly in a sealed discreet bag and keep replacement pouches out of visitors' line of sight."
+        },
+        {
+          "id": "d",
+          "text": "Leave the privacy curtain halfway open so the nurse can simultaneously chat with the roommate and watch the hallway."
+        },
+        {
+          "id": "e",
+          "text": "Invite three unscheduled learners to stand at the bedside to watch the catheter insertion without notifying the client beforehand."
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_ids": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "The 2026 NCLEX-RN Basic Care and Comfort updates emphasize safeguarding client dignity and privacy during intimate personal care—including urinary catheterization and ostomy care—through full screening/draping, consent before exposure or trainee observation, and discreet waste/odor/supply management.",
+        "option_rationales": {
+          "a": "Correct: Complete curtain closure and minimal anatomic draping shield the client physically and visually in a shared room.",
+          "b": "Correct: Announcing care, obtaining verbal permission before exposure, and requesting consent for learners protect bodily autonomy and dignity.",
+          "c": "Correct: Prompt sealed disposal minimizes odor and embarrassment around visitors and maintains infection control.",
+          "d": "Incorrect: A partially open curtain exposes intimate procedures to roommates and visitors, violating privacy rights.",
+          "e": "Incorrect: Bringing unannounced observers into an intimate procedure violates informed consent, dignity, and psychological safety."
+        },
+        "clinical_decision_steps": [
+          "Step 1: Secure physical/visual barriers (curtain, door, minimal draping).",
+          "Step 2: Protect verbal autonomy (permission before touch/exposure/student observers) and discreetly manage soiled ostomy waste."
+        ],
+        "educational_objective": "During intimate care (catheterization, ostomy changes), fully close curtains, drape minimally, ask permission before exposure or student observers, and dispose of soiled supplies discreetly."
+      },
+      "zh": {
+        "summary": "2026 版 NCLEX-RN 基础护理与舒适特别强调在隐私敏感操作（导尿、造口护理等）中维护患者**尊严与隐私**：拉严隔帘并仅局部暴露、操作及实习生观摩前先征得患者口头同意、及时密封处理污物与异味。",
+        "option_rationales": {
+          "a": "正确：完全拉上隔帘并采用最小范围覆巾暴露，在双人病房内最大限度保护视觉隐私。",
+          "b": "正确：操作前说明步骤并取得同意（包括是否有学员旁观），维护身体自主权与尊严。",
+          "c": "正确：迅速密封处理更换下的造口袋并避免用品暴露在访客视线内，兼顾控感与减少羞耻感。",
+          "d": "错误：隔帘半开会令同病房人员与访客目睹隐私操作，严重侵犯隐私权。",
+          "e": "错误：未经告知邀请多名学员围观导尿违反知情同意与患者尊严原则。"
+        },
+        "clinical_decision_steps": [
+          "第 1 步：做好物理与视觉遮蔽（全拉隔帘、最小局部暴露）。",
+          "第 2 步：落实知情许可（暴露与学员旁观均须征询）并隐蔽处置造口污物。"
+        ],
+        "educational_objective": "隐私操作规范：全遮隔帘仅露操作区、先征询同意（含旁观学员）、密封隐蔽处置造口/导尿污物。"
+      }
+    },
+    "source_style": "qiyue_original",
+    "status": "published"
+  },
+  {
+    "code": "Q-BCC-104",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "BCC",
+    "specialty": "Fundamentals / End-of-Life",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": [
+      "dignity_privacy"
+    ],
+    "difficulty": 0.1,
+    "max_score": 1,
+    "stem_en": "A hospice client who is actively dying displays Cheyne-Stokes respirations with 20-second apneic pauses and noisy upper-airway gurgling secretions. The grieving family looks terrified and asks, \"Is she choking? Should we put in a tube and give more IV fluids?\" Which nursing response and comfort plan is MOST appropriate?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Reassure the family calmly that Cheyne-Stokes breathing and noisy secretions are expected near the end of life and rarely cause distress; gently turn the client laterally, provide oral care, and offer prescribed anticholinergic drops"
+        },
+        {
+          "id": "b",
+          "text": "Perform vigorous deep nasotracheal suctioning every 15 minutes and start a rapid 0.9% NaCl IV bolus"
+        },
+        {
+          "id": "c",
+          "text": "Apply high-flow non-rebreather oxygen at 15 L/min and place the client completely flat in bed"
+        },
+        {
+          "id": "d",
+          "text": "Ask the family to leave the room permanently so they do not witness irregular breathing pauses"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "a"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Cheyne-Stokes respirations (waxing-waning depth with apnea pauses) and noisy pharyngeal secretions ('death rattle') are natural signs of imminent dying and generally do not distress the unconscious client. Comfort measures include calm family education, lateral positioning to facilitate drainage, gentle oral care, and prescribed anticholinergics (e.g., glycopyrrolate, scopolamine, or atropine drops)—avoiding aggressive suctioning or IV fluids that worsen rattling.",
+        "option_rationales": {
+          "a": "Correct: Addresses family fear honestly and empathetically while delivering evidence-based comfort measures (lateral turn, oral care, anticholinergic secretion reduction).",
+          "b": "Incorrect: Deep suctioning causes mucosal trauma/gagging and stimulates MORE secretions; IV fluid boluses worsen pulmonary congestion and noisy rattling.",
+          "c": "Incorrect: Supine flat positioning increases pooling of secretions, and loud non-rebreather masks often feel intrusive without prolonging comfort when hypoxia is not causing distress.",
+          "d": "Incorrect: Banishing grieving family members violates compassionate, dignified end-of-life care."
+        },
+        "clinical_decision_steps": [
+          "Step 1: Distinguish expected end-of-life Cheyne-Stokes/terminal secretions from acute reversible choking.",
+          "Step 2: Support family emotionally and choose gentle comfort care (reposition, oral care, anticholinergic) over invasive measures."
+        ],
+        "educational_objective": "For Cheyne-Stokes respirations and terminal secretions in hospice: reassure family, reposition laterally, give oral care, and use prescribed anticholinergics—avoid deep suctioning and IV fluid boluses."
+      },
+      "zh": {
+        "summary": "临终潮式呼吸（Cheyne-Stokes）伴呼吸暂停及喉部痰鸣音（“濒死喉鸣”）是生命末期常见的自然生理变化，通常不会令患者感到窒息痛苦。舒适照护应**温和解释安抚家属**、**侧卧位引流分泌物**、**轻柔口腔护理**并按医嘱给予抗胆碱能药物（如格隆溴铵/东莨菪碱/阿托品滴剂）；避免深部强吸痰及静脉输液加重痰液。",
+        "option_rationales": {
+          "a": "正确：同时安抚家属恐惧并实施循证临终舒适措施（侧卧、口腔护理、抗胆碱药减少分泌物）。",
+          "b": "错误：频繁深吸痰会损伤黏膜、诱发恶心并刺激分泌更多痰液；快速补液则会加重肺水肿与喉鸣。",
+          "c": "错误：完全平卧使分泌物倒流积聚，高流量面罩噪声与束缚感通常降低临终舒适度。",
+          "d": "错误：强行驱离家属违背充满尊严与人文关怀的安宁疗护原则。"
+        },
+        "clinical_decision_steps": [
+          "第 1 步：识别临终预期变化（潮式呼吸 + 喉鸣音），排除可逆急性窒息。",
+          "第 2 步：以“解释安抚 + 侧卧引流 + 口护 + 抗胆碱药”替代创伤性吸痰和补液。"
+        ],
+        "educational_objective": "安宁疗护临终喉鸣：解释宽慰家属、侧卧引流、轻柔口护、按嘱抗胆碱药；忌深部猛吸痰、忌盲目静脉补液。"
+      }
+    },
+    "source_style": "qiyue_original",
+    "status": "published"
+  },
+  {
+    "code": "Q-BCC-105",
+    "item_type": "ordered_response",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "BCC",
+    "specialty": "Fundamentals / Postmortem Care",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": [
+      "dignity_privacy"
+    ],
+    "difficulty": 0.0,
+    "max_score": 1,
+    "stem_en": "An older adult receiving inpatient palliative care dies peacefully of expected natural causes with no medical examiner involvement. Arrange the nurse's postmortem care actions in the MOST appropriate sequence to protect dignity, policy compliance, and family needs.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "clean_tag",
+          "text": "Gently cleanse soiled areas, place a clean gown and absorbent pad under the perineum, shroud the body per policy, and attach identification tags to the body and outer shroud."
+        },
+        {
+          "id": "verify_status",
+          "text": "Confirm formal pronouncement of death and verify organ/tissue donation status and that no coroner/medical examiner hold requires leaving tubes or lines in place."
+        },
+        {
+          "id": "document_transfer",
+          "text": "Document time of death, disposition of personal valuables, and family notification, then arrange discreet transport on a covered stretcher."
+        },
+        {
+          "id": "position_rigor",
+          "text": "After viewing, elevate the head of bed about 30 degrees to reduce facial discoloration, gently close the eyelids, insert dentures promptly before rigor mortis, and remove lines per policy."
+        },
+        {
+          "id": "family_viewing",
+          "text": "Ask the family about cultural or religious preferences and offer private, unhurried time with their loved one before preparing the body for transport."
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_order": [
+        "verify_status",
+        "family_viewing",
+        "position_rigor",
+        "clean_tag",
+        "document_transfer"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Safe, dignified postmortem care proceeds logically: verify death pronouncement and legal/donation status first (which dictates whether tubes/lines must remain), honor family cultural wishes and private viewing, position promptly (HOB 30 deg, close eyes, insert dentures before rigor mortis) and remove tubes if cleared, cleanse/shroud/ID-tag the body, and complete documentation and discreet transfer.",
+        "option_rationales": {
+          "verify_status": "Step 1: Verify pronouncement, donor eligibility, and medical examiner requirements before altering any tubes, lines, or evidence.",
+          "family_viewing": "Step 2: Inquire about cultural/religious rites (e.g., washing preferences, prayer) and offer respectful private viewing prior to shrouding.",
+          "position_rigor": "Step 3: Elevate HOB ~30 deg (prevents venous pooling in face), close eyes, place dentures before rigor mortis sets in, and remove lines per policy.",
+          "clean_tag": "Step 4: Cleanse gently, apply clean gown/pad and shroud, and double-tag identification (body + outer shroud) to prevent misidentification.",
+          "document_transfer": "Step 5: Complete accurate legal/valuables documentation and coordinate discreet transport respectfully."
+        },
+        "clinical_decision_steps": [
+          "Step 1: Check legal/donation prerequisites before touching lines or devices.",
+          "Step 2: Center family cultural wishes and private viewing before preparation.",
+          "Step 3: Prevent facial pooling/rigor deformities, then cleanse/tag, document, and transfer discreetly."
+        ],
+        "educational_objective": "Postmortem care sequence: verify pronouncement/coroner/donor rules -> honor cultural rites & viewing -> HOB 30 deg/eyes/dentures before rigor mortis -> cleanse/shroud/ID tags -> document valuables & discreet transport."
+      },
+      "zh": {
+        "summary": "合乎规范且具尊严的尸体料理顺序为：先核实死亡宣告、捐献意愿及法医规定（决定是否保留导管）→ 询问家属宗教文化偏好并提供私密告别时间 → 抬高床头 30° 防面部瘀血、闭眼并在尸僵前装回义齿 → 清洁着衣、裹尸并粘贴内外双识别标签 → 完整记录时间与贵重物品交接后隐蔽转运。",
+        "option_rationales": {
+          "verify_status": "第 1 步：动任何管路前先确认死亡宣告、器官捐献与是否需法医调查。",
+          "family_viewing": "第 2 步：尊重宗教文化习俗（如特定清洁仪式或祈祷）并安排不受打扰的家属告别。",
+          "position_rigor": "第 3 步：抬高床头约 30° 减少面部紫绀，轻闭双眼并在尸僵前及时戴回义齿、按规定拔除管路。",
+          "clean_tag": "第 4 步：轻柔清洁、垫护巾穿净衣裹尸，并在遗体及外包装双贴身份标签防误认。",
+          "document_transfer": "第 5 步：记录死亡时间、家属告知与财物去向，覆巾隐蔽护送转运。"
+        },
+        "clinical_decision_steps": [
+          "第 1 步：法律/捐献核查优先，绝不擅自拔除涉案管路。",
+          "第 2 步：家属文化与告别优先于包扎裹尸。",
+          "第 3 步：趁尸僵前完成摆位、闭眼、义齿，再清洁贴标与记录转运。"
+        ],
+        "educational_objective": "尸体料理顺序：核宣告/捐献/法医 → 问习俗供告别 → 抬床头30°/闭眼/装义齿 → 清洁裹尸双贴标 → 记录财物隐蔽转运。"
+      }
+    },
+    "source_style": "qiyue_original",
+    "status": "published"
+  },
+  {
+    "code": "Q-BCC-106",
+    "item_type": "sata",
+    "scoring_rule": "zero_one_partial",
+    "client_needs_code": "BCC",
+    "specialty": "Fundamentals / Dysphagia",
+    "cjmm_step": "generate_solutions",
+    "tags_2026_json": [],
+    "difficulty": 0.4,
+    "max_score": 3,
+    "stem_en": "A client undergoing radiation therapy for head and neck cancer develops oropharyngeal dysphagia confirmed by a speech-language pathologist (SLP). Which THREE mealtime interventions prevent aspiration? Select three options.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "select_count": 3,
+      "options": [
+        {
+          "id": "a",
+          "text": "Position the client fully upright at 90 degrees during meals and keep them upright for at least 30 to 45 minutes afterward."
+        },
+        {
+          "id": "b",
+          "text": "Teach the client to perform a chin-tuck maneuver (flexing the chin toward the chest) when swallowing fluids or solids."
+        },
+        {
+          "id": "c",
+          "text": "Provide SLP-prescribed thickened liquids (e.g., nectar- or honey-thick) and inspect the oral cavity for pocketed food after meals."
+        },
+        {
+          "id": "d",
+          "text": "Offer thin iced water through a flexible drinking straw so liquids travel faster down the pharynx."
+        },
+        {
+          "id": "e",
+          "text": "Encourage the client to recline completely flat 10 minutes after eating to promote gastric comfort."
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_ids": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Aspiration precautions during dysphagia combine upright positioning (90 deg during and >=30-45 min post-meal), airway-protective swallowing mechanics (chin-tuck narrows airway entrance), consistency modification (thickened liquids, no straws), and post-meal mouth checks for pocketing.",
+        "option_rationales": {
+          "a": "Correct: Upright 90-degree posture during eating and remaining upright 30-45 minutes afterward uses gravity to prevent reflux and aspiration.",
+          "b": "Correct: The chin-tuck posture widens the valleculae and protects the laryngeal vestibule during the pharyngeal swallow.",
+          "c": "Correct: Thickened liquids move more slowly for better airway timing control, and checking the cheeks prevents occult aspiration of retained food.",
+          "d": "Incorrect: Straws propel liquid rapidly to the posterior pharynx before airway closure, markedly increasing aspiration risk—especially with thin liquids.",
+          "e": "Incorrect: Lying flat shortly after meals promotes silent gastroesophageal reflux and aspiration."
+        },
+        "clinical_decision_steps": [
+          "Step 1: Verify gravity and airway alignment (90 deg upright, chin-tuck, remain upright >=30-45 min).",
+          "Step 2: Eliminate rapid-bolus hazards (no thin liquids, no straws) and check cheeks for pocketing."
+        ],
+        "educational_objective": "Dysphagia aspiration precautions: sit 90 deg during and 30-45 min after meals, tuck chin to chest, use thickened liquids (no straws/no thin liquids), and check mouth for pocketing."
+      },
+      "zh": {
+        "summary": "吞咽困难防误吸三大支柱：**进餐 90° 端坐且餐后保持 ≥30–45 分钟**、吞咽时**低头收下巴（chin-tuck）**缩小气道入口、使用言语治疗师指定的**增稠液体**（禁用吸管与稀薄液体）并在餐后检查口腔有无滞留食物。",
+        "option_rationales": {
+          "a": "正确：端坐 90° 及餐后维持半卧/端坐 30–45 分钟借助重力预防反流与误吸。",
+          "b": "正确：下巴内收贴近胸部可保护喉前庭、降低食物坠入气道风险。",
+          "c": "正确：增稠液体流速减缓便于吞咽协调，餐后查颊袋防止残留食物隐匿误吸。",
+          "d": "错误：用吸管喝稀液体会令液体高速直冲咽后壁，来不及关闭会厌极易误吸。",
+          "e": "错误：餐后 10 分钟平卧极大增加胃食管反流及吸入性肺炎风险。"
+        },
+        "clinical_decision_steps": [
+          "第 1 步：把好体位与气道保护关（90°、低头收下巴、餐后不马上躺）。",
+          "第 2 步：规避高速误吸陷阱（禁吸管、禁稀液体），餐后清查口腔残留。"
+        ],
+        "educational_objective": "防误吸必背：端坐 90°（餐后保持 30–45 min）、低头收下巴、喝增稠禁吸管、餐后查口腔残留。"
+      }
+    },
+    "source_style": "qiyue_original",
+    "status": "published"
+  },
+  {
+    "code": "Q-BCC-107",
+    "item_type": "calculation",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "BCC",
+    "specialty": "Fundamentals / Enteral Feeding",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": [],
+    "difficulty": 0.5,
+    "max_score": 1,
+    "stem_en": "A client with a percutaneous endoscopic gastrostomy (PEG) tube receives continuous enteral formula at 65 mL/hr for 24 hours. Orders also include 30 mL water flushes every 4 hours, plus 20 mL water before AND 20 mL water after each of two scheduled daily medication administrations. Assuming no interruptions, what is the client's TOTAL 24-hour enteral fluid intake (formula plus all water flushes) in mL? Enter a whole number only.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "unit": "mL",
+      "placeholder": "Enter whole number"
+    },
+    "answer_key_json": {
+      "correct_value": 1820,
+      "tolerance": 0.1
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Accurate 24-hour intake documentation requires summing continuous enteral formula volume, scheduled tube-patency water flushes, and pre-/post-medication water flushes: 1,560 mL + 180 mL + 80 mL = 1,820 mL.",
+        "option_rationales": {
+          "formula": "Continuous formula: 65 mL/hr x 24 hr = 1,560 mL.",
+          "scheduled_flush": "Scheduled water flushes every 4 hours (24 / 4 = 6 flushes): 6 x 30 mL = 180 mL.",
+          "med_flush": "Medication flushes (20 mL before + 20 mL after = 40 mL per administration) x 2 daily administrations = 80 mL.",
+          "total": "Total 24-hour enteral intake = 1,560 + 180 + 80 = 1,820 mL."
+        },
+        "clinical_decision_steps": [
+          "Step 1: Calculate 24-hour continuous formula (rate x 24).",
+          "Step 2: Add scheduled patency flushes (frequency in 24 hr x volume) and pre-/post-medication flushes.",
+          "Step 3: Sum all three components to prevent under-reporting fluid intake (crucial in heart failure/renal monitoring)."
+        ],
+        "educational_objective": "Total enteral I&O includes formula volume PLUS every scheduled water flush and pre-/post-medication flush (here 1,560 + 180 + 80 = 1,820 mL/24 hr)."
+      },
+      "zh": {
+        "summary": "精确记录 24 小时管饲总入量须同时计入营养液、定时冲管水以及给药前后冲管水：1,560 mL + 180 mL + 80 mL = **1,820 mL**。",
+        "option_rationales": {
+          "formula": "持续泵入营养液：65 mL/h × 24 h = 1,560 mL。",
+          "scheduled_flush": "每 4 小时定时冲管（24 ÷ 4 = 6 次）：6 × 30 mL = 180 mL。",
+          "med_flush": "每日 2 次给药，每次药前 20 mL + 药后 20 mL = 40 mL；2 × 40 mL = 80 mL。",
+          "total": "24 小时总管饲液体入量：1,560 + 180 + 80 = 1,820 mL。"
+        },
+        "clinical_decision_steps": [
+          "第 1 步：算营养液总量（泵速 × 24 小时）。",
+          "第 2 步：加定时冲管水（次数 × 单次量）和每次药前/药后双冲管水。",
+          "第 3 步：三部分相加（漏算冲管水会导致出入量严重失真）。"
+        ],
+        "educational_objective": "管饲 24h 入量公式 = 营养液 + 定时冲管水 + 每次给药(前+后)冲管水，务必全部纳入出入量。"
+      }
+    },
+    "source_style": "qiyue_original",
+    "status": "published"
+  },
+  {
+    "code": "Q-BCC-108",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "BCC",
+    "specialty": "Fundamentals / Enteral Feeding",
+    "cjmm_step": "evaluate_outcomes",
+    "tags_2026_json": [],
+    "difficulty": 0.6,
+    "max_score": 1,
+    "stem_en": "A client receiving continuous PEG tube feeding at 50 mL/hr reports new abdominal fullness and mild nausea. The nurse notes a mildly distended abdomen and aspirates a gastric residual volume (GRV) of 550 mL. What is the nurse's PRIORITY action?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Discard all 550 mL of gastric contents immediately into the waste container and restart the pump at 50 mL/hr"
+        },
+        {
+          "id": "b",
+          "text": "Hold the enteral feeding, return the aspirated gastric contents gently (per policy), keep the head of bed elevated 30 to 45 degrees, and notify the provider"
+        },
+        {
+          "id": "c",
+          "text": "Lower the head of bed flat for 20 minutes to reduce gastric pressure and recheck bowel sounds"
+        },
+        {
+          "id": "d",
+          "text": "Double the feeding rate to 100 mL/hr briefly to stimulate gastric peristalsis"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "b"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "A GRV >=500 mL—especially accompanied by abdominal distention and nausea—signals delayed gastric emptying and high aspiration risk. Priority actions are holding the feed, returning the aspirate gently to preserve fluids/electrolytes/HCl (per agency policy), maintaining HOB >=30-45 degrees, and notifying the provider for reassessment (e.g., prokinetic therapy or post-pyloric access).",
+        "option_rationales": {
+          "a": "Incorrect: Discarding large volumes of gastric aspirate causes potassium/chloride/acid loss (metabolic alkalosis), and continuing feeding risks emesis and aspiration.",
+          "b": "Correct: Holding the feed prevents aspiration, reinstilling aspirate preserves electrolyte balance (check facility max return cap), HOB 30-45 deg protects the airway, and provider escalation addresses feeding intolerance.",
+          "c": "Incorrect: Flattening the bed with a distended stomach markedly increases regurgitation and aspiration.",
+          "d": "Incorrect: Increasing the infusion rate into a delayed, distended stomach can trigger vomiting and life-threatening aspiration pneumonia."
+        },
+        "clinical_decision_steps": [
+          "Step 1: Compare GRV (550 mL >= 500 mL threshold) + intolerance cues (distention, nausea).",
+          "Step 2: Hold feeding, preserve electrolytes (return aspirate per policy), keep HOB 30-45 deg, and escalate."
+        ],
+        "educational_objective": "Hold enteral feedings for GRV >=500 mL (or symptomatic intolerance), keep HOB 30-45 deg, return aspirate gently per policy to prevent electrolyte loss, and notify the provider."
+      },
+      "zh": {
+        "summary": "按 ASPEN 临床共识，胃残余量（GRV）**≥500 mL** 且伴腹胀、恶心等不耐受症状时，提示胃排空延迟与高误吸风险。优先措施为**立即暂停管饲**、**按医院制度温和回输抽吸液**（防低氯低钾碱中毒）、保持床头抬高 **30°–45°** 并通知医生评估处理。",
+        "option_rationales": {
+          "a": "错误：直接丢弃 550 mL 胃液会造成胃酸及电解质丢失（低钾低氯代谢性碱中毒），继续泵入极易呕吐误吸。",
+          "b": "正确：暂停喂养防误吸、按制度回输保电解质平衡、抬高床头 30°–45° 并升级汇报。",
+          "c": "错误：胃潴留腹胀时放平床头会极大诱发反流与吸入性肺炎。",
+          "d": "错误：加速泵入只会加剧胃扩张与窒息性呕吐风险。"
+        },
+        "clinical_decision_steps": [
+          "第 1 步：结合阈值（GRV ≥500 mL）与临床症状（腹胀 + 恶心）识别喂养不耐受。",
+          "第 2 步：立即停喂 + 按制度温和回输 + 床头抬高 30°–45° + 汇报医生。"
+        ],
+        "educational_objective": "GRV ≥500 mL 或伴腹胀恶心：先停喂、床头抬高 30°–45°、按规定温和回输胃液（防碱中毒）、通知医生评估促动力药或幽门后喂养。"
+      }
+    },
+    "source_style": "qiyue_original",
+    "status": "published"
+  },
+  {
+    "code": "Q-BCC-109",
+    "item_type": "matrix_multiple_choice",
+    "scoring_rule": "zero_one_partial",
+    "client_needs_code": "BCC",
+    "specialty": "Fundamentals / Nutrition",
+    "cjmm_step": "generate_solutions",
+    "tags_2026_json": [],
+    "difficulty": 0.1,
+    "max_score": 6,
+    "stem_en": "A nurse is reviewing meal trays for six hospitalized clients with prescribed therapeutic diets. For each client and food selection, indicate whether the tray choice is Recommended or Avoid / Limit.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "rows": [
+        {
+          "id": "r1",
+          "label": "Chronic kidney disease stage 4 (K+ 5.6 mEq/L, PO4 6.1 mg/dL): baked potato, banana, and dark cola"
+        },
+        {
+          "id": "r2",
+          "label": "Celiac disease: corn tortillas, quinoa, grilled white fish, and fresh apple slices"
+        },
+        {
+          "id": "r3",
+          "label": "Acute diverticulitis flare: popcorn, bran cereal, and raw mixed nuts"
+        },
+        {
+          "id": "r4",
+          "label": "Gout: fried beef liver, sardines, and beer"
+        },
+        {
+          "id": "r5",
+          "label": "Iron-deficiency anemia: lean beef, cooked spinach, and a glass of orange juice"
+        },
+        {
+          "id": "r6",
+          "label": "12 hours post-op bowel resection on clear liquid diet: cream of tomato soup and vanilla pudding"
+        }
+      ],
+      "columns": [
+        {
+          "id": "recommended",
+          "label": "Recommended"
+        },
+        {
+          "id": "avoid",
+          "label": "Avoid / Limit"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_map": {
+        "r1": "avoid",
+        "r2": "recommended",
+        "r3": "avoid",
+        "r4": "avoid",
+        "r5": "recommended",
+        "r6": "avoid"
+      }
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Safe therapeutic diet verification links disease pathophysiology to key nutrients: restrict K+/PO4 in hyperkalemic CKD, exclude gluten (wheat/barley/rye) in celiac disease, use low-fiber/clear liquids during acute diverticulitis flares (high fiber is for chronic prevention), avoid high-purine foods/beer in gout, pair iron with vitamin C in iron-deficiency anemia, and exclude opaque dairy/purees on a clear liquid diet.",
+        "option_rationales": {
+          "r1": "Avoid / Limit: Potatoes and bananas are very high in potassium, and dark colas contain phosphate additives—dangerous in CKD stage 4 with hyperkalemia and hyperphosphatemia.",
+          "r2": "Recommended: Corn, quinoa, fish, and fresh apples are naturally gluten-free and safe for celiac disease (avoid wheat, barley, rye).",
+          "r3": "Avoid / Limit: During an ACUTE diverticulitis flare, the inflamed bowel requires bowel rest / clear-to-low-fiber diet—NOT high-fiber roughage. High fiber is recommended for chronic diverticulosis once recovered.",
+          "r4": "Avoid / Limit: Organ meats (liver), sardines, and beer are very rich in purines and trigger hyperuricemia and acute gout flares.",
+          "r5": "Recommended: Beef provides heme iron, spinach provides non-heme iron, and orange juice supplies vitamin C to maximize absorption.",
+          "r6": "Avoid / Limit: Cream soup and vanilla pudding are opaque FULL liquids—NOT clear liquids (only transparent broth, water, clear juice, gelatin, popsicles)."
+        },
+        "clinical_decision_steps": [
+          "Step 1: Identify each condition's core dietary restriction or enhancement rule.",
+          "Step 2: Watch classic exam traps (acute diverticulitis = low fiber vs diverticulosis = high fiber; clear vs full liquid)."
+        ],
+        "educational_objective": "Key diet rules: CKD = limit K+/PO4 (potato, banana, cola); Celiac = no wheat/barley/rye; Acute diverticulitis = low fiber; Gout = low purine (no liver/sardines/beer); Iron anemia = iron + vit C; Clear liquid = transparent only."
+      },
+      "zh": {
+        "summary": "精准核查治疗饮食须紧扣疾病病理：CKD 高钾高磷限钾磷、乳糜泻禁麸质（小麦/大麦/黑麦）、**急性憩室炎**需低渣/清流（慢性憩室病才高纤）、痛风避高嘌呤与啤酒、缺铁性贫血铁剂配维 C、**清流质**仅限透明液体不含奶油汤与布丁。",
+        "option_rationales": {
+          "r1": "避免/限制：烤土豆与香蕉高钾，深色可乐富含磷添加剂，加重 CKD 4 期高钾高磷血症。",
+          "r2": "推荐：玉米饼、藜麦、鱼肉与苹果天然无麸质，完全适合乳糜泻患者。",
+          "r3": "避免/限制：急性憩室炎发作期需肠道休息（清流/低纤），爆米花与麸皮坚果会刺激发炎肠壁；高纤仅用于缓解期预防。",
+          "r4": "避免/限制：动物内脏（肝）、沙丁鱼与啤酒属超高嘌呤食物，极易诱发痛风急性发作。",
+          "r5": "推荐：瘦牛肉含血红素铁、菠菜含非血红素铁，配合橙汁维生素 C 可显著提高吸收。",
+          "r6": "避免/限制：奶油番茄汤与香草布丁属于**全流质（full liquid）**而非清流质（clear liquid 仅限透明肉汤、清水、透明果汁、果冻等）。"
+        },
+        "clinical_decision_steps": [
+          "第 1 步：对应每种疾病的核心限/补营养素。",
+          "第 2 步：严防两大高频陷阱：急性憩室炎（低纤）vs 憩室病（高纤）；清流质 vs 全流质。"
+        ],
+        "educational_objective": "治疗饮食速查：肾病限钾磷（香蕉土豆可乐）；乳糜泻去麦类；急性憩室炎低纤；痛风禁肝/沙丁鱼/啤酒；补铁配维 C；清流仅限透明液体。"
+      }
+    },
+    "source_style": "qiyue_original",
+    "status": "published"
+  },
+  {
+    "code": "Q-BCC-110",
+    "item_type": "cloze_dropdown",
+    "scoring_rule": "zero_one_partial",
+    "client_needs_code": "BCC",
+    "specialty": "Fundamentals / Mobility & Assistive Devices",
+    "cjmm_step": "generate_solutions",
+    "tags_2026_json": [],
+    "difficulty": -0.5,
+    "max_score": 3,
+    "stem_en": "A nurse is teaching safe ambulation with a cane and a standard walker to an older adult recovering from mild right-leg weakness. Complete the mobility instructions using the drop-down menus.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "template": "When walking with a cane, the client should hold it in the {b1} hand. When descending stairs ('up with the good, down with the bad'), the client should step down first with the {b2}. When fitted for a standard walker, the handgrips should align with the {b3} to achieve 15 to 30 degrees of elbow flexion.",
+      "blanks": [
+        {
+          "id": "b1",
+          "options": [
+            {
+              "id": "left",
+              "text": "left (stronger/unaffected)"
+            },
+            {
+              "id": "right",
+              "text": "right (weaker/affected)"
+            },
+            {
+              "id": "both",
+              "text": "dominant hand regardless of weakness"
+            }
+          ]
+        },
+        {
+          "id": "b2",
+          "options": [
+            {
+              "id": "cane_right",
+              "text": "cane and right (weaker) leg"
+            },
+            {
+              "id": "left_only",
+              "text": "left (stronger) leg alone"
+            },
+            {
+              "id": "both_jump",
+              "text": "both legs jumping simultaneously"
+            }
+          ]
+        },
+        {
+          "id": "b3",
+          "options": [
+            {
+              "id": "trochanter",
+              "text": "greater trochanter / wrist crease"
+            },
+            {
+              "id": "axilla",
+              "text": "axilla (underarm crease)"
+            },
+            {
+              "id": "mid_thigh",
+              "text": "mid-thigh level"
+            }
+          ]
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_map": {
+        "b1": "left",
+        "b2": "cane_right",
+        "b3": "trochanter"
+      }
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Safe assistive-device mechanics widen the base of support and protect balance: hold the cane on the UNAFFECTED/stronger side, descend stairs leading with the cane and affected (weaker) leg ('down with the bad'), and fit walkers so handgrips align with the greater trochanter/wrist crease (15-30 deg elbow flexion).",
+        "option_rationales": {
+          "b1": "Holding the cane in the stronger (left) hand widens the base of support, reduces load across the weak right hip/leg, and mimics normal reciprocal arm-leg gait.",
+          "b2": "Rule: 'Up with the good, down with the bad.' Going DOWN stairs, the cane and weaker (right) leg descend first while the stronger left leg controls body weight; going UP, the stronger left leg leads.",
+          "b3": "Proper walker height places handgrips at the greater trochanter / wrist crease when arms hang relaxed, yielding 15-30 degrees of elbow flexion for safe leverage."
+        },
+        "clinical_decision_steps": [
+          "Step 1: Place cane opposite the weak limb (strong side).",
+          "Step 2: Apply the stair mnemonic ('up with the good, down with the bad').",
+          "Step 3: Check walker handgrip alignment (wrist crease / greater trochanter, 15-30 deg elbow bend)."
+        ],
+        "educational_objective": "Cane goes on the strong side; stairs follow 'up with the good, down with the bad' (cane + weak leg first when descending); walker handgrips align with wrist crease/greater trochanter (15-30 deg elbow bend)."
+      },
+      "zh": {
+        "summary": "辅具安全口诀：手杖拿在**健侧（左侧/较强侧）**；上下楼梯遵循 **“好上坏下”**（上楼健腿先，下楼手杖与患腿先）；助行器把手高度应齐**股骨大转子/腕横纹**，肘关节微屈 **15°–30°**。",
+        "option_rationales": {
+          "b1": "手杖握于健侧（左手）可拓宽支撑面、卸除右侧患肢负重并符合对侧摆臂步态。",
+          "b2": "下楼时“坏脚先下”：先下拐杖/手杖与右患腿，由健侧左腿控制下降重心；上楼则健侧左腿先上。",
+          "b3": "自然垂臂时把手齐大转子或腕横纹，确保肘屈 15°–30° 安全省力，避免腋窝受压或驼背。"
+        },
+        "clinical_decision_steps": [
+          "第 1 步：手杖永远放健侧（“杖随好手”）。",
+          "第 2 步：套用楼梯口诀“好上坏下”。",
+          "第 3 步：核对助行器高度（大转子/腕横纹，肘屈 15°–30°）。"
+        ],
+        "educational_objective": "手杖放健侧；上下楼“好上坏下”（下楼先手杖+患腿）；助行器高度齐腕横纹/大转子（肘屈 15°–30°）。"
+      }
+    },
+    "source_style": "qiyue_original",
+    "status": "published"
+  },
+  {
+    "code": "Q-BCC-111",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "BCC",
+    "specialty": "Fundamentals / Mobility & Crutches",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": [],
+    "difficulty": 0.1,
+    "max_score": 1,
+    "stem_en": "A client with bilateral partial lower-extremity weakness is permitted partial weight bearing on BOTH legs, has mild balance impairment, and requires the HIGHEST stability during axillary crutch ambulation. Which crutch gait pattern should the nurse teach?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Four-point gait (right crutch, left foot, left crutch, right foot)"
+        },
+        {
+          "id": "b",
+          "text": "Three-point gait (both crutches and affected leg together, then unaffected leg)"
+        },
+        {
+          "id": "c",
+          "text": "Swing-through gait (both crutches forward, lift and swing both legs past the crutches)"
+        },
+        {
+          "id": "d",
+          "text": "Two-point gait (left crutch and right foot simultaneously, then right crutch and left foot)"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "a"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "The four-point crutch gait keeps three points of support on the ground at all times, making it the slowest yet MOST stable gait—ideal for clients able to bear weight on BOTH legs who have weakness, incoordination, or impaired balance.",
+        "option_rationales": {
+          "a": "Correct: Four-point gait alternates one crutch and the opposite foot sequentially (3 points on floor constantly) for maximum stability with bilateral partial weight bearing.",
+          "b": "Incorrect: Three-point gait is designed for unilateral non-weight-bearing (or minimal weight bearing) injuries such as a single fractured leg.",
+          "c": "Incorrect: Swing-through is the fastest gait and requires strong upper-body strength; it is less stable and typically used for paraplegia/bilateral non-weight-bearing.",
+          "d": "Incorrect: Two-point gait requires better balance and faster coordination than four-point gait because only two points touch the floor simultaneously."
+        },
+        "clinical_decision_steps": [
+          "Step 1: Determine weight-bearing status (bilateral allowed -> 4-pt or 2-pt; unilateral NWB -> 3-pt).",
+          "Step 2: Match balance deficit (needs maximum stability -> slowest 4-point gait with 3 points grounded)."
+        ],
+        "educational_objective": "Four-point gait = bilateral weight bearing + poor balance (most stable, 3 points on floor); Three-point = unilateral non-weight-bearing; Two-point = faster bilateral gait with better balance."
+      },
+      "zh": {
+        "summary": "**四点步态（four-point gait）**每次仅移动单侧腋杖或对侧足（始终有 **3 个支点**着地），虽速度最慢但**稳定性最高**，最适合双下肢均可部分负重但肌力弱、平衡欠佳的患者。",
+        "option_rationales": {
+          "a": "正确：四点步态（右拐→左脚→左拐→右脚）始终三点着地，提供最高稳定性。",
+          "b": "错误：三点步态专用于单侧下肢**不能负重**（如单腿骨折）。",
+          "c": "错误：摆过步态最快、稳定性最低，需极强上肢力量（多见于截瘫）。",
+          "d": "错误：两点步态需较好平衡与协调性（同时仅两点着地），不如四点步态稳。"
+        },
+        "clinical_decision_steps": [
+          "第 1 步：看负重许可（双脚可负重→四点/两点；单脚禁负重→三点）。",
+          "第 2 步：看平衡需求（最需稳妥→四点步态，永远三点着地）。"
+        ],
+        "educational_objective": "腋杖步态辨析：四点=双脚可负重最稳（3点着地）；三点=单脚不能负重；两点=双脚可负重较快需好平衡。"
+      }
+    },
+    "source_style": "qiyue_original",
+    "status": "published"
+  },
+  {
+    "code": "Q-BCC-112",
+    "item_type": "sata",
+    "scoring_rule": "plus_minus",
+    "client_needs_code": "BCC",
+    "specialty": "Fundamentals / Positioning",
+    "cjmm_step": "take_actions",
+    "tags_2026_json": [],
+    "difficulty": 0.2,
+    "max_score": 3,
+    "stem_en": "A nurse cares for several immobilized hospitalized adults requiring DVT prophylaxis and specialized positioning. Which nursing actions are SAFE and appropriate? Select all that apply.",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Confirm absence of acute DVT (no unilateral warmth, redness, swelling, or calf tenderness) before applying sequential compression device (SCD) sleeves."
+        },
+        {
+          "id": "b",
+          "text": "Remove SCD sleeves briefly each shift to inspect skin integrity, check pedal pulses, and ensure sleeves fit snugly without folding or cutting off circulation."
+        },
+        {
+          "id": "c",
+          "text": "Place a client in the left lateral Sims position with the upper knee flexed forward prior to administering a cleansing enema."
+        },
+        {
+          "id": "d",
+          "text": "Apply high-pressure SCD sleeves tightly over a leg with a newly confirmed acute femoral deep vein thrombosis to shrink the clot."
+        },
+        {
+          "id": "e",
+          "text": "Place a client with suspected increased intracranial pressure and mild hypotension into the Trendelenburg position to improve cerebral perfusion."
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_ids": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Safe DVT prophylaxis requires ruling out existing DVT before initiating SCDs (to prevent dislodging an embolus into a fatal PE) and inspecting skin/fit each shift. Left lateral Sims aligns with the sigmoid colon for enemas, whereas Trendelenburg is contraindicated in increased ICP and routine shock management.",
+        "option_rationales": {
+          "a": "Correct: SCDs are PREVENTIVE only; applying compression over an active DVT risks dislodging the thrombus and causing a fatal pulmonary embolism.",
+          "b": "Correct: Removing SCD sleeves regularly allows skin assessment for pressure injury, vascular checks, and hygiene while ensuring proper wrinkle-free fit.",
+          "c": "Correct: Left lateral Sims position follows the natural downward anatomic curve of the sigmoid colon and rectum, facilitating enema retention.",
+          "d": "Incorrect: Compressing a confirmed acute DVT is strictly contraindicated and risks catastrophic pulmonary embolism.",
+          "e": "Incorrect: Trendelenburg dangerously increases intracranial pressure (ICP), impedes venous drainage from the brain, and compresses the diaphragm—worsening oxygenation."
+        },
+        "clinical_decision_steps": [
+          "Step 1: Verify SCD safety (preventive ONLY—never on active DVT; inspect skin/fit each shift).",
+          "Step 2: Match anatomy to positioning (left lateral Sims for enema; avoid Trendelenburg for head injury/ICP)."
+        ],
+        "educational_objective": "Never apply SCDs over an active DVT (PE risk); inspect skin under sleeves every shift; use left lateral Sims for enemas; avoid Trendelenburg with increased ICP or respiratory compromise."
+      },
+      "zh": {
+        "summary": "间歇充气加压装置（SCD）仅用于**预防** DVT，应用前须排除现症 DVT（防血栓脱落致致命肺栓塞），每班脱下查看皮肤血运；灌肠取**左侧 Sims 卧位**顺应乙状结肠解剖；**头低脚高位（Trendelenburg）**禁用于颅内压升高与常规休克。",
+        "option_rationales": {
+          "a": "正确：使用 SCD 前须确认无单侧下肢红肿热痛或压痛等急性 DVT 征象。",
+          "b": "正确：每班定时解开袖套检查皮肤受压、足背动脉搏动并确保贴合无褶皱。",
+          "c": "正确：左侧 Sims 卧位（右膝前屈）顺应直肠与乙状结肠自然走向，利于灌肠液流入与保留。",
+          "d": "错误：对已确诊急性 DVT 的肢体加压属绝对禁忌，可瞬间挤落血栓致致命肺栓塞！",
+          "e": "错误：头低脚高位会急剧升高颅内压、阻碍脑静脉回流并压迫膈肌降低氧合。"
+        },
+        "clinical_decision_steps": [
+          "第 1 步：紧扣 SCD 安全边界（仅预防、禁用于已确诊 DVT、每班查皮）。",
+          "第 2 步：对照体位禁忌（灌肠左侧 Sims；高颅压严禁头低脚高位）。"
+        ],
+        "educational_objective": "SCD 铁律：只防不治（急性 DVT 禁用防肺栓塞），每班查皮防压伤；灌肠取左侧 Sims；高颅压禁用头低脚高位。"
+      }
+    },
+    "source_style": "qiyue_original",
+    "status": "published"
+  },
+  {
+    "code": "Q-BCC-113",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "BCC",
+    "specialty": "Fundamentals / Comfort & Sleep",
+    "cjmm_step": "generate_solutions",
+    "tags_2026_json": [],
+    "difficulty": -0.4,
+    "max_score": 1,
+    "stem_en": "An older adult seen in outpatient primary care reports chronic difficulty falling asleep and frequent nighttime awakenings at home. Which sleep-hygiene recommendation is MOST effective?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Drink a small glass of red wine 30 minutes before bedtime to promote uninterrupted deep sleep"
+        },
+        {
+          "id": "b",
+          "text": "Take a 2-hour nap every mid-afternoon to compensate for poor nighttime sleep"
+        },
+        {
+          "id": "c",
+          "text": "Wake up at the same time every day, limit naps to 20 to 30 minutes early in the day, avoid caffeine after noon, and leave the bed if still awake after 20 minutes"
+        },
+        {
+          "id": "d",
+          "text": "Watch stimulating news programs in bed with the lights on until drowsy enough to sleep"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "c"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Evidence-based sleep hygiene strengthens circadian rhythm and sleep drive through a consistent wake time, avoiding long/late naps and afternoon caffeine, keeping the bedroom dark/cool/quiet, and using stimulus control (leaving bed if awake >20 min to perform a quiet non-screen activity).",
+        "option_rationales": {
+          "a": "Incorrect: Although alcohol may induce initial drowsiness, it fragments sleep architecture, suppresses REM sleep, increases nocturia, and worsens early awakening.",
+          "b": "Incorrect: Long afternoon naps (2 hours) reduce nighttime homeostatic sleep drive and worsen chronic insomnia.",
+          "c": "Correct: Anchoring wake time, restricting naps/caffeine, and practicing stimulus control directly restore healthy sleep architecture without sedative fall risk.",
+          "d": "Incorrect: Bright lights and stimulating news in bed suppress melatonin and pair the bed with wakeful arousal."
+        },
+        "clinical_decision_steps": [
+          "Step 1: Eliminate sleep fragmenters (alcohol, afternoon caffeine, long naps, bright screens in bed).",
+          "Step 2: Reinforce circadian anchor (consistent wake time) and stimulus control (leave bed after 20 min awake)."
+        ],
+        "educational_objective": "Promote healthy sleep hygiene with a consistent wake time, naps <=20-30 min, no afternoon caffeine or bedtime alcohol, and leaving the bed if awake after 20 minutes."
+      },
+      "zh": {
+        "summary": "循证睡眠卫生（sleep hygiene）核心在于巩固昼夜节律与睡眠驱动：固定每日起床时间、午睡不超过 20–30 分钟、午后禁咖啡因、以及刺激控制（躺床 >20 分钟仍清醒应起身做安静无屏幕活动）。",
+        "option_rationales": {
+          "a": "错误：睡前饮酒虽能短暂催眠，但会破坏睡眠结构、抑制 REM 期、增加夜尿并导致早醒。",
+          "b": "错误：下午长睡 2 小时严重消耗夜间睡眠驱动力，加剧慢性失眠。",
+          "c": "正确：锚定起床时间、严控小睡与咖啡因、配合 20 分钟离开床刺激控制法，无镇静剂跌倒风险。",
+          "d": "错误：卧床开灯看刺激新闻会抑制褪黑素并破坏“床=睡眠”的条件反射。"
+        },
+        "clinical_decision_steps": [
+          "第 1 步：剔除睡眠破坏因素（酒、午后咖啡、长午睡、卧床看屏）。",
+          "第 2 步：建立昼夜节律锚点（固定起床）与 20 分钟刺激控制。"
+        ],
+        "educational_objective": "失眠非药物一线：固定起床时间、早间短午睡（≤20–30 min）、午后停咖啡、忌睡前酒、醒躺 >20 min 即离床。"
+      }
+    },
+    "source_style": "qiyue_original",
+    "status": "published"
+  },
+  {
+    "code": "Q-BCC-114",
+    "item_type": "single_choice",
+    "scoring_rule": "dichotomous",
+    "client_needs_code": "BCC",
+    "specialty": "Fundamentals / Ostomy",
+    "cjmm_step": "analyze_cues",
+    "tags_2026_json": [],
+    "difficulty": 0.7,
+    "max_score": 1,
+    "stem_en": "Five days after total colectomy with creation of an end ileostomy, a client reports frequent pouch leakage and stinging peristomal skin. Inspection reveals a moist, beefy-red stoma, green liquid effluent, a 1/2-inch (1.3 cm) gap of exposed skin between the stoma base and the wafer opening, and erythematous, denuded peristomal skin. Which intervention should the nurse implement?",
+    "ehr_tabs_json": [],
+    "content_json": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Apply a thick layer of petroleum jelly around the stoma and reuse the current wafer size to avoid squeezing the stoma"
+        },
+        {
+          "id": "b",
+          "text": "Re-measure the stoma and cut the new skin barrier wafer only 1/16 to 1/8 inch (2 to 3 mm) larger than the stoma, apply barrier ring/paste, and empty the pouch when 1/3 to 1/2 full"
+        },
+        {
+          "id": "c",
+          "text": "Cleanse the denuded skin briskly with 3% hydrogen peroxide and wait until the pouch is completely full before emptying"
+        },
+        {
+          "id": "d",
+          "text": "Notify the surgeon immediately for emergency reoperation because a beefy-red moist stoma with liquid stool indicates necrosis"
+        }
+      ]
+    },
+    "answer_key_json": {
+      "correct_id": "b"
+    },
+    "rationale_json": {
+      "en": {
+        "summary": "Ileostomy effluent is liquid and rich in caustic digestive enzymes. A 1/2-inch wafer gap leaves peristomal skin chronically exposed, causing severe chemical dermatitis and leakage. Cutting the barrier opening precisely 1/16-1/8 inch (2-3 mm) larger than the stoma, sealing with barrier paste/ring, and emptying when 1/3-1/2 full protects peristomal skin; a beefy-red moist stoma is healthy and normal.",
+        "option_rationales": {
+          "a": "Incorrect: Petroleum/oil-based ointments prevent the hydrocolloid wafer from adhering, worsening leaks; a 1/2-inch gap is far too wide.",
+          "b": "Correct: Proper sizing (1/16-1/8 in / 2-3 mm clearance), protective barrier ring/paste, and emptying at 1/3-1/2 full stop caustic enzymatic leakage and heal peristomal skin.",
+          "c": "Incorrect: Hydrogen peroxide destroys healing tissue and dries skin; waiting until full breaks the adhesive seal from effluent weight.",
+          "d": "Incorrect: Beefy-red/pink and moist is the EXPECTED appearance of a healthy, well-perfused stoma (pale, dusky, purple, or black signals ischemia)."
+        },
+        "clinical_decision_steps": [
+          "Step 1: Confirm stoma viability (beefy-red + moist = healthy; dusky/black = ischemia STAT).",
+          "Step 2: Identify root cause of skin breakdown (oversized 1/2-inch wafer gap + caustic ileostomy enzymes).",
+          "Step 3: Resize barrier to 1/16-1/8 in (2-3 mm) clearance, seal with paste/ring, and empty at 1/3-1/2 full."
+        ],
+        "educational_objective": "Normal stomas are beefy-red/pink and moist; size ostomy barriers 1/16-1/8 inch (2-3 mm) larger than the stoma, empty when 1/3-1/2 full, and never use petroleum ointment or hydrogen peroxide on peristomal skin."
+      },
+      "zh": {
+        "summary": "回肠造口排出物呈液态且富含强腐蚀性消化酶。底盘开口比造口宽出 1/2 英寸（1.3 cm）会使造口周围皮肤长期遭酶液浸泡而发生严重化学性皮炎与渗漏。正确处理是重新测量并将底盘裁剪至仅比造口大 **1/16–1/8 英寸（2–3 mm）**，辅以防漏膏/防漏圈，且在袋体 **1/3–1/2 满**时倾倒。注意牛肉红湿润造口为健康正常表现。",
+        "option_rationales": {
+          "a": "错误：凡士林等油性软膏会令造口底盘无法粘贴导致更严重渗漏；且半英寸间隙过大。",
+          "b": "正确：精确裁剪至大 1/16–1/8 英寸（2–3 mm）、配合防漏环/膏并及时倾倒（1/3–1/2 满）可根治酶液渗漏与皮炎。",
+          "c": "错误：双氧水损伤新生上皮；等造口袋全满会因过重扯脱底盘密封圈。",
+          "d": "错误：牛肉红/粉红、湿润光泽是血运良好的正常造口（苍白、暗紫、发黑才提示缺血坏死需急报）。"
+        },
+        "clinical_decision_steps": [
+          "第 1 步：判别造口活力（牛肉红湿润=健康；暗紫发黑=缺血急症）。",
+          "第 2 步：定位皮炎主因（底盘开口过大 1.3 cm 致强腐蚀回肠液外漏）。",
+          "第 3 步：精确修剪至 2–3 mm 间隙 + 防漏环 + 1/3–1/2 满倾倒。"
+        ],
+        "educational_objective": "造口铁律：健康造口牛肉红湿润（暗紫黑报急）；底盘裁剪仅大 1/16–1/8 英寸（2–3 mm），1/3–1/2 满即倒，禁凡士林与双氧水。"
+      }
+    },
+    "source_style": "qiyue_original",
+    "status": "published"
+  }
+]

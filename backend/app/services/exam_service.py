@@ -22,7 +22,7 @@ from app.engines.cat_engine import (
     select_next_cat_question,
 )
 from app.engines.scoring import score_question
-from app.models.models import CaseStudy, ExamItem, ExamSession, MistakeRecord, Question, User
+from app.models.models import BookmarkRecord, CaseStudy, ExamItem, ExamSession, MistakeRecord, Question, User
 from app.schemas.schemas import ExamCreateRequest
 
 
@@ -249,7 +249,21 @@ def create_exam_session(db: Session, user: User, req: ExamCreateRequest) -> Exam
                     status_code=status.HTTP_400_BAD_REQUEST,
                     detail="目前没有待攻克的错题，先去做几道练习吧！",
                 )
-        if req.weak_areas_only and not req.mistakes_only:
+        if req.bookmarks_only:
+            bookmark_q_ids = set(
+                db.scalars(
+                    select(BookmarkRecord.question_id).where(
+                        BookmarkRecord.user_id == user.id,
+                    )
+                ).all()
+            )
+            pool = [q for q in pool if q.id in bookmark_q_ids]
+            if not pool:
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail="收藏本中暂无已发布题目，先去收藏几道题吧！",
+                )
+        if req.weak_areas_only and not req.mistakes_only and not req.bookmarks_only:
             # 统计该学员在 2026 八大子类的历史得分率，优先聚焦薄弱子类与未掌握错题
             answered_hist = list(
                 db.scalars(
@@ -319,6 +333,7 @@ def create_exam_session(db: Session, user: User, req: ExamCreateRequest) -> Exam
         "specialties": req.specialties,
         "cjmm_steps": req.cjmm_steps,
         "mistakes_only": req.mistakes_only,
+        "bookmarks_only": req.bookmarks_only,
         "weak_areas_only": req.weak_areas_only,
         "weak_codes_used": weak_codes_used,
     }
@@ -438,8 +453,12 @@ def _finalize_session(
     session.status = "completed"
     session.stop_reason = stop_reason
     session.completed_at = _utcnow()
-    session.passing_result = passing_result or ("pass" if session.current_theta >= PASSING_LOGIT else "fail")
-    session.readiness_level = compute_readiness_level(session.current_theta, session.current_se, accuracy)
+    if len(scored_items) == 0:
+        session.passing_result = "fail"
+        session.readiness_level = "low"
+    else:
+        session.passing_result = passing_result or ("pass" if session.current_theta >= PASSING_LOGIT else "fail")
+        session.readiness_level = compute_readiness_level(session.current_theta, session.current_se, accuracy)
 
 
 def submit_exam_answer(
@@ -598,9 +617,14 @@ def submit_exam_answer(
     return payload
 
 
-def finish_exam_session(db: Session, session: ExamSession) -> ExamSession:
+def finish_exam_session(db: Session, session: ExamSession) -> ExamSession | None:
     if session.status == "completed":
         return session
+    has_answered = any(i.answered_at is not None for i in session.items)
+    if session.total_answered == 0 and not has_answered:
+        db.delete(session)
+        db.commit()
+        return None
     _finalize_session(session, "manual_finish")
     db.commit()
     db.refresh(session)

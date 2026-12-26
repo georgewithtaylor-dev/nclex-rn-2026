@@ -1,7 +1,12 @@
 /**
  * 浏览器端轻量后端（仅在 VITE_STATIC_MODE=true 的 GitHub Pages 公开体验版中启用）。
- * 数据来源：首次访问加载 `${BASE_URL}data/question-bank.json`（与 Python 后端共用同一套 180 题源）。
- * 持久化：账号、题库编辑、考试会话、作答与错题本保存在当前浏览器 localStorage 中。
+ *
+ * 6000+ 题分片架构设计：
+ * 1. 只读内置题库从 `${BASE_URL}data/manifest.json` 并发拉取病例与分类分片，仅保存在内存中，
+ *    绝不写入 localStorage（避免超过浏览器 5 MB 存储上限）。
+ * 2. localStorage（键 `nclex_rn_2026_user_state_v2`）仅保存轻量用户态：账号、考试会话、
+ *    作答、错题本、收藏本、老师新增自定义题与少量修改/删除覆盖记录。
+ * 3. 自动兼容旧版 `nclex_rn_2026_static_store_v1`，按题目 code 无损迁移历史记录与自定义题后清理旧键。
  */
 
 import {
@@ -19,9 +24,10 @@ import {
 import { scoreQuestionStatic } from './staticScoring';
 import type { BlueprintMeta, EhrTab, TeacherQuestion, User } from '../types';
 
-const STORE_KEY = 'nclex_rn_2026_static_store_v1';
-const BANK_VERSION = '2026-12-26-v2';
+const LEGACY_STORE_KEY = 'nclex_rn_2026_static_store_v1';
+const USER_STATE_KEY = 'nclex_rn_2026_user_state_v2';
 const TOKEN_KEY = 'nclex_rn_token';
+const CUSTOM_ID_START = 100001;
 
 interface StoredUser extends User {
   password: string;
@@ -86,17 +92,56 @@ interface StoredMistake {
   last_wrong_at: string;
 }
 
-interface StaticStore {
-  initialized: boolean;
-  bankVersion?: string;
-  blueprint: BlueprintMeta;
-  nextIds: { user: number; case: number; question: number; session: number; examItem: number; mistake: number };
+interface StoredBookmark {
+  id: number;
+  user_id: number;
+  question_id: number;
+  created_at: string;
+}
+
+interface UserStateV2 {
+  version: 2;
+  nextIds: {
+    user: number;
+    customCase: number;
+    customQuestion: number;
+    session: number;
+    examItem: number;
+    mistake: number;
+    bookmark: number;
+  };
   users: StoredUser[];
-  cases: StoredCase[];
-  questions: TeacherQuestion[];
   sessions: StoredSession[];
   examItems: StoredExamItem[];
   mistakes: StoredMistake[];
+  bookmarks: StoredBookmark[];
+  customCases: StoredCase[];
+  customQuestions: TeacherQuestion[];
+  questionOverrides: Record<string, Partial<TeacherQuestion>>;
+  deletedQuestionCodes: string[];
+}
+
+interface BankManifest {
+  bank_version: string;
+  total_cases: number;
+  total_questions: number;
+  blueprint: BlueprintMeta;
+  case_chunks: string[];
+  question_chunks: string[];
+}
+
+interface RuntimeStore {
+  blueprint: BlueprintMeta;
+  bankVersion: string;
+  baseCases: StoredCase[];
+  baseQuestions: TeacherQuestion[];
+  baseCaseCodes: Set<string>;
+  baseQuestionCodes: Set<string>;
+  userState: UserStateV2;
+  cases: StoredCase[];
+  questions: TeacherQuestion[];
+  caseById: Map<number, StoredCase>;
+  questionById: Map<number, TeacherQuestion>;
 }
 
 const STOP_REASON_ZH: Record<string, string> = {
@@ -133,220 +178,321 @@ function stripPassword(u: StoredUser): User {
   return rest;
 }
 
-let cachedStore: StaticStore | null = null;
-let initPromise: Promise<StaticStore> | null = null;
+function createDefaultUserState(): UserStateV2 {
+  const ts = nowIso();
+  return {
+    version: 2,
+    nextIds: {
+      user: 3,
+      customCase: CUSTOM_ID_START,
+      customQuestion: CUSTOM_ID_START,
+      session: 1,
+      examItem: 1,
+      mistake: 1,
+      bookmark: 1,
+    },
+    users: [
+      {
+        id: 1,
+        username: 'teacher',
+        display_name: '王老师',
+        role: 'teacher',
+        cohort: '教研管理组',
+        password: 'teacher123',
+        is_active: true,
+        created_at: ts,
+      },
+      {
+        id: 2,
+        username: 'student',
+        display_name: '林同学',
+        role: 'student',
+        cohort: '2026春季冲刺班',
+        password: 'student123',
+        is_active: true,
+        created_at: ts,
+      },
+    ],
+    sessions: [],
+    examItems: [],
+    mistakes: [],
+    bookmarks: [],
+    customCases: [],
+    customQuestions: [],
+    questionOverrides: {},
+    deletedQuestionCodes: [],
+  };
+}
 
-function saveStore(store: StaticStore): void {
-  cachedStore = store;
+function rebuildIndexes(store: RuntimeStore): void {
+  const deletedSet = new Set(store.userState.deletedQuestionCodes);
+  const cases = [...store.baseCases, ...store.userState.customCases];
+  const mergedQuestions: TeacherQuestion[] = [];
+
+  for (const bq of store.baseQuestions) {
+    if (deletedSet.has(bq.code)) continue;
+    const override = store.userState.questionOverrides[bq.code];
+    mergedQuestions.push(override ? { ...bq, ...override, id: bq.id, code: bq.code } : bq);
+  }
+  for (const cq of store.userState.customQuestions) {
+    mergedQuestions.push(cq);
+  }
+
+  store.cases = cases;
+  store.questions = mergedQuestions;
+  store.caseById = new Map(cases.map((c) => [c.id, c]));
+  store.questionById = new Map(mergedQuestions.map((q) => [q.id, q]));
+}
+
+function saveUserState(store: RuntimeStore): void {
   try {
-    localStorage.setItem(STORE_KEY, JSON.stringify(store));
+    localStorage.setItem(USER_STATE_KEY, JSON.stringify(store.userState));
   } catch {
-    // 浏览器隐私模式或空间不足时保留内存态
+    // 隐私模式或空间不足时保留内存态
   }
 }
 
-async function getStore(): Promise<StaticStore> {
+async function fetchManifestBank(): Promise<{
+  blueprint: BlueprintMeta;
+  bankVersion: string;
+  baseCases: StoredCase[];
+  baseQuestions: TeacherQuestion[];
+}> {
+  const baseUrl = import.meta.env.BASE_URL || '/';
+  const normalizedBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+
+  const mResp = await fetch(`${normalizedBase}data/manifest.json`);
+  if (!mResp.ok) {
+    throw new Error(`加载题库清单失败（状态码 ${mResp.status}）`);
+  }
+  const manifest = (await mResp.json()) as BankManifest;
+
+  const [caseChunks, questionChunks] = await Promise.all([
+    Promise.all(
+      (manifest.case_chunks || []).map(async (fname) => {
+        const r = await fetch(`${normalizedBase}data/${fname}`);
+        if (!r.ok) throw new Error(`加载病例分片 ${fname} 失败（${r.status}）`);
+        return (await r.json()) as any[];
+      })
+    ),
+    Promise.all(
+      (manifest.question_chunks || []).map(async (fname) => {
+        const r = await fetch(`${normalizedBase}data/${fname}`);
+        if (!r.ok) throw new Error(`加载题库分片 ${fname} 失败（${r.status}）`);
+        return (await r.json()) as any[];
+      })
+    ),
+  ]);
+
+  const ts = nowIso();
+  const rawCases = caseChunks.flat().sort((a, b) => String(a.code).localeCompare(String(b.code)));
+  const caseIdByCode = new Map<string, number>();
+  const baseCases: StoredCase[] = rawCases.map((c, idx) => {
+    const id = idx + 1;
+    caseIdByCode.set(c.code, id);
+    return {
+      id,
+      code: c.code,
+      title: c.title,
+      client_needs_code: c.client_needs_code,
+      specialty: c.specialty || 'Med-Surg',
+      scenario_summary: c.scenario_summary || '',
+      progressive_ehr_json: c.progressive_ehr_json || {},
+      status: c.status || 'published',
+      created_by: 1,
+      created_at: ts,
+    };
+  });
+
+  const rawQuestions = questionChunks
+    .flat()
+    .sort((a, b) => String(a.code).localeCompare(String(b.code)));
+  const baseQuestions: TeacherQuestion[] = rawQuestions.map((q, idx) => {
+    const id = idx + 1;
+    const caseId = q.case_study_code ? (caseIdByCode.get(q.case_study_code) ?? null) : null;
+    return {
+      id,
+      code: q.code,
+      case_study_id: caseId,
+      case_step: q.case_step ?? null,
+      item_type: q.item_type,
+      scoring_rule: q.scoring_rule,
+      client_needs_code: q.client_needs_code,
+      specialty: q.specialty || 'Med-Surg',
+      cjmm_step: q.cjmm_step ?? null,
+      tags_2026_json: q.tags_2026_json || [],
+      difficulty: Number(q.difficulty ?? 0),
+      max_score: Number(q.max_score ?? 1),
+      stem_en: q.stem_en,
+      ehr_tabs_json: q.ehr_tabs_json || [],
+      content_json: q.content_json || {},
+      answer_key_json: q.answer_key_json || {},
+      rationale_json: q.rationale_json || {},
+      source_style: q.source_style || 'qiyue_original',
+      status: q.status || 'published',
+      created_at: ts,
+      updated_at: ts,
+    };
+  });
+
+  return {
+    blueprint: manifest.blueprint,
+    bankVersion: manifest.bank_version,
+    baseCases,
+    baseQuestions,
+  };
+}
+
+function migrateLegacyV1(
+  rawLegacy: any,
+  baseCases: StoredCase[],
+  baseQuestions: TeacherQuestion[]
+): UserStateV2 {
+  const next = createDefaultUserState();
+  const baseCaseIdByCode = new Map(baseCases.map((c) => [c.code, c.id]));
+  const baseQIdByCode = new Map(baseQuestions.map((q) => [q.code, q.id]));
+
+  if (Array.isArray(rawLegacy.users) && rawLegacy.users.length > 0) {
+    next.users = rawLegacy.users;
+    const maxUid = Math.max(...next.users.map((u) => Number(u.id) || 0), 2);
+    next.nextIds.user = maxUid + 1;
+  }
+
+  const oldCaseCodeById = new Map<number, string>();
+  const caseIdRemap = new Map<number, number>();
+  for (const c of Array.isArray(rawLegacy.cases) ? rawLegacy.cases : []) {
+    oldCaseCodeById.set(c.id, c.code);
+    const mapped = baseCaseIdByCode.get(c.code);
+    if (mapped !== undefined) {
+      caseIdRemap.set(c.id, mapped);
+    } else {
+      const newId = next.nextIds.customCase++;
+      next.customCases.push({ ...c, id: newId });
+      caseIdRemap.set(c.id, newId);
+    }
+  }
+
+  const qIdRemap = new Map<number, number>();
+  for (const q of Array.isArray(rawLegacy.questions) ? rawLegacy.questions : []) {
+    const mapped = baseQIdByCode.get(q.code);
+    if (mapped !== undefined) {
+      qIdRemap.set(q.id, mapped);
+    } else {
+      const newId = next.nextIds.customQuestion++;
+      const mappedCase =
+        q.case_study_id !== null && q.case_study_id !== undefined
+          ? (caseIdRemap.get(q.case_study_id) ?? null)
+          : null;
+      next.customQuestions.push({ ...q, id: newId, case_study_id: mappedCase });
+      qIdRemap.set(q.id, newId);
+    }
+  }
+
+  if (Array.isArray(rawLegacy.sessions)) {
+    next.sessions = rawLegacy.sessions;
+    const maxSid = Math.max(...next.sessions.map((s) => Number(s.id) || 0), 0);
+    next.nextIds.session = maxSid + 1;
+  }
+
+  if (Array.isArray(rawLegacy.examItems)) {
+    next.examItems = rawLegacy.examItems
+      .map((item: StoredExamItem) => {
+        const mappedQ = qIdRemap.get(item.question_id);
+        return mappedQ !== undefined ? { ...item, question_id: mappedQ } : null;
+      })
+      .filter(Boolean) as StoredExamItem[];
+    const maxEid = Math.max(...next.examItems.map((i) => Number(i.id) || 0), 0);
+    next.nextIds.examItem = maxEid + 1;
+  }
+
+  if (Array.isArray(rawLegacy.mistakes)) {
+    next.mistakes = rawLegacy.mistakes
+      .map((m: StoredMistake) => {
+        const mappedQ = qIdRemap.get(m.question_id);
+        return mappedQ !== undefined ? { ...m, question_id: mappedQ } : null;
+      })
+      .filter(Boolean) as StoredMistake[];
+    const maxMid = Math.max(...next.mistakes.map((m) => Number(m.id) || 0), 0);
+    next.nextIds.mistake = maxMid + 1;
+  }
+
+  return next;
+}
+
+let cachedStore: RuntimeStore | null = null;
+let initPromise: Promise<RuntimeStore> | null = null;
+
+async function getStore(): Promise<RuntimeStore> {
   if (cachedStore) return cachedStore;
   if (initPromise) return initPromise;
 
   initPromise = (async () => {
-    const baseUrl = import.meta.env.BASE_URL || '/';
-    let existingStore: StaticStore | null = null;
+    const bank = await fetchManifestBank();
+    let userState: UserStateV2 | null = null;
+
     try {
-      const raw = localStorage.getItem(STORE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as StaticStore;
-        if (parsed?.initialized && Array.isArray(parsed.questions) && parsed.questions.length > 0) {
-          if (parsed.bankVersion === BANK_VERSION) {
-            cachedStore = parsed;
-            return parsed;
-          }
-          existingStore = parsed;
+      const rawV2 = localStorage.getItem(USER_STATE_KEY);
+      if (rawV2) {
+        const parsed = JSON.parse(rawV2) as UserStateV2;
+        if (parsed?.version === 2 && Array.isArray(parsed.users)) {
+          userState = {
+            ...createDefaultUserState(),
+            ...parsed,
+            bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [],
+            customCases: Array.isArray(parsed.customCases) ? parsed.customCases : [],
+            customQuestions: Array.isArray(parsed.customQuestions) ? parsed.customQuestions : [],
+            questionOverrides: parsed.questionOverrides || {},
+            deletedQuestionCodes: Array.isArray(parsed.deletedQuestionCodes)
+              ? parsed.deletedQuestionCodes
+              : [],
+          };
         }
       }
     } catch {
-      // 忽略损坏缓存并重新初始化
+      userState = null;
     }
 
-    const resp = await fetch(`${baseUrl}data/question-bank.json`);
-    if (!resp.ok) {
-      if (existingStore) {
-        cachedStore = existingStore;
-        return existingStore;
+    if (!userState) {
+      try {
+        const rawV1 = localStorage.getItem(LEGACY_STORE_KEY);
+        if (rawV1) {
+          const parsedV1 = JSON.parse(rawV1);
+          if (parsedV1?.initialized) {
+            userState = migrateLegacyV1(parsedV1, bank.baseCases, bank.baseQuestions);
+            localStorage.setItem(USER_STATE_KEY, JSON.stringify(userState));
+            localStorage.removeItem(LEGACY_STORE_KEY);
+          }
+        }
+      } catch {
+        // 忽略损坏的旧缓存
       }
-      throw new Error(`加载内置题库失败（状态码 ${resp.status}）`);
-    }
-    const bundle = (await resp.json()) as {
-      blueprint: BlueprintMeta;
-      case_studies: any[];
-      questions: any[];
-    };
-
-    const ts = nowIso();
-    if (existingStore) {
-      const caseByCode = new Map<string, StoredCase>();
-      existingStore.cases.forEach((c) => caseByCode.set(c.code, c));
-      const caseIdByCode = new Map<string, number>();
-
-      bundle.case_studies.forEach((c) => {
-        const prev = caseByCode.get(c.code);
-        if (prev) {
-          prev.title = c.title;
-          prev.client_needs_code = c.client_needs_code;
-          prev.specialty = c.specialty || prev.specialty;
-          prev.scenario_summary = c.scenario_summary || prev.scenario_summary;
-          prev.progressive_ehr_json = c.progressive_ehr_json || prev.progressive_ehr_json;
-          caseIdByCode.set(c.code, prev.id);
-        } else {
-          const id = existingStore!.nextIds.case++;
-          const added: StoredCase = {
-            id,
-            code: c.code,
-            title: c.title,
-            client_needs_code: c.client_needs_code,
-            specialty: c.specialty || 'Med-Surg',
-            scenario_summary: c.scenario_summary || '',
-            progressive_ehr_json: c.progressive_ehr_json || {},
-            status: c.status || 'published',
-            created_by: 1,
-            created_at: ts,
-          };
-          existingStore!.cases.push(added);
-          caseIdByCode.set(c.code, id);
-        }
-      });
-
-      const qByCode = new Map<string, TeacherQuestion>();
-      existingStore.questions.forEach((q) => qByCode.set(q.code, q));
-      bundle.questions.forEach((q) => {
-        const prev = qByCode.get(q.code);
-        const caseId = q.case_study_code ? (caseIdByCode.get(q.case_study_code) ?? null) : null;
-        if (prev) {
-          prev.case_study_id = caseId;
-          prev.case_step = q.case_step ?? null;
-          prev.stem_en = q.stem_en;
-          prev.ehr_tabs_json = q.ehr_tabs_json || [];
-          prev.content_json = q.content_json || {};
-          prev.answer_key_json = q.answer_key_json || {};
-          prev.rationale_json = q.rationale_json || {};
-          prev.source_style = q.source_style || 'qiyue_original';
-          prev.updated_at = ts;
-        } else {
-          existingStore!.questions.push({
-            id: existingStore!.nextIds.question++,
-            code: q.code,
-            case_study_id: caseId,
-            case_step: q.case_step ?? null,
-            item_type: q.item_type,
-            scoring_rule: q.scoring_rule,
-            client_needs_code: q.client_needs_code,
-            specialty: q.specialty || 'Med-Surg',
-            cjmm_step: q.cjmm_step ?? null,
-            tags_2026_json: q.tags_2026_json || [],
-            difficulty: Number(q.difficulty ?? 0),
-            max_score: Number(q.max_score ?? 1),
-            stem_en: q.stem_en,
-            ehr_tabs_json: q.ehr_tabs_json || [],
-            content_json: q.content_json || {},
-            answer_key_json: q.answer_key_json || {},
-            rationale_json: q.rationale_json || {},
-            source_style: q.source_style || 'qiyue_original',
-            status: q.status || 'published',
-            created_at: ts,
-            updated_at: ts,
-          });
-        }
-      });
-
-      existingStore.blueprint = bundle.blueprint;
-      existingStore.bankVersion = BANK_VERSION;
-      saveStore(existingStore);
-      return existingStore;
     }
 
-    let caseSeq = 1;
-    const caseIdByCode = new Map<string, number>();
-    const cases: StoredCase[] = bundle.case_studies.map((c) => {
-      const id = caseSeq++;
-      caseIdByCode.set(c.code, id);
-      return {
-        id,
-        code: c.code,
-        title: c.title,
-        client_needs_code: c.client_needs_code,
-        specialty: c.specialty || 'Med-Surg',
-        scenario_summary: c.scenario_summary || '',
-        progressive_ehr_json: c.progressive_ehr_json || {},
-        status: c.status || 'published',
-        created_by: 1,
-        created_at: ts,
-      };
-    });
+    if (!userState) {
+      userState = createDefaultUserState();
+      try {
+        localStorage.setItem(USER_STATE_KEY, JSON.stringify(userState));
+      } catch {
+        // ignore storage quota errors
+      }
+    }
 
-    let qSeq = 1;
-    const questions: TeacherQuestion[] = bundle.questions.map((q) => {
-      const id = qSeq++;
-      const caseId = q.case_study_code ? (caseIdByCode.get(q.case_study_code) ?? null) : null;
-      return {
-        id,
-        code: q.code,
-        case_study_id: caseId,
-        case_step: q.case_step ?? null,
-        item_type: q.item_type,
-        scoring_rule: q.scoring_rule,
-        client_needs_code: q.client_needs_code,
-        specialty: q.specialty || 'Med-Surg',
-        cjmm_step: q.cjmm_step ?? null,
-        tags_2026_json: q.tags_2026_json || [],
-        difficulty: Number(q.difficulty ?? 0),
-        max_score: Number(q.max_score ?? 1),
-        stem_en: q.stem_en,
-        ehr_tabs_json: q.ehr_tabs_json || [],
-        content_json: q.content_json || {},
-        answer_key_json: q.answer_key_json || {},
-        rationale_json: q.rationale_json || {},
-        source_style: q.source_style || 'qiyue_original',
-        status: q.status || 'published',
-        created_at: ts,
-        updated_at: ts,
-      };
-    });
-
-    const store: StaticStore = {
-      initialized: true,
-      bankVersion: BANK_VERSION,
-      blueprint: bundle.blueprint,
-      nextIds: { user: 3, case: caseSeq, question: qSeq, session: 1, examItem: 1, mistake: 1 },
-      users: [
-        {
-          id: 1,
-          username: 'teacher',
-          display_name: '王老师',
-          role: 'teacher',
-          cohort: '教研管理组',
-          password: 'teacher123',
-          is_active: true,
-          created_at: ts,
-        },
-        {
-          id: 2,
-          username: 'student',
-          display_name: '林同学',
-          role: 'student',
-          cohort: '2026春季冲刺班',
-          password: 'student123',
-          is_active: true,
-          created_at: ts,
-        },
-      ],
-      cases,
-      questions,
-      sessions: [],
-      examItems: [],
-      mistakes: [],
+    const runtime: RuntimeStore = {
+      blueprint: bank.blueprint,
+      bankVersion: bank.bankVersion,
+      baseCases: bank.baseCases,
+      baseQuestions: bank.baseQuestions,
+      baseCaseCodes: new Set(bank.baseCases.map((c) => c.code)),
+      baseQuestionCodes: new Set(bank.baseQuestions.map((q) => q.code)),
+      userState,
+      cases: [],
+      questions: [],
+      caseById: new Map(),
+      questionById: new Map(),
     };
-    saveStore(store);
-    return store;
+    rebuildIndexes(runtime);
+    cachedStore = runtime;
+    return runtime;
   })();
 
   try {
@@ -356,20 +502,20 @@ async function getStore(): Promise<StaticStore> {
   }
 }
 
-function getCurrentUser(store: StaticStore): StoredUser {
+function getCurrentUser(store: RuntimeStore): StoredUser {
   const token = localStorage.getItem(TOKEN_KEY);
   if (!token || !token.startsWith('static:')) {
     throw new Error('请先登录');
   }
   const id = Number(token.slice('static:'.length));
-  const user = store.users.find((u) => u.id === id);
+  const user = store.userState.users.find((u) => u.id === id);
   if (!user || !user.is_active) {
     throw new Error('账号不存在或已停用');
   }
   return user;
 }
 
-function requireTeacher(store: StaticStore): StoredUser {
+function requireTeacher(store: RuntimeStore): StoredUser {
   const user = getCurrentUser(store);
   if (user.role !== 'teacher') {
     throw new Error('仅老师角色可执行该操作');
@@ -377,10 +523,10 @@ function requireTeacher(store: StaticStore): StoredUser {
   return user;
 }
 
-function mergeEhrTabs(store: StaticStore, q: TeacherQuestion): EhrTab[] {
+function mergeEhrTabs(store: RuntimeStore, q: TeacherQuestion): EhrTab[] {
   const tabs: EhrTab[] = [];
   if (q.case_study_id !== null) {
-    const cs = store.cases.find((c) => c.id === q.case_study_id);
+    const cs = store.caseById.get(q.case_study_id);
     if (cs && Array.isArray(cs.progressive_ehr_json?.tabs)) {
       const step = q.case_step ?? 6;
       for (const tabSpec of cs.progressive_ehr_json.tabs) {
@@ -425,12 +571,10 @@ function selectBalancedQuestions(pool: TeacherQuestion[], targetCount: number): 
       cl.sort((a, b) => (a.case_step ?? 999) - (b.case_step ?? 999) || a.id - b.id)
     );
     const insertPos =
-      caseLists.length > 0 ? Math.max(1, Math.floor(standalone.length / (caseLists.length + 1))) : standalone.length;
-    return [
-      ...standalone.slice(0, insertPos),
-      ...caseLists.flat(),
-      ...standalone.slice(insertPos),
-    ];
+      caseLists.length > 0
+        ? Math.max(1, Math.floor(standalone.length / (caseLists.length + 1)))
+        : standalone.length;
+    return [...standalone.slice(0, insertPos), ...caseLists.flat(), ...standalone.slice(insertPos)];
   }
 
   const selected: TeacherQuestion[] = [];
@@ -450,7 +594,8 @@ function selectBalancedQuestions(pool: TeacherQuestion[], targetCount: number): 
       .filter((qs) => qs.length >= 6)
       .map((qs) => qs.sort((a, b) => (a.case_step ?? 999) - (b.case_step ?? 999) || a.id - b.id))
   );
-  const maxCases = targetCount >= 18 ? Math.min(3, Math.floor(targetCount / 18)) : targetCount >= 10 ? 1 : 0;
+  const maxCases =
+    targetCount >= 18 ? Math.min(3, Math.floor(targetCount / 18)) : targetCount >= 10 ? 1 : 0;
   for (const cl of fullCases.slice(0, maxCases)) {
     if (selected.length + cl.length <= targetCount) {
       for (const q of cl) {
@@ -486,8 +631,15 @@ function selectBalancedQuestions(pool: TeacherQuestion[], targetCount: number): 
   return selected;
 }
 
-function finalizeSession(store: StaticStore, session: StoredSession, stopReason: string, passingResult?: string): void {
-  const answered = store.examItems.filter((i) => i.session_id === session.id && i.answered_at !== null);
+function finalizeSession(
+  store: RuntimeStore,
+  session: StoredSession,
+  stopReason: string,
+  passingResult?: string
+): void {
+  const answered = store.userState.examItems.filter(
+    (i) => i.session_id === session.id && i.answered_at !== null
+  );
   const scored = answered.filter((i) => !i.is_pretest);
   const earned = scored.reduce((s, i) => s + Number(i.earned_score ?? 0), 0);
   const possible = scored.reduce((s, i) => s + Number(i.max_score ?? 1), 0);
@@ -496,8 +648,14 @@ function finalizeSession(store: StaticStore, session: StoredSession, stopReason:
   session.status = 'completed';
   session.stop_reason = stopReason;
   session.completed_at = nowIso();
-  session.passing_result = passingResult || (session.current_theta >= PASSING_LOGIT ? 'pass' : 'fail');
-  session.readiness_level = computeReadinessLevel(session.current_theta, session.current_se, acc);
+  if (scored.length === 0) {
+    session.passing_result = 'fail';
+    session.readiness_level = 'low';
+  } else {
+    session.passing_result =
+      passingResult || (session.current_theta >= PASSING_LOGIT ? 'pass' : 'fail');
+    session.readiness_level = computeReadinessLevel(session.current_theta, session.current_se, acc);
+  }
 }
 
 function toSessionSummary(s: StoredSession) {
@@ -508,14 +666,16 @@ function toSessionSummary(s: StoredSession) {
 }
 
 function updateMistake(
-  store: StaticStore,
+  store: RuntimeStore,
   userId: number,
   questionId: number,
   earnedScore: number,
   maxScore: number,
   isFullyCorrect: boolean
 ): void {
-  const existing = store.mistakes.find((m) => m.user_id === userId && m.question_id === questionId);
+  const existing = store.userState.mistakes.find(
+    (m) => m.user_id === userId && m.question_id === questionId
+  );
   if (isFullyCorrect) {
     if (existing) {
       existing.is_mastered = true;
@@ -531,8 +691,8 @@ function updateMistake(
     existing.is_mastered = false;
     existing.last_wrong_at = nowIso();
   } else {
-    store.mistakes.push({
-      id: store.nextIds.mistake++,
+    store.userState.mistakes.push({
+      id: store.userState.nextIds.mistake++,
       user_id: userId,
       question_id: questionId,
       wrong_count: 1,
@@ -544,24 +704,55 @@ function updateMistake(
   }
 }
 
-function shouldMarkPretest(store: StaticStore, session: StoredSession, seqNum: number, q: TeacherQuestion): boolean {
+function shouldMarkPretest(
+  store: RuntimeStore,
+  session: StoredSession,
+  seqNum: number,
+  q: TeacherQuestion
+): boolean {
   if (session.mode !== 'cat' || q.case_study_id !== null) return false;
   if (Number(session.config_json?.initial_pool_size ?? 0) < CAT_MIN_ITEMS) return false;
-  const existing = store.examItems.filter((i) => i.session_id === session.id && i.is_pretest).length;
+  const existing = store.userState.examItems.filter(
+    (i) => i.session_id === session.id && i.is_pretest
+  ).length;
   if (existing >= CAT_PRETEST_TARGET) return false;
   return seqNum % 7 === 0 && seqNum > 5;
 }
 
+function findLatestAnsweredItem(store: RuntimeStore, userId: number, questionId: number) {
+  const userSessionIds = new Set(
+    store.userState.sessions.filter((s) => s.user_id === userId).map((s) => s.id)
+  );
+  return store.userState.examItems
+    .filter(
+      (i) =>
+        userSessionIds.has(i.session_id) && i.question_id === questionId && i.answered_at !== null
+    )
+    .sort((a, b) => (b.answered_at || '').localeCompare(a.answered_at || ''))[0];
+}
+
+function isLockedInActiveExam(store: RuntimeStore, userId: number, questionId: number): boolean {
+  const activeSessionIds = new Set(
+    store.userState.sessions
+      .filter((s) => s.user_id === userId && s.status === 'in_progress')
+      .map((s) => s.id)
+  );
+  return store.userState.examItems.some(
+    (i) =>
+      activeSessionIds.has(i.session_id) && i.question_id === questionId && i.answered_at === null
+  );
+}
+
 export async function staticApiRequest<T>(path: string, options: RequestInit = {}): Promise<T> {
   const store = await getStore();
+  const state = store.userState;
   const method = (options.method || 'GET').toUpperCase();
   const url = new URL(path, 'http://static.local');
   const pathname = url.pathname;
   const body = options.body ? JSON.parse(String(options.body)) : {};
 
-  // 健康检查与 2026 大纲
   if (pathname === '/api/health' && method === 'GET') {
-    return { status: 'ok', blueprint: 'NCLEX-RN 2026-04 (static-demo)' } as T;
+    return { status: 'ok', blueprint: 'NCLEX-RN 2026-04 (static-sharded)' } as T;
   }
   if (pathname === '/api/blueprint' && method === 'GET') {
     return store.blueprint as T;
@@ -571,13 +762,9 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
   if (pathname === '/api/auth/login' && method === 'POST') {
     const username = String(body.username || '').trim();
     const password = String(body.password || '');
-    const user = store.users.find((u) => u.username === username);
-    if (!user || user.password !== password) {
-      throw new Error('用户名或密码错误');
-    }
-    if (!user.is_active) {
-      throw new Error('账号已停用，请联系老师');
-    }
+    const user = state.users.find((u) => u.username === username);
+    if (!user || user.password !== password) throw new Error('用户名或密码错误');
+    if (!user.is_active) throw new Error('账号已停用，请联系老师');
     return {
       access_token: `static:${user.id}`,
       token_type: 'bearer',
@@ -591,17 +778,17 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
 
   if (pathname === '/api/users' && method === 'GET') {
     requireTeacher(store);
-    return store.users.map(stripPassword) as T;
+    return state.users.map(stripPassword) as T;
   }
 
   if (pathname === '/api/users' && method === 'POST') {
     requireTeacher(store);
     const username = String(body.username || '').trim();
-    if (store.users.some((u) => u.username === username)) {
+    if (state.users.some((u) => u.username === username)) {
       throw new Error(`用户名 '${username}' 已存在`);
     }
     const created: StoredUser = {
-      id: store.nextIds.user++,
+      id: state.nextIds.user++,
       username,
       display_name: String(body.display_name || username).trim(),
       role: body.role === 'teacher' ? 'teacher' : 'student',
@@ -610,28 +797,28 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
       is_active: true,
       created_at: nowIso(),
     };
-    store.users.push(created);
-    saveStore(store);
+    state.users.push(created);
+    saveUserState(store);
     return stripPassword(created) as T;
   }
 
   const userMatch = pathname.match(/^\/api\/users\/(\d+)$/);
   if (userMatch && method === 'PATCH') {
     requireTeacher(store);
-    const uid = Number(userMatch[1]);
-    const user = store.users.find((u) => u.id === uid);
+    const user = state.users.find((u) => u.id === Number(userMatch[1]));
     if (!user) throw new Error('用户不存在');
     if (body.display_name !== undefined) user.display_name = String(body.display_name).trim();
     if (body.cohort !== undefined) user.cohort = String(body.cohort).trim() || '默认班级';
     if (body.is_active !== undefined) user.is_active = Boolean(body.is_active);
     if (body.password !== undefined) user.password = String(body.password);
-    saveStore(store);
+    saveUserState(store);
     return stripPassword(user) as T;
   }
 
-  // Excel 提示（静态网页不支持服务端 xlsx 解析）
   if (pathname.endsWith('-xlsx')) {
-    throw new Error('公开网页体验版运行在浏览器本地，暂不支持 .xlsx Excel 导入导出（已支持 JSON 导入导出）。如需 Excel 批量维护请双击本地 一键启动.bat 或部署后端服务。');
+    throw new Error(
+      '公开网页体验版运行在浏览器本地，暂不支持 .xlsx Excel 导入导出（已支持 JSON 导入导出）。如需 Excel 批量维护请双击本地 一键启动.bat 或部署后端服务。'
+    );
   }
 
   // 题库管理
@@ -676,7 +863,7 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
     for (const c of Array.isArray(body.case_studies) ? body.case_studies : []) {
       if (!c?.code || caseIdByCode.has(c.code)) continue;
       const newCase: StoredCase = {
-        id: store.nextIds.case++,
+        id: state.nextIds.customCase++,
         code: c.code,
         title: c.title || c.code,
         client_needs_code: c.client_needs_code || 'PA',
@@ -687,7 +874,7 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
         created_by: teacher.id,
         created_at: nowIso(),
       };
-      store.cases.push(newCase);
+      state.customCases.push(newCase);
       caseIdByCode.set(newCase.code, newCase.id);
       importedCases += 1;
     }
@@ -696,7 +883,11 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
     qList.forEach((raw: any, idx: number) => {
       const code = String(raw?.code || '').trim();
       if (!code || !raw?.item_type || !raw?.scoring_rule || !raw?.client_needs_code || !raw?.stem_en) {
-        errors.push({ index: idx, code, error: '缺少必填字段（code / item_type / scoring_rule / client_needs_code / stem_en）' });
+        errors.push({
+          index: idx,
+          code,
+          error: '缺少必填字段（code / item_type / scoring_rule / client_needs_code / stem_en）',
+        });
         return;
       }
       if (existingCodes.has(code) || seenCodes.has(code)) {
@@ -712,8 +903,8 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
         }
       }
       const ts = nowIso();
-      store.questions.push({
-        id: store.nextIds.question++,
+      state.customQuestions.push({
+        id: state.nextIds.customQuestion++,
         code,
         case_study_id: resolvedCaseId,
         case_step: raw.case_step ?? null,
@@ -739,7 +930,8 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
       importedQuestions += 1;
     });
 
-    saveStore(store);
+    rebuildIndexes(store);
+    saveUserState(store);
     return { imported_cases: importedCases, imported_questions: importedQuestions, errors } as T;
   }
 
@@ -767,7 +959,16 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
       );
     }
     if (user.role === 'teacher') return rows as T;
-    return rows.map(({ answer_key_json: _a, rationale_json: _r, ehr_tabs_json: _e, content_json: _c, stem_en: _s, ...pub }) => pub) as T;
+    return rows.map(
+      ({
+        answer_key_json: _a,
+        rationale_json: _r,
+        ehr_tabs_json: _e,
+        content_json: _c,
+        stem_en: _s,
+        ...pub
+      }) => pub
+    ) as T;
   }
 
   if (pathname === '/api/questions' && method === 'POST') {
@@ -778,7 +979,7 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
     }
     const ts = nowIso();
     const created: TeacherQuestion = {
-      id: store.nextIds.question++,
+      id: state.nextIds.customQuestion++,
       code,
       case_study_id: body.case_study_id ?? null,
       case_step: body.case_step ?? null,
@@ -800,42 +1001,75 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
       created_at: ts,
       updated_at: ts,
     };
-    store.questions.push(created);
-    saveStore(store);
+    state.customQuestions.push(created);
+    rebuildIndexes(store);
+    saveUserState(store);
     return created as T;
   }
 
   const qStatusMatch = pathname.match(/^\/api\/questions\/(\d+)\/status$/);
   if (qStatusMatch && method === 'PATCH') {
     requireTeacher(store);
-    const q = store.questions.find((x) => x.id === Number(qStatusMatch[1]));
+    const q = store.questionById.get(Number(qStatusMatch[1]));
     if (!q) throw new Error('题目不存在');
-    q.status = body.status;
-    q.updated_at = nowIso();
-    saveStore(store);
-    return q as T;
+    const ts = nowIso();
+    if (store.baseQuestionCodes.has(q.code)) {
+      state.questionOverrides[q.code] = {
+        ...(state.questionOverrides[q.code] || {}),
+        status: body.status,
+        updated_at: ts,
+      };
+    } else {
+      const cq = state.customQuestions.find((x) => x.id === q.id);
+      if (cq) {
+        cq.status = body.status;
+        cq.updated_at = ts;
+      }
+    }
+    rebuildIndexes(store);
+    saveUserState(store);
+    return store.questionById.get(q.id) as T;
   }
 
   const qMatch = pathname.match(/^\/api\/questions\/(\d+)$/);
   if (qMatch) {
     requireTeacher(store);
     const qid = Number(qMatch[1]);
-    const qIdx = store.questions.findIndex((x) => x.id === qid);
-    if (qIdx < 0) throw new Error('题目不存在');
-    if (method === 'GET') return store.questions[qIdx] as T;
+    const target = store.questionById.get(qid);
+    if (!target) throw new Error('题目不存在');
+    if (method === 'GET') return target as T;
     if (method === 'PUT') {
-      const target = store.questions[qIdx];
-      Object.assign(target, body, { updated_at: nowIso() });
-      saveStore(store);
-      return target as T;
+      const ts = nowIso();
+      if (store.baseQuestionCodes.has(target.code)) {
+        state.questionOverrides[target.code] = {
+          ...(state.questionOverrides[target.code] || {}),
+          ...body,
+          updated_at: ts,
+        };
+      } else {
+        const cq = state.customQuestions.find((x) => x.id === qid);
+        if (cq) Object.assign(cq, body, { updated_at: ts });
+      }
+      rebuildIndexes(store);
+      saveUserState(store);
+      return store.questionById.get(qid) as T;
     }
     if (method === 'DELETE') {
-      if (store.examItems.some((i) => i.question_id === qid)) {
+      if (state.examItems.some((i) => i.question_id === qid)) {
         throw new Error('该题已有学员作答记录，建议将状态设为“草稿”下架以保留历史成绩');
       }
-      store.mistakes = store.mistakes.filter((m) => m.question_id !== qid);
-      store.questions.splice(qIdx, 1);
-      saveStore(store);
+      state.mistakes = state.mistakes.filter((m) => m.question_id !== qid);
+      state.bookmarks = state.bookmarks.filter((b) => b.question_id !== qid);
+      if (store.baseQuestionCodes.has(target.code)) {
+        if (!state.deletedQuestionCodes.includes(target.code)) {
+          state.deletedQuestionCodes.push(target.code);
+        }
+        delete state.questionOverrides[target.code];
+      } else {
+        state.customQuestions = state.customQuestions.filter((x) => x.id !== qid);
+      }
+      rebuildIndexes(store);
+      saveUserState(store);
       return undefined as T;
     }
   }
@@ -843,6 +1077,107 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
   if (pathname === '/api/case-studies' && method === 'GET') {
     requireTeacher(store);
     return [...store.cases].sort((a, b) => b.id - a.id) as T;
+  }
+
+  // 收藏本
+  if (pathname === '/api/bookmarks/ids' && method === 'GET') {
+    const user = getCurrentUser(store);
+    return {
+      question_ids: state.bookmarks.filter((b) => b.user_id === user.id).map((b) => b.question_id),
+    } as T;
+  }
+
+  if (pathname === '/api/bookmarks' && method === 'GET') {
+    const user = getCurrentUser(store);
+    const cnFilter = url.searchParams.get('client_needs_code') || '';
+    const cnMap = new Map(store.blueprint.client_needs.map((c) => [c.code, c.name_zh]));
+    const typeMap = new Map(store.blueprint.item_types.map((t) => [t.code, t.name_zh]));
+    return state.bookmarks
+      .filter((b) => b.user_id === user.id)
+      .sort((a, b) => b.created_at.localeCompare(a.created_at))
+      .map((b) => {
+        const q = store.questionById.get(b.question_id);
+        if (!q) return null;
+        if (cnFilter && q.client_needs_code !== cnFilter) return null;
+        return {
+          id: b.id,
+          question_id: q.id,
+          code: q.code,
+          client_needs_code: q.client_needs_code,
+          client_needs_zh: cnMap.get(q.client_needs_code) || q.client_needs_code,
+          specialty: q.specialty,
+          item_type: q.item_type,
+          item_type_zh: typeMap.get(q.item_type) || q.item_type,
+          stem_preview: q.stem_en.slice(0, 120) + (q.stem_en.length > 120 ? '...' : ''),
+          created_at: b.created_at,
+        };
+      })
+      .filter(Boolean) as T;
+  }
+
+  const bookmarkMatch = pathname.match(/^\/api\/bookmarks\/(\d+)$/);
+  if (bookmarkMatch) {
+    const user = getCurrentUser(store);
+    const qid = Number(bookmarkMatch[1]);
+    if (method === 'POST') {
+      const q = store.questionById.get(qid);
+      if (!q || q.status !== 'published') throw new Error('题目不存在或未发布');
+      if (!state.bookmarks.some((b) => b.user_id === user.id && b.question_id === qid)) {
+        state.bookmarks.push({
+          id: state.nextIds.bookmark++,
+          user_id: user.id,
+          question_id: qid,
+          created_at: nowIso(),
+        });
+        saveUserState(store);
+      }
+      return { question_id: qid, bookmarked: true } as T;
+    }
+    if (method === 'DELETE') {
+      state.bookmarks = state.bookmarks.filter(
+        (b) => !(b.user_id === user.id && b.question_id === qid)
+      );
+      saveUserState(store);
+      return { question_id: qid, bookmarked: false } as T;
+    }
+    if (method === 'GET') {
+      const rec = state.bookmarks.find((b) => b.user_id === user.id && b.question_id === qid);
+      if (!rec) throw new Error('未找到该收藏记录');
+      const q = store.questionById.get(qid);
+      if (!q) throw new Error('题目不存在');
+      const cnMap = new Map(store.blueprint.client_needs.map((c) => [c.code, c.name_zh]));
+      const typeMap = new Map(store.blueprint.item_types.map((t) => [t.code, t.name_zh]));
+      const locked = isLockedInActiveExam(store, user.id, qid);
+      const lastItem = findLatestAnsweredItem(store, user.id, qid);
+      const mistake = state.mistakes.find((m) => m.user_id === user.id && m.question_id === qid);
+      return {
+        question_id: q.id,
+        code: q.code,
+        item_type: q.item_type,
+        item_type_zh: typeMap.get(q.item_type) || q.item_type,
+        scoring_rule: q.scoring_rule,
+        client_needs_code: q.client_needs_code,
+        client_needs_zh: cnMap.get(q.client_needs_code) || q.client_needs_code,
+        specialty: q.specialty,
+        cjmm_step: q.cjmm_step,
+        max_score: q.max_score,
+        stem_en: q.stem_en,
+        ehr_tabs: mergeEhrTabs(store, q),
+        content: q.content_json,
+        answer_key: locked ? null : q.answer_key_json,
+        rationale: locked ? null : q.rationale_json,
+        last_response: locked ? null : (lastItem?.response_json ?? null),
+        last_earned_score: locked
+          ? null
+          : lastItem
+            ? Number(lastItem.earned_score ?? 0)
+            : null,
+        wrong_count: mistake?.wrong_count ?? 0,
+        is_mastered: mistake ? mistake.is_mastered : null,
+        is_bookmarked: true,
+        locked_in_active_exam: locked,
+      } as T;
+    }
   }
 
   // 考试流程
@@ -854,7 +1189,7 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
 
     if (mode === 'cat') {
       const session: StoredSession = {
-        id: store.nextIds.session++,
+        id: state.nextIds.session++,
         user_id: user.id,
         mode: 'cat',
         status: 'in_progress',
@@ -876,11 +1211,20 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
         completed_at: null,
       };
       const checkpoints = allPublished.length < CAT_MIN_ITEMS ? [3, 18, 36] : [10, 38, 66];
-      const firstQ = selectNextCatQuestion(0, new Set(), {}, allPublished, new Set(), 0, null, checkpoints);
+      const firstQ = selectNextCatQuestion(
+        0,
+        new Set(),
+        {},
+        allPublished,
+        new Set(),
+        0,
+        null,
+        checkpoints
+      );
       if (!firstQ) throw new Error('无法抽取第一道自适应题目');
-      store.sessions.push(session);
-      store.examItems.push({
-        id: store.nextIds.examItem++,
+      state.sessions.push(session);
+      state.examItems.push({
+        id: state.nextIds.examItem++,
         session_id: session.id,
         question_id: firstQ.id,
         sequence_num: 1,
@@ -894,7 +1238,7 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
         se_after: null,
         answered_at: null,
       });
-      saveStore(store);
+      saveUserState(store);
       return toSessionSummary(session) as T;
     }
 
@@ -902,17 +1246,28 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
     if (mode === 'tutor') {
       if (body.mistakes_only) {
         const misIds = new Set(
-          store.mistakes.filter((m) => m.user_id === user.id && !m.is_mastered).map((m) => m.question_id)
+          state.mistakes
+            .filter((m) => m.user_id === user.id && !m.is_mastered)
+            .map((m) => m.question_id)
         );
         pool = pool.filter((q) => misIds.has(q.id));
         if (pool.length === 0) throw new Error('目前没有待攻克的错题，先去做几道练习吧！');
       }
-      if (body.weak_areas_only && !body.mistakes_only) {
-        const userSessionIds = new Set(store.sessions.filter((s) => s.user_id === user.id).map((s) => s.id));
+      if (body.bookmarks_only) {
+        const bmIds = new Set(
+          state.bookmarks.filter((b) => b.user_id === user.id).map((b) => b.question_id)
+        );
+        pool = pool.filter((q) => bmIds.has(q.id));
+        if (pool.length === 0) throw new Error('收藏本中暂无已发布题目，先去收藏几道题吧！');
+      }
+      if (body.weak_areas_only && !body.mistakes_only && !body.bookmarks_only) {
+        const userSessionIds = new Set(
+          state.sessions.filter((s) => s.user_id === user.id).map((s) => s.id)
+        );
         const cnPerf: Record<string, [number, number]> = {};
-        for (const it of store.examItems) {
+        for (const it of state.examItems) {
           if (!userSessionIds.has(it.session_id) || !it.answered_at || it.is_pretest) continue;
-          const q = store.questions.find((x) => x.id === it.question_id);
+          const q = store.questionById.get(it.question_id);
           if (!q) continue;
           const entry = cnPerf[q.client_needs_code] || [0, 0];
           entry[0] += Number(it.earned_score ?? 0);
@@ -923,11 +1278,17 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
         if (entries.length > 0) {
           entries.sort((a, b) => a[1][0] / Math.max(1, a[1][1]) - b[1][0] / Math.max(1, b[1][1]));
           const below = entries.filter(([, [e, m]]) => m > 0 && e / m < 0.72).map(([c]) => c);
-          const weakCodes = new Set(below.length > 0 ? below.slice(0, 3) : entries.slice(0, 2).map(([c]) => c));
-          const misIds = new Set(
-            store.mistakes.filter((m) => m.user_id === user.id && !m.is_mastered).map((m) => m.question_id)
+          const weakCodes = new Set(
+            below.length > 0 ? below.slice(0, 3) : entries.slice(0, 2).map(([c]) => c)
           );
-          const prioritized = pool.filter((q) => weakCodes.has(q.client_needs_code) || misIds.has(q.id));
+          const misIds = new Set(
+            state.mistakes
+              .filter((m) => m.user_id === user.id && !m.is_mastered)
+              .map((m) => m.question_id)
+          );
+          const prioritized = pool.filter(
+            (q) => weakCodes.has(q.client_needs_code) || misIds.has(q.id)
+          );
           if (prioritized.length > 0) pool = prioritized;
         }
       }
@@ -952,7 +1313,7 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
       mode === 'tutor' ? Math.max(1800, chosen.length * 180) : Math.max(3600, chosen.length * 150);
 
     const session: StoredSession = {
-      id: store.nextIds.session++,
+      id: state.nextIds.session++,
       user_id: user.id,
       mode,
       status: 'in_progress',
@@ -973,10 +1334,10 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
       started_at: nowIso(),
       completed_at: null,
     };
-    store.sessions.push(session);
+    state.sessions.push(session);
     chosen.forEach((q, idx) => {
-      store.examItems.push({
-        id: store.nextIds.examItem++,
+      state.examItems.push({
+        id: state.nextIds.examItem++,
         session_id: session.id,
         question_id: q.id,
         sequence_num: idx + 1,
@@ -991,7 +1352,7 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
         answered_at: null,
       });
     });
-    saveStore(store);
+    saveUserState(store);
     return toSessionSummary(session) as T;
   }
 
@@ -1003,30 +1364,28 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
       if (user.role !== 'teacher') throw new Error('仅老师可查看其他学员记录');
       targetUid = Number(uidParam);
     }
-    const rows = store.sessions
+    return state.sessions
       .filter((s) => s.user_id === targetUid)
       .sort((a, b) => b.started_at.localeCompare(a.started_at))
-      .map(toSessionSummary);
-    return rows as T;
+      .map(toSessionSummary) as T;
   }
 
   const examCurrentMatch = pathname.match(/^\/api\/exams\/(\d+)\/current$/);
   if (examCurrentMatch && method === 'GET') {
     const user = getCurrentUser(store);
-    const session = store.sessions.find((s) => s.id === Number(examCurrentMatch[1]));
+    const session = state.sessions.find((s) => s.id === Number(examCurrentMatch[1]));
     if (!session) throw new Error('考试记录不存在');
     if (session.user_id !== user.id && user.role !== 'teacher') throw new Error('无权访问该考试记录');
     if (session.status === 'completed') {
       return { status: 'completed', session_id: session.id, item: null } as T;
     }
-    const pending = store.examItems
+    const pending = state.examItems
       .filter((i) => i.session_id === session.id && i.answered_at === null)
       .sort((a, b) => a.sequence_num - b.sequence_num)[0];
-    if (!pending) {
-      return { status: 'completed', session_id: session.id, item: null } as T;
-    }
-    const q = store.questions.find((x) => x.id === pending.question_id)!;
-    const cs = q.case_study_id ? store.cases.find((c) => c.id === q.case_study_id) : undefined;
+    if (!pending) return { status: 'completed', session_id: session.id, item: null } as T;
+    const q = store.questionById.get(pending.question_id);
+    if (!q) throw new Error('题目不存在');
+    const cs = q.case_study_id ? store.caseById.get(q.case_study_id) : undefined;
     return {
       status: 'in_progress',
       session_id: session.id,
@@ -1062,23 +1421,30 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
   const examAnswerMatch = pathname.match(/^\/api\/exams\/(\d+)\/answer$/);
   if (examAnswerMatch && method === 'POST') {
     const user = getCurrentUser(store);
-    const session = store.sessions.find((s) => s.id === Number(examAnswerMatch[1]));
+    const session = state.sessions.find((s) => s.id === Number(examAnswerMatch[1]));
     if (!session) throw new Error('考试记录不存在');
     if (session.user_id !== user.id && user.role !== 'teacher') throw new Error('无权访问该考试记录');
     if (session.status === 'completed') throw new Error('该考试已结束');
 
-    const currentItem = store.examItems
+    const currentItem = state.examItems
       .filter((i) => i.session_id === session.id && i.answered_at === null)
       .sort((a, b) => a.sequence_num - b.sequence_num)[0];
     if (!currentItem) {
       finalizeSession(store, session, 'all_items_completed');
-      saveStore(store);
+      saveUserState(store);
       return { session_completed: true, stop_reason: session.stop_reason } as T;
     }
 
-    const q = store.questions.find((x) => x.id === currentItem.question_id)!;
+    const q = store.questionById.get(currentItem.question_id);
+    if (!q) throw new Error('题目不存在');
     const spent = Math.max(0, Math.floor(Number(body.time_spent_seconds ?? 0)));
-    const result = scoreQuestionStatic(q.item_type, q.scoring_rule, q.content_json, q.answer_key_json, body.response_json);
+    const result = scoreQuestionStatic(
+      q.item_type,
+      q.scoring_rule,
+      q.content_json,
+      q.answer_key_json,
+      body.response_json
+    );
 
     currentItem.response_json = body.response_json || {};
     currentItem.earned_score = result.earned_score;
@@ -1091,11 +1457,11 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
     session.elapsed_seconds += spent;
     if (!currentItem.is_pretest) session.scored_answered += 1;
 
-    const scoredRecords: Array<[number, number, number]> = store.examItems
+    const scoredRecords: Array<[number, number, number]> = state.examItems
       .filter((i) => i.session_id === session.id && i.answered_at !== null && !i.is_pretest)
       .map((i) => {
-        const iq = store.questions.find((x) => x.id === i.question_id)!;
-        return [iq.difficulty, Math.round(Number(i.earned_score ?? 0)), Math.max(1, i.max_score)];
+        const iq = store.questionById.get(i.question_id);
+        return [iq?.difficulty ?? 0, Math.round(Number(i.earned_score ?? 0)), Math.max(1, i.max_score)];
       });
     const [theta, se] = estimateAbilityEap(scoredRecords);
     session.current_theta = theta;
@@ -1103,19 +1469,29 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
     currentItem.theta_after = theta;
     currentItem.se_after = se;
 
-    updateMistake(store, session.user_id, q.id, result.earned_score, result.max_score, result.is_fully_correct);
+    updateMistake(
+      store,
+      session.user_id,
+      q.id,
+      result.earned_score,
+      result.max_score,
+      result.is_fully_correct
+    );
 
     let sessionCompleted = false;
     let stopReason: string | null = null;
 
     if (session.mode === 'cat') {
       const allPublished = store.questions.filter((x) => x.status === 'published');
-      const answeredItems = store.examItems.filter((i) => i.session_id === session.id && i.answered_at !== null);
+      const answeredItems = state.examItems.filter(
+        (i) => i.session_id === session.id && i.answered_at !== null
+      );
       const answeredIds = new Set(answeredItems.map((i) => i.question_id));
       const catCounts: Record<string, number> = {};
       const casesUsed = new Set<number>();
       for (const it of answeredItems) {
-        const iq = store.questions.find((x) => x.id === it.question_id)!;
+        const iq = store.questionById.get(it.question_id);
+        if (!iq) continue;
         catCounts[iq.client_needs_code] = (catCounts[iq.client_needs_code] ?? 0) + 1;
         if (iq.case_study_id !== null) casesUsed.add(iq.case_study_id);
       }
@@ -1159,8 +1535,8 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
           stopReason = session.stop_reason;
         } else {
           const nextSeq = session.total_answered + 1;
-          store.examItems.push({
-            id: store.nextIds.examItem++,
+          state.examItems.push({
+            id: state.nextIds.examItem++,
             session_id: session.id,
             question_id: nextQ.id,
             sequence_num: nextSeq,
@@ -1177,7 +1553,9 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
         }
       }
     } else {
-      const hasPending = store.examItems.some((i) => i.session_id === session.id && i.answered_at === null);
+      const hasPending = state.examItems.some(
+        (i) => i.session_id === session.id && i.answered_at === null
+      );
       if (!hasPending) {
         finalizeSession(store, session, 'all_items_completed');
         sessionCompleted = true;
@@ -1185,7 +1563,7 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
       }
     }
 
-    saveStore(store);
+    saveUserState(store);
     const payload: Record<string, any> = {
       session_completed: sessionCompleted,
       stop_reason: stopReason,
@@ -1210,16 +1588,35 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
   const examFinishMatch = pathname.match(/^\/api\/exams\/(\d+)\/finish$/);
   if (examFinishMatch && method === 'POST') {
     const user = getCurrentUser(store);
-    const session = store.sessions.find((s) => s.id === Number(examFinishMatch[1]));
+    const sid = Number(examFinishMatch[1]);
+    const session = state.sessions.find((s) => s.id === sid);
     if (!session) throw new Error('考试记录不存在');
     if (session.user_id !== user.id && user.role !== 'teacher') throw new Error('无权访问该考试记录');
+
+    const hasAnswered = state.examItems.some(
+      (i) => i.session_id === sid && i.answered_at !== null
+    );
+    if (session.status !== 'completed' && session.total_answered === 0 && !hasAnswered) {
+      state.sessions = state.sessions.filter((s) => s.id !== sid);
+      state.examItems = state.examItems.filter((i) => i.session_id !== sid);
+      saveUserState(store);
+      return {
+        session_id: sid,
+        status: 'abandoned',
+        abandoned: true,
+        passing_result: null,
+        stop_reason: 'abandoned_empty',
+      } as T;
+    }
+
     if (session.status !== 'completed') {
       finalizeSession(store, session, 'manual_finish');
-      saveStore(store);
+      saveUserState(store);
     }
     return {
       session_id: session.id,
       status: session.status,
+      abandoned: false,
       passing_result: session.passing_result,
       stop_reason: session.stop_reason,
     } as T;
@@ -1228,23 +1625,24 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
   const examReportMatch = pathname.match(/^\/api\/exams\/(\d+)\/report$/);
   if (examReportMatch && method === 'GET') {
     const user = getCurrentUser(store);
-    const session = store.sessions.find((s) => s.id === Number(examReportMatch[1]));
+    const session = state.sessions.find((s) => s.id === Number(examReportMatch[1]));
     if (!session) throw new Error('考试记录不存在');
     if (session.user_id !== user.id && user.role !== 'teacher') throw new Error('无权访问该考试记录');
     if (session.status !== 'completed') throw new Error('考试尚未结束，请先完成答题或交卷后再查看考评报告');
 
-    const answered = store.examItems
+    const answered = state.examItems
       .filter((i) => i.session_id === session.id && i.answered_at !== null)
       .sort((a, b) => a.sequence_num - b.sequence_num);
     const scored = answered.filter((i) => !i.is_pretest);
     const totalEarned = scored.reduce((s, i) => s + Number(i.earned_score ?? 0), 0);
     const totalPossible = scored.reduce((s, i) => s + Number(i.max_score ?? 1), 0);
-    const accuracy = totalPossible > 0 ? Math.round((totalEarned / totalPossible) * 10000) / 10000 : 0;
+    const accuracy =
+      totalPossible > 0 ? Math.round((totalEarned / totalPossible) * 10000) / 10000 : 0;
     const totalTime = answered.reduce((s, i) => s + i.time_spent_seconds, 0);
     const avgTime = answered.length > 0 ? Math.round((totalTime / answered.length) * 10) / 10 : 0;
 
     const abilityCurve = answered.map((i) => {
-      const q = store.questions.find((x) => x.id === i.question_id)!;
+      const q = store.questionById.get(i.question_id);
       const t = Number(i.theta_after ?? 0);
       const s = Number(i.se_after ?? 1.25);
       return {
@@ -1255,14 +1653,15 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
         ci_high: Math.round((t + 1.96 * s) * 1000) / 1000,
         passing_line: PASSING_LOGIT,
         is_fully_correct: Boolean(i.is_fully_correct),
-        client_needs_code: q.client_needs_code,
+        client_needs_code: q?.client_needs_code || '',
       };
     });
 
     const cnStats: Record<string, { count: number; earned: number; max: number }> = {};
     const cjmmStats: Record<string, { count: number; earned: number; max: number }> = {};
     for (const i of scored) {
-      const q = store.questions.find((x) => x.id === i.question_id)!;
+      const q = store.questionById.get(i.question_id);
+      if (!q) continue;
       const c = (cnStats[q.client_needs_code] ||= { count: 0, earned: 0, max: 0 });
       c.count += 1;
       c.earned += Number(i.earned_score ?? 0);
@@ -1335,52 +1734,55 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
           rating_zh: zhLbl,
         };
       }),
-      items: answered.map((i) => {
-        const q = store.questions.find((x) => x.id === i.question_id)!;
-        return {
-          sequence_num: i.sequence_num,
-          question_id: q.id,
-          code: q.code,
-          item_type: q.item_type,
-          item_type_zh: typeMap.get(q.item_type) || q.item_type,
-          scoring_rule: q.scoring_rule,
-          client_needs_code: q.client_needs_code,
-          specialty: q.specialty,
-          cjmm_step: q.cjmm_step,
-          tags_2026: q.tags_2026_json,
-          is_pretest: i.is_pretest,
-          stem_en: q.stem_en,
-          ehr_tabs: mergeEhrTabs(store, q),
-          content: q.content_json,
-          response: i.response_json,
-          answer_key: q.answer_key_json,
-          rationale: q.rationale_json,
-          earned_score: Number(i.earned_score ?? 0),
-          max_score: i.max_score,
-          is_fully_correct: Boolean(i.is_fully_correct),
-          time_spent_seconds: i.time_spent_seconds,
-          is_slow: i.time_spent_seconds > 150,
-        };
-      }),
+      items: answered
+        .map((i) => {
+          const q = store.questionById.get(i.question_id);
+          if (!q) return null;
+          return {
+            sequence_num: i.sequence_num,
+            question_id: q.id,
+            code: q.code,
+            item_type: q.item_type,
+            item_type_zh: typeMap.get(q.item_type) || q.item_type,
+            scoring_rule: q.scoring_rule,
+            client_needs_code: q.client_needs_code,
+            specialty: q.specialty,
+            cjmm_step: q.cjmm_step,
+            tags_2026: q.tags_2026_json,
+            is_pretest: i.is_pretest,
+            stem_en: q.stem_en,
+            ehr_tabs: mergeEhrTabs(store, q),
+            content: q.content_json,
+            response: i.response_json,
+            answer_key: q.answer_key_json,
+            rationale: q.rationale_json,
+            earned_score: Number(i.earned_score ?? 0),
+            max_score: i.max_score,
+            is_fully_correct: Boolean(i.is_fully_correct),
+            time_spent_seconds: i.time_spent_seconds,
+            is_slow: i.time_spent_seconds > 150,
+          };
+        })
+        .filter(Boolean),
     } as T;
   }
 
   // 统计与错题本
   if (pathname === '/api/analytics/student/overview' && method === 'GET') {
     const user = getCurrentUser(store);
-    const sessions = store.sessions
+    const sessions = state.sessions
       .filter((s) => s.user_id === user.id)
       .sort((a, b) => b.started_at.localeCompare(a.started_at));
     const completed = sessions.filter((s) => s.status === 'completed');
     const userSessionIds = new Set(sessions.map((s) => s.id));
-    const answeredItems = store.examItems.filter(
+    const answeredItems = state.examItems.filter(
       (i) => userSessionIds.has(i.session_id) && i.answered_at !== null && !i.is_pretest
     );
     const earned = answeredItems.reduce((s, i) => s + Number(i.earned_score ?? 0), 0);
     const possible = answeredItems.reduce((s, i) => s + Number(i.max_score ?? 1), 0);
     const cnStats: Record<string, { count: number; earned: number; max: number }> = {};
     for (const i of answeredItems) {
-      const q = store.questions.find((x) => x.id === i.question_id);
+      const q = store.questionById.get(i.question_id);
       if (!q) continue;
       const st = (cnStats[q.client_needs_code] ||= { count: 0, earned: 0, max: 0 });
       st.count += 1;
@@ -1388,6 +1790,8 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
       st.max += Number(i.max_score ?? 1);
     }
     const published = store.questions.filter((q) => q.status === 'published');
+    const userMistakes = state.mistakes.filter((m) => m.user_id === user.id);
+    const unmastered = userMistakes.filter((m) => !m.is_mastered).length;
     const latest = completed[0];
     return {
       total_questions_answered: answeredItems.length,
@@ -1396,7 +1800,10 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
       latest_theta: latest ? Math.round(latest.current_theta * 1000) / 1000 : 0,
       latest_readiness: latest ? latest.readiness_level : 'pending',
       latest_readiness_zh: READINESS_ZH[latest ? latest.readiness_level : 'pending'] || '待评估',
-      unmastered_mistakes: store.mistakes.filter((m) => m.user_id === user.id && !m.is_mastered).length,
+      unmastered_mistakes: unmastered,
+      total_mistakes: userMistakes.length,
+      mastered_mistakes: Math.max(0, userMistakes.length - unmastered),
+      bookmark_count: state.bookmarks.filter((b) => b.user_id === user.id).length,
       published_question_count: published.length,
       published_case_study_count: store.cases.filter((c) => c.status === 'published').length,
       available_specialties: [...new Set(published.map((q) => q.specialty).filter(Boolean))].sort(),
@@ -1420,13 +1827,24 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
 
   if (pathname === '/api/analytics/mistakes' && method === 'GET') {
     const user = getCurrentUser(store);
+    const cnFilter = url.searchParams.get('client_needs_code') || '';
+    const masteredFilter = url.searchParams.get('mastered') || '';
     const cnMap = new Map(store.blueprint.client_needs.map((c) => [c.code, c.name_zh]));
     const typeMap = new Map(store.blueprint.item_types.map((t) => [t.code, t.name_zh]));
-    return store.mistakes
+    return state.mistakes
       .filter((m) => m.user_id === user.id)
-      .sort((a, b) => Number(a.is_mastered) - Number(b.is_mastered) || b.last_wrong_at.localeCompare(a.last_wrong_at))
+      .filter((m) =>
+        masteredFilter === 'true' ? m.is_mastered : masteredFilter === 'false' ? !m.is_mastered : true
+      )
+      .sort(
+        (a, b) =>
+          Number(a.is_mastered) - Number(b.is_mastered) ||
+          b.last_wrong_at.localeCompare(a.last_wrong_at)
+      )
       .map((m) => {
-        const q = store.questions.find((x) => x.id === m.question_id)!;
+        const q = store.questionById.get(m.question_id);
+        if (!q) return null;
+        if (cnFilter && q.client_needs_code !== cnFilter) return null;
         return {
           id: m.id,
           question_id: q.id,
@@ -1443,12 +1861,63 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
           is_mastered: m.is_mastered,
           last_wrong_at: m.last_wrong_at,
         };
-      }) as T;
+      })
+      .filter(Boolean) as T;
+  }
+
+  const mistakeMasteredMatch = pathname.match(/^\/api\/analytics\/mistakes\/(\d+)\/mastered$/);
+  if (mistakeMasteredMatch && method === 'PATCH') {
+    const user = getCurrentUser(store);
+    const qid = Number(mistakeMasteredMatch[1]);
+    const rec = state.mistakes.find((m) => m.user_id === user.id && m.question_id === qid);
+    if (!rec) throw new Error('未找到该错题记录');
+    rec.is_mastered = Boolean(body.is_mastered);
+    saveUserState(store);
+    return { question_id: qid, is_mastered: rec.is_mastered } as T;
+  }
+
+  const mistakeDetailMatch = pathname.match(/^\/api\/analytics\/mistakes\/(\d+)$/);
+  if (mistakeDetailMatch && method === 'GET') {
+    const user = getCurrentUser(store);
+    const qid = Number(mistakeDetailMatch[1]);
+    const rec = state.mistakes.find((m) => m.user_id === user.id && m.question_id === qid);
+    if (!rec) throw new Error('未找到该错题记录');
+    const q = store.questionById.get(qid);
+    if (!q) throw new Error('题目不存在');
+    const cnMap = new Map(store.blueprint.client_needs.map((c) => [c.code, c.name_zh]));
+    const typeMap = new Map(store.blueprint.item_types.map((t) => [t.code, t.name_zh]));
+    const lastItem = findLatestAnsweredItem(store, user.id, qid);
+    const isBookmarked = state.bookmarks.some(
+      (b) => b.user_id === user.id && b.question_id === qid
+    );
+    return {
+      question_id: q.id,
+      code: q.code,
+      item_type: q.item_type,
+      item_type_zh: typeMap.get(q.item_type) || q.item_type,
+      scoring_rule: q.scoring_rule,
+      client_needs_code: q.client_needs_code,
+      client_needs_zh: cnMap.get(q.client_needs_code) || q.client_needs_code,
+      specialty: q.specialty,
+      cjmm_step: q.cjmm_step,
+      max_score: q.max_score,
+      stem_en: q.stem_en,
+      ehr_tabs: mergeEhrTabs(store, q),
+      content: q.content_json,
+      answer_key: q.answer_key_json,
+      rationale: q.rationale_json,
+      last_response: lastItem?.response_json ?? null,
+      last_earned_score: rec.last_earned_score,
+      wrong_count: rec.wrong_count,
+      is_mastered: rec.is_mastered,
+      is_bookmarked: isBookmarked,
+      locked_in_active_exam: false,
+    } as T;
   }
 
   if (pathname === '/api/analytics/teacher/overview' && method === 'GET') {
     requireTeacher(store);
-    const students = store.users.filter((u) => u.role === 'student');
+    const students = state.users.filter((u) => u.role === 'student');
     const statusCounts: Record<string, number> = { draft: 0, review: 0, published: 0 };
     const cnCounts: Record<string, { total: number; published: number }> = {};
     for (const c of store.blueprint.client_needs) cnCounts[c.code] = { total: 0, published: 0 };
@@ -1462,16 +1931,16 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
       typeCounts[q.item_type] = (typeCounts[q.item_type] ?? 0) + 1;
     }
 
-    const completed = store.sessions
+    const completed = state.sessions
       .filter((s) => s.status === 'completed')
       .sort((a, b) => (b.completed_at || '').localeCompare(a.completed_at || ''));
     const passCount = completed.filter((s) => s.passing_result === 'pass').length;
 
-    const allAnswered = store.examItems.filter((i) => i.answered_at !== null && !i.is_pretest);
+    const allAnswered = state.examItems.filter((i) => i.answered_at !== null && !i.is_pretest);
     const classCn: Record<string, { earned: number; max: number; count: number }> = {};
     const classCjmm: Record<string, { earned: number; max: number; count: number }> = {};
     for (const it of allAnswered) {
-      const q = store.questions.find((x) => x.id === it.question_id);
+      const q = store.questionById.get(it.question_id);
       if (!q) continue;
       const c = (classCn[q.client_needs_code] ||= { earned: 0, max: 0, count: 0 });
       c.earned += Number(it.earned_score ?? 0);
@@ -1518,7 +1987,7 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
       const stuSessions = completed.filter((s) => s.user_id === stu.id);
       const latest = stuSessions[0];
       const sIds = new Set(stuSessions.map((s) => s.id));
-      const stuItems = store.examItems.filter(
+      const stuItems = state.examItems.filter(
         (i) => sIds.has(i.session_id) && i.answered_at !== null && !i.is_pretest
       );
       const earned = stuItems.reduce((s, i) => s + Number(i.earned_score ?? 0), 0);
@@ -1565,7 +2034,8 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
       case_study_total: store.cases.length,
       question_status_counts: statusCounts,
       completed_session_count: completed.length,
-      class_pass_rate: completed.length > 0 ? Math.round((passCount / completed.length) * 10000) / 10000 : 0,
+      class_pass_rate:
+        completed.length > 0 ? Math.round((passCount / completed.length) * 10000) / 10000 : 0,
       client_needs_coverage: coverage,
       cjmm_class_breakdown: cjmmBreakdown,
       weakest_client_needs: coverage
@@ -1580,7 +2050,10 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
         cohort: cm.cohort,
         student_count: cm.student_count,
         completed_sessions: cm.completed_sessions,
-        pass_rate: cm.completed_sessions > 0 ? Math.round((cm.pass_sessions / cm.completed_sessions) * 10000) / 10000 : null,
+        pass_rate:
+          cm.completed_sessions > 0
+            ? Math.round((cm.pass_sessions / cm.completed_sessions) * 10000) / 10000
+            : null,
         avg_accuracy: cm.possible > 0 ? Math.round((cm.earned / cm.possible) * 10000) / 10000 : null,
         avg_theta: cm.theta_count > 0 ? Math.round((cm.theta_sum / cm.theta_count) * 1000) / 1000 : null,
       })),
