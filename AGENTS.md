@@ -62,5 +62,5 @@ RN考试题库_Anti/
 ## 5. 文档与 Git 约定
 - 根目录仅保留 4 份简洁中文管理文档。
 - 按阶段提交 Git commit，前缀使用中文约定（`feat:`、`fix:`、`docs:`、`test:`）。
-- 公开站点采用双仓库隔离：`nclex-rn-2026` 主仓库保持 **Private**，`georgewithtaylor-dev.github.io` 仅托管编译后的纯静态网页成品（根路径 `/`）。
+- 公开体验站点采用单仓库模式：`nclex-rn-2026`（`master` 源码 + `gh-pages` 静态发布至 `/nclex-rn-2026/`）；后续正式上线将部署完整前后端至云服务器以保护题库。
 - 禁止提交 `.db` 本地数据库、`.jwt_secret`、`node_modules/`、`.venv/`、`dist/`、`frontend/public/data/`、`*.log`。

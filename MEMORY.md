@@ -32,8 +32,8 @@
   - 新增 `BookmarkRecord` 与 `/api/bookmarks`、`GET /api/analytics/mistakes/{id}`、`PATCH /api/analytics/mistakes/{id}/mastered`，重做首页错题本/收藏本摘要卡并新增 `/mistakes`、`/bookmarks` 独立单题研读页；考场与报告支持收藏与图片点击放大；
   - 修复 0 题直接点 `End Exam` 误判 PASS 问题（自动放弃空考试并返回首页，后端 0 计分题兜底判 fail）；
   - 重排学员首页为 `7:5` + `3 列` 均衡网格，消除大块空白；
-  - **私有化双仓库发布**：主源码仓库 `georgewithtaylor-dev/nclex-rn-2026` 设为 **Private**；公开发布仓库 `georgewithtaylor-dev/georgewithtaylor-dev.github.io` 仅托管编译后的纯静态网页成品（根路径 `/`）。
-- **公开网页体验版**：`https://georgewithtaylor-dev.github.io/`（`VITE_STATIC_MODE=true` + `VITE_BASE_PATH=/` 分片内存引擎 + `HashRouter`，个人记录存于浏览器 `localStorage`；含 `Dockerfile` 与 `render.yaml` 供日后上云共享数据库）
+  - **仓库与后续上云计划**：已还原为单仓库公开模式 `https://github.com/georgewithtaylor-dev/nclex-rn-2026`（`master` 源码 + `gh-pages` 静态发布）；待题库与页面基本定案后，计划部署完整前后端至**阿里云或腾讯云**（题库锁定在服务器数据库中，按账号单题下发防整库扒题）。
+- **公开网页体验版**：`https://georgewithtaylor-dev.github.io/nclex-rn-2026/`（`VITE_STATIC_MODE=true` + `VITE_BASE_PATH=/nclex-rn-2026/` 分片内存引擎 + `HashRouter`，个人记录存于浏览器 `localStorage`；含 `Dockerfile` 与 `render.yaml` 供日后上云共享数据库）
 - **后端全量测试**：`uv run --directory backend pytest -v` → **24 passed**（含 360 题全量校验、24 道图片存在性、评分回环、CAT 仿真、收藏本、错题详情与 0 题放弃逻辑）
 - 前端静态引擎校验：`verify_static_engine.mjs` → **180/180 满分与 0 分回环通过**，强 85 pass / 弱 85 fail / 临界 150 max_items_reached
 - 前端类型检查与构建：`npx --prefix frontend tsc --noEmit -p frontend/tsconfig.json && npm --prefix frontend run build` → 0 错误

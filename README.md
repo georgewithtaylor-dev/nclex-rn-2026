@@ -4,9 +4,8 @@
 
 ## 在线访问（任何人打开即用）
 
-- **公开网页体验版**：https://georgewithtaylor-dev.github.io/
-- **主源码仓库（私有）**：`georgewithtaylor-dev/nclex-rn-2026`（已设为 **Private**，外人无法查看源码）
-- **公开发布仓库（仅含网页成品）**：https://github.com/georgewithtaylor-dev/georgewithtaylor-dev.github.io
+- **公开网页体验版**：https://georgewithtaylor-dev.github.io/nclex-rn-2026/
+- **GitHub 仓库源码**：https://github.com/georgewithtaylor-dev/nclex-rn-2026
 
 > 说明：公开网页体验版直接运行在浏览器本地，包含全部 **360 道原创题、5 组 NGN 病例、24 道心电图/临床图片题、CAT 自适应模考、双语深度解析、错题本/收藏本单题研读、PDF 成绩单和老师后台**，但做题记录与题库修改保存在**访问者自己的浏览器中**（不同设备/人员之间不互通，也不支持 `.xlsx` Excel 解析）。
 > 如需多人共享同一套云端数据库与 Excel 批量导入导出，可使用根目录的 `Dockerfile` 与 `render.yaml` 部署到云服务，或在本地双击 `一键启动.bat` / 运行单进程模式。
