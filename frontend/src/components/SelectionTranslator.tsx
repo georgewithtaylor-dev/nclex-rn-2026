@@ -72,40 +72,54 @@ export const SelectionTranslator: React.FC<SelectionTranslatorProps> = ({ enable
       return;
     }
 
+    const triggerLookup = (fallbackX?: number, fallbackY?: number) => {
+      const sel = window.getSelection();
+      const raw = sel ? sel.toString() : '';
+      const cleaned = normalizeQuery(raw);
+      if (!cleaned || cleaned.length < 2 || cleaned.length > 160) return;
+      if (!/[A-Za-z]/.test(cleaned)) return;
+
+      const activeNode = sel?.anchorNode;
+      const el =
+        activeNode?.nodeType === Node.ELEMENT_NODE
+          ? (activeNode as HTMLElement)
+          : activeNode?.parentElement;
+      if (el?.closest('[data-dict-popup="true"]') || el?.closest('input, textarea, select')) return;
+
+      let rect: DOMRect | null = null;
+      if (sel && sel.rangeCount > 0) {
+        rect = sel.getRangeAt(0).getBoundingClientRect();
+      }
+      const popupW = Math.min(288, window.innerWidth - 24);
+      const rawX = rect ? rect.left + rect.width / 2 : (fallbackX ?? window.innerWidth / 2);
+      const rawY = rect ? rect.bottom + 8 : (fallbackY ?? window.innerHeight / 2);
+      const x = Math.max(12, Math.min(window.innerWidth - popupW - 12, rawX - popupW / 2));
+      const y = Math.max(12, Math.min(window.innerHeight - 170, rawY));
+
+      setPopup({ x, y, text: cleaned, loading: true, result: null });
+      lookupWord(cleaned).then((res) => {
+        setPopup((cur) =>
+          cur && cur.text === cleaned ? { ...cur, loading: false, result: res } : cur
+        );
+      });
+    };
+
     const handleMouseUp = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
       if (target?.closest('[data-dict-popup="true"]')) return;
       if (target?.closest('input, textarea, select')) return;
-
-      // 延时一帧确保选区状态更新
-      window.setTimeout(async () => {
-        const sel = window.getSelection();
-        const raw = sel ? sel.toString() : '';
-        const cleaned = normalizeQuery(raw);
-        if (!cleaned || cleaned.length < 2 || cleaned.length > 160) {
-          return;
-        }
-        // 仅翻译包含英文字母的文本
-        if (!/[A-Za-z]/.test(cleaned)) return;
-
-        let rect: DOMRect | null = null;
-        if (sel && sel.rangeCount > 0) {
-          rect = sel.getRangeAt(0).getBoundingClientRect();
-        }
-        const rawX = rect ? rect.left + rect.width / 2 : e.clientX;
-        const rawY = rect ? rect.bottom + 8 : e.clientY + 12;
-        const x = Math.max(16, Math.min(window.innerWidth - 300, rawX - 130));
-        const y = Math.max(16, Math.min(window.innerHeight - 160, rawY));
-
-        setPopup({ x, y, text: cleaned, loading: true, result: null });
-        const res = await lookupWord(cleaned);
-        setPopup((cur) =>
-          cur && cur.text === cleaned ? { ...cur, loading: false, result: res } : cur
-        );
-      }, 10);
+      window.setTimeout(() => triggerLookup(e.clientX, e.clientY + 12), 15);
     };
 
-    const handleMouseDown = (e: MouseEvent) => {
+    const handleTouchEnd = (e: TouchEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target?.closest('[data-dict-popup="true"]')) return;
+      if (target?.closest('input, textarea, select')) return;
+      const touch = e.changedTouches?.[0];
+      window.setTimeout(() => triggerLookup(touch?.clientX, touch ? touch.clientY + 16 : undefined), 180);
+    };
+
+    const handlePointerDown = (e: MouseEvent | TouchEvent) => {
       const target = e.target as HTMLElement | null;
       if (!target?.closest('[data-dict-popup="true"]')) {
         setPopup(null);
@@ -113,10 +127,14 @@ export const SelectionTranslator: React.FC<SelectionTranslatorProps> = ({ enable
     };
 
     document.addEventListener('mouseup', handleMouseUp);
-    document.addEventListener('mousedown', handleMouseDown);
+    document.addEventListener('touchend', handleTouchEnd, { passive: true });
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('touchstart', handlePointerDown, { passive: true });
     return () => {
       document.removeEventListener('mouseup', handleMouseUp);
-      document.removeEventListener('mousedown', handleMouseDown);
+      document.removeEventListener('touchend', handleTouchEnd);
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('touchstart', handlePointerDown);
     };
   }, [enabled]);
 
@@ -125,8 +143,8 @@ export const SelectionTranslator: React.FC<SelectionTranslatorProps> = ({ enable
   return (
     <div
       data-dict-popup="true"
-      style={{ left: popup.x, top: popup.y }}
-      className="fixed z-50 w-72 rounded-xl border border-[#005A9C]/30 bg-white shadow-2xl p-3 text-sm no-print"
+      style={{ left: popup.x, top: popup.y, width: 'min(18rem, calc(100vw - 24px))' }}
+      className="fixed z-[80] rounded-xl border border-[#005A9C]/30 bg-white shadow-2xl p-3 text-sm no-print"
     >
       <div className="flex items-start justify-between gap-2 mb-1">
         <div className="font-bold text-slate-900 break-words leading-snug">{popup.text}</div>

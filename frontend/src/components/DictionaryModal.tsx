@@ -94,18 +94,18 @@ export const DictionaryModal: React.FC<DictionaryModalProps> = ({ open, onClose,
   };
 
   return (
-    <div className="fixed top-20 right-5 z-50 w-80 max-w-[calc(100vw-2rem)] rounded-xl border border-slate-300 bg-white shadow-2xl overflow-hidden">
-      <div className="bg-[#005A9C] text-white px-3.5 py-2.5 flex items-center justify-between text-xs font-semibold">
+    <div className="fixed top-16 left-2 right-2 sm:left-auto sm:right-5 z-[75] sm:w-80 max-h-[75dvh] flex flex-col rounded-xl border border-slate-300 bg-white shadow-2xl overflow-hidden">
+      <div className="shrink-0 bg-[#005A9C] text-white px-3.5 py-2.5 flex items-center justify-between text-xs font-semibold">
         <span className="inline-flex items-center gap-1.5">
           <BookA className="w-4 h-4" />
-          {lang === 'zh' ? '医学词典 / 查单词' : 'Dictionary'}
+          {lang === 'zh' ? '词典' : 'Dictionary'}
         </span>
         <button type="button" onClick={onClose} className="hover:bg-white/20 rounded p-0.5 cursor-pointer">
           <X className="w-4 h-4" />
         </button>
       </div>
 
-      <div className="p-3.5 space-y-3">
+      <div className="flex-1 overflow-y-auto p-3.5 space-y-3">
         <form onSubmit={handleSubmit} className="flex gap-1.5">
           <input
             autoFocus

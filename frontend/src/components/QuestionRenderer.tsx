@@ -405,7 +405,7 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
           })}
         </p>
         <p className="mt-3 text-xs text-slate-500">
-          Highlighted items: {selectedTokenIds.length} (click highlighted phrases to unselect).
+          Selected: {selectedTokenIds.length}
         </p>
       </div>
     );

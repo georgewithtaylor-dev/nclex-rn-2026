@@ -66,22 +66,22 @@ export const QuestionMediaViewer: React.FC<QuestionMediaViewerProps> = ({ media 
           onClick={() => setZoomItem(null)}
         >
           <div
-            className="bg-white rounded-2xl max-w-6xl w-full max-h-[92vh] overflow-auto p-4 shadow-2xl space-y-3"
+            className="bg-white rounded-2xl max-w-6xl w-full max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between gap-3 border-b border-slate-200 pb-2">
-              <span className="text-sm font-semibold text-slate-800">
+            <div className="shrink-0 flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-3 bg-white">
+              <span className="text-sm font-semibold text-slate-800 truncate">
                 {zoomItem.caption || zoomItem.alt || 'Clinical Exhibit'}
               </span>
               <button
                 type="button"
                 onClick={() => setZoomItem(null)}
-                className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-700 cursor-pointer"
+                className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-700 shrink-0 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="overflow-x-auto">
+            <div className="flex-1 overflow-auto p-3 sm:p-4">
               <img
                 src={resolveMediaUrl(zoomItem.url)}
                 alt={zoomItem.alt || zoomItem.caption || 'Clinical image enlarged'}

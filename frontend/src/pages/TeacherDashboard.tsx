@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import {
   Bar,
   BarChart,
@@ -13,11 +12,14 @@ import {
 import {
   AlertTriangle,
   BarChart3,
+  BookA,
   BookOpen,
   Download,
   Edit3,
   FileSpreadsheet,
+  Languages,
   Plus,
+  Printer,
   Trash2,
   Upload,
   Users,
@@ -25,6 +27,7 @@ import {
 } from 'lucide-react';
 import { apiDownloadFile, apiRequest, apiUploadForm } from '../api/client';
 import { EhrContentRenderer } from '../components/EhrContentRenderer';
+import { ExamReportView } from '../components/ExamReportView';
 import { Layout } from '../components/Layout';
 import { NursingTimeText } from '../components/NursingTimeText';
 import { QuestionEditorModal } from '../components/QuestionEditorModal';
@@ -46,7 +49,6 @@ const STATUS_BADGE: Record<string, { label: string; cls: string }> = {
 };
 
 export const TeacherDashboard: React.FC = () => {
-  const navigate = useNavigate();
   const [tab, setTab] = useState<TabKey>('overview');
   const [overview, setOverview] = useState<TeacherOverview | null>(null);
   const [blueprint, setBlueprint] = useState<BlueprintMeta | null>(null);
@@ -56,6 +58,13 @@ export const TeacherDashboard: React.FC = () => {
   const [filterStatus, setFilterStatus] = useState('');
   const [keyword, setKeyword] = useState('');
   const [inspectQ, setInspectQ] = useState<TeacherQuestion | null>(null);
+  const [inspectLang, setInspectLang] = useState<'zh' | 'en'>('zh');
+  const [reportModal, setReportModal] = useState<{
+    sessionId: number;
+    studentName: string;
+    mode: string;
+  } | null>(null);
+  const [reportLang, setReportLang] = useState<'zh' | 'en'>('zh');
   const [editorOpen, setEditorOpen] = useState(false);
   const [editingQ, setEditingQ] = useState<TeacherQuestion | null>(null);
   const [error, setError] = useState('');
@@ -299,9 +308,9 @@ export const TeacherDashboard: React.FC = () => {
   return (
     <Layout>
       <div className="space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <h1 className="text-2xl font-bold text-slate-900">老师教研管理后台</h1>
-          <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900">老师教研管理后台</h1>
+          <div className="flex flex-wrap gap-1.5 sm:gap-2">
             <button
               onClick={() => {
                 setEditingQ(null);
@@ -368,7 +377,7 @@ export const TeacherDashboard: React.FC = () => {
         )}
 
         {/* 标签切换 */}
-        <div className="flex gap-2 border-b border-slate-200">
+        <div className="flex gap-1 sm:gap-2 border-b border-slate-200 overflow-x-auto">
           {[
             { key: 'overview' as TabKey, label: '总览与大纲覆盖', icon: BarChart3 },
             { key: 'questions' as TabKey, label: '题库管理与审核', icon: BookOpen },
@@ -377,7 +386,7 @@ export const TeacherDashboard: React.FC = () => {
             <button
               key={key}
               onClick={() => setTab(key)}
-              className={`inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-semibold border-b-2 transition cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 whitespace-nowrap shrink-0 transition cursor-pointer ${
                 tab === key
                   ? 'border-[#005A9C] text-[#005A9C]'
                   : 'border-transparent text-slate-500 hover:text-slate-800'
@@ -392,17 +401,14 @@ export const TeacherDashboard: React.FC = () => {
         {/* 总览 Tab */}
         {tab === 'overview' && overview && (
           <div className="space-y-5">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
               <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
                 <div className="text-xs text-slate-500">题库总题数</div>
                 <div className="text-2xl font-bold text-slate-900 mt-1">
                   {overview.question_total}
-                  <span className="ml-2 text-xs font-normal text-slate-500">
-                    ({overview.case_study_total ?? 0} 组病例)
-                  </span>
                 </div>
                 <div className="text-xs text-slate-500 mt-1">
-                  练习 {overview.practice_question_count ?? 0} · CAT {overview.cat_question_count ?? 0} · 已发布 {overview.question_status_counts.published || 0}
+                  练习 {overview.practice_question_count ?? 0} · CAT {overview.cat_question_count ?? 0} · 病例 {overview.case_study_total ?? 0}
                 </div>
               </div>
               <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
@@ -410,16 +416,13 @@ export const TeacherDashboard: React.FC = () => {
                 <div className="text-2xl font-bold text-slate-900 mt-1">{overview.student_count}</div>
               </div>
               <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
-                <div className="text-xs text-slate-500">全班累计完成考试</div>
+                <div className="text-xs text-slate-500">累计完成考试</div>
                 <div className="text-2xl font-bold text-slate-900 mt-1">{overview.completed_session_count}</div>
               </div>
               <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
                 <div className="text-xs text-slate-500">全班模考通过率</div>
                 <div className="text-2xl font-bold text-emerald-700 mt-1">
                   {(overview.class_pass_rate * 100).toFixed(1)}%
-                </div>
-                <div className="text-xs text-slate-500 mt-1">
-                  仅统计 CAT / 评估（{overview.eval_session_count ?? 0} 场）
                 </div>
               </div>
             </div>
@@ -486,7 +489,7 @@ export const TeacherDashboard: React.FC = () => {
             {overview.cohort_comparison && overview.cohort_comparison.length > 0 && (
               <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm overflow-x-auto">
                 <h2 className="text-base font-bold text-slate-900 mb-3">班级横向学情对比</h2>
-                <table className="w-full text-sm text-left border-collapse">
+                <table className="w-full min-w-[560px] text-sm text-left border-collapse">
                   <thead>
                     <tr className="border-b border-slate-200 text-slate-600">
                       <th className="py-2 pr-4">班级名称</th>
@@ -523,7 +526,7 @@ export const TeacherDashboard: React.FC = () => {
               <h2 className="text-base font-bold text-slate-900 mb-3">
                 8 大子类题库覆盖明细
               </h2>
-              <table className="w-full text-sm text-left border-collapse">
+              <table className="w-full min-w-[600px] text-sm text-left border-collapse">
                 <thead>
                   <tr className="border-b border-slate-200 text-slate-600">
                     <th className="py-2.5 pr-4">大纲子类</th>
@@ -600,12 +603,12 @@ export const TeacherDashboard: React.FC = () => {
                 onClick={loadQuestions}
                 className="px-4 py-1.5 rounded-lg bg-[#005A9C] text-white text-sm font-medium cursor-pointer"
               >
-                筛选（共 {questions.length} 题）
+                筛选 · {questions.length}
               </button>
             </div>
 
             <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-x-auto">
-              <table className="w-full text-sm text-left border-collapse">
+              <table className="w-full min-w-[640px] text-sm text-left border-collapse">
                 <thead>
                   <tr className="bg-slate-50 border-b border-slate-200 text-slate-600">
                     <th className="py-2.5 px-4">编号</th>
@@ -652,7 +655,10 @@ export const TeacherDashboard: React.FC = () => {
                         </td>
                         <td className="py-3 px-4 whitespace-nowrap space-x-2.5">
                           <button
-                            onClick={() => setInspectQ(q)}
+                            onClick={() => {
+                              setInspectLang('zh');
+                              setInspectQ(q);
+                            }}
                             className="text-xs text-[#005A9C] hover:underline font-medium cursor-pointer"
                           >
                             预览
@@ -685,9 +691,9 @@ export const TeacherDashboard: React.FC = () => {
         {/* 学员管理 Tab */}
         {tab === 'students' && overview && (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-            <div className="lg:col-span-2 bg-white rounded-xl border border-slate-200 p-5 shadow-sm overflow-x-auto">
-              <h2 className="text-base font-bold text-slate-900 mb-3">学员名单与备考进度（点击姓名查看考试历史）</h2>
-              <table className="w-full text-sm text-left border-collapse">
+            <div className="lg:col-span-2 bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm overflow-x-auto">
+              <h2 className="text-base font-bold text-slate-900 mb-3">学员名单与备考进度</h2>
+              <table className="w-full min-w-[600px] text-sm text-left border-collapse">
                 <thead>
                   <tr className="border-b border-slate-200 text-slate-600">
                     <th className="py-2 pr-3">姓名 / 用户名</th>
@@ -765,7 +771,7 @@ export const TeacherDashboard: React.FC = () => {
                   value={newUsername}
                   onChange={(e) => setNewUsername(e.target.value)}
                   className="w-full mt-1 px-3 py-1.5 rounded-lg border border-slate-300 text-sm"
-                  placeholder="例如：zhangsan"
+                  placeholder="用户名"
                 />
               </div>
               <div>
@@ -775,11 +781,11 @@ export const TeacherDashboard: React.FC = () => {
                   value={newDisplayName}
                   onChange={(e) => setNewDisplayName(e.target.value)}
                   className="w-full mt-1 px-3 py-1.5 rounded-lg border border-slate-300 text-sm"
-                  placeholder="例如：张同学"
+                  placeholder="姓名"
                 />
               </div>
               <div>
-                <label className="text-xs text-slate-600">初始密码（至少 6 位）</label>
+                <label className="text-xs text-slate-600">初始密码</label>
                 <input
                   required
                   minLength={6}
@@ -819,94 +825,215 @@ export const TeacherDashboard: React.FC = () => {
         }}
       />
 
-      {/* 学员历史考评弹窗 */}
+      {/* 学员历史考评弹窗（顶栏固定） */}
       {selectedStudent && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[80vh] overflow-y-auto p-6 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-              <div>
-                <h3 className="text-lg font-bold text-slate-900">
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-2 sm:p-4 z-50">
+          <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[85dvh] flex flex-col overflow-hidden shadow-2xl">
+            <div className="shrink-0 flex items-center justify-between gap-3 border-b border-slate-200 px-4 sm:px-6 py-3 bg-slate-50">
+              <div className="min-w-0">
+                <h3 className="text-base sm:text-lg font-bold text-slate-900 truncate">
                   {selectedStudent.display_name}（@{selectedStudent.username}）
                 </h3>
                 <p className="text-xs text-slate-500">
                   {selectedStudent.cohort} · {selectedStudent.latest_readiness_zh}
                 </p>
               </div>
-              <button onClick={() => setSelectedStudent(null)} className="cursor-pointer">
+              <button
+                type="button"
+                onClick={() => setSelectedStudent(null)}
+                className="p-1.5 rounded-lg hover:bg-slate-200 text-slate-700 shrink-0 cursor-pointer"
+                title="关闭"
+              >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            {studentHistory.length === 0 ? (
-              <p className="text-sm text-slate-500 py-6 text-center">该学员暂无考试记录。</p>
-            ) : (
-              <div className="space-y-2.5">
-                {studentHistory.map((s) => (
-                  <div
-                    key={s.id}
-                    className="flex items-center justify-between p-3 rounded-lg border border-slate-200"
-                  >
-                    <div className="text-sm">
-                      <span className="font-semibold uppercase text-[#005A9C]">{s.mode}</span>
-                      <span className="ml-2 text-xs text-slate-500">
-                        #{s.id} · 已答 {s.total_answered} 题 · Theta {s.current_theta.toFixed(2)}
-                      </span>
+            <div className="flex-1 overflow-y-auto p-4 sm:p-6">
+              {studentHistory.length === 0 ? (
+                <p className="text-sm text-slate-500 py-8 text-center">暂无考试记录</p>
+              ) : (
+                <div className="space-y-2.5">
+                  {studentHistory.map((s) => (
+                    <div
+                      key={s.id}
+                      className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-lg border border-slate-200 bg-white"
+                    >
+                      <div className="text-sm">
+                        <span className="font-semibold uppercase text-[#005A9C]">{s.mode}</span>
+                        <span className="ml-2 text-xs text-slate-500">
+                          #{s.id} · {s.total_answered} 题 · Theta {s.current_theta.toFixed(2)}
+                        </span>
+                      </div>
+                      {s.status === 'completed' ? (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setReportLang('zh');
+                            setReportModal({
+                              sessionId: s.id,
+                              studentName: selectedStudent.display_name,
+                              mode: s.mode,
+                            });
+                          }}
+                          className="px-3 py-1.5 rounded bg-[#005A9C] hover:bg-[#00477d] text-white text-xs font-semibold cursor-pointer"
+                        >
+                          查看完整报告
+                        </button>
+                      ) : (
+                        <span className="text-xs text-amber-700 font-medium">进行中</span>
+                      )}
                     </div>
-                    {s.status === 'completed' ? (
-                      <button
-                        onClick={() => navigate(`/report/${s.id}`)}
-                        className="px-3 py-1 rounded bg-[#005A9C] text-white text-xs font-semibold cursor-pointer"
-                      >
-                        查看完整报告
-                      </button>
-                    ) : (
-                      <span className="text-xs text-amber-700 font-medium">进行中</span>
-                    )}
-                  </div>
-                ))}
-              </div>
-            )}
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         </div>
       )}
 
-      {/* 题目预览弹窗 */}
-      {inspectQ && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-2xl max-w-3xl w-full max-h-[88vh] overflow-y-auto p-6 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
-              <div>
-                <span className="font-mono text-sm font-bold text-[#005A9C]">{inspectQ.code}</span>
-                <span className="ml-2 text-xs text-slate-500">
-                  {inspectQ.client_needs_code} · {inspectQ.item_type} · 难度 {inspectQ.difficulty}
+      {/* 学员完整报告悬浮窗（不跳转页面，顶栏固定关闭/中英文切换/词典/打印） */}
+      {reportModal && (
+        <div className="fixed inset-0 bg-black/55 flex items-center justify-center p-2 sm:p-4 z-[60]">
+          <div className="bg-slate-50 rounded-2xl max-w-5xl w-full max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl">
+            <div className="shrink-0 bg-white border-b border-slate-200 px-3.5 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="font-bold text-slate-900 text-sm sm:text-base truncate">
+                  {reportModal.studentName}
+                </span>
+                <span className="text-xs font-mono px-2 py-0.5 rounded bg-blue-50 text-[#005A9C] border border-blue-200 shrink-0">
+                  {reportModal.mode.toUpperCase()} #{reportModal.sessionId}
                 </span>
               </div>
-              <button onClick={() => setInspectQ(null)} className="cursor-pointer"><X className="w-5 h-5" /></button>
-            </div>
-            {inspectQ.ehr_tabs_json && inspectQ.ehr_tabs_json.length > 0 && (
-              <div className="space-y-3 bg-slate-50 border border-slate-200 rounded-lg p-3.5 mb-3 overflow-x-auto">
-                {inspectQ.ehr_tabs_json.map((tab) => (
-                  <div key={tab.tab_name} className="space-y-1">
-                    <div className="text-xs font-bold text-[#005A9C]">{tab.tab_name}</div>
-                    <EhrContentRenderer content={tab.content} table={(tab as any)?.table} />
-                  </div>
-                ))}
+
+              <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => window.dispatchEvent(new CustomEvent('nclex-open-dict'))}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer"
+                  title="词典"
+                >
+                  <BookA className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">{reportLang === 'zh' ? '词典' : 'Dict'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setReportLang((prev) => (prev === 'zh' ? 'en' : 'zh'))}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#005A9C] hover:bg-[#00477d] text-white text-xs font-semibold cursor-pointer"
+                >
+                  <Languages className="w-3.5 h-3.5" />
+                  {reportLang === 'zh' ? 'EN' : '中文'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer"
+                >
+                  <Printer className="w-3.5 h-3.5" />
+                  PDF
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setReportModal(null)}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                  <span className="hidden sm:inline">{reportLang === 'zh' ? '关闭' : 'Close'}</span>
+                </button>
               </div>
-            )}
-            <p className="text-sm font-medium text-slate-900 leading-relaxed mb-3">
-              <NursingTimeText text={inspectQ.stem_en} />
-            </p>
-            <QuestionMediaViewer media={inspectQ.content_json?.media} />
-            <RationalePanel
-              rationale={inspectQ.rationale_json}
-              scoringRule={inspectQ.scoring_rule}
-              defaultLang="zh"
-              itemType={inspectQ.item_type}
-              content={inspectQ.content_json}
-              answerKey={inspectQ.answer_key_json}
-              clientNeedsCode={inspectQ.client_needs_code}
-              specialty={inspectQ.specialty}
-              cjmmStep={inspectQ.cjmm_step}
-            />
+            </div>
+
+            <div className="flex-1 overflow-y-auto p-3 sm:p-6">
+              <ExamReportView
+                sessionId={reportModal.sessionId}
+                lang={reportLang}
+                embedded={true}
+              />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* 题目预览弹窗（顶栏固定：关闭 / 中英文切换 / 词典） */}
+      {inspectQ && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-2 sm:p-4 z-50">
+          <div className="bg-white rounded-2xl max-w-4xl w-full max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl">
+            <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-3.5 sm:px-6 py-3 bg-slate-50">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0">
+                <span className="font-mono text-xs sm:text-sm font-bold text-[#005A9C]">
+                  {inspectQ.code}
+                </span>
+                <span
+                  className={`text-[10px] font-semibold px-1.5 py-0.5 rounded ${
+                    inspectQ.bank_pool === 'cat'
+                      ? 'bg-indigo-100 text-indigo-800'
+                      : 'bg-blue-50 text-[#005A9C]'
+                  }`}
+                >
+                  {inspectQ.bank_pool === 'cat' ? 'CAT' : '练习'}
+                </span>
+                <span className="text-xs text-slate-500 truncate">
+                  {inspectQ.client_needs_code} · {inspectQ.item_type} · {inspectQ.difficulty}
+                </span>
+              </div>
+
+              <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => window.dispatchEvent(new CustomEvent('nclex-open-dict'))}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold cursor-pointer"
+                  title="词典"
+                >
+                  <BookA className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">{inspectLang === 'zh' ? '词典' : 'Dict'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setInspectLang((prev) => (prev === 'zh' ? 'en' : 'zh'))}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#005A9C] hover:bg-[#00477d] text-white text-xs font-semibold cursor-pointer"
+                >
+                  <Languages className="w-3.5 h-3.5" />
+                  {inspectLang === 'zh' ? 'EN' : '中文'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setInspectQ(null)}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                  <span className="hidden sm:inline">{inspectLang === 'zh' ? '关闭' : 'Close'}</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
+              {inspectQ.ehr_tabs_json && inspectQ.ehr_tabs_json.length > 0 && (
+                <div className="space-y-3 bg-slate-50 border border-slate-200 rounded-lg p-3.5 overflow-x-auto">
+                  {inspectQ.ehr_tabs_json.map((tab) => (
+                    <div key={tab.tab_name} className="space-y-1">
+                      <div className="text-xs font-bold text-[#005A9C]">{tab.tab_name}</div>
+                      <EhrContentRenderer content={tab.content} table={(tab as any)?.table} />
+                    </div>
+                  ))}
+                </div>
+              )}
+              <p className="text-sm sm:text-base font-medium text-slate-900 leading-relaxed">
+                <NursingTimeText text={inspectQ.stem_en} />
+              </p>
+              <QuestionMediaViewer media={inspectQ.content_json?.media} />
+              <RationalePanel
+                rationale={inspectQ.rationale_json}
+                scoringRule={inspectQ.scoring_rule}
+                defaultLang={inspectLang}
+                controlledLang={inspectLang}
+                onLangChange={setInspectLang}
+                hideLangToggle={true}
+                itemType={inspectQ.item_type}
+                content={inspectQ.content_json}
+                answerKey={inspectQ.answer_key_json}
+                clientNeedsCode={inspectQ.client_needs_code}
+                specialty={inspectQ.specialty}
+                cjmmStep={inspectQ.cjmm_step}
+              />
+            </div>
           </div>
         </div>
       )}

@@ -57,6 +57,7 @@ RN考试题库_Anti/
 - **有效题型（11 种）**：`single_choice`、`sata`、`ordered_response`、`calculation`、`matrix_multiple_choice`、`matrix_multiple_response`、`cloze_dropdown`、`rationale_cloze`、`highlight_text`、`bowtie`、`trend`。
 - **有效评分规则（4 种）**：`dichotomous`、`plus_minus`、`zero_one_partial`、`rationale_dyad_triad`。
 - **安全与防作弊**：未作答前禁止返回 `answer_key_json` 或 `rationale_json`；已被作答的题目禁止硬删除（返回 409，建议下架为草稿）；批量导入需同时校验库内与同批次重复 `code`。
+- **界面铁律（永久生效）**：教师端与学员端**所有界面禁止显示任何解释性文字**（含提示语、括号说明、多余角标如 `练习题库 180 题`/`36 题`/`悬停查看详情`、不可点击的装饰标签条等）；界面必须同时适配电脑、平板与手机浏览器；教师端与学员端均全局启用词典与划词翻译；教师端题目预览、学员报告悬浮窗及编辑弹窗的关闭/中英文切换按钮必须置顶固定不随内容滚动；老师编题界面严禁要求修改 JSON 代码。
 - **编码规范**：所有文本读写显式使用 `utf-8`（供 Windows PowerShell 5.1 调用的 `.ps1` 使用 UTF-8 BOM）。
 
 ## 5. 文档与 Git 约定

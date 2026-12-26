@@ -133,7 +133,6 @@ export const StudentDashboard: React.FC = () => {
   const vocabUnmastered = overview?.unmastered_vocabulary ?? vocabTotal;
 
   const practiceBankTotal = overview?.practice_bank_total ?? 0;
-  const catBankTotal = overview?.cat_bank_total ?? 0;
   const practiceUnique = overview?.practice_unique_answered ?? 0;
   const practiceTotalAns = overview?.practice_total_answered ?? 0;
   const practiceCorrect = overview?.practice_fully_correct_count ?? 0;
@@ -243,14 +242,9 @@ export const StudentDashboard: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
           <div className="lg:col-span-7 bg-white rounded-xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-4">
             <div className="space-y-4">
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-[#005A9C] font-bold">
-                  <BookOpenCheck className="w-5 h-5" />
-                  {isZh ? '日常练习专区' : 'Daily Practice'}
-                </div>
-                <span className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-[#005A9C]">
-                  {isZh ? `练习题库 ${practiceBankTotal} 题` : `Practice Bank · ${practiceBankTotal}`}
-                </span>
+              <div className="flex items-center gap-2 text-[#005A9C] font-bold">
+                <BookOpenCheck className="w-5 h-5" />
+                {isZh ? '日常练习专区' : 'Daily Practice'}
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
@@ -332,52 +326,26 @@ export const StudentDashboard: React.FC = () => {
             </div>
           </div>
 
-          <div className="lg:col-span-5 bg-white rounded-xl border border-indigo-200 p-5 shadow-sm flex flex-col justify-between gap-5">
+          <div className="lg:col-span-5 bg-white rounded-xl border border-indigo-200 p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-5">
             <div className="space-y-4">
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-indigo-700 font-bold">
-                  <Activity className="w-5 h-5" />
-                  {isZh ? '全真 CAT 自适应模考' : 'CAT Adaptive Exam'}
-                </div>
-                <span className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-800">
-                  {isZh ? `CAT 题库 ${catBankTotal} 题` : `CAT Bank · ${catBankTotal}`}
-                </span>
+              <div className="flex items-center gap-2 text-indigo-700 font-bold">
+                <Activity className="w-5 h-5" />
+                {isZh ? '全真 CAT 自适应模考' : 'CAT Adaptive Exam'}
               </div>
 
-              <div className="grid grid-cols-3 gap-2 text-center">
-                <div className="rounded-lg bg-indigo-50/70 border border-indigo-100 py-3 px-2">
-                  <div className="text-sm font-bold text-indigo-900">85–150</div>
-                  <div className="text-[11px] text-indigo-700 mt-0.5">
+              <div className="grid grid-cols-2 gap-3 text-center">
+                <div className="rounded-lg bg-indigo-50/70 border border-indigo-100 py-4 px-2">
+                  <div className="text-base font-bold text-indigo-900">85–150</div>
+                  <div className="text-xs text-indigo-700 mt-1">
                     {isZh ? '动态题量' : 'Items'}
                   </div>
                 </div>
-                <div className="rounded-lg bg-slate-50 border border-slate-200 py-3 px-2">
-                  <div className="text-sm font-bold text-slate-900">{isZh ? '5 小时' : '5 hr'}</div>
-                  <div className="text-[11px] text-slate-600 mt-0.5">
+                <div className="rounded-lg bg-slate-50 border border-slate-200 py-4 px-2">
+                  <div className="text-base font-bold text-slate-900">{isZh ? '5 小时' : '5 hr'}</div>
+                  <div className="text-xs text-slate-600 mt-1">
                     {isZh ? '考试时限' : 'Time Limit'}
                   </div>
                 </div>
-                <div className="rounded-lg bg-emerald-50/70 border border-emerald-100 py-3 px-2">
-                  <div className="text-sm font-bold text-emerald-900">IRT / EAP</div>
-                  <div className="text-[11px] text-emerald-700 mt-0.5">
-                    {isZh ? '95% 置信度' : '95% CI Stop'}
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
-                <span className="px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">
-                  Low
-                </span>
-                <span className="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
-                  Borderline
-                </span>
-                <span className="px-2 py-0.5 rounded-full bg-sky-50 text-sky-800 border border-sky-200">
-                  High
-                </span>
-                <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
-                  Very High
-                </span>
               </div>
             </div>
 
@@ -397,15 +365,10 @@ export const StudentDashboard: React.FC = () => {
           {/* 错题本摘要卡 */}
           <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-4">
             <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                  <AlertTriangle className="w-4 h-4 text-amber-600" />
-                  {isZh ? '错题本' : 'Mistake Book'}
-                </h2>
-                <span className="text-xs font-mono text-slate-500">
-                  {totalMistakes} {isZh ? '题' : 'Total'}
-                </span>
-              </div>
+              <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
+                <AlertTriangle className="w-4 h-4 text-amber-600" />
+                {isZh ? '错题本' : 'Mistake Book'}
+              </h2>
 
               <div className="grid grid-cols-3 gap-2 text-center">
                 <div className="rounded-lg bg-rose-50 border border-rose-200 py-2.5 px-2">
@@ -452,15 +415,10 @@ export const StudentDashboard: React.FC = () => {
           {/* 收藏本摘要卡 */}
           <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-4">
             <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                  <Bookmark className="w-4 h-4 text-amber-500 fill-amber-400" />
-                  {isZh ? '收藏本' : 'Bookmarks'}
-                </h2>
-                <span className="text-xs font-mono text-slate-500">
-                  {bookmarkCount} {isZh ? '题' : 'Saved'}
-                </span>
-              </div>
+              <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
+                <Bookmark className="w-4 h-4 text-amber-500 fill-amber-400" />
+                {isZh ? '收藏本' : 'Bookmarks'}
+              </h2>
 
               <div className="rounded-lg bg-amber-50/70 border border-amber-200 py-3 px-4 flex items-center justify-between">
                 <span className="text-xs font-medium text-amber-900">
@@ -493,15 +451,10 @@ export const StudentDashboard: React.FC = () => {
           {/* 单词本摘要卡 */}
           <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-4">
             <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                  <BookA className="w-4 h-4 text-sky-600" />
-                  {isZh ? '单词本' : 'Vocabulary Book'}
-                </h2>
-                <span className="text-xs font-mono text-slate-500">
-                  {vocabTotal} {isZh ? '词' : 'Words'}
-                </span>
-              </div>
+              <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
+                <BookA className="w-4 h-4 text-sky-600" />
+                {isZh ? '单词本' : 'Vocabulary Book'}
+              </h2>
 
               <div className="grid grid-cols-2 gap-2 text-center">
                 <div className="rounded-lg bg-sky-50 border border-sky-200 py-2.5 px-2">
@@ -570,15 +523,15 @@ export const StudentDashboard: React.FC = () => {
                           </span>
                           {s.status === 'completed' &&
                             (isPractice ? (
-                              <span className="px-1.5 py-0.2 rounded font-semibold bg-blue-50 text-[#005A9C]">
+                              <span className="px-1.5 py-0.5 rounded font-semibold bg-blue-50 text-[#005A9C]">
                                 {isZh
                                   ? `全对 ${fullyCorrect}/${s.scored_answered}`
                                   : `${fullyCorrect}/${s.scored_answered} correct`}
                               </span>
-                            ) : (
+                            ) : s.scored_answered > 0 ? (
                               <>
                                 <span
-                                  className={`px-1.5 py-0.2 rounded font-semibold ${
+                                  className={`px-1.5 py-0.5 rounded font-semibold ${
                                     s.passing_result === 'pass'
                                       ? 'bg-emerald-100 text-emerald-800'
                                       : 'bg-rose-100 text-rose-800'
@@ -593,7 +546,7 @@ export const StudentDashboard: React.FC = () => {
                                       : 'FAIL'}
                                 </span>
                                 <span
-                                  className={`px-1.5 py-0.2 rounded font-semibold border ${
+                                  className={`px-1.5 py-0.5 rounded font-semibold border ${
                                     LIKELIHOOD_BADGE[s.readiness_level] || LIKELIHOOD_BADGE.pending
                                   }`}
                                 >
@@ -603,7 +556,7 @@ export const StudentDashboard: React.FC = () => {
                                   {passProbPct}%
                                 </span>
                               </>
-                            ))}
+                            ) : null)}
                         </div>
                       </div>
                       {s.status === 'completed' ? (

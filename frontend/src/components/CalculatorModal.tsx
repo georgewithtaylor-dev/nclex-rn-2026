@@ -120,7 +120,7 @@ export const CalculatorModal: React.FC<CalculatorModalProps> = ({ open, onClose 
     'h-10 rounded-lg font-semibold text-sm transition active:scale-95 cursor-pointer border border-slate-200';
 
   return (
-    <div className="fixed top-20 right-5 z-40 w-64 rounded-xl border border-slate-300 bg-white shadow-2xl overflow-hidden select-none">
+    <div className="fixed top-16 right-2 sm:right-5 z-[70] w-64 max-w-[calc(100vw-1rem)] rounded-xl border border-slate-300 bg-white shadow-2xl overflow-hidden select-none">
       <div className="bg-[#005A9C] text-white px-3 py-2 flex items-center justify-between text-xs font-semibold">
         <span className="inline-flex items-center gap-1.5">
           <Calculator className="w-3.5 h-3.5" />

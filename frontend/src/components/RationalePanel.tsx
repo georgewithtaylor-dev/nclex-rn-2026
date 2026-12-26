@@ -21,6 +21,9 @@ interface RationalePanelProps {
   isFullyCorrect?: boolean;
   scoringRule?: string;
   defaultLang?: 'en' | 'zh';
+  controlledLang?: 'en' | 'zh';
+  onLangChange?: (lang: 'en' | 'zh') => void;
+  hideLangToggle?: boolean;
   itemType?: string;
   content?: Record<string, any> | null;
   answerKey?: Record<string, any> | null;
@@ -59,6 +62,9 @@ export const RationalePanel: React.FC<RationalePanelProps> = ({
   isFullyCorrect,
   scoringRule,
   defaultLang = 'en',
+  controlledLang,
+  onLangChange,
+  hideLangToggle = false,
   itemType,
   content,
   answerKey,
@@ -73,16 +79,18 @@ export const RationalePanel: React.FC<RationalePanelProps> = ({
     setLang(defaultLang);
   }, [defaultLang]);
 
+  const activeLang = controlledLang ?? lang;
+
   const block = useMemo(
-    () => (lang === 'zh' ? rationale?.zh : rationale?.en) || rationale?.en || rationale?.zh || {},
-    [lang, rationale]
+    () => (activeLang === 'zh' ? rationale?.zh : rationale?.en) || rationale?.en || rationale?.zh || {},
+    [activeLang, rationale]
   );
 
   const structured = useMemo(
     () =>
       buildStructuredRationale({
         block,
-        lang,
+        lang: activeLang,
         itemType,
         content,
         answerKey,
@@ -91,16 +99,22 @@ export const RationalePanel: React.FC<RationalePanelProps> = ({
         specialty,
         cjmmStep,
       }),
-    [block, lang, itemType, content, answerKey, userResponse, clientNeedsCode, specialty, cjmmStep]
+    [block, activeLang, itemType, content, answerKey, userResponse, clientNeedsCode, specialty, cjmmStep]
   );
 
-  const isZh = lang === 'zh';
+  const isZh = activeLang === 'zh';
   const { diagnosis } = structured;
+
+  const handleToggleLang = () => {
+    const next = activeLang === 'en' ? 'zh' : 'en';
+    if (controlledLang === undefined) setLang(next);
+    onLangChange?.(next);
+  };
 
   return (
     <div className="mt-6 rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden">
       {/* 头部：得分徽章 + 考纲标签 + 中英文解析一键开关 */}
-      <div className="px-5 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+      <div className="px-3.5 sm:px-5 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
         <div className="flex flex-wrap items-center gap-2">
           {typeof earnedScore === 'number' && typeof maxScore === 'number' && (
             <span
@@ -137,17 +151,19 @@ export const RationalePanel: React.FC<RationalePanelProps> = ({
           )}
         </div>
 
-        <button
-          type="button"
-          onClick={() => setLang((prev) => (prev === 'en' ? 'zh' : 'en'))}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium bg-[#005A9C] text-white hover:bg-[#00477d] transition cursor-pointer"
-        >
-          <Languages className="w-4 h-4" />
-          {isZh ? 'Switch to English Rationale' : '切换中文解析'}
-        </button>
+        {!hideLangToggle && (
+          <button
+            type="button"
+            onClick={handleToggleLang}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-[#005A9C] text-white hover:bg-[#00477d] transition cursor-pointer"
+          >
+            <Languages className="w-4 h-4" />
+            {isZh ? 'Switch to English Rationale' : '切换中文解析'}
+          </button>
+        )}
       </div>
 
-      <div className="p-5 space-y-6 text-sm leading-relaxed text-slate-800">
+      <div className="p-3.5 sm:p-5 space-y-5 sm:space-y-6 text-sm leading-relaxed text-slate-800">
         {/* 0. 一秒看懂对错（错因直击 + 正确答案为什么选） */}
         {diagnosis.hasMistake ? (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">

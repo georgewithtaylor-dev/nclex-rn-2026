@@ -52,21 +52,16 @@ export const ClientNeedsRadarCard: React.FC<ClientNeedsRadarCardProps> = ({ mast
   }));
 
   return (
-    <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-4 h-full">
-      <div className="flex items-center justify-between gap-2">
-        <h2 className="text-base font-bold text-slate-900">
-          {isZh ? '8 大类掌握度八维图' : '8 Client Needs Radar'}
-        </h2>
-        <span className="text-[11px] text-slate-500">
-          {isZh ? '悬停查看详情' : 'Hover for details'}
-        </span>
-      </div>
+    <div className="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-4 h-full">
+      <h2 className="text-base font-bold text-slate-900">
+        {isZh ? '8 大类掌握度八维图' : '8 Client Needs Radar'}
+      </h2>
 
       <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
-        <div className="sm:col-span-7 h-72 w-full">
+        <div className="sm:col-span-7 h-64 sm:h-72 w-full">
           {data.length > 0 ? (
             <ResponsiveContainer width="100%" height="100%">
-              <RadarChart cx="50%" cy="50%" outerRadius="74%" data={data}>
+              <RadarChart cx="50%" cy="50%" outerRadius="68%" data={data}>
                 <PolarGrid gridType="polygon" stroke="#cbd5e1" />
                 <PolarAngleAxis
                   dataKey="label"

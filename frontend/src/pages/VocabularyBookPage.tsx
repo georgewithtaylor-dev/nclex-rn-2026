@@ -138,9 +138,6 @@ export const VocabularyBookPage: React.FC = () => {
               <BookA className="w-5 h-5 text-[#005A9C]" />
               {isZh ? '单词本' : 'Vocabulary Book'}
             </h1>
-            <span className="text-xs px-2.5 py-1 rounded-full bg-blue-50 text-[#005A9C] font-semibold">
-              {totalCount} {isZh ? '词' : 'words'}
-            </span>
           </div>
 
           <button
@@ -158,10 +155,10 @@ export const VocabularyBookPage: React.FC = () => {
             {flashcardHide ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
             {flashcardHide
               ? isZh
-                ? '背词模式中（隐藏释义）'
-                : 'Flashcard Mode (Hidden)'
+                ? '显示释义'
+                : 'Show Meanings'
               : isZh
-                ? '隐藏释义自测'
+                ? '隐藏释义'
                 : 'Hide Meanings'}
           </button>
         </div>
@@ -248,11 +245,6 @@ export const VocabularyBookPage: React.FC = () => {
             <BookA className="w-10 h-10 text-slate-300 mx-auto" />
             <div className="text-slate-600 font-semibold text-sm">
               {isZh ? '暂无收藏单词' : 'No saved words yet'}
-            </div>
-            <div className="text-xs text-slate-400">
-              {isZh
-                ? '在划词浮窗、词典弹窗或上方输入框中收藏生词'
-                : 'Save words from selection popups, Dictionary, or above'}
             </div>
           </div>
         ) : (

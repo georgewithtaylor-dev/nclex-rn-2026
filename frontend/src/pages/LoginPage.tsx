@@ -55,7 +55,7 @@ export const LoginPage: React.FC = () => {
           </h1>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-8 space-y-4">
+        <form onSubmit={handleSubmit} className="p-5 sm:p-8 space-y-4">
           {error && (
             <div className="flex items-center gap-2 p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-sm">
               <AlertCircle className="w-4 h-4 shrink-0" />

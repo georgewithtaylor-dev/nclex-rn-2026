@@ -5,7 +5,6 @@ import { apiRequest } from '../api/client';
 import { Layout } from '../components/Layout';
 import { NursingTimeText } from '../components/NursingTimeText';
 import { QuestionStudyDetailView } from '../components/QuestionStudyDetailView';
-import { SelectionTranslator } from '../components/SelectionTranslator';
 import { useLanguage } from '../context/LanguageContext';
 import type {
   BlueprintMeta,
@@ -282,7 +281,6 @@ export const MistakeBookPage: React.FC = () => {
           </>
         )}
       </div>
-      <SelectionTranslator enabled={true} />
     </Layout>
   );
 };
