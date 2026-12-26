@@ -112,15 +112,15 @@ def test_question_bank_volume_uniqueness_and_schema():
         assert not _has_cjk(q.get("ehr_tabs_json", [])), f"Chinese in ehr_tabs_json of {code}"
         assert not _has_cjk(q.get("content_json", {})), f"Chinese in content_json of {code}"
 
-        # 双语三合一解析完整性
+        # 双语深度解析完整性
         rat = q.get("rationale_json", {})
         for lang in ("en", "zh"):
             assert lang in rat, f"Missing rationale.{lang} in {code}"
             blk = rat[lang]
             assert isinstance(blk.get("summary"), str) and blk["summary"].strip(), f"Empty summary.{lang} in {code}"
             assert isinstance(blk.get("option_rationales"), dict) and len(blk["option_rationales"]) >= 1, f"Empty option_rationales.{lang} in {code}"
-            assert isinstance(blk.get("kaplan_decision_tree"), list) and len(blk["kaplan_decision_tree"]) >= 1, f"Empty decision tree.{lang} in {code}"
-            assert isinstance(blk.get("archer_high_yield"), str) and blk["archer_high_yield"].strip(), f"Empty high yield.{lang} in {code}"
+            assert isinstance(blk.get("clinical_decision_steps"), list) and len(blk["clinical_decision_steps"]) >= 1, f"Empty decision steps.{lang} in {code}"
+            assert isinstance(blk.get("educational_objective"), str) and blk["educational_objective"].strip(), f"Empty educational objective.{lang} in {code}"
 
         # 病例组步骤完整性
         if q.get("case_study_code"):

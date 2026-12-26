@@ -55,11 +55,11 @@
           "d": "Incorrect: Alcohol-based sanitizers do NOT kill C. diff spores.",
           "e": "Incorrect: C. diff is not airborne; N95 respirators are reserved for TB, measles, and varicella."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Recall the mode of transmission for C. diff (fecal-oral contact + hardy spores).",
           "Step 2: Because this is a 'Select 3' item, scoring is 0/1 partial credit (no deduction per wrong choice, max 3 allowed)."
         ],
-        "archer_high_yield": "C. diff triad: Soap & Water + Gown & Gloves + Bleach wipes! Alcohol sanitizer FAILS against spores."
+        "educational_objective": "C. diff triad: Soap & Water + Gown & Gloves + Bleach wipes! Alcohol sanitizer FAILS against spores."
       },
       "zh": {
         "summary": "紧扣 2026 新更名子类“安全与感染预防控制”，针对艰难梭菌（C. diff）孢子的传播特点，必须采取接触隔离、肥皂清水洗手和含氯/杀孢子消毒剂擦拭环境。",
@@ -70,14 +70,15 @@
           "d": "错误：含酒精免洗洗手液无法杀灭 C. diff 孢子。",
           "e": "错误：C. diff 不经空气传播，N95 用于肺结核、麻疹、水痘等空气传播疾病。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：抓住 C. diff 的本质特征“粪口接触传播 + 耐酒精芽孢”。",
           "第 2 步：本题限定选 3 项（Select 3），采用 0/1 部分给分制，选对 1 个得 1 分，不倒扣。"
         ],
-        "archer_high_yield": "C. diff 防控三件套：肥皂清水 + 隔离衣手套 + 含氯擦拭！免洗酒精无效。"
+        "educational_objective": "C. diff 防控三件套：肥皂清水 + 隔离衣手套 + 含氯擦拭！免洗酒精无效。"
       }
     },
-    "status": "published"
+    "status": "published",
+    "source_style": "qiyue_original"
   },
   {
     "code": "Q-SIPC-002",
@@ -125,11 +126,11 @@
           "c": "Incorrect: TB spreads via airborne droplet nuclei (<5 microns), not large droplets.",
           "d": "Incorrect: Never delay isolation while waiting for AFB confirmation."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Recognize suspected TB immediately → proactive prevention BEFORE confirmation.",
           "Step 2: Client = surgical mask; Staff = N95; Room = negative pressure (AIIR)."
         ],
-        "archer_high_yield": "TB golden rule: Client wears SURGICAL mask, Nurse wears N95! Isolate on suspicion."
+        "educational_objective": "TB golden rule: Client wears SURGICAL mask, Nurse wears N95! Isolate on suspicion."
       },
       "zh": {
         "summary": "长期咳嗽、盗汗、体重下降伴胸片空洞是肺结核典型表现，必须在化验确认前主动启动空气隔离。转运时给患者戴**普通外科口罩**（不是 N95），迅速移入负压隔离病房，医护人员戴经密合性测试的 N95 口罩。",
@@ -139,14 +140,15 @@
           "c": "错误：肺结核经空气传播，飞沫隔离等级不够。",
           "d": "错误：感染预防强调主动前置，绝不能等痰检抗酸杆菌结果出来再隔离。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：疑似即隔离，体现 2026“感染预防”核心精神。",
           "第 2 步：牢记“患者外科、护士 N95、病房负压”。"
         ],
-        "archer_high_yield": "肺结核必考细节：患者戴外科口罩，护士戴 N95；高度怀疑立刻负压隔离。"
+        "educational_objective": "肺结核必考细节：患者戴外科口罩，护士戴 N95；高度怀疑立刻负压隔离。"
       }
     },
-    "status": "published"
+    "status": "published",
+    "source_style": "qiyue_original"
   },
   {
     "code": "Q-SIPC-003",
@@ -223,12 +225,12 @@
           "r4": "Protective (Neutropenic): Severe neutropenia (ANC < 500) requires positive-pressure protective environment and strict infection avoidance.",
           "r5": "Droplet: Meningococcal meningitis spreads via large droplets; initiate Droplet Precautions until 24 hours of effective antibiotics."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Recall Airborne mnemonic MTV (Measles, TB, Varicella) → negative pressure + N95.",
           "Step 2: Recall Droplet mnemonic SPIDERMAN (includes Pertussis, Meningococcal meningitis) → surgical mask.",
           "Step 3: Separate infectious source isolation from Protective isolation (ANC < 500 → positive pressure)."
         ],
-        "archer_high_yield": "Airborne = MTV (negative pressure + N95); Droplet = Pertussis/Meningitis/Flu (surgical mask); Neutropenic = Positive pressure!"
+        "educational_objective": "Airborne = MTV (negative pressure + N95); Droplet = Pertussis/Meningitis/Flu (surgical mask); Neutropenic = Positive pressure!"
       },
       "zh": {
         "summary": "精准匹配隔离类别是预防院内感染的核心：空气隔离（微小飞沫核 < 5 µm，负压+N95）、飞沫隔离（大飞沫 > 5 µm，外科口罩）、接触隔离（直接/污染物接触，隔离衣+手套）、保护性隔离（严重粒缺 ANC < 500，正压环境防感染）。",
@@ -239,15 +241,15 @@
           "r4": "保护性隔离：化疗后 ANC 350/mm³ 属重度粒细胞缺乏，需正压保护环境。",
           "r5": "飞沫隔离：脑膜炎奈瑟菌脑膜炎经飞沫传播，有效抗生素治疗满 24 小时后可解除。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：空气传播记住 MTV（麻疹、肺结核、水痘）。",
           "第 2 步：飞沫传播记住百日咳、流脑、流感。",
           "第 3 步：区分“防病人传别人”和“保护免疫力极低病人（正压保护）”。"
         ],
-        "archer_high_yield": "隔离速记：空气 MTV 负压 N95；飞沫百日咳/流脑外科口罩；粒缺 ANC<500 正压保护！"
+        "educational_objective": "隔离速记：空气 MTV 负压 N95；飞沫百日咳/流脑外科口罩；粒缺 ANC<500 正压保护！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -307,11 +309,11 @@
           "d_shield": "4th: Apply goggles or face shield over the mask without displacing it.",
           "d_gloves": "5th: Gloves go on last, covering the gown wrists completely."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Clean hands first; gloves ALWAYS last.",
           "Step 2: Dress bottom-up / body-to-face: Gown → Mask → Goggles/Shield → Gloves."
         ],
-        "archer_high_yield": "PPE DONNING: Hands → Gown → Mask → Goggles → Gloves (think: put shoes/gloves on LAST so you stay clean!)."
+        "educational_objective": "PPE DONNING: Hands → Gown → Mask → Goggles → Gloves (think: put shoes/gloves on LAST so you stay clean!)."
       },
       "zh": {
         "summary": "CDC 标准穿戴个人防护装备（DONNING）顺序从干净双手开始，由躯干向上至面部，手套永远最后戴并覆盖隔离衣袖口以防止腕部皮肤暴露。",
@@ -322,14 +324,14 @@
           "d_shield": "第 4 步：戴护目镜或防护面屏。",
           "d_gloves": "第 5 步：最后戴手套，将袖套拉至覆盖隔离衣腕口。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：洗手打头阵，手套永远垫底。",
           "第 2 步：顺口溜记忆——衣 → 口罩 → 镜/面屏 → 手套。"
         ],
-        "archer_high_yield": "穿 PPE 顺序（DONNING）：洗手 → 隔离衣 → 口罩 → 护目镜/面屏 → 手套！"
+        "educational_objective": "穿 PPE 顺序（DONNING）：洗手 → 隔离衣 → 口罩 → 护目镜/面屏 → 手套！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -389,11 +391,11 @@
           "r_mask": "4th: Remove mask last before hand hygiene (touching only ties/loops; keep N95 on until exiting AIIR door).",
           "r_hygiene": "5th: Immediate hand hygiene eliminates any microscopic contamination transferred during removal."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Alphabetical shortcut after gloves? Gloves → Goggles → Gown → Mask → Wash!",
           "Step 2: Remove most contaminated item FIRST (gloves), clean-area items LAST (mask), finish with hand hygiene."
         ],
-        "archer_high_yield": "PPE DOFFING: Alphabetical \"G\" rule = Gloves → Goggles → Gown → Mask → Hand Hygiene!"
+        "educational_objective": "PPE DOFFING: Alphabetical \"G\" rule = Gloves → Goggles → Gown → Mask → Hand Hygiene!"
       },
       "zh": {
         "summary": "CDC 标准脱卸 PPE 序列 1（污染最重者先脱原则）：手套 → 护目镜/面屏 → 隔离衣 → 口罩（如空气隔离 N95 需出门关门后脱）→ 手卫生。",
@@ -404,14 +406,14 @@
           "r_mask": "第 4 步：仅拉系带/耳挂摘下口罩，严禁触摸污染的外侧表面。",
           "r_hygiene": "第 5 步：立即彻底手卫生清除可能残留的病原体。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：最脏的先脱（手套第一）。",
           "第 2 步：英文字母连击记忆：Gloves → Goggles → Gown → Mask → Wash!"
         ],
-        "archer_high_yield": "脱 PPE 必背（G 字连击）：Gloves 手套 → Goggles 护目镜 → Gown 隔离衣 → Mask 口罩 → 洗手！"
+        "educational_objective": "脱 PPE 必背（G 字连击）：Gloves 手套 → Goggles 护目镜 → Gown 隔离衣 → Mask 口罩 → 洗手！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -460,11 +462,11 @@
           "c": "Correct (breach): Reaching over a sterile field violates surgical asepsis and contaminates the field.",
           "d": "Incorrect (proper technique): The outer 1-inch (2.5 cm) border of any sterile drape is always treated as unsterile."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Recall core rules of surgical asepsis: stay above waist, keep in sight, outer 1 inch unsterile, NEVER reach over or turn back.",
           "Step 2: Select the ONE action that breaches sterility."
         ],
-        "archer_high_yield": "Sterile Field Breaches: Below waist, behind back, wet/strikethrough, outer 1-inch border, reaching ACROSS the field!"
+        "educational_objective": "Sterile Field Breaches: Below waist, behind back, wet/strikethrough, outer 1-inch border, reaching ACROSS the field!"
       },
       "zh": {
         "summary": "在敞开的无菌台/无菌巾上方直接伸手跨越会使衣袖皮屑或微粒落入无菌区，立刻破坏无菌状态。无菌操作须始终保持双手在腰部以上视线范围内，不背对、不跨越无菌区。",
@@ -474,14 +476,14 @@
           "c": "需要立即纠正（污染）：直接跨越无菌区上方递物会污染整个无菌台。",
           "d": "操作正确：无菌巾外缘 1 英寸（约 2.5 cm）边缘常规视为有菌区。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：复盘无菌四大铁律（腰以上、视线内、外缘 1 英寸有菌、不跨越不背对）。",
           "第 2 步：找出唯一违反铁律的“污染行为”。"
         ],
-        "archer_high_yield": "无菌区五大破防：低于腰部、背对视野、液体浸透、外圈 1 英寸、手臂横跨！"
+        "educational_objective": "无菌区五大破防：低于腰部、背对视野、液体浸透、外圈 1 英寸、手臂横跨！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -545,11 +547,11 @@
           "e": "Incorrect: Routine irrigation breaks the closed system and increases CAUTI risk.",
           "f": "Incorrect: Disconnecting the tubing introduces pathogens directly into the urinary tract."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Anchor on 2026 proactive infection prevention—reduce exposure time + keep closed system intact.",
           "Step 2: Eliminate any action that breaks the closed system (routine irrigation, disconnecting tubing)."
         ],
-        "archer_high_yield": "CAUTI Bundle: Remove ASAP + Closed System + Bag below bladder & off floor + No loops! NEVER routinely irrigate or disconnect."
+        "educational_objective": "CAUTI Bundle: Remove ASAP + Closed System + Bag below bladder & off floor + No loops! NEVER routinely irrigate or disconnect."
       },
       "zh": {
         "summary": "导尿管相关尿路感染（CAUTI）集束化预防的核心在于：每日评估留置必要性并尽早拔除、维持密闭无菌引流系统、引流袋始终低于膀胱且不触地、妥善固定防止牵拉并避免管路折叠积液。",
@@ -561,14 +563,14 @@
           "e": "错误：常规冲洗膀胱会破坏密闭系统并增加感染风险。",
           "f": "错误：断开连接管查看尿液清澈度会直接引入病原菌。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：核心思路——减天数 + 保密闭 + 防反流。",
           "第 2 步：凡是“打开密闭系统”（冲洗、断开接头）全部排除。"
         ],
-        "archer_high_yield": "CAUTI 预防四件套：天天评估早拔管、保密闭、低于膀胱不落地、管路不打弯！"
+        "educational_objective": "CAUTI 预防四件套：天天评估早拔管、保密闭、低于膀胱不落地、管路不打弯！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -627,11 +629,11 @@
           "d": "Incorrect: Routine topical antibiotic ointment is NOT recommended for non-hemodialysis CVCs due to fungal colonization and antimicrobial resistance.",
           "e": "Incorrect: Intact transparent semipermeable dressings are changed every 7 days (gauze every 48 hrs), not daily."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Recall insertion (Max barrier + CHG) + access (Scrub the hub 15s + dry) + daily review.",
           "Step 2: Reject unnecessary dressing disturbance and routine antibiotic ointment."
         ],
-        "archer_high_yield": "CLABSI Bundle: Max sterile barrier + CHG prep + Scrub the hub 15 sec & dry + Daily line removal check! Transparent dressing = q7 days."
+        "educational_objective": "CLABSI Bundle: Max sterile barrier + CHG prep + Scrub the hub 15 sec & dry + Daily line removal check! Transparent dressing = q7 days."
       },
       "zh": {
         "summary": "预防中心静脉导管相关血流感染（CLABSI）的核心集束措施包括：置管时最大无菌屏障与洗必泰（CHG）皮肤消毒、每次连接前用力擦拭接头至少 15 秒并自然晾干（Scrub the hub）、每日评估留置必要性并尽早拔管。",
@@ -642,14 +644,14 @@
           "d": "错误：非透析 CVC 穿刺点不常规涂抹抗生素软膏，以免诱发真菌感染与耐药。",
           "e": "错误：完好清洁的透明敷料每 7 天更换一次（纱布敷料每 48 小时），而非每日更换。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：抓住三大环节——置管（最大屏障+CHG）、操作（擦接头 15 秒晾干）、天数（每日审早拔）。",
           "第 2 步：排除“常规抗生素软膏”和“每天撕贴膜”。"
         ],
-        "archer_high_yield": "CLABSI 必背：最大无菌屏障 + CHG 消毒 + 擦接头 15 秒晾干 + 透明贴膜 7 天换！"
+        "educational_objective": "CLABSI 必背：最大无菌屏障 + CHG 消毒 + 擦接头 15 秒晾干 + 透明贴膜 7 天换！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -713,11 +715,11 @@
           "e": "Incorrect: Supine positioning (0°) during tube feeding greatly increases aspiration and VAP.",
           "f": "Incorrect: Routine saline instillation causes hypoxia, desaturation, and washes biofilm pathogens into the lungs."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Prevent bacteria/secretions from entering lungs (HOB 30–45°, oral care, subglottic suction).",
           "Step 2: Shorten ventilator exposure (daily sedation vacation + extubation screen)."
         ],
-        "archer_high_yield": "VAP Bundle: HOB 30–45°, Oral hygiene, Subglottic suction, Daily sedation vacation! NEVER instill routine NS down ETT."
+        "educational_objective": "VAP Bundle: HOB 30–45°, Oral hygiene, Subglottic suction, Daily sedation vacation! NEVER instill routine NS down ETT."
       },
       "zh": {
         "summary": "呼吸机相关肺炎（VAP）预防集束措施旨在减少声门下分泌物误吸并缩短插管时间：抬高床头 30°–45°、定时刷牙口腔护理及轻柔吸痰、每日唤醒评估脱机指征、配合声门下分泌物引流。平卧鼻饲会加剧误吸，常规气管内滴注盐水会把生物膜细菌冲入下呼吸道。",
@@ -729,14 +731,14 @@
           "e": "错误：0° 平卧鼻饲极易发生反流误吸诱发 VAP。",
           "f": "错误：吸痰前常规滴注生理盐水会降低氧合并将生物膜细菌冲入肺深部。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：堵住误吸通道（床头 30–45°、口腔护理、声门下吸引）。",
           "第 2 步：缩短带管时间（每日唤醒 + 拔管筛查）。"
         ],
-        "archer_high_yield": "VAP 预防口诀：床头抬高 30–45°、口腔清洁、声门吸引、每日唤醒！严禁吸痰前常规滴盐水。"
+        "educational_objective": "VAP 预防口诀：床头抬高 30–45°、口腔清洁、声门吸引、每日唤醒！严禁吸痰前常规滴盐水。"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -785,11 +787,11 @@
           "c": "Incorrect: Caustic disinfectants such as bleach cause severe tissue damage and are NOT recommended.",
           "d": "Incorrect: HIV PEP is most effective when started within 1–2 hours (must not exceed 72 hours); report immediately."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: FIRST = Immediate local care (soap and water wash).",
           "Step 2: SECOND = Immediate report to Occupational Health/ED for baseline labs & PEP (ideally within 1–2 hrs)."
         ],
-        "archer_high_yield": "Needlestick FIRST step: Wash with SOAP & WATER (never squeeze/bleach!). Report RIGHT AWAY—HIV PEP works best within 1–2 hours!"
+        "educational_objective": "Needlestick FIRST step: Wash with SOAP & WATER (never squeeze/bleach!). Report RIGHT AWAY—HIV PEP works best within 1–2 hours!"
       },
       "zh": {
         "summary": "发生锐器针刺伤后，第一步立即用肥皂和流动水彻底清洗伤口（黏膜暴露用清水冲洗），绝不要用力挤压伤口或涂抹漂白剂；第二步立刻向职业健康科/急诊报告评估暴露后预防（PEP，HIV 阻断药越早越好，理想在 1–2 小时内）。",
@@ -799,14 +801,14 @@
           "c": "错误：高浓度漂白剂具强腐蚀性，会灼伤组织，严禁用于伤口。",
           "d": "错误：拖到下班再报会错过 HIV PEP 黄金 1–2 小时窗口（最迟不超过 72 小时）。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：立刻局部冲洗（肥皂 + 流动水）。",
           "第 2 步：立刻上报评估 PEP 阻断（黄金 1–2 小时）。"
         ],
-        "archer_high_yield": "针刺伤急救：一洗（肥皂清水，别挤别用漂白剂），二报（快启 HIV 阻断药 PEP）！"
+        "educational_objective": "针刺伤急救：一洗（肥皂清水，别挤别用漂白剂），二报（快启 HIV 阻断药 PEP）！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -855,11 +857,11 @@
           "c": "Incorrect (safe): Closed positive-pressure room keeps unfiltered outside air from entering.",
           "d": "Incorrect (safe): Dedicated equipment and thorough hand hygiene are core protective measures."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Recall Neutropenic Precautions = protect patient FROM environment (no plants/flowers, no raw unpeeled produce, no sick visitors).",
           "Step 2: Identify the hidden environmental microbial hazard."
         ],
-        "archer_high_yield": "Neutropenia (ANC < 500) BAN LIST: NO fresh flowers/plants, NO raw fruits/veggies, NO crowds/sick visitors, NO rectal temps!"
+        "educational_objective": "Neutropenia (ANC < 500) BAN LIST: NO fresh flowers/plants, NO raw fruits/veggies, NO crowds/sick visitors, NO rectal temps!"
       },
       "zh": {
         "summary": "重度粒细胞缺乏患者（ANC < 500/mm³）几乎丧失抗细菌与真菌防御力。病房内严禁放置鲜花、盆栽植物/泥土（含铜绿假单胞菌与曲霉菌），饮食应避免未去皮/生鲜水果蔬菜。",
@@ -869,14 +871,14 @@
           "c": "安全：关门正压病房可阻挡外部未过滤空气进入。",
           "d": "安全：彻底洗手及专用监测器具属于标准保护性措施。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：保护性隔离记住“防外界污染进入患者”。",
           "第 2 步：一眼揪出经典禁品——鲜花、盆栽、生蔬果、直肠测温。"
         ],
-        "archer_high_yield": "粒缺 ANC<500 四严禁：禁鲜花绿植、禁生冷果蔬、禁探视带病菌者、禁肛温/灌肠！"
+        "educational_objective": "粒缺 ANC<500 四严禁：禁鲜花绿植、禁生冷果蔬、禁探视带病菌者、禁肛温/灌肠！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -925,11 +927,11 @@
           "c": "Incorrect (safe): Tdap uses inactivated toxoids/acellular components.",
           "d": "Incorrect (safe): Pneumococcal conjugate vaccines are inactivated and important for immunocompromised clients."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Recall Live Vaccines (MMR, Varicella, Nasal Flu Mist, Rotavirus, Yellow Fever).",
           "Step 2: Rule: NO live vaccines in immunocompromised clients or pregnancy!"
         ],
-        "archer_high_yield": "Contraindicated in Immunocompromised & Pregnancy = LIVE vaccines (MMR, Varicella, Nasal Flu)! Inactivated flu shot is SAFE."
+        "educational_objective": "Contraindicated in Immunocompromised & Pregnancy = LIVE vaccines (MMR, Varicella, Nasal Flu)! Inactivated flu shot is SAFE."
       },
       "zh": {
         "summary": "严重免疫功能低下者（如化疗、长期大剂量糖皮质激素治疗、CD4 < 200 的 HIV 患者）及孕妇严禁接种减毒活疫苗（MMR 麻腮风、水痘、鼻喷减毒流感、轮状病毒、黄热病），以防减毒病原体在体内失控复制致病。灭活/重组疫苗通常可安全接种。",
@@ -939,14 +941,14 @@
           "c": "安全：Tdap 为灭活类毒素与无细胞成分疫苗。",
           "d": "安全：肺炎球菌结合疫苗属于灭活疫苗，免疫低下者强烈推荐。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：识别减毒活疫苗清单（MMR、水痘、鼻喷流感、黄热病）。",
           "第 2 步：免疫低下 / 孕妇 → 减毒活疫苗一律禁忌。"
         ],
-        "archer_high_yield": "免疫低下 & 孕妇绝对禁忌：减毒活疫苗（MMR、水痘、鼻喷流感）！肌注灭活流感疫苗安全！"
+        "educational_objective": "免疫低下 & 孕妇绝对禁忌：减毒活疫苗（MMR、水痘、鼻喷流感）！肌注灭活流感疫苗安全！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -993,11 +995,11 @@
           "c": "Incorrect (C - Contain): Closing the door comes after rescue and alarm (do not trap the client inside!).",
           "d": "Incorrect (E - Extinguish): Only attempt to extinguish a small, controllable fire after R-A-C."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Recall RACE acronym: Rescue → Alarm → Contain → Extinguish.",
           "Step 2: Client life safety ALWAYS precedes equipment or fire suppression."
         ],
-        "archer_high_yield": "Fire Safety = R-A-C-E! Always RESCUE the patient first (move horizontally past fire doors), never close a door with a patient inside!"
+        "educational_objective": "Fire Safety = R-A-C-E! Always RESCUE the patient first (move horizontally past fire doors), never close a door with a patient inside!"
       },
       "zh": {
         "summary": "医院火情处置严格遵循 RACE 顺序：R（Rescue 救出处于直接危险中的人员）→ A（Activate 拉响警报呼救）→ C（Contain 关门窗隔绝烟火、关闭氧气阀）→ E（Extinguish 灭火或撤离）。",
@@ -1007,14 +1009,14 @@
           "c": "错误（C 隔绝）：救出患者并报警后再关门防烟蔓延，切勿把患者锁在房内。",
           "d": "错误（E 灭火）：灭火排在最后，且仅限小范围可控初起火灾。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：紧扣 RACE 首字母顺序：R → A → C → E。",
           "第 2 步：患者生命永远优先于报警和灭火。"
         ],
-        "archer_high_yield": "火警四步曲：R 救人 → A 报警 → C 关门控火 → E 灭火撤离！"
+        "educational_objective": "火警四步曲：R 救人 → A 报警 → C 关门控火 → E 灭火撤离！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -1100,11 +1102,11 @@
           "motion": "Sweep SIDE TO SIDE smoothly across the base until fully extinguished.",
           "cord_action": "Never tape a frayed cord or pour water near electricity; unplug safely via the plug and tag out of service."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Recall PASS: Pull → Aim at Base → Squeeze → Sweep Side-to-Side.",
           "Step 2: Electrical safety: grasp PLUG (not cord), remove & tag defective device, NEVER use tape or water."
         ],
-        "archer_high_yield": "PASS = Pull, Aim at BASE, Squeeze, Sweep SIDE-TO-SIDE. Frayed cord = Unplug by plug + Tag out of service!"
+        "educational_objective": "PASS = Pull, Aim at BASE, Squeeze, Sweep SIDE-TO-SIDE. Frayed cord = Unplug by plug + Tag out of service!"
       },
       "zh": {
         "summary": "灭火器操作口诀 PASS：拔销（Pull）、对准火焰根部（Aim at the base）、按压把手（Squeeze）、左右扫射（Sweep side to side）。发现输液泵电线破损冒火花时，立刻关机、捏住插头拔出（绝不拽电线）、移出临床并挂牌停用交设备科检修。",
@@ -1113,14 +1115,14 @@
           "motion": "沿根部左右扫射（side to side）彻底覆盖火面。",
           "cord_action": "破损电线绝不能贴胶布凑合用或泼水，应捏插头安全断电并挂牌送修。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：记忆 PASS 四字口诀（拔-根部-压-左右扫）。",
           "第 2 步：用电安全：捏插头断电 + 挂牌停用，禁胶布禁泼水。"
         ],
-        "archer_high_yield": "PASS 灭火口诀：拔销 → 对根部 → 压把手 → 左右扫！破损电线捏插头拔掉挂停用牌。"
+        "educational_objective": "PASS 灭火口诀：拔销 → 对根部 → 压把手 → 左右扫！破损电线捏插头拔掉挂停用牌。"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -1182,11 +1184,11 @@
           "e": "Incorrect: All 4 side rails up constitutes a physical restraint and leads to severe climbing falls and entrapment.",
           "f": "Incorrect: Physical restraints increase agitation, delirium, and fall-related strangulation injuries—never routine fall prevention."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Choose proactive least-restrictive environmental & behavioral fall precautions.",
           "Step 2: Reject ALL 4 side rails up and routine restraints (both raise injury risk!)."
         ],
-        "archer_high_yield": "Fall Prevention Golden Rule: 4 side rails UP = RESTRAINT (dangerous)! Use low locked bed + call light + non-skid socks + hourly 4Ps rounding."
+        "educational_objective": "Fall Prevention Golden Rule: 4 side rails UP = RESTRAINT (dangerous)! Use low locked bed + call light + non-skid socks + hourly 4Ps rounding."
       },
       "zh": {
         "summary": "循证防跌倒措施包括：床降至最低并锁轮、呼叫铃及物品触手可及、防滑袜与慢起身指导（预防体位性低血压）、定时巡视 4P（疼痛、如厕、体位、物品）、保持通道无杂物电线。四侧护栏全升属于约束行为，反而加重翻越摔伤风险。",
@@ -1198,14 +1200,14 @@
           "e": "错误：四个床栏全部拉起构成身体约束，极易导致翻越重伤或卡压窒息。",
           "f": "错误：约束带绝不能作为常规防跌倒手段，会诱发躁动与窒息风险。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：选“最少限制 + 主动预防”措施。",
           "第 2 步：牢记“4 个护栏全升 = 约束”，立即排除。"
         ],
-        "archer_high_yield": "防跌倒红线：4 个护栏全拉起 = 变相约束（危险）！正确做法：低床锁轮 + 呼叫铃 + 防滑袜 + 定时巡视。"
+        "educational_objective": "防跌倒红线：4 个护栏全拉起 = 变相约束（危险）！正确做法：低床锁轮 + 呼叫铃 + 防滑袜 + 定时巡视。"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -1252,11 +1254,11 @@
           "c": "Correct (unsafe — correct immediately): A double square knot delays emergency release, and tying to a side rail risks severe wrist dislocation/injury if the rail drops.",
           "d": "Incorrect (safe): Regular neurovascular monitoring, skin assessment, and q2h release/ROM uphold patient safety and dignity."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Check the 4 restraint rules: NO PRN order, quick-release slip knot, tie to MOVABLE BED FRAME, 2-finger gap + q2h release.",
           "Step 2: Catch BOTH errors in option C (square knot + side rail)."
         ],
-        "archer_high_yield": "Restraints: NO PRN orders! Quick-release knot tied to MOVABLE BED FRAME (never side rail!), 2 fingers fit, release q2h!"
+        "educational_objective": "Restraints: NO PRN orders! Quick-release knot tied to MOVABLE BED FRAME (never side rail!), 2 fingers fit, release q2h!"
       },
       "zh": {
         "summary": "身体约束安全规范：必须有明确医嘱（严禁 PRN 医嘱）、使用活结/快解结（quick-release）且只能系在随床升降的可移动床架上（绝不能系在护栏上以免放护栏时拉伤肢体）、松紧可容两指、定时评估血运皮肤并至少每 2 小时松解活动一次。",
@@ -1266,14 +1268,14 @@
           "c": "必须立即纠正（危险）：双死结危急时刻无法迅速解开，且系在护栏上在降护栏时极易拉伤或骨折。",
           "d": "合规：定时检查末梢血运、皮肤完整并每 2 小时松解活动符合安全规范。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：核查约束四铁律：禁 PRN、快解活结、系可移动床架、容两指每 2 小时松。",
           "第 2 步：一眼锁定 C 项“死结 + 系护栏”双重违规。"
         ],
-        "archer_high_yield": "约束必考：禁 PRN！活结系床架（绝不系护栏）！留两指！每 2 小时松解查血运皮肤！"
+        "educational_objective": "约束必考：禁 PRN！活结系床架（绝不系护栏）！留两指！每 2 小时松解查血运皮肤！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -1399,11 +1401,11 @@
           "t14": "Incorrect (safe): Dentures have already been removed and stored safely outside the magnet room.",
           "t16": "Incorrect (safe): Paper identification wristbands contain no metal."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Screen for ferromagnetic objects (clips, shrapnel, unverified pacemakers) that move/malfunction in strong magnets.",
           "Step 2: Screen for RF thermal burn hazards (foil-backed medication patches, metallic tattoos/clothing)."
         ],
-        "archer_high_yield": "MRI Danger Checklist: Pacemakers, ferromagnetic aneurysm clips, metal eye shrapnel, and FOIL-backed med patches (burn risk)!"
+        "educational_objective": "MRI Danger Checklist: Pacemakers, ferromagnetic aneurysm clips, metal eye shrapnel, and FOIL-backed med patches (burn risk)!"
       },
       "zh": {
         "summary": "MRI 具备超强静磁场与射频能量：心脏起搏器（须严格核查是否 MR 条件安全）、眼眶附近金属弹片、铁磁性颅内动脉瘤夹可能移位/失灵甚至致命；含铝箔背衬的经皮贴剂（如硝酸甘油贴）会在射频下发热导致严重皮肤灼伤。",
@@ -1417,14 +1419,14 @@
           "t14": "错误（安全）：活动假牙已提前取下妥善保管，无风险。",
           "t16": "错误（安全）：纸质手腕带不含金属，安全。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：排查铁磁性植入物/碎屑（起搏器、动脉瘤夹、眼眶金属）。",
           "第 2 步：排查射频灼伤隐患（金属箔贴片）。"
         ],
-        "archer_high_yield": "MRI 四大雷区：起搏器、动脉瘤夹、眼内金属、金属箔药贴（必揭防烫伤）！"
+        "educational_objective": "MRI 四大雷区：起搏器、动脉瘤夹、眼内金属、金属箔药贴（必揭防烫伤）！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -1471,11 +1473,11 @@
           "c": "Incorrect: Sweeping breaks mercury into smaller droplets that vaporize faster, and trash disposal is illegal hazardous waste.",
           "d": "Incorrect: Paper towels do not safely contain mercury vapor and biohazard laundry bags are NOT hazardous chemical containers."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Recall mercury hazard = toxic vapor inhalation.",
           "Step 2: Isolate & ventilate (evacuate, close door, turn off HVAC/fans) + call hazmat spill kit. NEVER vacuum!"
         ],
-        "archer_high_yield": "Mercury Spill Rule: EVACUATE + close door + turn off fans/AC + call Hazmat spill kit! NEVER vacuum or sweep!"
+        "educational_objective": "Mercury Spill Rule: EVACUATE + close door + turn off fans/AC + call Hazmat spill kit! NEVER vacuum or sweep!"
       },
       "zh": {
         "summary": "液态水银（汞）在室温下极易挥发产生神经毒性汞蒸气。打破汞血压计后应立刻疏散患者及家属、关闭房门隔离、关闭风扇/空调防止扩散、尽量开窗通风，并通知危化品/物业使用专用汞泄漏处理箱处置。严禁使用吸尘器或扫帚清理！",
@@ -1485,14 +1487,14 @@
           "c": "错误：扫帚会将汞打成更细液滴加快挥发，丢进普通垃圾违反危废规范。",
           "d": "错误：纸巾擦拭无法控制汞蒸气，且红色医疗垃圾袋不能装化学汞废物。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：抓住水银核心风险——吸入有毒汞蒸气。",
           "第 2 步：疏散关门 + 关空调 + 专业处理箱；绝对禁吸尘/扫地。"
         ],
-        "archer_high_yield": "水银泄漏铁律：疏散关门关空调，喊危化团队！绝不能用吸尘器吸、扫帚扫！"
+        "educational_objective": "水银泄漏铁律：疏散关门关空调，喊危化团队！绝不能用吸尘器吸、扫帚扫！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -1539,11 +1541,11 @@
           "c": "Incorrect: Intentionally exposing a suspected allergic client to powdered latex risks anaphylaxis (powder carries airborne latex allergens!).",
           "d": "Incorrect: Ignoring latex-containing surgical equipment leaves the client at lethal anaphylactic risk."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Recognize latex-fruit syndrome cues (bananas/avocados/kiwis + balloons).",
           "Step 2: Prevent exposure completely → flag allergy + latex-free equipment + first case of day."
         ],
-        "archer_high_yield": "Latex Allergy Cross-Reaction: Bananas, Avocados, Kiwis, Chestnuts! Use latex-free cart & schedule as FIRST case of the day."
+        "educational_objective": "Latex Allergy Cross-Reaction: Bananas, Avocados, Kiwis, Chestnuts! Use latex-free cart & schedule as FIRST case of the day."
       },
       "zh": {
         "summary": "香蕉、牛油果、猕猴桃、栗子过敏与天然乳胶存在高度交叉反应（乳胶-水果综合征），吹气球起荨麻疹更是明确乳胶过敏预警征。术前必须立即标注乳胶过敏、佩戴警示腕带、通知手术室更换无乳胶器械并尽量安排为当日首台手术（空气中乳胶微粒最低）。",
@@ -1553,14 +1555,14 @@
           "c": "错误：故意用含粉乳胶手套试探极易诱发致命过敏性休克。",
           "d": "错误：只禁食香蕉不换无乳胶器械仍无法防范术中过敏危险。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：识别乳胶过敏暗号（香蕉/牛油果/猕猴桃 + 气球）。",
           "第 2 步：完全阻断接触：贴标 + 无乳胶器械 + 首台手术。"
         ],
-        "archer_high_yield": "乳胶交叉过敏水果：香蕉、牛油果、猕猴桃、栗子！备无乳胶车，排当日第一台！"
+        "educational_objective": "乳胶交叉过敏水果：香蕉、牛油果、猕猴桃、栗子！备无乳胶车，排当日第一台！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -1607,11 +1609,11 @@
           "c": "Incorrect: Manual gagging/vomiting causes corrosive re-injury and aspiration.",
           "d": "Incorrect: Caustic chemical burns and airway edema progress rapidly; delaying care is life-threatening."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Identify caustic ingestion (drain cleaner) → NEVER induce vomiting (burns twice!).",
           "Step 2: Call Poison Control (or 911 for ABC distress) with the container in hand."
         ],
-        "archer_high_yield": "Caustic Poisoning Rule: NEVER induce vomiting (no ipecac, no gagging)! Keep container + call Poison Control (or 911 for airway trouble)."
+        "educational_objective": "Caustic Poisoning Rule: NEVER induce vomiting (no ipecac, no gagging)! Keep container + call Poison Control (or 911 for airway trouble)."
       },
       "zh": {
         "summary": "强酸/强碱腐蚀性液体（如管道疏通剂、漂白剂）误服后严禁催吐或服用吐根糖浆（ipecac），否则呕吐会造成食管与气道二次灼伤并引发误吸！应保留原包装瓶核查成分，立即致电中毒控制中心（若出现喉鸣、流涎、意识障碍或呼吸困难立刻打 911/急救）。",
@@ -1621,14 +1623,14 @@
           "c": "错误：抠喉催吐会导致腐蚀物反流灼伤与窒息误吸。",
           "d": "错误：腐蚀伤与喉头水肿进展迅速，观察等待可能致命。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：识别强腐蚀剂误服 → 绝对禁止催吐（防二次灼伤）。",
           "第 2 步：留原瓶 + 立刻打中毒控制中心（有气道问题直接急救）。"
         ],
-        "archer_high_yield": "误服强酸强碱/疏通剂：绝对不催吐、不用吐根糖浆！留瓶立即打中毒控制中心！"
+        "educational_objective": "误服强酸强碱/疏通剂：绝对不催吐、不用吐根糖浆！留瓶立即打中毒控制中心！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -1690,11 +1692,11 @@
           "e": "Incorrect: Infants/toddlers must remain REAR-facing in the back seat well past age 1 (at least until age 2 or seat limits).",
           "f": "Incorrect: Popcorn, nuts, whole grapes, and round hot dog slices are top pediatric choking hazards under age 4."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Check 4 core pediatric safety domains: ABC safe sleep, choking prevention, burn temp ≤120°F, poison/battery lockup.",
           "Step 2: Eliminate premature forward-facing car seat and classic choking foods."
         ],
-        "archer_high_yield": "Infant Safety: Back-to-Sleep (bare crib), Rear-facing car seat (keep past age 2/limit!), Water ≤120°F, NO whole grapes/hot dogs/popcorn!"
+        "educational_objective": "Infant Safety: Back-to-Sleep (bare crib), Rear-facing car seat (keep past age 2/limit!), Water ≤120°F, NO whole grapes/hot dogs/popcorn!"
       },
       "zh": {
         "summary": "婴幼儿居家安全重点围绕四大可预防死因：安全睡眠（仰卧、硬床垫、无枕被防撞垫）防 SIDS；避免圆形硬质噎呛食物（葡萄纵切四瓣、禁整片热狗/爆米花/坚果）；热水器上限 ≤120°F（49°C）防烫伤；药品/纽扣电池/洗衣凝珠高处上锁。安全座椅至少须反向安装至满 2 岁（或达反向身高体重上限）。",
@@ -1706,14 +1708,14 @@
           "e": "错误：10 个月远未达前向标准，应持续反向安装至少到 2 岁（或达座椅上限）。",
           "f": "错误：爆米花和圆片热狗是 4 岁以下儿童最高危窒息食物。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：核查四大安全域（安全睡姿、防噎呛、水温 ≤49°C、毒物电池上锁）。",
           "第 2 步：排除“10 个月前向座椅”和“爆米花/圆片热狗”。"
         ],
-        "archer_high_yield": "婴幼儿安全必背：仰卧裸床防猝死、反向座椅至少 2 岁、热水≤120°F、葡萄纵切禁爆米花！"
+        "educational_objective": "婴幼儿安全必背：仰卧裸床防猝死、反向座椅至少 2 岁、热水≤120°F、葡萄纵切禁爆米花！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -1762,12 +1764,12 @@
           "c": "Incorrect: Same-organism RSV infection can safely cohort with the existing confirmed RSV client.",
           "d": "Incorrect: Localized dermatomal shingles in an immunocompetent client with dry/covered lesions requires only Standard Precautions (Airborne + Contact applies to disseminated zoster or immunocompromised hosts)."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Check cohort options first (matching MRSA+MRSA and RSV+RSV are allowed).",
           "Step 2: Check precaution level of localized covered shingles in immunocompetent host = Standard only.",
           "Step 3: Assign the single private room to the unmatched, high-shedding spore infection (incontinent C. diff)."
         ],
-        "archer_high_yield": "Room Placement Mastery: Same-bug cohorting works for MRSA/RSV; localized covered shingles (immunocompetent) = Standard! Incontinent C. diff gets the private room!"
+        "educational_objective": "Room Placement Mastery: Same-bug cohorting works for MRSA/RSV; localized covered shingles (immunocompetent) = Standard! Incontinent C. diff gets the private room!"
       },
       "zh": {
         "summary": "单间紧缺时的床位分配原则：优先把传播风险最高、且无法与现有同病原体患者合并隔离（Cohorting）的患者放入单间。失禁的艰难梭菌（C. diff）患者大量排出耐酒精芽孢，无法与 MRSA 或 RSV 患者同住，必须优先占单间及专用卫生间。",
@@ -1777,15 +1779,15 @@
           "c": "错误：实验室确诊的 RSV 可与现有 RSV 患者合并安置。",
           "d": "错误：免疫功能正常者的局限性带状疱疹（皮疹已完全覆盖）仅需标准预防（播散性或免疫低下者才需空气+接触隔离）。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：先找能“同菌合并”的（MRSA 配 MRSA，RSV 配 RSV）。",
           "第 2 步：判断局限带状疱疹（免疫正常+覆盖完好）= 仅标准预防。",
           "第 3 步：剩下的高污染芽孢传播失禁 C. diff 优先入住唯一单间。"
         ],
-        "archer_high_yield": "排床终极考点：同菌可合并（MRSA/RSV）；免疫正常局限带状疱疹仅标准预防；失禁 C. diff 必拿单间！"
+        "educational_objective": "排床终极考点：同菌可合并（MRSA/RSV）；免疫正常局限带状疱疹仅标准预防；失禁 C. diff 必拿单间！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   }
 ]

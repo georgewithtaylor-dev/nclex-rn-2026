@@ -25,27 +25,28 @@
         "option_rationales": {
           "formula": "Flow rate (mL/hr) = (weight × units/kg/hr) ÷ (bag units ÷ bag mL) = (75 × 18) ÷ (25,000 ÷ 250) = 1,350 ÷ 100 = 13.5 mL/hr."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Convert weight-based dose into units/hr FIRST.",
           "Step 2: Calculate bag concentration in units/mL.",
           "Step 3: Divide desired units/hr by concentration; verify answer makes clinical sense (heparin drips typically run 10–25 mL/hr)."
         ],
-        "archer_high_yield": "High-alert safety check: Always perform an independent double-check with another RN before starting IV heparin."
+        "educational_objective": "High-alert safety check: Always perform an independent double-check with another RN before starting IV heparin."
       },
       "zh": {
         "summary": "第 1 步：计算每小时需要剂量 = 18 单位/kg/hr × 75 kg = 1,350 单位/hr；第 2 步：计算药液浓度 = 25,000 单位 ÷ 250 mL = 100 单位/mL；第 3 步：输液泵流速 = 1,350 ÷ 100 = **13.5 mL/hr**。",
         "option_rationales": {
           "formula": "流速 = (75 × 18) ÷ (25,000 ÷ 250) = 1,350 ÷ 100 = 13.5 mL/hr。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：先把按体重算的剂量换算为 units/hr。",
           "第 2 步：再算药袋浓度 units/mL。",
           "第 3 步：做除法后合理性核对（成人肝素持续泵速通常在 10–25 mL/hr 区间）。"
         ],
-        "archer_high_yield": "高警示用药铁律：肝素静滴启动前及调速时需两名护士双人独立核对。"
+        "educational_objective": "高警示用药铁律：肝素静滴启动前及调速时需两名护士双人独立核对。"
       }
     },
-    "status": "published"
+    "status": "published",
+    "source_style": "qiyue_original"
   },
   {
     "code": "Q-PPT-002",
@@ -91,11 +92,11 @@
           "c": "Incorrect: Mild weight gain is a common, non-emergent side effect of lithium.",
           "d": "Incorrect: Taking lithium with food reduces GI irritation and is recommended."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Spot the dangerous drug interaction (Lithium + Diuretic/NSAID/Dehydration = TOXICITY).",
           "Step 2: Differentiate mild expected fine tremor from acute toxicity (coarse tremor, slurred speech, confusion)."
         ],
-        "archer_high_yield": "Lithium range 0.6–1.2 mEq/L! Remember 'No NSAIDs, No dehydration, Steady sodium.' Toxicity > 1.5–2.0."
+        "educational_objective": "Lithium range 0.6–1.2 mEq/L! Remember 'No NSAIDs, No dehydration, Steady sodium.' Toxicity > 1.5–2.0."
       },
       "zh": {
         "summary": "襻利尿剂（呋塞米）导致钠和水丢失，会促使肾脏**重吸收更多锂**，极易诱发急性锂中毒。粗大震颤、恶心呕吐伴构音不清提示中重度锂中毒，必须立刻暂停给药并急查血锂浓度。",
@@ -105,14 +106,15 @@
           "c": "错误：轻度体重增加是锂剂常见且非危急的副作用。",
           "d": "错误：随餐服药可减轻胃部不适，是正确习惯。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：警惕经典相互作用：锂 + 利尿剂/NSAIDs/脱水 = 血锂飙升。",
           "第 2 步：区分轻度预期细微抖动与中毒表现（粗震、恶心呕吐、口齿不清、共济失调）。"
         ],
-        "archer_high_yield": "血锂治疗窗极窄（0.6–1.2 mEq/L）：保钠补水、禁 NSAIDs，警惕利尿剂。"
+        "educational_objective": "血锂治疗窗极窄（0.6–1.2 mEq/L）：保钠补水、禁 NSAIDs，警惕利尿剂。"
       }
     },
-    "status": "published"
+    "status": "published",
+    "source_style": "qiyue_original"
   },
   {
     "code": "Q-PPT-003",
@@ -158,11 +160,11 @@
           "c": "Incorrect: Loop diuretics (e.g., furosemide) are also ototoxic and compound gentamicin toxicity—never combine lightly!",
           "d": "Incorrect: Adequate hydration helps protect renal tubules during aminoglycoside therapy; restricting fluids increases nephrotoxicity risk."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Identify aminoglycoside toxicities ('mean' meds = ears & kidneys).",
           "Step 2: When classic toxicity cues appear, STOP/HOLD the offending medication FIRST and notify the provider."
         ],
-        "archer_high_yield": "Aminoglycosides (-mycin/-micin like gentamicin) = Ototoxicity + Nephrotoxicity. Check trough BEFORE dose, peak 30 min AFTER infusion, and hydrate!"
+        "educational_objective": "Aminoglycosides (-mycin/-micin like gentamicin) = Ototoxicity + Nephrotoxicity. Check trough BEFORE dose, peak 30 min AFTER infusion, and hydrate!"
       },
       "zh": {
         "summary": "氨基糖苷类抗生素（如庆大霉素）最突出的两大毒性为**不可逆耳毒性**（耳鸣、眩晕、听力下降）和**肾毒性**（肌酐翻倍、少尿）。一旦出现上述信号，首要措施是立即停用下一剂并汇报医生，防止第 VIII 对脑神经与肾功能永久受损。",
@@ -172,14 +174,14 @@
           "c": "错误：襻利尿剂（如呋塞米）本身也有耳毒性，联用会雪上加霜。",
           "d": "错误：充分水化有助于保护肾小管，限液反而加重药物蓄积与肾毒性。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：识别氨基糖苷类两大靶器官毒性（耳朵 + 肾脏）。",
           "第 2 步：只要出现明确药物中毒线索，永远“先停药/暂缓（HOLD）再汇报”。"
         ],
-        "archer_high_yield": "氨基糖苷类口诀：伤耳又伤肾！查谷浓度（给药前）和峰浓度（滴完 30 分钟），多补水，忌联用呋塞米。"
+        "educational_objective": "氨基糖苷类口诀：伤耳又伤肾！查谷浓度（给药前）和峰浓度（滴完 30 分钟），多补水，忌联用呋塞米。"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -226,11 +228,11 @@
           "c": "Incorrect: Sodium 140 mEq/L is within the normal range (135–145 mEq/L).",
           "d": "Incorrect: Fasting glucose 94 mg/dL is normal and unrelated to digoxin toxicity."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Spot the triad (GI upset + yellow-green halos + HR 48) = digoxin toxicity.",
           "Step 2: Connect furosemide (K+-wasting) → low K+ directly sensitizes the heart to digoxin."
         ],
-        "archer_high_yield": "Digoxin therapeutic range: 0.5–2.0 ng/mL (0.5–0.9 ng/mL for HF). Hold if apical HR < 60 (adult). Low K+ = High digoxin toxicity! Antidote: Digoxin immune Fab."
+        "educational_objective": "Digoxin therapeutic range: 0.5–2.0 ng/mL (0.5–0.9 ng/mL for HF). Hold if apical HR < 60 (adult). Low K+ = High digoxin toxicity! Antidote: Digoxin immune Fab."
       },
       "zh": {
         "summary": "低钾血症（常由呋塞米等排钾利尿剂引起）会增强心肌对地高辛的结合与敏感性，即使血药浓度不高也易诱发急性地高辛中毒。典型表现包括食欲减退/恶心、黄绿视（光晕）和心动过缓（成人心尖搏动 < 60 次/分）。",
@@ -240,14 +242,14 @@
           "c": "错误：血钠 140 mEq/L 属正常范围（135–145 mEq/L）。",
           "d": "错误：血糖 94 mg/dL 正常，与地高辛中毒无关。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：识别三联征（恶心厌食 + 黄绿光晕 + 心率 48）= 地高辛中毒。",
           "第 2 步：联系合并用药呋塞米（排钾）→ 锁定低钾血症是导火索。"
         ],
-        "archer_high_yield": "地高辛窗窄（0.5–2.0 ng/mL；心衰多目标 0.5–0.9）：给药前数满 1 分钟心尖搏动，< 60 停药！低钾诱发中毒；解救药 = 地高辛抗体片段（Digoxin immune Fab）。"
+        "educational_objective": "地高辛窗窄（0.5–2.0 ng/mL；心衰多目标 0.5–0.9）：给药前数满 1 分钟心尖搏动，< 60 停药！低钾诱发中毒；解救药 = 地高辛抗体片段（Digoxin immune Fab）。"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -294,11 +296,11 @@
           "c": "Correct: 6–10 hours after 0700 (1300–1700) falls right inside the NPH peak window (4–12 hours).",
           "d": "Incorrect: 0200–0400 would be 19–21 hours after administration, when NPH has worn off (unless a bedtime NPH dose was given)."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Recall insulin peak times: Rapid (1 hr), Short/Regular (2–4 hr), Intermediate/NPH (4–12 hr), Long/Glargine (no peak).",
           "Step 2: Add NPH peak window (4–12 hr) to administration time (0700 → 1100–1900)."
         ],
-        "archer_high_yield": "Insulin peaks = 'Nurse's shift warning': Rapid 1–2 hr, Regular 2–4 hr, NPH 4–12 hr (afternoon crash if given at 0700!), Glargine/Detemir = peakless."
+        "educational_objective": "Insulin peaks = 'Nurse's shift warning': Rapid 1–2 hr, Regular 2–4 hr, NPH 4–12 hr (afternoon crash if given at 0700!), Glargine/Detemir = peakless."
       },
       "zh": {
         "summary": "中效胰岛素（NPH）起效时间为 1.5–2 小时，**达峰时间为 4–12 小时**，持续 12–18 小时。若早上 0700 注射，低血糖高危达峰窗口在午后（1100–1900，最典型 1300–1700）。速效（赖脯/门冬）峰值约 1–2 小时，短效（普通胰岛素）峰值 2–4 小时，长效（甘精）无明显峰值。",
@@ -308,14 +310,14 @@
           "c": "正确：0700 后 6–10 小时（1300–1700）正处于 NPH 的 4–12 小时达峰低血糖高发期。",
           "d": "错误：次日凌晨 0200–0400 已过 19–21 小时，晨起注射的 NPH 药效已消退（睡前打 NPH 才需防凌晨低血糖）。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：锁定四大胰岛素达峰规律：速效 1–2h、普通 2–4h、NPH 4–12h、甘精无峰。",
           "第 2 步：用给药时间（0700）直接加上峰值区间（+4 至 +12 小时）即可秒杀。"
         ],
-        "archer_high_yield": "达峰记忆口诀：速效管当餐（1–2h）、普通管半天（2–4h）、NPH 管下午（4–12h）、甘精平如镜（无峰）。"
+        "educational_objective": "达峰记忆口诀：速效管当餐（1–2h）、普通管半天（2–4h）、NPH 管下午（4–12h）、甘精平如镜（无峰）。"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -362,11 +364,11 @@
           "c": "Incorrect: Mild orthostatic dizziness is expected initially; advise rising slowly and checking hydration.",
           "d": "Incorrect: BP 122/76 mm Hg reflects effective antihypertensive control."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Apply ABCs (Airway beats chronic discomfort or expected side effects).",
           "Step 2: Differentiate benign bradykinin cough from lethal bradykinin angioedema (lips, tongue, hoarseness)."
         ],
-        "archer_high_yield": "ACE inhibitors (-pril) CAPTOPRIL mnemonic: Cough, Angioedema (AIRWAY emergency!), Potassium ↑ (avoid salt substitutes/spironolactone), Pregnancy teratogen!"
+        "educational_objective": "ACE inhibitors (-pril) CAPTOPRIL mnemonic: Cough, Angioedema (AIRWAY emergency!), Potassium ↑ (avoid salt substitutes/spironolactone), Pregnancy teratogen!"
       },
       "zh": {
         "summary": "嘴唇、舌头肿胀伴声音嘶哑提示 ACEI 类药物（赖诺普利）诱发的**血管神经性水肿（Angioedema）**，系缓激肽蓄积所致，属致命性气道急症！必须立即停药并拨打急救电话前往急诊。干咳是常见非危急副作用（常规复诊换用 ARB 类），轻度体位性头晕仅需缓慢起身，血压 122/76 说明控制良好。",
@@ -376,14 +378,14 @@
           "c": "错误：用药初期轻度体位性头晕常见，指导起床放慢动作并适当补液即可。",
           "d": "错误：血压降至 122/76 mm Hg 是理想达标表现。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：用 ABC 法则筛选（气道威胁秒杀一切常见不适）。",
           "第 2 步：严格区分 ACEI 常见“干咳”与致命“唇舌喉头血管性水肿”。"
         ],
-        "archer_high_yield": "普利类（-pril）必记四坑：干咳、致命血管性水肿、高血钾（忌代盐/慎联用螺内酯）、孕妇绝对禁用！"
+        "educational_objective": "普利类（-pril）必记四坑：干咳、致命血管性水肿、高血钾（忌代盐/慎联用螺内酯）、孕妇绝对禁用！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -430,11 +432,11 @@
           "c": "Incorrect: Vancomycin flushing syndrome is rate-related histamine release—NOT a true IgE anaphylactic allergy.",
           "d": "Incorrect: Trough levels are drawn immediately BEFORE the next dose (usually within 30 min prior), never during an active infusion."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Distinguish rate-related flushing (clear lungs, normal BP/SpO2) from anaphylaxis (wheezing, angioedema, shock).",
           "Step 2: Stop/slow infusion + diphenhydramine + extend infusion time to ≥ 60–120 minutes."
         ],
-        "archer_high_yield": "Vancomycin checks: Infuse slowly (≥ 60 min/g) to prevent flushing syndrome; monitor kidneys (Cr/BUN) & hearing; draw trough (10–20 mcg/mL) right BEFORE the dose!"
+        "educational_objective": "Vancomycin checks: Infuse slowly (≥ 60 min/g) to prevent flushing syndrome; monitor kidneys (Cr/BUN) & hearing; draw trough (10–20 mcg/mL) right BEFORE the dose!"
       },
       "zh": {
         "summary": "万古霉素滴注过快会直接刺激肥大细胞释放组胺，引发非 IgE 介导的**万古霉素潮红综合征**（原“红人综合征”）：头颈及前胸潮红、发热、剧痒，但肺部清、血压和血氧平稳。应立即暂停输液、汇报医生、按医嘱用苯海拉明，并将后续滴注时间延长至至少 60–90 分钟（速度 ≤ 10–15 mg/min）。",
@@ -444,14 +446,14 @@
           "c": "错误：该反应与输注速度相关，并非真正的 IgE 速发型过敏性休克，无需永久拉黑。",
           "d": "错误：血药**谷浓度**应在下一次给药前 30 分钟内抽血，绝不能在滴注过程中抽。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：结合平稳血压/血氧和双肺清晰，区分“快滴潮红反应”与“过敏性休克”。",
           "第 2 步：处理三板斧——停/慢滴、抗组胺、以后滴满 60–120 分钟。"
         ],
-        "archer_high_yield": "万古霉素必考点：慢滴（≥ 60 分钟/g）防红人；查肾功防肾毒；谷浓度（目标 10–20 mcg/mL）在下次给药前抽！"
+        "educational_objective": "万古霉素必考点：慢滴（≥ 60 分钟/g）防红人；查肾功防肾毒；谷浓度（目标 10–20 mcg/mL）在下次给药前抽！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -498,11 +500,11 @@
           "c": "Incorrect: Titrating IV oxytocin per PPH protocol is first-line therapy for uterine atony.",
           "d": "Incorrect: Carboprost (prostaglandin F2-alpha) is safe here since the client has NO asthma history; uterine massage is a core nursing intervention."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Match the patient's comorbidity (severe preeclampsia / BP 166/102) against drug contraindications.",
           "Step 2: Remember OB drug traps: Methergine = NO Hypertension; Hemabate = NO Asthma; Terbutaline = relaxes uterus (watch HR ↑)."
         ],
-        "archer_high_yield": "OB Hemorrhage Drug Contraindications: Methergine (HTN/preeclampsia) | Hemabate/Carboprost (Asthma). Tocolytic Terbutaline stops tachysystole (hold if HR > 110–120)!"
+        "educational_objective": "OB Hemorrhage Drug Contraindications: Methergine (HTN/preeclampsia) | Hemabate/Carboprost (Asthma). Tocolytic Terbutaline stops tachysystole (hold if HR > 110–120)!"
       },
       "zh": {
         "summary": "甲基麦角新碱（Methylergonovine / Methergine）具有强效缩血管作用，可导致血压骤升甚至脑卒中，因此**高血压及子痫前期产妇绝对禁用**。对比记忆：卡前列素氨丁三醇（Hemabate）禁用于哮喘；特布他林（Terbutaline）则是宫缩抑制剂，用于早产或缩宫素引发的过强宫缩（注意会引起母体心动过速）。",
@@ -512,14 +514,14 @@
           "c": "错误：按产后出血方案调整静滴缩宫素是宫缩乏力一线用药。",
           "d": "错误：该产妇无哮喘史，可使用卡前列素氨丁三醇，同时双手按压子宫是核心护理操作。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：死盯合并症（重度子痫前期，BP 166/102），逐项筛查禁忌症。",
           "第 2 步：产科高频配对——甲基麦角新碱怕高血压，卡前列素怕哮喘，特布他林抑制宫缩怕心率快。"
         ],
-        "archer_high_yield": "产后出血双禁忌：Methergine 禁高血压/子痫前期，Hemabate 禁哮喘！缩宫素停药指征：宫缩过频/胎心减速。"
+        "educational_objective": "产后出血双禁忌：Methergine 禁高血压/子痫前期，Hemabate 禁哮喘！缩宫素停药指征：宫缩过频/胎心减速。"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -548,27 +550,27 @@
         "option_rationales": {
           "formula": "Rate (mL/hr) = (Total mL × 60 min/hr) ÷ Total minutes = (250 × 60) ÷ 90 = 15,000 ÷ 90 = 166.67 ≈ 166.7 mL/hr."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Convert infusion minutes into hours (90 min = 1.5 hr).",
           "Step 2: Apply Volume ÷ Time (250 ÷ 1.5 = 166.67 → 166.7 mL/hr).",
           "Step 3: Sanity check: 1.5 hr should run slower than 1 hr (250 mL/hr) and faster than 2 hr (125 mL/hr)."
         ],
-        "archer_high_yield": "Pump rate shortcut: (Volume in mL ÷ Minutes) × 60 = mL/hr. Always double-check decimal rounding instructions!"
+        "educational_objective": "Pump rate shortcut: (Volume in mL ÷ Minutes) × 60 = mL/hr. Always double-check decimal rounding instructions!"
       },
       "zh": {
         "summary": "先将 90 分钟换算为小时：90 ÷ 60 = 1.5 小时。再用总容积除以小时数：250 mL ÷ 1.5 hr = 166.666... mL/hr，四舍五入保留一位小数为 **166.7 mL/hr**。安全核对：1,000 mg ÷ 90 min = 11.1 mg/min，符合万古霉素慢滴防潮红要求。",
         "option_rationales": {
           "formula": "泵速 (mL/hr) = (总 mL × 60) ÷ 总分钟数 = (250 × 60) ÷ 90 = 15,000 ÷ 90 = 166.67 ≈ 166.7 mL/hr。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：先把分钟换算成小时（90 min = 1.5 hr）。",
           "第 2 步：套公式 容积 ÷ 小时 = 250 ÷ 1.5 ≈ 166.7 mL/hr。",
           "第 3 步：常识校验：1.5 小时肯定介于 1 小时（250）和 2 小时（125）之间。"
         ],
-        "archer_high_yield": "输液泵万能速算：(容积 mL ÷ 分钟) × 60 = mL/hr；提交前务必看清保留几位小数！"
+        "educational_objective": "输液泵万能速算：(容积 mL ÷ 分钟) × 60 = mL/hr；提交前务必看清保留几位小数！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -597,27 +599,27 @@
         "option_rationales": {
           "formula": "Method 1: (1,000 mL ÷ 8 hr = 125 mL/hr) × 15 gtt/mL ÷ 60 min/hr = 31.25 → 31 gtt/min. Method 2: (1,000 × 15) ÷ 480 = 31.25 → 31 gtt/min."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Multiply hours by 60 to get total minutes (8 × 60 = 480).",
           "Step 2: Apply (mL × drop factor) ÷ minutes = 15,000 ÷ 480 = 31.25.",
           "Step 3: Drops MUST be rounded to the nearest whole number (31 gtt/min)."
         ],
-        "archer_high_yield": "Gravity drip formula: gtt/min = (mL/hr × drop factor) ÷ 60. Always round gtt/min to a WHOLE number! Shortcut for 15 gtt/mL: mL/hr ÷ 4."
+        "educational_objective": "Gravity drip formula: gtt/min = (mL/hr × drop factor) ÷ 60. Always round gtt/min to a WHOLE number! Shortcut for 15 gtt/mL: mL/hr ÷ 4."
       },
       "zh": {
         "summary": "总分钟数 = 8 × 60 = 480 分钟。滴速 = (容积 × 滴系数) ÷ 总分钟数 = (1,000 × 15) ÷ 480 = 15,000 ÷ 480 = 31.25 滴/分，四舍五入取整为 **31 gtt/min**（滴数只能是整数）。",
         "option_rationales": {
           "formula": "方法一：(1,000 ÷ 8 = 125 mL/hr) × 15 ÷ 60 = 31.25 → 31 gtt/min；方法二：(1,000 × 15) ÷ 480 = 31.25 → 31 gtt/min。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：先把小时乘 60 化为总分钟（480 分钟）。",
           "第 2 步：代入公式 (容积 × 滴系数) ÷ 分钟数 = 31.25。",
           "第 3 步：滴速不能出现小数，四舍五入取整为 31 gtt/min。"
         ],
-        "archer_high_yield": "滴系数速算诀窍：15 gtt/mL 时 gtt/min = mL/hr ÷ 4（125 ÷ 4 = 31.25 → 31），滴速永远取整数！"
+        "educational_objective": "滴系数速算诀窍：15 gtt/mL 时 gtt/min = mL/hr ÷ 4（125 ÷ 4 = 31.25 → 31），滴速永远取整数！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -646,25 +648,25 @@
         "option_rationales": {
           "formula": "Weight = 35.2 ÷ 2.2 = 16 kg → Daily = 16 × 80 = 1,280 mg/day → Per dose (q12h = 2 doses/day) = 1,280 ÷ 2 = 640 mg/dose. Cross-check: 40 mg/kg/dose × 16 kg = 640 mg/dose."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: ALWAYS convert lb to kg FIRST (÷ 2.2).",
           "Step 2: Read carefully: 'mg/kg/DAY' vs 'mg/kg/DOSE' and divide by frequency (q12h = 2 doses/day)."
         ],
-        "archer_high_yield": "Pediatric calc trap alert: Don't forget to divide daily dose by doses/day! Double-check safe upper limit before giving."
+        "educational_objective": "Pediatric calc trap alert: Don't forget to divide daily dose by doses/day! Double-check safe upper limit before giving."
       },
       "zh": {
         "summary": "第 1 步：磅换算公斤：35.2 ÷ 2.2 = 16 kg；第 2 步：计算每日总剂量：16 × 80 = 1,280 mg/天；第 3 步：每 12 小时一次即每天 2 次：1,280 ÷ 2 = **640 mg/次**（安全范围核对：远低于儿童每日上限 4,000 mg）。",
         "option_rationales": {
           "formula": "35.2 ÷ 2.2 = 16 kg → 16 × 80 = 1,280 mg/天 → 1,280 ÷ 2 = 640 mg/次。验算：40 mg/kg/次 × 16 kg = 640 mg/次。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：第一步永远把 lb 除以 2.2 换成 kg。",
           "第 2 步：圈出题干是“per DAY”还是“per DOSE”，q12h 代表每天 2 剂别忘了除 2！"
         ],
-        "archer_high_yield": "儿科药算最大陷阱：算出每日总量忘记除以给药次数！给药前还要核对安全极量。"
+        "educational_objective": "儿科药算最大陷阱：算出每日总量忘记除以给药次数！给药前还要核对安全极量。"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -693,25 +695,25 @@
         "option_rationales": {
           "formula": "Volume (mL) = Desired ÷ Concentration = 500 mg ÷ 350 mg/mL = 10/7 = 1.4286 ≈ 1.4 mL. (2.1 mL is only the diluent added—distractor!)"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Cross out the diluent volume (2.1 mL) so you don't use it by mistake in the formula.",
           "Step 2: Divide ordered dose (500 mg) by final reconstituted concentration (350 mg/mL) = 1.43 → 1.4 mL."
         ],
-        "archer_high_yield": "Reconstitution rule: Once reconstituted, ONLY use the FINAL concentration (mg/mL)! Never give lidocaine-mixed ceftriaxone IV."
+        "educational_objective": "Reconstitution rule: Once reconstituted, ONLY use the FINAL concentration (mg/mL)! Never give lidocaine-mixed ceftriaxone IV."
       },
       "zh": {
         "summary": "配药题目最关键是**看终浓度（350 mg/mL），忽略稀释液添加体积（2.1 mL）**！代入公式：500 mg ÷ 350 mg/mL = 1.4285... mL，保留一位小数得 **1.4 mL**。安全核对：成人臀中肌/股外侧肌可安全注射 ≤ 3 mL。注意：含 1% 利多卡因复溶的头孢曲松仅限肌注，严禁静推/静滴！",
         "option_rationales": {
           "formula": "抽取体积 = 需要剂量 ÷ 终浓度 = 500 ÷ 350 = 1.4286 ≈ 1.4 mL（2.1 mL 仅为稀释液加水量，切勿误用）。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：拿到复溶题先划掉“加入 X mL 稀释液”这个干扰数字。",
           "第 2 步：用医嘱量 ÷ 说明书给出的终浓度（500 ÷ 350 = 1.43 → 1.4 mL）。"
         ],
-        "archer_high_yield": "复溶铁律：算剂量只认“最终浓度 mg/mL”！加利多卡因的头孢曲松绝不能走静脉！"
+        "educational_objective": "复溶铁律：算剂量只认“最终浓度 mg/mL”！加利多卡因的头孢曲松绝不能走静脉！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -773,11 +775,11 @@
           "e": "Incorrect: Flushing the old blood tubing infuses MORE incompatible blood and worsens fatal hemolysis!",
           "f": "Incorrect: Never continue or slow a transfusion when an acute hemolytic reaction is suspected."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Spot acute hemolytic reaction cues (first 15 min + fever/chills + back pain + hypotension).",
           "Step 2: First stop blood → change to NEW 0.9% NaCl tubing → notify & stay → return bag + send urine/blood labs."
         ],
-        "archer_high_yield": "Blood reaction rule: FIRST stop infusion! NEVER flush the blood tubing—swap to NEW 0.9% NaCl tubing!"
+        "educational_objective": "Blood reaction rule: FIRST stop infusion! NEVER flush the blood tubing—swap to NEW 0.9% NaCl tubing!"
       },
       "zh": {
         "summary": "输注红细胞最初 15 分钟内突然寒战高热、剧烈腰痛伴低血压，是致命的**急性溶血性输血反应（ABO 血型不合）**典型表现！抢救核心：立即停止输血 → 断开原输血器换用**全新管路**滴注生理盐水保持静脉通路（严禁冲旧管！）→ 守在床旁密切监测并立即通知医生与血库 → 原血袋管路连同标签退回血库并留血尿标本。",
@@ -789,14 +791,14 @@
           "e": "错误：用旧管路冲管等于把更多错血强行推进血管，绝对禁止！",
           "f": "错误：怀疑溶血反应时绝不能仅减慢滴速继续观察。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：前 15 分钟 + 发热寒战 + 腰痛 + 血压跌 = 急性溶血反应。",
           "第 2 步：立即停血 → 换新盐水管 → 留人监护上报 → 退袋留标本。"
         ],
-        "archer_high_yield": "输血反应死律：第一时间停输！严禁冲旧输血器——必须在针座处换全新的 0.9% NaCl 管路！"
+        "educational_objective": "输血反应死律：第一时间停输！严禁冲旧输血器——必须在针座处换全新的 0.9% NaCl 管路！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -858,11 +860,11 @@
           "e": "Incorrect: Unaged, fresh pasteurized dairy (milk, yogurt, cream cheese) is low in tyramine and safe to consume.",
           "f": "Incorrect: Freshly prepared lean meats and vegetables are safe; avoid leftovers stored for days."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Recall MAOI red flags: 'Aged, Fermented, Cured, Pickled, Overripe' = tyramine → HTN crisis.",
           "Step 2: Recall medication washout: MAOI + SSRI = fatal serotonin syndrome (wait ≥ 2 weeks!)."
         ],
-        "archer_high_yield": "MAOI rule: Avoid aged cheese, cured meats, soy sauce, tap beer/red wine, fava beans! Fresh milk/cream cheese OK. 14-day washout before/after SSRIs (5 wk for fluoxetine)."
+        "educational_objective": "MAOI rule: Avoid aged cheese, cured meats, soy sauce, tap beer/red wine, fava beans! Fresh milk/cream cheese OK. 14-day washout before/after SSRIs (5 wk for fluoxetine)."
       },
       "zh": {
         "summary": "单胺氧化酶抑制剂（MAOI，如苯乙肼）会阻碍酪胺分解；食用**陈年、发酵、腌制、烟熏**食物会导致儿茶酚胺暴发，引发**高血压危象**（枕部剧痛、颈强直、大汗）。此外，MAOI 与 SSRI 联用或未间隔至少 14 天洗脱期会导致致命的**血清素综合征**。新鲜牛奶、奶油奶酪及现做肉菜均为低酪胺安全食物。",
@@ -874,14 +876,14 @@
           "e": "错误：新鲜巴氏杀菌牛奶与原味奶油奶酪未经陈化，酪胺极低，可以吃。",
           "f": "错误：现烤新鲜鸡胸肉和西兰花安全（注意避免存放多日的剩菜）。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：记忆 MAOI 饮食黑名单关键词——陈年、发酵、腌制、烟熏、过熟。",
           "第 2 步：别漏掉药物红线——换用 SSRI 必须严格执行 2 周洗脱期。"
         ],
-        "archer_high_yield": "MAOI 口诀：陈酪腌肉红酒生啤酱油全禁忌；鲜奶鲜肉 OK；联用 SSRI 隔 14 天（氟西汀隔 5 周）！"
+        "educational_objective": "MAOI 口诀：陈酪腌肉红酒生啤酱油全禁忌；鲜奶鲜肉 OK；联用 SSRI 隔 14 天（氟西汀隔 5 周）！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -943,11 +945,11 @@
           "e": "Incorrect: Pushing the button for a sleeping client defeats the safety loop and causes fatal hypoxia/arrest.",
           "f": "Incorrect: Nurses never change PCA basal or bolus settings without a new provider order."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Remember the #1 PCA safety mechanism: client self-sedation stops button presses.",
           "Step 2: Eliminate 'PCA by proxy' and unauthorized dose changes; prioritize sedation checks and naloxone readiness."
         ],
-        "archer_high_yield": "PCA golden rule: ONLY the patient pushes the button! Sedation happens FIRST, then RR drops. Antidote: Naloxone."
+        "educational_objective": "PCA golden rule: ONLY the patient pushes the button! Sedation happens FIRST, then RR drops. Antidote: Naloxone."
       },
       "zh": {
         "summary": "PCA（患者自控镇痛泵）最核心的安全机制是“生理反馈闭环”：一旦患者过度镇静打瞌睡，就会自然停止按压，避免过量。若家属代按（PCA by proxy），将直接绕过保护机制导致致命性呼吸抑制。安全要点包括双人独立核对参数、监测镇静度（先于呼吸抑制出现）及备好纳洛酮。",
@@ -959,14 +961,14 @@
           "e": "错误：趁患者睡着代按极易诱发呼吸骤停死亡。",
           "f": "错误：无新医嘱护士绝对无权擅自调高基础持续输注量。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：抓住 PCA 安全本质——“患者困了自己不按”。",
           "第 2 步：立即排除代按与擅自调参，选中双人核对、查镇静呼吸及备纳洛酮。"
         ],
-        "archer_high_yield": "PCA 铁律：只准本人按！先出现嗜睡镇静，再出现呼吸抑制；解救药 = 纳洛酮（Naloxone）。"
+        "educational_objective": "PCA 铁律：只准本人按！先出现嗜睡镇静，再出现呼吸抑制；解救药 = 纳洛酮（Naloxone）。"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -1023,11 +1025,11 @@
           "d": "Incorrect: Abrupt discontinuation of beta-blockers triggers rebound tachycardia, severe hypertension, angina, or MI.",
           "e": "Incorrect: Both NSAIDs (ibuprofen) and potassium supplements markedly worsen hyperkalemia and heart failure."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Match each medication to its #1 safety hazard (Metoprolol → bradycardia, masked hypoglycemia, rebound HTN; Spironolactone → hyperkalemia).",
           "Step 2: Select the 3 safe teaching points (0/1 partial credit, max 3 choices)."
         ],
-        "archer_high_yield": "Beta-blockers (-olol): Hold if HR < 60, NEVER stop abruptly, masks hypoglycemia (sweating stays!). Spironolactone: SAVES potassium—no salt substitutes!"
+        "educational_objective": "Beta-blockers (-olol): Hold if HR < 60, NEVER stop abruptly, masks hypoglycemia (sweating stays!). Spironolactone: SAVES potassium—no salt substitutes!"
       },
       "zh": {
         "summary": "美托洛尔（β 阻滞剂）联合螺内酯（保钾利尿剂）用药安全核心：①给药前测心率血压，切忌突然停药（防反跳性心动过速/心肌缺血）；②提醒糖尿病患者 β 阻滞剂会掩盖心慌/手抖等低血糖信号（仅保留出汗）；③螺内酯保钾，必须禁用含钾代盐并定期查血钾防致命性高钾。",
@@ -1038,14 +1040,14 @@
           "d": "错误：骤停 β 阻滞剂会诱发反跳性高血压、心绞痛甚至心梗。",
           "e": "错误：布洛芬（NSAIDs）既加重心衰水钠潴留又推高血钾，联合补钾极度危险。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：双药对号入座——美托洛尔盯心率/低血糖掩盖/防骤停；螺内酯盯高钾。",
           "第 2 步：本题限定选 3 项（Select 3），采用 0/1 部分给分制不倒扣。"
         ],
-        "archer_high_yield": "β 阻滞剂口诀：低 60 暂缓、绝不骤停、掩盖低血糖（唯独保留出汗）；螺内酯：牢记保钾禁代盐！"
+        "educational_objective": "β 阻滞剂口诀：低 60 暂缓、绝不骤停、掩盖低血糖（唯独保留出汗）；螺内酯：牢记保钾禁代盐！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -1111,11 +1113,11 @@
           "r3": "Extravasation: Norepinephrine is a potent vesicant vasoconstrictor; burning/blanching/blistering signals tissue ischemia requiring phentolamine!",
           "r4": "Extravasation: Dopamine leakage causes severe vasoconstriction/necrosis; also note IV incompatibility pearl: IV phenytoin MUST only run with 0.9% NaCl (precipitates in dextrose!)."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Check temperature & color: Cool/pale = fluid leaked out; Warm/red/cord = phlebitis (inflammation).",
           "Step 2: Check drug type: Non-vesicant = Infiltration; Vesicant (vasopressor/chemo/phenytoin) = Extravasation!"
         ],
-        "archer_high_yield": "Cool & pale + normal saline = Infiltration | Warm, red cord = Phlebitis | Vasopressor/chemo blistering = Extravasation (STOP, aspirate, give antidote like phentolamine!)."
+        "educational_objective": "Cool & pale + normal saline = Infiltration | Warm, red cord = Phlebitis | Vasopressor/chemo blistering = Extravasation (STOP, aspirate, give antidote like phentolamine!)."
       },
       "zh": {
         "summary": "区分外周静脉三大并发症：**渗出（Infiltration）**为非发疱性液体（如生理盐水）漏出，局部**凉、白、肿**；**静脉炎（Phlebitis）**为血管壁炎症，局部**红、热、痛、可触及硬条索**；**外渗（Extravasation）**为**发疱/刺激性药物**（去甲肾上腺素、多巴胺、化疗药、钙剂、苯妥英钠）漏出，极易致组织坏死，需立即停输、保留导管回抽并局部注射解毒剂（升压药用酚妥拉明）！",
@@ -1125,14 +1127,14 @@
           "r3": "外渗（Extravasation）：去甲肾上腺素为强缩血管发疱药，灼痛发白起水疱提示缺血坏死风险。",
           "r4": "外渗（Extravasation）：多巴胺外渗同样导致严重组织坏死；另记配伍禁忌铁律：苯妥英钠静滴仅兼容 0.9% NaCl，遇葡萄糖会析出结晶！"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：看皮温颜色——红热硬条索 = 静脉炎；凉白肿 = 液体漏出血管外。",
           "第 2 步：看药液性质——普通盐水 = 渗出；升压药/化疗药/苯妥英钠 = 外渗（危及组织坏死）。"
         ],
-        "archer_high_yield": "速记：凉白肿 = 渗出；红热条索 = 静脉炎；升压药/化疗药起疱发黑 = 外渗（留针回抽+酚妥拉明解救）！"
+        "educational_objective": "速记：凉白肿 = 渗出；红热条索 = 静脉炎；升压药/化疗药起疱发黑 = 外渗（留针回抽+酚妥拉明解救）！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -1230,11 +1232,11 @@
           "heparin_antidote": "Protamine sulfate binds negatively charged heparin molecules to neutralize excess anticoagulation.",
           "warfarin_antidote": "Vitamin K (phytonadione) restores hepatic synthesis of vitamin K-dependent clotting factors (II, VII, IX, X)."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Pair each anticoagulant with its lab AND antidote (Heparin → aPTT → Protamine; Warfarin → INR → Vitamin K).",
           "Step 2: Watch for HIT on heparin (falling platelets + paradoxical thrombosis!)."
         ],
-        "archer_high_yield": "Anticoagulant chart: Heparin = aPTT (60–80s) + Protamine sulfate | Warfarin = INR (2–3) + Vitamin K (keep leafy green intake CONSISTENT!)."
+        "educational_objective": "Anticoagulant chart: Heparin = aPTT (60–80s) + Protamine sulfate | Warfarin = INR (2–3) + Vitamin K (keep leafy green intake CONSISTENT!)."
       },
       "zh": {
         "summary": "普通肝素监测指标为 **aPTT**（治疗目标约对照值 1.5–2.5 倍，60–80 秒），拮抗剂为**鱼精蛋白（Protamine sulfate）**，同时警惕肝素诱导血小板减少症（HIT，血小板骤降 > 50%）。华法林监测 **PT/INR**（常规目标 2.0–3.0，机械瓣 2.5–3.5），拮抗剂为**维生素 K**（危及生命大出血需联用凝血酶原复合物/新鲜冰冻血浆）。",
@@ -1243,14 +1245,14 @@
           "heparin_antidote": "带正电的鱼精蛋白可中和带负电的肝素分子，快速逆转出血。",
           "warfarin_antidote": "维生素 K 恢复肝脏合成凝血因子 II、VII、IX、X（注意华法林患者保持绿叶蔬菜摄入量稳定即可）。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：两组铁搭档绝不能串——肝素/aPTT/鱼精蛋白；华法林/INR/维生素 K。",
           "第 2 步：别忘了肝素要兼看血小板，防 HIT。"
         ],
-        "archer_high_yield": "抗凝必背对联：肝素看 aPTT（60–80 秒）用鱼精蛋白；华法林看 INR（2–3）用维生素 K！"
+        "educational_objective": "抗凝必背对联：肝素看 aPTT（60–80 秒）用鱼精蛋白；华法林看 INR（2–3）用维生素 K！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -1308,11 +1310,11 @@
           "nph_draw": "4th: Carefully withdraw cloudy NPH insulin (12 units) to a total of 17 units (never push NPH back into the vial!).",
           "verify_give": "5th: High-alert insulin requires independent RN verification of total dose before subcutaneous injection."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Memorize 'Cloudy, Clear, Clear, Cloudy' (Air-Air, Draw-Draw).",
           "Step 2: Finish with two-RN safety verification before giving."
         ],
-        "archer_high_yield": "Mixing insulin = RN! Air into NPH → Air into Regular → Draw Regular (clear BEFORE cloudy!) → Draw NPH. NEVER mix glargine/detemir!"
+        "educational_objective": "Mixing insulin = RN! Air into NPH → Air into Regular → Draw Regular (clear BEFORE cloudy!) → Draw NPH. NEVER mix glargine/detemir!"
       },
       "zh": {
         "summary": "混合短效普通胰岛素（澄清）与中效 NPH（混悬）时，为防止 NPH 中的蛋白混悬液污染澄清的普通胰岛素瓶，必须遵循**“混→清→清→混”（先注气再抽药，先清后混）**原则：先向 NPH 注气 → 再向普通注气 → 先抽普通 → 再抽 NPH（共 17 单位）→ 双人核对后皮下注射。切记甘精/地特等长效胰岛素严禁与其他胰岛素混抽！",
@@ -1323,14 +1325,14 @@
           "nph_draw": "第 4 步：再从 NPH 瓶精确抽入 12 单位至总刻度 17 单位（若抽多绝不可推回原瓶）。",
           "verify_give": "第 5 步：胰岛素属高警示药，注射前需两名护士双人核对总量。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：口诀“混→清→清→混”（RN：空气进 N → 空气进 R → 抽 R → 抽 N）。",
           "第 2 步：最后双人核对无误再皮下注射。"
         ],
-        "archer_high_yield": "胰岛素混抽口诀：RN（先给混打气、再给清打气、先抽清再抽混）！长效甘精/地特绝对禁止混抽！"
+        "educational_objective": "胰岛素混抽口诀：RN（先给混打气、再给清打气、先抽清再抽混）！长效甘精/地特绝对禁止混抽！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -1411,11 +1413,11 @@
           "root": "Cerebellar/neurologic signs (ataxia, nystagmus, dysarthria) signal phenytoin toxicity (> 20 mcg/mL), requiring immediate hold and notification.",
           "support_1": "Serum phenytoin concentration (therapeutic 10–20 mcg/mL) directly confirms toxicity; note low albumin elevates active free phenytoin!"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Distinguish expected phenytoin side effect (gingival hyperplasia → soft brush/dental care) from CNS toxicity (ataxia, nystagmus, slurred speech).",
           "Step 2: In Dyad scoring, confirm BOTH root cause AND confirming lab match (therapeutic range 10–20 mcg/mL)."
         ],
-        "archer_high_yield": "Anticonvulsant triad: Phenytoin (10–20 mcg/mL; gingival care, ataxia/nystagmus toxicity, IV in 0.9% NaCl ONLY) | Valproate (liver/pancreas/teratogen) | Carbamazepine (WBC/agranulocytosis & rash)!"
+        "educational_objective": "Anticonvulsant triad: Phenytoin (10–20 mcg/mL; gingival care, ataxia/nystagmus toxicity, IV in 0.9% NaCl ONLY) | Valproate (liver/pancreas/teratogen) | Carbamazepine (WBC/agranulocytosis & rash)!"
       },
       "zh": {
         "summary": "苯妥英钠治疗窗极窄（10–20 mcg/mL）。**共济失调（步态不稳）、眼球震颤、构音不清及嗜睡**是典型中毒表现（不同于常见的预期副作用牙龈增生，后者用软毛牙刷勤漱口即可）。必须暂缓给药并急查血药浓度。顺记另两大抗癫痫药坑：丙戊酸钠伤肝/胰腺/致畸/降血小板；卡马西平致粒细胞缺乏（查 WBC 防发热感染）及重症皮疹 SJS！",
@@ -1423,14 +1425,14 @@
           "root": "小脑及中枢神经中毒征象（共济失调、眼震、口齿不清）直接提示苯妥英钠中毒（通常 > 20 mcg/mL）。",
           "support_1": "急查苯妥英钠血药浓度（治疗窗 10–20 mcg/mL；低蛋白血症患者需额外看游离浓度）才能定量证实。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：区分苯妥英钠“牙龈增生”（常规口腔护理）与“眼震+共济失调”（中毒停药）。",
           "第 2 步：二元关联题（Dyad）必须两空全对才得 1 分，锁定中毒诊断 + 对应血药浓度。"
         ],
-        "archer_high_yield": "三大抗癫痫药必背：苯妥英（10–20；牙龈护理/眼震共济失调/静滴只配生理盐水）、丙戊酸钠（肝毒/胰腺炎/致畸）、卡马西平（粒缺发热/SJS）！"
+        "educational_objective": "三大抗癫痫药必背：苯妥英（10–20；牙龈护理/眼震共济失调/静滴只配生理盐水）、丙戊酸钠（肝毒/胰腺炎/致畸）、卡马西平（粒缺发热/SJS）！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -1495,11 +1497,11 @@
           "d": "Correct: Telemetry, airway protection, and seizure safety protect vital functions during severe autonomic storm.",
           "e": "Incorrect: Both tramadol and ondansetron are serotonergic and would catastrophically worsen serotonin syndrome!"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Read down the trend + check med combo (SSRI + tramadol + St. John's wort = excess serotonin!).",
           "Step 2: Spot CLONUS + hyperreflexia + fever + diaphoresis → Serotonin syndrome (vs lead-pipe rigidity in NMS)."
         ],
-        "archer_high_yield": "Serotonin syndrome HARMED mnemonic: Hyperthermia, Autonomic instability (HR/BP ↑), Rigidity/hyperReflexia/clonus, Mental status change, Diaphoresis! Stop SSRIs + avoid tramadol/St. John's wort/ondansetron!"
+        "educational_objective": "Serotonin syndrome HARMED mnemonic: Hyperthermia, Autonomic instability (HR/BP ↑), Rigidity/hyperReflexia/clonus, Mental status change, Diaphoresis! Stop SSRIs + avoid tramadol/St. John's wort/ondansetron!"
       },
       "zh": {
         "summary": "舍曲林（SSRI）联合曲马多及草药圣约翰草后，4 小时趋势显示体温飙升（37.0→39.7 °C）、心率血压剧增、大汗、躁动转意识模糊，以及最具特征的**腱反射亢进与踝阵挛（Clonus）**，是典型急性**血清素综合征**！注意与抗精神病药引发的 NMS（起病较慢、典型“铅管样”肌强直）区分。",
@@ -1510,14 +1512,14 @@
           "d": "正确：持续心电监护、保护气道并落实防抽搐安全措施。",
           "e": "错误：曲马多和昂丹司琼均能增加血清素活性，此时给药会火上浇油！"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：纵向看恶化趋势 + 扫药单组合（SSRI + 曲马多 + 圣约翰草 = 血清素炸弹）。",
           "第 2 步：抓住特异性体征“踝阵挛 + 腱反射亢进”，立刻停药/降温/镇静/避坑。"
         ],
-        "archer_high_yield": "血清素综合征关键词：高热、大汗、血压心率↑、意识乱、腱反射亢进/踝阵挛！绝不可再给曲马多或圣约翰草。"
+        "educational_objective": "血清素综合征关键词：高热、大汗、血压心率↑、意识乱、腱反射亢进/踝阵挛！绝不可再给曲马多或圣约翰草。"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   }
 ]

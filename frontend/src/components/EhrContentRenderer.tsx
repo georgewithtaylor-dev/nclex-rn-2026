@@ -1,5 +1,6 @@
 import React from 'react';
 import { parseEhrBlocks } from '../utils/ehrParser';
+import { NursingTimeText } from './NursingTimeText';
 
 interface EhrTableSpec {
   title?: string;
@@ -36,17 +37,18 @@ const StyledTable: React.FC<{ title?: string; headers: string[]; rows: string[][
         <tbody>
           {rows.map((row, rIdx) => (
             <tr key={rIdx} className={rIdx % 2 === 0 ? 'bg-white' : 'bg-slate-50'}>
-              {headers.map((_, cIdx) => {
+              {headers.map((header, cIdx) => {
                 const cell = row[cIdx] ?? '—';
                 const isWide = cell.length > 26;
+                const isTimeCol = /^time\b/i.test(header.trim());
                 return (
                   <td
                     key={cIdx}
-                    className={`px-3 py-2 border-t border-r border-slate-200 last:border-r-0 text-slate-800 align-top ${
-                      isWide ? 'min-w-[180px]' : 'whitespace-nowrap'
-                    }`}
+                    className={`px-3 py-2 border-t border-r border-slate-200 last:border-r-0 align-top ${
+                      isTimeCol ? 'font-bold text-slate-950' : 'text-slate-800'
+                    } ${isWide ? 'min-w-[180px]' : 'whitespace-nowrap'}`}
                   >
-                    {cell}
+                    {isTimeCol ? cell : <NursingTimeText text={cell} />}
                   </td>
                 );
               })}
@@ -81,7 +83,7 @@ export const EhrContentRenderer: React.FC<EhrContentRendererProps> = ({ content,
         if (block.type === 'heading') {
           return (
             <div key={idx} className="text-xs font-bold text-[#003e6b] pt-1 border-b border-slate-200 pb-1">
-              {block.text}
+              <NursingTimeText text={block.text} />
             </div>
           );
         }
@@ -90,7 +92,7 @@ export const EhrContentRenderer: React.FC<EhrContentRendererProps> = ({ content,
             <ul key={idx} className="space-y-1 pl-4 list-disc text-slate-800">
               {block.items.map((item, bIdx) => (
                 <li key={bIdx} className="leading-snug">
-                  {item}
+                  <NursingTimeText text={item} />
                 </li>
               ))}
             </ul>
@@ -98,7 +100,7 @@ export const EhrContentRenderer: React.FC<EhrContentRendererProps> = ({ content,
         }
         return (
           <p key={idx} className="whitespace-pre-wrap leading-relaxed text-slate-800">
-            {block.text}
+            <NursingTimeText text={block.text} />
           </p>
         );
       })}

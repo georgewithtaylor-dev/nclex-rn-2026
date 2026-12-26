@@ -57,7 +57,7 @@ COLUMN_LABELS = {
     "ehr_tabs_json": "电子病历(JSON数组)",
     "content_json": "选项与题面内容(JSON)*",
     "answer_key_json": "标准答案(JSON)*",
-    "rationale_json": "双语三合一解析(JSON)*",
+    "rationale_json": "双语深度解析(JSON)*",
     "source_style": "风格标识",
     "status": "状态(draft/review/published)",
 }
@@ -121,11 +121,11 @@ def build_template_xlsx() -> bytes:
                         "c": "Teaching requires RN licensure.",
                         "d": "Evaluation requires RN judgment.",
                     },
-                    "kaplan_decision_tree": [
+                    "clinical_decision_steps": [
                         "Apply the 5 Rights of Delegation.",
                         "Eliminate EAT tasks (Evaluate, Assess, Teach) for UAP.",
                     ],
-                    "archer_high_yield": "UAP can do stable, predictable tasks; RNs never delegate EAT.",
+                    "educational_objective": "UAP can do stable, predictable tasks; RNs never delegate EAT.",
                 },
                 "zh": {
                     "summary": "稳定患者的常规出入量记录属于 UAP 职责范围。",
@@ -135,16 +135,16 @@ def build_template_xlsx() -> bytes:
                         "c": "健康宣教必须由 RN 完成。",
                         "d": "用药效果评估必须由 RN 完成。",
                     },
-                    "kaplan_decision_tree": [
+                    "clinical_decision_steps": [
                         "套用委派五权利原则。",
                         "排除 EAT（评估、教学、评价）任务。",
                     ],
-                    "archer_high_yield": "UAP 仅做稳定常规护理；RN 绝不委派 EAT。",
+                    "educational_objective": "UAP 仅做稳定常规护理；RN 绝不委派 EAT。",
                 },
             },
             ensure_ascii=False,
         ),
-        "hybrid_uworld_kaplan_archer",
+        "qiyue_original",
         "draft",
     ]
     sample_2 = [
@@ -183,11 +183,11 @@ def build_template_xlsx() -> bytes:
                         "c": "Correct: Reduces meatal colonization.",
                         "d": "Incorrect: Routine irrigation breaks the closed system and increases infection.",
                     },
-                    "kaplan_decision_tree": [
+                    "clinical_decision_steps": [
                         "Focus on 2026 proactive infection prevention.",
                         "Avoid actions that break sterile closed systems.",
                     ],
-                    "archer_high_yield": "CAUTI bundle: Below bladder + Closed system + Daily hygiene + Early removal.",
+                    "educational_objective": "CAUTI bundle: Below bladder + Closed system + Daily hygiene + Early removal.",
                 },
                 "zh": {
                     "summary": "预防导尿管相关尿路感染（CAUTI）需保持密闭引流、引流袋低于膀胱并做好会阴清洁。",
@@ -197,16 +197,16 @@ def build_template_xlsx() -> bytes:
                         "c": "正确：减少尿道口细菌定植。",
                         "d": "错误：常规冲洗会破坏密闭系统增加感染风险。",
                     },
-                    "kaplan_decision_tree": [
+                    "clinical_decision_steps": [
                         "紧扣 2026 主动感染预防原则。",
                         "排除一切破坏密闭无菌系统的操作。",
                     ],
-                    "archer_high_yield": "CAUTI 预防四要点：低位引流袋、密闭系统、每日清洁、尽早拔管。",
+                    "educational_objective": "CAUTI 预防四要点：低位引流袋、密闭系统、每日清洁、尽早拔管。",
                 },
             },
             ensure_ascii=False,
         ),
-        "hybrid_uworld_kaplan_archer",
+        "qiyue_original",
         "draft",
     ]
     ws.append(sample_1)
@@ -384,7 +384,7 @@ def import_questions_xlsx(db: Session, file_bytes: bytes, teacher_id: int) -> Bu
                 "content_json": _parse_json_cell(get_val("content_json"), {}, "content_json"),
                 "answer_key_json": _parse_json_cell(get_val("answer_key_json"), {}, "answer_key_json"),
                 "rationale_json": _parse_json_cell(get_val("rationale_json"), {}, "rationale_json"),
-                "source_style": str(get_val("source_style") or "hybrid_uworld_kaplan_archer").strip(),
+                "source_style": str(get_val("source_style") or "qiyue_original").strip(),
                 "status": str(get_val("status") or "draft").strip() or "draft",
             }
             q_data = QuestionCreate.model_validate(raw_dict)

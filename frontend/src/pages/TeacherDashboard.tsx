@@ -24,7 +24,9 @@ import {
   X,
 } from 'lucide-react';
 import { apiDownloadFile, apiRequest, apiUploadForm } from '../api/client';
+import { EhrContentRenderer } from '../components/EhrContentRenderer';
 import { Layout } from '../components/Layout';
+import { NursingTimeText } from '../components/NursingTimeText';
 import { QuestionEditorModal } from '../components/QuestionEditorModal';
 import { RationalePanel } from '../components/RationalePanel';
 import type {
@@ -854,11 +856,30 @@ export const TeacherDashboard: React.FC = () => {
               </div>
               <button onClick={() => setInspectQ(null)} className="cursor-pointer"><X className="w-5 h-5" /></button>
             </div>
-            <p className="text-sm font-medium text-slate-900 leading-relaxed mb-2">{inspectQ.stem_en}</p>
-            <div className="text-xs text-slate-500 bg-slate-50 p-2.5 rounded font-mono mb-3">
-              Answer Key: {JSON.stringify(inspectQ.answer_key_json)}
-            </div>
-            <RationalePanel rationale={inspectQ.rationale_json} scoringRule={inspectQ.scoring_rule} defaultLang="zh" />
+            {inspectQ.ehr_tabs_json && inspectQ.ehr_tabs_json.length > 0 && (
+              <div className="space-y-3 bg-slate-50 border border-slate-200 rounded-lg p-3.5 mb-3 overflow-x-auto">
+                {inspectQ.ehr_tabs_json.map((tab) => (
+                  <div key={tab.tab_name} className="space-y-1">
+                    <div className="text-xs font-bold text-[#005A9C]">{tab.tab_name}</div>
+                    <EhrContentRenderer content={tab.content} table={(tab as any)?.table} />
+                  </div>
+                ))}
+              </div>
+            )}
+            <p className="text-sm font-medium text-slate-900 leading-relaxed mb-3">
+              <NursingTimeText text={inspectQ.stem_en} />
+            </p>
+            <RationalePanel
+              rationale={inspectQ.rationale_json}
+              scoringRule={inspectQ.scoring_rule}
+              defaultLang="zh"
+              itemType={inspectQ.item_type}
+              content={inspectQ.content_json}
+              answerKey={inspectQ.answer_key_json}
+              clientNeedsCode={inspectQ.client_needs_code}
+              specialty={inspectQ.specialty}
+              cjmmStep={inspectQ.cjmm_step}
+            />
           </div>
         </div>
       )}

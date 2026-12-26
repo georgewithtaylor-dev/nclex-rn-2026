@@ -98,7 +98,7 @@ class QuestionBase(BaseModel):
     content_json: dict[str, Any] = Field(default_factory=dict)
     answer_key_json: dict[str, Any] = Field(default_factory=dict)
     rationale_json: dict[str, Any] = Field(default_factory=dict)
-    source_style: str = Field(default="hybrid_uworld_kaplan_archer", max_length=64)
+    source_style: str = Field(default="qiyue_original", max_length=64)
     status: Literal["draft", "review", "published"] = "draft"
 
     @field_validator("client_needs_code")

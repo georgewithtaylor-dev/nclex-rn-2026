@@ -101,34 +101,101 @@
       "client_needs_code": "RRP",
       "specialty": "Pediatrics",
       "cjmm_step": "recognize_cues",
-      "tags_2026_json": ["clinical_trend"],
+      "tags_2026_json": [
+        "clinical_trend"
+      ],
       "difficulty": -0.3,
       "max_score": 4,
-      "source_style": "hybrid_uworld_kaplan_archer",
+      "source_style": "qiyue_original",
       "stem_en": "Review the 0800 Nurses' Notes, Vital Signs, and Point-of-Care results. Click to highlight the 4 findings that MOST strongly require immediate follow-up for suspected pediatric DKA.",
       "ehr_tabs_json": [],
       "content_json": {
         "passage_title": "0800 Pediatric ED Triage Summary",
         "tokens": [
-          {"id": "t1", "text": "10-year-old male presents with ", "selectable": false},
-          {"id": "t2", "text": "3 weeks of polyuria, polydipsia, and 4 kg unintentional weight loss", "selectable": true},
-          {"id": "t3", "text": ". He is ", "selectable": false},
-          {"id": "t4", "text": "up to date on routine childhood immunizations", "selectable": true},
-          {"id": "t5", "text": ". Physical exam reveals ", "selectable": false},
-          {"id": "t6", "text": "lethargy, sunken eyes, and capillary refill 3-4 seconds", "selectable": true},
-          {"id": "t7", "text": ", along with ", "selectable": false},
-          {"id": "t8", "text": "deep rapid Kussmaul respirations and fruity acetone breath", "selectable": true},
-          {"id": "t9", "text": ". Pulse oximetry reads ", "selectable": false},
-          {"id": "t10", "text": "SpO2 99% on room air", "selectable": true},
-          {"id": "t11", "text": ". Point-of-care testing shows ", "selectable": false},
-          {"id": "t12", "text": "blood glucose 540 mg/dL with large urine ketones", "selectable": true},
-          {"id": "t13", "text": " and ", "selectable": false},
-          {"id": "t14", "text": "temperature 37.3 °C (99.1 °F)", "selectable": true},
-          {"id": "t15", "text": ".", "selectable": false}
+          {
+            "id": "t1",
+            "text": "10-year-old male presents with ",
+            "selectable": false
+          },
+          {
+            "id": "t2",
+            "text": "3 weeks of polyuria, polydipsia, and 4 kg unintentional weight loss",
+            "selectable": true
+          },
+          {
+            "id": "t3",
+            "text": ". He is ",
+            "selectable": false
+          },
+          {
+            "id": "t4",
+            "text": "up to date on routine childhood immunizations",
+            "selectable": true
+          },
+          {
+            "id": "t5",
+            "text": ". Physical exam reveals ",
+            "selectable": false
+          },
+          {
+            "id": "t6",
+            "text": "lethargy, sunken eyes, and capillary refill 3-4 seconds",
+            "selectable": true
+          },
+          {
+            "id": "t7",
+            "text": ", along with ",
+            "selectable": false
+          },
+          {
+            "id": "t8",
+            "text": "deep rapid Kussmaul respirations and fruity acetone breath",
+            "selectable": true
+          },
+          {
+            "id": "t9",
+            "text": ". Pulse oximetry reads ",
+            "selectable": false
+          },
+          {
+            "id": "t10",
+            "text": "SpO2 99% on room air",
+            "selectable": true
+          },
+          {
+            "id": "t11",
+            "text": ". Point-of-care testing shows ",
+            "selectable": false
+          },
+          {
+            "id": "t12",
+            "text": "blood glucose 540 mg/dL with large urine ketones",
+            "selectable": true
+          },
+          {
+            "id": "t13",
+            "text": " and ",
+            "selectable": false
+          },
+          {
+            "id": "t14",
+            "text": "temperature 37.3 °C (99.1 °F)",
+            "selectable": true
+          },
+          {
+            "id": "t15",
+            "text": ".",
+            "selectable": false
+          }
         ]
       },
       "answer_key_json": {
-        "correct_token_ids": ["t2", "t6", "t8", "t12"]
+        "correct_token_ids": [
+          "t2",
+          "t6",
+          "t8",
+          "t12"
+        ]
       },
       "rationale_json": {
         "en": {
@@ -142,11 +209,11 @@
             "t12": "Correct: Blood glucose 540 mg/dL plus large urine ketones confirm acute diabetic ketoacidosis.",
             "t14": "Incorrect: Temperature 37.3 °C is near-normal and does not indicate immediate instability."
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "Step 1: Eliminate normal baseline facts (immunizations, SpO2 99%, normal temperature).",
             "Step 2: Select the 4 findings representing insulin deficiency, dehydration, metabolic acidosis, and ketonuria."
           ],
-          "archer_high_yield": "Pediatric DKA classic triad: Hyperglycemia (>200 mg/dL) + Metabolic acidosis (pH <7.3, HCO3 <15) + Ketonemia/Ketonuria."
+          "educational_objective": "Pediatric DKA classic triad: Hyperglycemia (>200 mg/dL) + Metabolic acidosis (pH <7.3, HCO3 <15) + Ketonemia/Ketonuria."
         },
         "zh": {
           "summary": "儿童新发 1 型糖尿病合并 DKA 的四大核心线索为：三多一少（多尿、多饮、消瘦）、脱水及低灌注（嗜睡、眼窝凹陷、毛细血管再充盈 3-4 秒）、Kussmaul 深快呼吸伴烂苹果味（代偿性呼出 CO2），以及显著高血糖伴大量尿酮。",
@@ -159,11 +226,11 @@
             "t12": "正确：血糖 540 mg/dL 加大量尿酮直接锁定急性糖尿病酮症酸中毒。",
             "t14": "错误：体温 37.3 °C 无明显异常。"
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "第 1 步：排除正常基础信息（疫苗史、SpO2 99%、体温正常）。",
             "第 2 步：选出代表胰岛素缺乏、脱水休克、酸中毒及酮尿的 4 项危急线索。"
           ],
-          "archer_high_yield": "儿童 DKA 三联征：高血糖（>200 mg/dL）+ 代谢性酸中毒（pH <7.3、HCO3 <15）+ 酮症。"
+          "educational_objective": "儿童 DKA 三联征：高血糖（>200 mg/dL）+ 代谢性酸中毒（pH <7.3、HCO3 <15）+ 酮症。"
         }
       },
       "status": "published"
@@ -180,20 +247,41 @@
       "tags_2026_json": [],
       "difficulty": 0.2,
       "max_score": 5,
-      "source_style": "hybrid_uworld_kaplan_archer",
+      "source_style": "qiyue_original",
       "stem_en": "When caring for a child with DKA, the nurse must differentiate expected acidotic manifestations from life-threatening cerebral edema. Classify each finding as an Expected DKA Finding or a Cerebral Edema Emergency.",
       "ehr_tabs_json": [],
       "content_json": {
         "rows": [
-          {"id": "r1", "label": "Deep, rapid Kussmaul respirations with venous pH 7.16 and pCO2 26 mm Hg"},
-          {"id": "r2", "label": "Sudden severe headache with projectile vomiting and irritability"},
-          {"id": "r3", "label": "Falling heart rate (118 to 68 beats/min) with rising BP (98/60 to 128/84 mm Hg)"},
-          {"id": "r4", "label": "Fruity acetone breath, anion gap 24 mEq/L, and large urine ketones"},
-          {"id": "r5", "label": "Declining pediatric GCS (15 to 12) with sluggish pupillary reaction"}
+          {
+            "id": "r1",
+            "label": "Deep, rapid Kussmaul respirations with venous pH 7.16 and pCO2 26 mm Hg"
+          },
+          {
+            "id": "r2",
+            "label": "Sudden severe headache with projectile vomiting and irritability"
+          },
+          {
+            "id": "r3",
+            "label": "Falling heart rate (118 to 68 beats/min) with rising BP (98/60 to 128/84 mm Hg)"
+          },
+          {
+            "id": "r4",
+            "label": "Fruity acetone breath, anion gap 24 mEq/L, and large urine ketones"
+          },
+          {
+            "id": "r5",
+            "label": "Declining pediatric GCS (15 to 12) with sluggish pupillary reaction"
+          }
         ],
         "columns": [
-          {"id": "expected_dka", "label": "Expected DKA Finding"},
-          {"id": "cerebral_edema", "label": "Cerebral Edema Emergency"}
+          {
+            "id": "expected_dka",
+            "label": "Expected DKA Finding"
+          },
+          {
+            "id": "cerebral_edema",
+            "label": "Cerebral Edema Emergency"
+          }
         ]
       },
       "answer_key_json": {
@@ -215,11 +303,11 @@
             "r4": "Expected DKA: Beta-hydroxybutyrate and acetone accumulation cause an elevated anion gap (>12) and fruity breath.",
             "r5": "Cerebral edema emergency: Acute drop in GCS and sluggish pupils warn of impending brainstem herniation."
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "Step 1: Group metabolic/respiratory acid-base compensation signs under Expected DKA.",
             "Step 2: Group increased ICP / Cushing's triad / neuro decline signs under Cerebral Edema Emergency."
           ],
-          "archer_high_yield": "Leading cause of death in pediatric DKA = CEREBRAL EDEMA! Watch for headache, vomiting, irritability, GCS drop, bradycardia + rising BP (Cushing's triad)."
+          "educational_objective": "Leading cause of death in pediatric DKA = CEREBRAL EDEMA! Watch for headache, vomiting, irritability, GCS drop, bradycardia + rising BP (Cushing's triad)."
         },
         "zh": {
           "summary": "Kussmaul 呼吸、代偿性低碳酸血症、烂苹果味、高阴离子间隙和酮尿均属于 DKA 典型预期表现；而突发剧烈头痛、喷射性呕吐、GCS 下降/瞳孔迟钝以及库欣三联征（血压升、心率降、呼吸不规则）提示致命的儿童脑水肿。",
@@ -230,11 +318,11 @@
             "r4": "预期 DKA 表现：酮体蓄积导致阴离子间隙升高（>12）与烂苹果口气。",
             "r5": "脑水肿急症：GCS 下降及瞳孔对光反射迟钝警示脑疝风险。"
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "第 1 步：把酸碱代偿与酮体代谢表现归入“预期 DKA”。",
             "第 2 步：把颅内压升高、库欣三联征及神经恶化归入“脑水肿急症”。"
           ],
-          "archer_high_yield": "儿童 DKA 头号死因是脑水肿！盯紧头痛、喷射呕吐、烦躁、GCS 下降与库欣三联征（血压升、心率降）。"
+          "educational_objective": "儿童 DKA 头号死因是脑水肿！盯紧头痛、喷射呕吐、烦躁、GCS 下降与库欣三联征（血压升、心率降）。"
         }
       },
       "status": "published"
@@ -251,7 +339,7 @@
       "tags_2026_json": [],
       "difficulty": 0.3,
       "max_score": 2,
-      "source_style": "hybrid_uworld_kaplan_archer",
+      "source_style": "qiyue_original",
       "stem_en": "Complete the following clinical statement by selecting from the drop-down lists (Triad scoring: the first blank must be correct to earn partial credit for the supporting blanks, which are order-independent).",
       "ehr_tabs_json": [],
       "content_json": {
@@ -261,28 +349,64 @@
           {
             "id": "root",
             "options": [
-              {"id": "cerebral_edema", "text": "cerebral edema"},
-              {"id": "thyroid_storm", "text": "thyroid storm"},
-              {"id": "status_asthmaticus", "text": "status asthmaticus"},
-              {"id": "chronic_htn", "text": "essential hypertension"}
+              {
+                "id": "cerebral_edema",
+                "text": "cerebral edema"
+              },
+              {
+                "id": "thyroid_storm",
+                "text": "thyroid storm"
+              },
+              {
+                "id": "status_asthmaticus",
+                "text": "status asthmaticus"
+              },
+              {
+                "id": "chronic_htn",
+                "text": "essential hypertension"
+              }
             ]
           },
           {
             "id": "supp_1",
             "options": [
-              {"id": "rapid_glucose_drop", "text": "IV insulin boluses or rapid glucose drops > 100 mg/dL/hr"},
-              {"id": "excess_hypotonic", "text": "excessive rapid fluid boluses or early hypotonic fluids"},
-              {"id": "hourly_neuro", "text": "hourly pediatric Glasgow Coma Scale neurologic checks"},
-              {"id": "k_with_uo", "text": "adding potassium after urine output is confirmed and K+ is < 5.0 mEq/L"}
+              {
+                "id": "rapid_glucose_drop",
+                "text": "IV insulin boluses or rapid glucose drops > 100 mg/dL/hr"
+              },
+              {
+                "id": "excess_hypotonic",
+                "text": "excessive rapid fluid boluses or early hypotonic fluids"
+              },
+              {
+                "id": "hourly_neuro",
+                "text": "hourly pediatric Glasgow Coma Scale neurologic checks"
+              },
+              {
+                "id": "k_with_uo",
+                "text": "adding potassium after urine output is confirmed and K+ is < 5.0 mEq/L"
+              }
             ]
           },
           {
             "id": "supp_2",
             "options": [
-              {"id": "rapid_glucose_drop", "text": "IV insulin boluses or rapid glucose drops > 100 mg/dL/hr"},
-              {"id": "excess_hypotonic", "text": "excessive rapid fluid boluses or early hypotonic fluids"},
-              {"id": "hourly_neuro", "text": "hourly pediatric Glasgow Coma Scale neurologic checks"},
-              {"id": "k_with_uo", "text": "adding potassium after urine output is confirmed and K+ is < 5.0 mEq/L"}
+              {
+                "id": "rapid_glucose_drop",
+                "text": "IV insulin boluses or rapid glucose drops > 100 mg/dL/hr"
+              },
+              {
+                "id": "excess_hypotonic",
+                "text": "excessive rapid fluid boluses or early hypotonic fluids"
+              },
+              {
+                "id": "hourly_neuro",
+                "text": "hourly pediatric Glasgow Coma Scale neurologic checks"
+              },
+              {
+                "id": "k_with_uo",
+                "text": "adding potassium after urine output is confirmed and K+ is < 5.0 mEq/L"
+              }
             ]
           }
         ]
@@ -292,8 +416,14 @@
         "root_blank_id": "root",
         "root_correct_id": "cerebral_edema",
         "order_independent_supporting": true,
-        "supporting_blank_ids": ["supp_1", "supp_2"],
-        "supporting_correct_ids": ["rapid_glucose_drop", "excess_hypotonic"]
+        "supporting_blank_ids": [
+          "supp_1",
+          "supp_2"
+        ],
+        "supporting_correct_ids": [
+          "rapid_glucose_drop",
+          "excess_hypotonic"
+        ]
       },
       "rationale_json": {
         "en": {
@@ -303,11 +433,11 @@
             "supp_1": "Avoid rapid osmotic drops from insulin boluses/steep glucose falls AND avoid excessive/hypotonic fluids. Hourly GCS checks and proper K+ replacement are safe standard care.",
             "supp_2": "Both supporting blanks accept either osmotic risk factor in any order (order-independent triad scoring)."
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "Step 1: Anchor the lethal pediatric DKA complication (cerebral edema).",
             "Step 2: Select the two iatrogenic actions that rapidly drop serum osmolality and drive water into brain cells."
           ],
-          "archer_high_yield": "Go SLOW in pediatric DKA! NO IV insulin bolus, NO routine bicarb, NO excess/hypotonic fluids early—slow osmotic shifts save the brain."
+          "educational_objective": "Go SLOW in pediatric DKA! NO IV insulin bolus, NO routine bicarb, NO excess/hypotonic fluids early—slow osmotic shifts save the brain."
         },
         "zh": {
           "summary": "儿童 DKA 脑水肿的核心诱因是血浆渗透压下降过快，导致自由水涌入脑细胞。预防关键在于：严禁静脉推注胰岛素冲击（控制降糖速度 <=75-100 mg/dL/hr）以及避免早期过快过量或使用低渗液体。每小时 GCS 评估和达标后补钾均为安全保护措施。",
@@ -316,11 +446,11 @@
             "supp_1": "应避免“胰岛素冲击/降糖过快”和“过快补液/过早低渗液”两大渗透压骤降诱因。",
             "supp_2": "两个支持项不限顺序（Triad 主因正确后每选对 1 个支持项得 1 分，满分 2 分）。"
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "第 1 步：锁定儿童 DKA 最致命的治疗相关并发症（脑水肿）。",
             "第 2 步：选出两项会导致血浆渗透压骤降、水分入脑的医源性危险操作。"
           ],
-          "archer_high_yield": "儿童 DKA 切记一个“慢”字：不推注胰岛素、不常规推碱、不早期过快低渗补液！"
+          "educational_objective": "儿童 DKA 切记一个“慢”字：不推注胰岛素、不常规推碱、不早期过快低渗补液！"
         }
       },
       "status": "published"
@@ -337,21 +467,40 @@
       "tags_2026_json": [],
       "difficulty": 0.2,
       "max_score": 3,
-      "source_style": "hybrid_uworld_kaplan_archer",
+      "source_style": "qiyue_original",
       "stem_en": "Review the 1100 Pediatric DKA Care Plan and labs (glucose 398 mg/dL, pH 7.24, K+ 3.6 mEq/L, urine output 35 mL/hr). Which 3 interventions are appropriate in standard pediatric DKA management? Select 3 options.",
       "ehr_tabs_json": [],
       "content_json": {
         "select_count": 3,
         "options": [
-          {"id": "a", "text": "Initiate isotonic 0.9% NaCl crystalloid resuscitation prior to starting the insulin infusion."},
-          {"id": "b", "text": "Infuse continuous low-dose regular insulin (0.05-0.1 units/kg/hr) without an IV insulin bolus."},
-          {"id": "c", "text": "Add potassium to IV fluids now that urine output is confirmed and serum K+ is < 5.0-5.5 mEq/L."},
-          {"id": "d", "text": "Give a rapid 0.1 units/kg IV regular insulin bolus to normalize blood glucose within 1 hour."},
-          {"id": "e", "text": "Administer sodium bicarbonate IV push routinely for venous pH 7.24."}
+          {
+            "id": "a",
+            "text": "Initiate isotonic 0.9% NaCl crystalloid resuscitation prior to starting the insulin infusion."
+          },
+          {
+            "id": "b",
+            "text": "Infuse continuous low-dose regular insulin (0.05-0.1 units/kg/hr) without an IV insulin bolus."
+          },
+          {
+            "id": "c",
+            "text": "Add potassium to IV fluids now that urine output is confirmed and serum K+ is < 5.0-5.5 mEq/L."
+          },
+          {
+            "id": "d",
+            "text": "Give a rapid 0.1 units/kg IV regular insulin bolus to normalize blood glucose within 1 hour."
+          },
+          {
+            "id": "e",
+            "text": "Administer sodium bicarbonate IV push routinely for venous pH 7.24."
+          }
         ]
       },
       "answer_key_json": {
-        "correct_ids": ["a", "b", "c"]
+        "correct_ids": [
+          "a",
+          "b",
+          "c"
+        ]
       },
       "rationale_json": {
         "en": {
@@ -363,11 +512,11 @@
             "d": "Incorrect: IV insulin boluses sharply increase cerebral edema and hypokalemia risk in children.",
             "e": "Incorrect: Routine sodium bicarbonate is contraindicated in pediatric DKA (reserved only for life-threatening hyperkalemia or severe pH < 6.9 with hemodynamic instability) due to paradoxical CNS acidosis and cerebral edema risk."
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "Step 1: Recall DKA order: Fluids (0.9% NaCl) FIRST -> Regular insulin drip (NO bolus) -> Potassium once peeing -> Add Dextrose at 250-300 mg/dL.",
             "Step 2: Eliminate dangerous pediatric DKA traps (insulin bolus, routine sodium bicarbonate)."
           ],
-          "archer_high_yield": "Pediatric DKA rule of 3: 1) Isotonic fluids FIRST; 2) Regular insulin drip (NO bolus); 3) 'No pee, no K' (add K+ once UO confirmed & K+ < 5.0-5.5)!"
+          "educational_objective": "Pediatric DKA rule of 3: 1) Isotonic fluids FIRST; 2) Regular insulin drip (NO bolus); 3) 'No pee, no K' (add K+ once UO confirmed & K+ < 5.0-5.5)!"
         },
         "zh": {
           "summary": "儿童 DKA 标准治疗顺序为：先用等渗生理盐水扩容，再开启低剂量普通胰岛素持续静滴（不推注冲击），确认有尿且血钾 <5.0-5.5 mEq/L 后补钾（防胰岛素把钾赶入细胞内引起致命低钾）。pH 7.24 绝不常规使用碳酸氢钠。",
@@ -378,11 +527,11 @@
             "d": "错误：静脉推注胰岛素冲击会大幅增加脑水肿与严重低钾风险。",
             "e": "错误：碳酸氢钠会加重反常性中枢酸中毒、脑水肿与低钾，禁常规用于儿童 DKA。"
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "第 1 步：背牢顺序——先盐水 -> 低剂量普通胰岛素滴注（不推注）-> 有尿补钾 -> 血糖 250-300 加糖。",
             "第 2 步：剔除致命陷阱（胰岛素冲击、常规推注碳酸氢钠）。"
           ],
-          "archer_high_yield": "口诀：先扩容、不推胰岛素、无尿不补钾（有尿且 K+ < 5.0-5.5 立刻补钾）！"
+          "educational_objective": "口诀：先扩容、不推胰岛素、无尿不补钾（有尿且 K+ < 5.0-5.5 立刻补钾）！"
         }
       },
       "status": "published"
@@ -399,7 +548,7 @@
       "tags_2026_json": [],
       "difficulty": 0.6,
       "max_score": 5,
-      "source_style": "hybrid_uworld_kaplan_archer",
+      "source_style": "qiyue_original",
       "stem_en": "Review the 1230 acute deterioration entries. Complete the Bow-Tie diagram by selecting 1 Condition Most Likely, 2 Actions to Take, and 2 Parameters to Monitor.",
       "ehr_tabs_json": [],
       "content_json": {
@@ -407,28 +556,70 @@
         "actions_prompt": "Actions to Take (Select 2)",
         "parameters_prompt": "Parameters to Monitor (Select 2)",
         "conditions": [
-          {"id": "cerebral_edema", "text": "Acute cerebral edema"},
-          {"id": "hypoglycemia", "text": "Simple hypoglycemia"},
-          {"id": "hyperkalemia", "text": "Acute severe hyperkalemia"},
-          {"id": "constipation", "text": "Opioid-induced constipation"}
+          {
+            "id": "cerebral_edema",
+            "text": "Acute cerebral edema"
+          },
+          {
+            "id": "hypoglycemia",
+            "text": "Simple hypoglycemia"
+          },
+          {
+            "id": "hyperkalemia",
+            "text": "Acute severe hyperkalemia"
+          },
+          {
+            "id": "constipation",
+            "text": "Opioid-induced constipation"
+          }
         ],
         "actions": [
-          {"id": "mannitol_hts", "text": "Administer IV mannitol (0.5-1 g/kg) or 3% hypertonic saline as prescribed"},
-          {"id": "hob_30", "text": "Elevate head of bed 30°, keep head midline, and reduce IV fluid rate"},
-          {"id": "hypotonic_bolus", "text": "Administer a rapid 20 mL/kg 0.45% NaCl bolus"},
-          {"id": "trendelenburg", "text": "Place the child in Trendelenburg position"}
+          {
+            "id": "mannitol_hts",
+            "text": "Administer IV mannitol (0.5-1 g/kg) or 3% hypertonic saline as prescribed"
+          },
+          {
+            "id": "hob_30",
+            "text": "Elevate head of bed 30°, keep head midline, and reduce IV fluid rate"
+          },
+          {
+            "id": "hypotonic_bolus",
+            "text": "Administer a rapid 20 mL/kg 0.45% NaCl bolus"
+          },
+          {
+            "id": "trendelenburg",
+            "text": "Place the child in Trendelenburg position"
+          }
         ],
         "parameters": [
-          {"id": "neuro_gcs", "text": "Serial pediatric GCS, pupillary reactivity, and headache/emesis"},
-          {"id": "vs_cushing", "text": "Continuous cardiorespiratory monitoring for Cushing's triad (BP, HR, RR)"},
-          {"id": "hba1c", "text": "Hemoglobin A1c every 2 hours"},
-          {"id": "knee_circ", "text": "Bilateral knee circumference every 4 hours"}
+          {
+            "id": "neuro_gcs",
+            "text": "Serial pediatric GCS, pupillary reactivity, and headache/emesis"
+          },
+          {
+            "id": "vs_cushing",
+            "text": "Continuous cardiorespiratory monitoring for Cushing's triad (BP, HR, RR)"
+          },
+          {
+            "id": "hba1c",
+            "text": "Hemoglobin A1c every 2 hours"
+          },
+          {
+            "id": "knee_circ",
+            "text": "Bilateral knee circumference every 4 hours"
+          }
         ]
       },
       "answer_key_json": {
         "condition_id": "cerebral_edema",
-        "action_ids": ["mannitol_hts", "hob_30"],
-        "parameter_ids": ["neuro_gcs", "vs_cushing"]
+        "action_ids": [
+          "mannitol_hts",
+          "hob_30"
+        ],
+        "parameter_ids": [
+          "neuro_gcs",
+          "vs_cushing"
+        ]
       },
       "rationale_json": {
         "en": {
@@ -438,12 +629,12 @@
             "actions": "Hyperosmolar therapy (mannitol or 3% NaCl) draws water out of brain parenchyma; HOB 30° midline promotes venous drainage while reducing IV fluids prevents worsening edema. Hypotonic boluses and Trendelenburg catastrophically increase ICP.",
             "parameters": "Frequent neuro/GCS/pupil checks and continuous BP/HR/RR monitoring detect herniation progression or response to mannitol."
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "Step 1: Anchor the middle emergency (acute cerebral edema).",
             "Step 2: Left side = reduce ICP immediately (mannitol/3% NaCl + HOB 30° midline/reduce fluids).",
             "Step 3: Right side = track ICP indicators (GCS/pupils + Cushing's vital signs)."
           ],
-          "archer_high_yield": "Cerebral edema rescue: HOB 30° midline + CUT IV fluids by ~1/3 + IV Mannitol (0.5-1 g/kg) or 3% Hypertonic Saline!"
+          "educational_objective": "Cerebral edema rescue: HOB 30° midline + CUT IV fluids by ~1/3 + IV Mannitol (0.5-1 g/kg) or 3% Hypertonic Saline!"
         },
         "zh": {
           "summary": "突发烦躁、头痛、喷射呕吐、GCS 从 15 降至 12、瞳孔迟钝伴库欣三联征（BP 升至 128/84、HR 降至 68、呼吸不规则）提示急性脑水肿。急救措施包括床头抬高 30° 保持头居中并减少输液速度、遵医嘱给高渗脱水药（甘露醇或 3% 高渗盐水），同时严密监测 GCS/瞳孔和生命体征。",
@@ -452,12 +643,12 @@
             "actions": "甘露醇/3% 盐水把水份从脑组织拉回血管；床头 30° 居中促进静脉回流，减慢补液防加重水肿。低渗快补和头低脚高位会瞬间升高颅内压致命。",
             "parameters": "连续追踪 GCS/瞳孔及血压、心率、呼吸可及时判断脑疝进展与脱水疗效。"
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "第 1 步：锁定中央急症（急性脑水肿）。",
             "第 2 步：左侧双动作降颅压（甘露醇/高渗盐水 + 床头 30° 居中减液）。",
             "第 3 步：右侧双监测盯指标（GCS/瞳孔 + 库欣三联征）。"
           ],
-          "archer_high_yield": "脑水肿抢救：床头抬高 30° 头居中 + 减慢静脉输液 + 甘露醇（0.5-1 g/kg）或 3% 高渗盐水！"
+          "educational_objective": "脑水肿抢救：床头抬高 30° 头居中 + 减慢静脉输液 + 甘露醇（0.5-1 g/kg）或 3% 高渗盐水！"
         }
       },
       "status": "published"
@@ -471,24 +662,49 @@
       "client_needs_code": "SIPC",
       "specialty": "Pediatrics",
       "cjmm_step": "evaluate_outcomes",
-      "tags_2026_json": ["infection_prevention"],
+      "tags_2026_json": [
+        "infection_prevention"
+      ],
       "difficulty": -0.1,
       "max_score": 4,
-      "source_style": "hybrid_uworld_kaplan_archer",
+      "source_style": "qiyue_original",
       "stem_en": "Review the Next Day 0900 discharge education notes. Which statements or actions by the child and mother demonstrate EFFECTIVE learning and infection prevention? Select all that apply.",
       "ehr_tabs_json": [],
       "content_json": {
         "options": [
-          {"id": "a", "text": "The mother states she will continue giving basal insulin during sick days and check blood glucose and ketones every 2-4 hours."},
-          {"id": "b", "text": "The child places used insulin pen needles and lancets immediately into a puncture-resistant sharps container without recapping."},
-          {"id": "c", "text": "The child performs hand hygiene, cleans the skin with alcohol, lets it dry completely, and rotates injection sites for each dose."},
-          {"id": "d", "text": "The family knows to contact the diabetes team promptly for persistent vomiting, moderate-to-large ketones, or inability to keep fluids down."},
-          {"id": "e", "text": "The mother plans to skip all insulin whenever the child has a cold and poor appetite."},
-          {"id": "f", "text": "The child states he will rinse and reuse the same insulin pen needle for 5 days to reduce supply costs."}
+          {
+            "id": "a",
+            "text": "The mother states she will continue giving basal insulin during sick days and check blood glucose and ketones every 2-4 hours."
+          },
+          {
+            "id": "b",
+            "text": "The child places used insulin pen needles and lancets immediately into a puncture-resistant sharps container without recapping."
+          },
+          {
+            "id": "c",
+            "text": "The child performs hand hygiene, cleans the skin with alcohol, lets it dry completely, and rotates injection sites for each dose."
+          },
+          {
+            "id": "d",
+            "text": "The family knows to contact the diabetes team promptly for persistent vomiting, moderate-to-large ketones, or inability to keep fluids down."
+          },
+          {
+            "id": "e",
+            "text": "The mother plans to skip all insulin whenever the child has a cold and poor appetite."
+          },
+          {
+            "id": "f",
+            "text": "The child states he will rinse and reuse the same insulin pen needle for 5 days to reduce supply costs."
+          }
         ]
       },
       "answer_key_json": {
-        "correct_ids": ["a", "b", "c", "d"]
+        "correct_ids": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
       },
       "rationale_json": {
         "en": {
@@ -501,11 +717,11 @@
             "e": "Incorrect: Holding all insulin during illness is the #1 trigger of recurrent DKA.",
             "f": "Incorrect: Reusing needles increases bacterial contamination, infection, dull-needle trauma, and lipohypertrophy."
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "Step 1: Verify sick-day survival rule (NEVER stop basal insulin; check ketones q2-4h).",
             "Step 2: Check infection prevention basics (hand hygiene, single-use sterile needles, rigid sharps box, no recapping)."
           ],
-          "archer_high_yield": "Type 1 DM sick-day rule: NEVER stop basal insulin! Check glucose + ketones q2-4h, hydrate, and ALWAYS use a new needle + rigid sharps container."
+          "educational_objective": "Type 1 DM sick-day rule: NEVER stop basal insulin! Check glucose + ketones q2-4h, hydrate, and ALWAYS use a new needle + rigid sharps container."
         },
         "zh": {
           "summary": "安全的居家糖尿病管理包括：生病期间绝不停基础胰岛素并每 2-4 小时测血糖和酮体、持续呕吐或中重度酮体及时联系医生、不回套针帽并立即丢入防刺锐器盒，以及做好手卫生、酒精待干消毒和部位轮换防感染。",
@@ -517,11 +733,11 @@
             "e": "错误：感冒胃口差就停用全部胰岛素是 DKA 复发的最常见原因。",
             "f": "错误：重复使用针头会导致细菌感染、注射疼痛及皮下脂肪增生。"
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "第 1 步：核对生病日铁律（绝不停基础胰岛素、每 2-4h 测酮体）。",
             "第 2 步：核对感染防控（手卫生、一针一换、不回套、硬质锐器盒）。"
           ],
-          "archer_high_yield": "1 型糖尿病生病日口诀：基础胰岛素绝不停，2-4 小时查血糖酮体；一针一换不回套！"
+          "educational_objective": "1 型糖尿病生病日口诀：基础胰岛素绝不停，2-4 小时查血糖酮体；一针一换不回套！"
         }
       },
       "status": "published"

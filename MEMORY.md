@@ -2,7 +2,7 @@
 
 ## 1. 已确认的用户需求（2026-12-22）
 1. **使用对象**：老师与学员双角色都要使用（老师管题库/Excel与JSON导入导出/审核/编题/管学员/看全班报表与班级对比；学员刷题/智能补弱/准备度评估/CAT模考/打印PDF成绩单/错题本）。
-2. **题库来源**：用户无现成题库，全部由本项目按 2026 年 4 月 Test Plan 原创编写（融合 UWorld / Kaplan / Archer 风格），并内置 Excel 与 JSON 双轨导入导出流水线。
+2. **题库来源**：用户无现成题库，全部由本项目按 2026 年 4 月 Test Plan 原创编写（含逐项深度解析、临床推理思维导图与知识点总结），并内置 Excel 与 JSON 双轨导入导出流水线。
 3. **语言模式**：考试过程 100% 英文模拟真考；解析默认英文，提供一键切换中文翻译开关。
 4. **启动体验**：Windows 双击 `一键启动.bat` 一键启动前后端并自动打开浏览器，支持按回车安全关闭。
 
@@ -24,6 +24,7 @@
 ## 5. 验证记录、在线地址与默认配置
 - **品牌名称**：`启悦国际NCLEX-RN 考试模拟题库与CAT考评系统`（EN：`Qiyue International NCLEX-RN Exam QBank & CAT Assessment System`）
 - **界面优化（2026-12-26）**：学员端默认全英文并支持顶栏一键切换 `中文 / EN`；清理全部解释性文字与商业品牌字样；`日常练习专区` + `按考试大纲test plan子类筛选`；新增 `EhrContentRenderer` 自动将电子病历管道符趋势/体征渲染为可横向滚动 HTML `<table>`（含 10 列 `CASE-CHF-04`）；新增 **630 词条**护理医学词库 + MyMemory 在线兜底 + `dictionaryapi.dev` 音标 + `speechSynthesis` 发音 + `DictionaryModal` + 默认开启的 `SelectionTranslator` 划词翻译浮窗。
+- **解析与排版升级（2026-12-26）**：全仓彻底清除第三方题库品牌字眼（`rationale_json` 字段统一升级为 `clinical_decision_steps` 与 `educational_objective`，`source_style` 统一为 `qiyue_original`，老本地库与浏览器缓存自动无损迁移）；新增 `NursingTimeText` 对全部护理记录、表格时间列、题干及高亮标题中的 24 小时制护理时间精准加粗（零误标年份/单位）；重构 `RationalePanel`（全选项逐项对错分析 + 真实选项/病历文本 + 学员选择对比 + 可视化临床推理思维导图 + 知识点总结）。
 - **GitHub 仓库**：`https://github.com/georgewithtaylor-dev/nclex-rn-2026`（公开仓库，`master` 分支源码，`gh-pages` 分支静态发布）
 - **公开网页体验版**：`https://georgewithtaylor-dev.github.io/nclex-rn-2026/`（`VITE_STATIC_MODE=true` 浏览器端内置引擎 + `HashRouter`，含 180 题/5 病例/CAT/双语解析/JSON 导入导出，数据存于浏览器 `localStorage`；含 `Dockerfile` 与 `render.yaml` 供日后上云共享数据库）
 - 后端全量测试：`uv run --directory backend pytest -v` → **23 passed**（含 180 题全量评分回环与强/弱/临界全长 CAT 仿真）

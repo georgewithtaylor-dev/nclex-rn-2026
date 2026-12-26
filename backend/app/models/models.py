@@ -71,7 +71,7 @@ class Question(Base):
     content_json: Mapped[dict] = mapped_column(JSON, nullable=False, default=dict)
     answer_key_json: Mapped[dict] = mapped_column(JSON, nullable=False, default=dict)
     rationale_json: Mapped[dict] = mapped_column(JSON, nullable=False, default=dict)
-    source_style: Mapped[str] = mapped_column(String(64), nullable=False, default="hybrid_uworld_kaplan_archer")
+    source_style: Mapped[str] = mapped_column(String(64), nullable=False, default="qiyue_original")
     status: Mapped[str] = mapped_column(String(20), nullable=False, default="draft", index=True)
     created_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)

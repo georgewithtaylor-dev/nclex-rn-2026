@@ -102,11 +102,11 @@
           "supp_1": "Positive Chvostek sign (facial twitching upon tapping the facial nerve) indicates neuromuscular irritability.",
           "supp_2": "Positive Trousseau sign (carpopedal spasm upon BP cuff inflation) is an even more specific sign of hypocalcemia."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Post-thyroidectomy + tingling = think PARATHYROID → LOW calcium first.",
           "Step 2: Triad scoring warning: verify the root blank carefully because a wrong root zeroes out the entire 2 points!"
         ],
-        "archer_high_yield": "Hypocalcemia CATS mnemonic: Convulsions, Arrhythmias, Tetany (Trousseau & Chvostek), Stridor/Spasms. Keep IV calcium gluconate at bedside!"
+        "educational_objective": "Hypocalcemia CATS mnemonic: Convulsions, Arrhythmias, Tetany (Trousseau & Chvostek), Stridor/Spasms. Keep IV calcium gluconate at bedside!"
       },
       "zh": {
         "summary": "甲状腺全切术可能误伤甲状旁腺导致甲状旁腺激素下降，引发急性低钙血症。口周与指尖麻木是手足搐搦前兆，需检查 Chvostek 征和 Trousseau 征。官方三元关联题（Triad）规则：**主因空必须答对**才计分；主因对后每选对 1 个支持项得 1 分（满分 2 分）。",
@@ -115,14 +115,15 @@
           "supp_1": "Chvostek 征阳性（轻叩面神经出现面部抽搐）提示神经肌肉兴奋性增高。",
           "supp_2": "Trousseau 征阳性（血压袖带加压诱发腕足痉挛）是更特异的低钙征象。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：甲状腺术后 + 口周指尖发麻 = 第一时间想到低钙血症。",
           "第 2 步：Triad 题型核心提醒：宁可多花 10 秒检查主因空，因为主因一错整题 0 分！"
         ],
-        "archer_high_yield": "低钙血症口诀 CATS：抽搐、心律失常、手足搐搦（Chvostek/Trousseau 阳性）、喉痉挛。床旁备好葡萄糖酸钙！"
+        "educational_objective": "低钙血症口诀 CATS：抽搐、心律失常、手足搐搦（Chvostek/Trousseau 阳性）、喉痉挛。床旁备好葡萄糖酸钙！"
       }
     },
-    "status": "published"
+    "status": "published",
+    "source_style": "qiyue_original"
   },
   {
     "code": "Q-RRP-002",
@@ -168,11 +169,11 @@
           "c": "Correct: Normal pH leaning acidic (< 7.40) + high PaCO2 + compensating high HCO3- = fully compensated respiratory acidosis.",
           "d": "Incorrect: Metabolic alkalosis would show pH leaning alkalotic (> 7.40) with primary HCO3- elevation."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Look at pH vs 7.40 (7.36 is NORMAL, acidic side → likely fully compensated acidosis!).",
           "Step 2: Match whichever system matches acidic (high PaCO2 = respiratory); confirm opposite system is compensating (high HCO3-)."
         ],
-        "archer_high_yield": "ABG tic-tac-toe rule: Normal pH (7.35–7.45) with abnormal CO2 & HCO3- = FULLY compensated! Split at 7.40 to find the primary culprit!"
+        "educational_objective": "ABG tic-tac-toe rule: Normal pH (7.35–7.45) with abnormal CO2 & HCO3- = FULLY compensated! Split at 7.40 to find the primary culprit!"
       },
       "zh": {
         "summary": "按血气分析三步法：① **pH 7.36** 回到正常范围（7.35–7.45）但偏向酸侧（< 7.40），说明存在**完全代偿**；② **PaCO2 58 mm Hg** 显著升高（偏酸，参考 35–45），与 pH 偏向一致，锁死原发为**呼吸性酸中毒**；③ **HCO3- 32 mEq/L** 升高（偏碱，参考 22–26），成功将 pH 拉回正常区间，典型见于慢性 COPD 患者。",
@@ -182,14 +183,14 @@
           "c": "正确：pH 正常偏酸 + PaCO2↑ + HCO3-↑ = 完全代偿性呼吸性酸中毒。",
           "d": "错误：代谢性碱中毒的 pH 应偏向碱侧（> 7.40）。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：pH 落在 7.35–7.45 但两项指标都异常 → 秒选“完全代偿”。",
           "第 2 步：以 7.40 为分界线看偏酸还是偏碱，找出与 pH 同向的系统（CO2 偏酸 → 呼酸）。"
         ],
-        "archer_high_yield": "血气口诀：pH 正常（以 7.40 划线）+ 双指标异常 = 完全代偿！ROME：呼相反、代相同。"
+        "educational_objective": "血气口诀：pH 正常（以 7.40 划线）+ 双指标异常 = 完全代偿！ROME：呼相反、代相同。"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -236,11 +237,11 @@
           "c": "Incorrect: Gargling and solid foods are strictly unsafe before protective reflexes recover.",
           "d": "Incorrect: Flat supine positioning is for post-lumbar puncture (not bronchoscopy); semi-Fowler's promotes easy breathing and airway safety."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Recall bronchoscopy uses throat numbing spray → major hazard is ASPIRATION.",
           "Step 2: Apply Airway safety: NPO until gag/cough reflex returns (then start with small sips of clear water)."
         ],
-        "archer_high_yield": "Post-bronchoscopy / EGD / TEE priority: NPO until GAG reflex returns! Watch for laryngospasm, pneumothorax, or bright red bleeding."
+        "educational_objective": "Post-bronchoscopy / EGD / TEE priority: NPO until GAG reflex returns! Watch for laryngospasm, pneumothorax, or bright red bleeding."
       },
       "zh": {
         "summary": "支气管镜检查时使用局部咽喉麻醉喷雾（利多卡因）会暂时屏蔽吞咽与呛咳保护反射。术后首要安全重点是**防误吸**——在确认**咽反射（Gag reflex）与咳嗽反射完全恢复之前必须严格禁食禁水（NPO）**。术后轻度咽痛和少量血丝痰（若行活检）属预期，但大量咯血、喉鸣或呼吸困难需立即抢救。",
@@ -250,14 +251,14 @@
           "c": "错误：温盐水漱口与普食在咽麻未退时均高度危险。",
           "d": "错误：平卧 12 小时并非支气管镜常规（而是腰穿防头痛），半卧位更利于呼吸与防误吸。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：想到咽部局麻喷雾 → 第一风险是误吸。",
           "第 2 步：ABC 气道优先——确认咽反射回来前严格 NPO。"
         ],
-        "archer_high_yield": "支气管镜 / 胃镜 / 食道超声术后铁律：咽反射恢复前严禁喝水进食（防误吸）！"
+        "educational_objective": "支气管镜 / 胃镜 / 食道超声术后铁律：咽反射恢复前严禁喝水进食（防误吸）！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -304,11 +305,11 @@
           "c": "Incorrect: Iodinated contrast affects renal tubules, not pancreatic beta cells.",
           "d": "Incorrect: Evidence shows shellfish allergy is NOT an iodine allergy; the key question is prior reaction to iodinated contrast itself."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Spot the classic NCLEX combo: IV iodinated contrast + Metformin = LACTIC ACIDOSIS via kidney injury.",
           "Step 2: Always check baseline Cr/eGFR, clarify holding metformin 48 hr post-contrast, and hydrate."
         ],
-        "archer_high_yield": "IV Contrast + Metformin: Hold metformin at/before scan and 48 hrs AFTER until Cr/eGFR is verified normal! Risk = Lactic Acidosis!"
+        "educational_objective": "IV Contrast + Metformin: Hold metformin at/before scan and 48 hrs AFTER until Cr/eGFR is verified normal! Risk = Lactic Acidosis!"
       },
       "zh": {
         "summary": "含碘静脉造影剂可能引发急性造影剂相关肾损伤，而二甲双胍完全经肾排泄；肾功能一旦波动会导致二甲双胍蓄积并诱发致命的**乳酸酸中毒**！检查前务必核对基线肌酐/eGFR，按医嘱暂停二甲双胍并在造影后继续停药 **48 小时**、复查肾功能稳定后再恢复用药。补充：海鲜过敏源于蛋白而非碘，筛查重点是既往有无造影剂过敏史。",
@@ -318,14 +319,14 @@
           "c": "错误：造影剂损伤的是肾小管，不会破坏胰岛细胞。",
           "d": "错误：现代循证指南已明确海鲜过敏不等同于碘造影剂过敏，不能机械拒检，应重点询问既往造影剂反应。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：秒认经典配对——含碘造影剂 + 二甲双胍 = 肾伤诱发乳酸酸中毒。",
           "第 2 步：牢记“查肾功、停药 48 小时、复查正常再吃回、充分水化”。"
         ],
-        "archer_high_yield": "造影剂 + 二甲双胍必考数字：停 48 小时，复查肌酐/eGFR 正常再恢复，头号风险是乳酸酸中毒！"
+        "educational_objective": "造影剂 + 二甲双胍必考数字：停 48 小时，复查肌酐/eGFR 正常再恢复，头号风险是乳酸酸中毒！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -372,11 +373,11 @@
           "c": "Incorrect: Leaving an open sucking chest wound risks catastrophic mediastinal shift and respiratory collapse.",
           "d": "Incorrect: Submerging the end in sterile water applies when the tube stays IN the chest and only disconnects from the collection box—not when pulled out of the chest wall!"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Check WHERE it separated: OUT of the CHEST vs DISCONNECTED from the BOX.",
           "Step 2: OUT of chest = 3-sided sterile occlusive dressing! Disconnected from box = dip end in sterile water!"
         ],
-        "archer_high_yield": "Chest tube emergencies: Pulled OUT of chest → 3-sided occlusive dressing! Disconnected from box → submerge tip in sterile water!"
+        "educational_objective": "Chest tube emergencies: Pulled OUT of chest → 3-sided occlusive dressing! Disconnected from box → submerge tip in sterile water!"
       },
       "zh": {
         "summary": "必须精准区分胸管脱落两大急症：① **整根脱出胸壁**：立即用无菌凡士林/封闭敷料覆盖切口并**只贴三边**（形成单向活瓣：吸气不进气、呼气能排气，防张力性气胸！），即刻监护并通知医生；② **仅与水封瓶接口断开（管还在胸里）**：把远端管口迅速插进无菌水 1–2 cm 临时重建水封！绝不可自行将污染的胸管塞回胸腔。",
@@ -386,14 +387,14 @@
           "c": "错误：伤口完全敞开会导致气体随呼吸自由进出胸膜腔，引发呼吸循环衰竭。",
           "d": "错误：泡入无菌水仅适用于“管子仍在胸内、只是尾部脱离引流瓶”的情况。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：先看断在哪里——“掉出胸壁”还是“掉离引流瓶”。",
           "第 2 步：出胸 = 三边封闭敷料；离瓶 = 远端插无菌水。"
         ],
-        "archer_high_yield": "胸管急症必分清：脱出胸壁 → 三边封闭敷料（留一口防张力性气胸）；接头松脱 → 管口插无菌水！"
+        "educational_objective": "胸管急症必分清：脱出胸壁 → 三边封闭敷料（留一口防张力性气胸）；接头松脱 → 管口插无菌水！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -440,11 +441,11 @@
           "c": "Incorrect: Heating pads cause severe burns on poorly perfused skin and increase metabolic oxygen demand of ischemic tissue; waiting 2 hours risks limb loss.",
           "d": "Incorrect: Acute pulse loss is NEVER an expected effect of contrast dye."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Recall post-femoral cath neurovascular 5 Ps (Pain, Pallor, Pulselessness, Paresthesia, Paralysis).",
           "Step 2: Sudden pulse loss = acute arterial occlusion → Doppler + leg straight + immediate notification!"
         ],
-        "archer_high_yield": "Post-femoral cath rules: Leg straight & HOB flat/≤ 30°, check distal pulses/site q15m×4 then q30m, hydrate for contrast! Lost pulse = call MD STAT!"
+        "educational_objective": "Post-femoral cath rules: Leg straight & HOB flat/≤ 30°, check distal pulses/site q15m×4 then q30m, hydrate for contrast! Lost pulse = call MD STAT!"
       },
       "zh": {
         "summary": "经右股动脉心脏导管术后 2 小时出现右下肢突发冰凉、苍白、疼痛伴足背动脉搏动消失（原 2+），提示致命肢体急症——**急性动脉血栓/栓塞**！必须立即用多普勒确认血流、保持患肢伸直制动（严禁屈髋）、并紧急通知手术团队处理。同时术后常规需监测腹股沟出血/血肿（出血则近端加压止血）及突发腰痛伴血压下跌（警惕腹膜后出血）。",
@@ -454,14 +455,14 @@
           "c": "错误：缺血皮肤极易被热水袋烫伤且耗氧增加，更不能等 2 小时复查。",
           "d": "错误：动脉搏动消失绝对不是造影剂预期反应！"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：紧盯术后远端 5P 征（疼痛、苍白、无脉、麻木、瘫痪）。",
           "第 2 步：搏动从有变无 = 急性动脉闭塞 → 多普勒确认 + 伸直制动 + 急报医生。"
         ],
-        "archer_high_yield": "股动脉心导管术后铁律：穿刺腿伸直、床头平或 ≤ 30°、高频查足背动脉与穿刺点、多补水排造影剂；脉搏消失立即叫医生！"
+        "educational_objective": "股动脉心导管术后铁律：穿刺腿伸直、床头平或 ≤ 30°、高频查足背动脉与穿刺点、多补水排造影剂；脉搏消失立即叫医生！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -508,11 +509,11 @@
           "c": "Incorrect: Strict bed rest is required for several hours post-biopsy; avoid heavy lifting/strenuous activity for 1–2 weeks.",
           "d": "Incorrect: Aspirin impairs platelets and worsens hemorrhage! Plus, right shoulder pain post-biopsy warrants prompt assessment for diaphragmatic irritation from bleeding or bile leak."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Recall anatomy (liver is on the RIGHT) and main risk (BLEEDING).",
           "Step 2: Lie ON the biopsy site to compress/tamponade bleeding → RIGHT lateral decubitus!"
         ],
-        "archer_high_yield": "Liver biopsy post-care: Lie on RIGHT side (2+ hrs) with pillow under costal margin! Pre-check PT/INR, platelets, type & screen. NO aspirin/NSAIDs!"
+        "educational_objective": "Liver biopsy post-care: Lie on RIGHT side (2+ hrs) with pillow under costal margin! Pre-check PT/INR, platelets, type & screen. NO aspirin/NSAIDs!"
       },
       "zh": {
         "summary": "肝脏血供极其丰富，穿刺活检后头号并发症是**大出血**。术后必须立即让患者**右侧卧位**（持续 2 小时以上），并在右肋缘下垫小枕头或卷起的毛巾，借自身体重压迫穿刺点达到止血效果。同时密测生命体征（心率↑血压↓）、穿刺敷料及右肩牵涉痛（提示血液/胆汁刺激膈肌）。",
@@ -522,14 +523,14 @@
           "c": "错误：术后必须绝对卧床数小时，且 1–2 周内避免提重物与剧烈活动。",
           "d": "错误：阿司匹林抑制血小板加重出血！且右肩痛需立即评估有无出血或胆漏刺激膈肌。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：结合解剖位置（肝在右）与最大风险（出血）。",
           "第 2 步：压住出血口 → 选择右侧卧位垫枕。"
         ],
-        "archer_high_yield": "肝穿活检金律：术前查凝血/血小板/配血；术后右侧卧压迫 ≥ 2 小时；禁阿司匹林/NSAIDs！"
+        "educational_objective": "肝穿活检金律：术前查凝血/血小板/配血；术后右侧卧压迫 ≥ 2 小时；禁阿司匹林/NSAIDs！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -576,11 +577,11 @@
           "c": "Incorrect: Dry gauze sticks to and damages exposed mucosa; straight legs and high Fowler's increase intra-abdominal strain.",
           "d": "Incorrect: Exposed bowel dries out and necroses rapidly; oral meds violate NPO status before emergency surgery."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Distinguish dehiscence (wound opens, no organs out) from evisceration (organs protruding = SURGICAL EMERGENCY).",
           "Step 2: Cover (moist sterile 0.9% NaCl) + Flex knees (low Fowler's) + NPO + Call surgeon STAT!"
         ],
-        "archer_high_yield": "Evisceration 4-step rule: NEVER push organs in! 1) Warm sterile 0.9% NaCl moist gauze; 2) Low Fowler's + knees flexed; 3) Monitor shock/NPO; 4) Notify surgeon STAT!"
+        "educational_objective": "Evisceration 4-step rule: NEVER push organs in! 1) Warm sterile 0.9% NaCl moist gauze; 2) Low Fowler's + knees flexed; 3) Monitor shock/NPO; 4) Notify surgeon STAT!"
       },
       "zh": {
         "summary": "腹部术后切口裂开伴肠管等内脏脱出称为**内脏脱出（Evisceration）**，属紧急外科危机！正确急救：① 立即用**温热无菌 0.9% 生理盐水浸湿的无菌纱布**轻柔覆盖保护脱出肠管（干纱布会粘连撕裂黏膜）；② 置**低半卧位并屈曲双膝**以松弛腹壁张力；③ 守在床旁禁食水（NPO）、监测休克体征；④ 紧急通知主刀医生回手术室修补。严禁将脱出肠管塞回腹腔！",
@@ -590,14 +591,14 @@
           "c": "错误：干纱布会粘伤暴露肠壁；伸直双腿会加大腹壁张力使裂口进一步扩大。",
           "d": "错误：暴露肠管会迅速干燥坏死，且急诊手术前禁止口服药物。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：区分单纯伤口裂开（Dehiscence）与内脏脱出（Evisceration = 紧急手术）。",
           "第 2 步：严禁回纳 → 湿盐水纱布盖 + 屈膝低半卧 + 禁食水 + 急呼叫医生。"
         ],
-        "archer_high_yield": "内脏脱出四不离：绝不塞回！湿盐水纱布覆盖、低半卧屈膝松张力、NPO 防休克、急call手术室！"
+        "educational_objective": "内脏脱出四不离：绝不塞回！湿盐水纱布覆盖、低半卧屈膝松张力、NPO 防休克、急call手术室！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -659,11 +660,11 @@
           "e": "Incorrect: Flat supine positioning spreads fluid thinly and increases risk of bowel/organ puncture.",
           "f": "Incorrect: A sudden drop in BP signals hypovolemic shock requiring immediate fluid/albumin resuscitation and provider notification."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Pre-paracentesis safety priority = EMPTY BLADDER + baseline weight/girth/VS + upright position.",
           "Step 2: Post-paracentesis safety priority = monitor BP/HR for hypovolemic shift + give IV albumin if ordered."
         ],
-        "archer_high_yield": "Paracentesis: VOID first, sit upright, weigh/measure girth, watch BP ↓, give IV ALBUMIN for large volume! (Thoracentesis: lean over bedside table; ≤ 1–1.5 L max.)"
+        "educational_objective": "Paracentesis: VOID first, sit upright, weigh/measure girth, watch BP ↓, give IV ALBUMIN for large volume! (Thoracentesis: lean over bedside table; ≤ 1–1.5 L max.)"
       },
       "zh": {
         "summary": "腹腔穿刺术（Paracentesis）前核心动作：让患者**排空膀胱**（防误穿膀胱！）、坐位/高半卧位（使腹水靠重力积聚于下腹部）、测基线体重/腹围/生命体征。大量放腹水（> 4–5 L）易引发循环血容量骤降与肝肾综合征，术后需密测血压心率并按医嘱静滴**人血白蛋白**扩容保胶体渗透压。（对比：胸腔穿刺术则靠床旁桌前倾坐位拉开肋间隙，一次通常不超过 1–1.5 L 防复张性肺水肿。）",
@@ -675,14 +676,14 @@
           "e": "错误：全程平卧使液体分散，易误伤腹腔脏器。",
           "f": "错误：血压从 120 跌到 84 属于严重低血容量休克报警，必须立刻干预上报。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：腹穿前必做——先排尿 + 坐位 + 测基线（体重/腹围/生命体征）。",
           "第 2 步：腹穿后必防——低血压休克（按医嘱补白蛋白）及穿刺口渗液。"
         ],
-        "archer_high_yield": "腹穿三宝：先排尿、坐高半卧、大量放液补白蛋白！胸穿要点：抱枕趴桌前倾、单次 ≤ 1–1.5 L。"
+        "educational_objective": "腹穿三宝：先排尿、坐高半卧、大量放液补白蛋白！胸穿要点：抱枕趴桌前倾、单次 ≤ 1–1.5 L。"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -744,11 +745,11 @@
           "e": "Incorrect: Succinylcholine is a primary TRIGGER of MH—giving more is fatal!",
           "f": "Incorrect: MH is a peripheral muscle crisis, NOT a hypothalamic fever; antipyretics like acetaminophen are completely ineffective!"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Spot inhaled anesthetic/succinylcholine + rising EtCO2 (earliest!) + rigidity + temp spike = MH.",
           "Step 2: Stop trigger + 100% O2 + IV DANTROLENE + cool + watch K+ & kidneys."
         ],
-        "archer_high_yield": "Malignant hyperthermia: EARLIEST sign = rising EtCO2 (fever is late!). Triggers = succinylcholine/volatile gases. Antidote = IV DANTROLENE!"
+        "educational_objective": "Malignant hyperthermia: EARLIEST sign = rising EtCO2 (fever is late!). Triggers = succinylcholine/volatile gases. Antidote = IV DANTROLENE!"
       },
       "zh": {
         "summary": "恶性高热（MH）是吸入性全麻药（如七氟烷）或去极化肌松药（琥珀胆碱）诱发的致命性遗传骨骼肌高代谢危机。**最早出现的信号是呼气末二氧化碳（EtCO2）骤升**（高热反而是较晚期表现！）。抢救核心：立即停用诱发药并予 100% 纯氧过度通气、急注特效药**丹曲林钠（Dantrolene）**、快速物理及冷盐水降温，并严密监测高钾、酸中毒、横纹肌溶解及肾功能。",
@@ -760,14 +761,14 @@
           "e": "错误：琥珀胆碱正是恶性高热的罪魁祸首之一，追加等同致命！",
           "f": "错误：恶性高热并非体温中枢发热，退烧药对乙酰氨基酚完全无效，绝不能干等。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：琥珀胆碱/吸入麻药 + EtCO2 暴涨（最早！）+ 肌强直 + 高热 = 恶性高热。",
           "第 2 步：四连急救——停药纯氧、丹曲林、快降温、盯高钾与尿量。"
         ],
-        "archer_high_yield": "恶性高热必考点：最早信号 = EtCO2 飙升（高热出现较晚）；特效解毒药 = 丹曲林（Dantrolene）！禁琥珀胆碱！"
+        "educational_objective": "恶性高热必考点：最早信号 = EtCO2 飙升（高热出现较晚）；特效解毒药 = 丹曲林（Dantrolene）！禁琥珀胆碱！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -824,11 +825,11 @@
           "d": "Incorrect: Clamping a bubbling or active chest tube traps air inside the chest, risking lethal tension pneumothorax!",
           "e": "Incorrect: Routine stripping/milking generates extreme negative pressure that damages lung tissue and increases bleeding."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Distinguish Water-Seal chamber (tidaling OK; continuous bubbling = AIR LEAK) from Suction chamber (gentle bubbling OK).",
           "Step 2: Select 3 safe care actions—avoid clamping and milking (0/1 partial credit, max 3)."
         ],
-        "archer_high_yield": "Chest tube secret: Water-seal tidaling = NORMAL | Continuous bubbling in water-seal = AIR LEAK | Never clamp routinely, never milk/strip!"
+        "educational_objective": "Chest tube secret: Water-seal tidaling = NORMAL | Continuous bubbling in water-seal = AIR LEAK | Never clamp routinely, never milk/strip!"
       },
       "zh": {
         "summary": "胸腔闭式引流安全核心在于看懂**水封瓶（Water-seal chamber）**：随呼吸上下**波动（Tidaling）**代表管路通畅正常（肺完全复张或管道打折堵管时波动消失）；**水封瓶持续剧烈冒气泡 = 漏气（AIR LEAK）！**（对比：湿式负压吸引瓶里持续轻柔冒泡才是正常的。）始终保持引流瓶低于胸腔水平，严禁常规夹管或暴力挤捏管道。",
@@ -839,14 +840,14 @@
           "d": "错误：转运时常规夹管会导致气体滞留胸腔，极易诱发致命的张力性气胸！",
           "e": "错误：暴力捋管/挤压会产生过高负压，损伤娇嫩肺组织并加重出血。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：死盯“哪个腔冒泡”——水封腔持续冒泡 = 漏气；吸引腔轻柔冒泡 = 正常。",
           "第 2 步：拒绝常规夹管与暴力捋管（Select 3 采用 0/1 部分给分）。"
         ],
-        "archer_high_yield": "胸管速记：水封腔波动 = 通畅；水封腔持续冒泡 = 漏气！低于胸腔、不常规夹管、不暴力捋管！"
+        "educational_objective": "胸管速记：水封腔波动 = 通畅；水封腔持续冒泡 = 漏气！低于胸腔、不常规夹管、不暴力捋管！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -903,11 +904,11 @@
           "d": "Incorrect: Standing upright right away worsens CSF leakage and triggers agonizing post-dural puncture headache.",
           "e": "Incorrect: Restricting fluids delays CSF replacement and increases headache severity."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: LP positioning = During ('fetal' curved side) vs After (flat supine!).",
           "Step 2: Main post-LP goal = prevent CSF leak headache (flat + lots of fluids + neuro/site checks)."
         ],
-        "archer_high_yield": "Lumbar puncture: Fetal position during, FLAT + FLUIDS after (prevents post-dural puncture headache)! Check CSF glucose/WBC/protein & puncture site leak."
+        "educational_objective": "Lumbar puncture: Fetal position during, FLAT + FLUIDS after (prevents post-dural puncture headache)! Check CSF glucose/WBC/protein & puncture site leak."
       },
       "zh": {
         "summary": "腰椎穿刺（L3–L4 或 L4–L5 间隙）术前需**排空膀胱**并协助摆成**侧卧蜷曲“虾米位/胎儿位”**（或坐位弓背前倾）以拉开椎间隙。术后头号常见问题是脑脊液漏引起的**低颅压穿刺后头痛**，护理要点为遵医嘱**去枕平卧数小时**、**鼓励多饮水/补液**（加速脑脊液再生），并观察穿刺点有无清亮脑脊液渗漏、下肢肌力感觉及体位性头痛（顽固头痛需硬膜外血贴治疗）。",
@@ -918,14 +919,14 @@
           "d": "错误：术后立刻坐立或下床会显著诱发穿刺后剧烈头痛。",
           "e": "错误：限液反而延缓脑脊液补充并加重头痛。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：区分体位——术中“胎儿虾米位”，术后“平躺”。",
           "第 2 步：盯紧术后防头痛双宝——平卧 + 多补水（Select 3 采用 0/1 部分给分）。"
         ],
-        "archer_high_yield": "腰穿黄金记忆：术中虾米弓背，术后去枕平卧 + 多喝水！警惕清亮漏液与下肢瘫痪。"
+        "educational_objective": "腰穿黄金记忆：术中虾米弓背，术后去枕平卧 + 多喝水！警惕清亮漏液与下肢瘫痪。"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -998,11 +999,11 @@
           "r4": "Both VTach/VFib AND 3rd-degree AV block are lethal emergencies demanding immediate crash-cart/escalation readiness.",
           "r5": "VTach (with pulse): Differentiate VTach WITH a pulse (unstable → synchronized cardioversion) from pulseless VTach (CPR + unsynchronized defibrillation)."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Assess the CLIENT first (pulse? conscious? BP?)—never treat the monitor alone!",
           "Step 2: AFib → stroke risk/anticoagulant | 3rd-degree → pacing | VFib/pulseless VT → CPR + defib | Unstable VT w/ pulse → sync cardioversion."
         ],
-        "archer_high_yield": "Shockable arrest (VFib / pulseless VT) = CPR + UNSYNCHRONIZED Defib! Unstable VT WITH pulse = SYNCHRONIZED Cardioversion! AFib = stroke (anticoagulate)! 3rd-degree block = PACER!"
+        "educational_objective": "Shockable arrest (VFib / pulseless VT) = CPR + UNSYNCHRONIZED Defib! Unstable VT WITH pulse = SYNCHRONIZED Cardioversion! AFib = stroke (anticoagulate)! 3rd-degree block = PACER!"
       },
       "zh": {
         "summary": "心电监护四大天王速判：① **房颤（AFib）**：绝对不规则 R-R、无 P 波，头号远期风险是左心耳血栓致**缺血性脑卒中**（控室率+抗凝）；② **三度房室传导阻滞**：P 波与宽大 QRS 各走各的（完全分离），首选**起搏治疗**（阿托品常无效）；③ **室颤 / 无脉室速**：立刻 **CPR + 非同步电除颤**；④ **有脉室速**：不稳定行**同步电复律**，稳定可用胺碘酮。",
@@ -1013,14 +1014,14 @@
           "r4": "无脉室速/室颤与三度房室传导阻滞均属于高危即刻致命心律，必须抢救车到位。",
           "r5": "对应室速家族核心考点：先摸脉！有脉不稳定行同步电复律，无脉行非同步除颤。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：永远先看人（有没有脉搏、神志与血压），绝不只盯着心电波形治疗！",
           "第 2 步：房颤防卒中、三度上起搏、无脉除颤、有脉不稳定同步复律。"
         ],
-        "archer_high_yield": "心电口诀：房颤绝对不齐防卒中；三度完全脱节上起搏；无脉室速/室颤非同步除颤；有脉不稳定室速同步复律！"
+        "educational_objective": "心电口诀：房颤绝对不齐防卒中；三度完全脱节上起搏；无脉室速/室颤非同步除颤；有脉不稳定室速同步复律！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -1135,11 +1136,11 @@
           "t12": "Incorrect: Serum osmolality 286 mOsm/kg is normal (ref 275–295 mOsm/kg).",
           "t14": "Correct: Troponin 1.42 ng/mL confirms myocardial necrosis/injury, and BNP 1,280 pg/mL signals severe ventricular wall stretch (acute HF exacerbation)."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Scan EVERY lab value quickly against core NCLEX reference ranges.",
           "Step 2: Immediately separate normal distractors (Hgb 13.8, Na+ 139, osmolality 286) from critical action triggers (ANC, platelets, K+/Mg2+, troponin/BNP)."
         ],
-        "archer_high_yield": "Critical thresholds: ANC < 500 (neutropenic fever ≥ 38 °C = emergency!) | Plt < 50k (bleeding precautions) | K+ < 3.5 + Mg2+ < 1.7 (Torsades!) | Troponin > 0.04 (MI!) | BNP > 100 (HF!) | Osmolality 275–295."
+        "educational_objective": "Critical thresholds: ANC < 500 (neutropenic fever ≥ 38 °C = emergency!) | Plt < 50k (bleeding precautions) | K+ < 3.5 + Mg2+ < 1.7 (Torsades!) | Troponin > 0.04 (MI!) | BNP > 100 (HF!) | Osmolality 275–295."
       },
       "zh": {
         "summary": "化验单中有四大危急异常必须立即汇报并采取保护措施：① **重度中性粒细胞缺乏**（WBC 1.8 / ANC 380 < 500/µL → 极高脓毒症风险，落实保护性隔离、体温 ≥ 38.0 °C 即急症！）；② **重度血小板减少**（32 < 50×10³/µL → 严格防出血，禁肌注/NSAIDs/肛温）；③ **低钾伴低镁**（K+ 3.0 + Mg2+ 1.1 → 易发尖端扭转型室速，先补镁钾才好补！）；④ **肌钙蛋白 + BNP 双飙升**（急性心肌损伤 + 急性心衰失代偿！）。",
@@ -1152,14 +1153,14 @@
           "t12": "错误：血浆渗透压 286 mOsm/kg 处于正常范围（275–295）。",
           "t14": "正确：肌钙蛋白 I 1.42 提示心肌坏死/心梗，BNP 1,280 提示重度心衰容量超负荷。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：拿正常参考区间逐个排查，迅速划掉三个正常干扰项（Hgb、Na+、血渗透压）。",
           "第 2 步：精准标亮需要立刻启动抢救或保护性护理的 4 项危急值。"
         ],
-        "archer_high_yield": "危急值红线：ANC < 500（防感染）、Plt < 50k（防出血）、K+ 3.0/Mg2+ 1.1（防室速）、肌钙蛋白 > 0.04（心梗）、BNP > 100（心衰）、渗透压正常 275–295！"
+        "educational_objective": "危急值红线：ANC < 500（防感染）、Plt < 50k（防出血）、K+ 3.0/Mg2+ 1.1（防室速）、肌钙蛋白 > 0.04（心梗）、BNP > 100（心衰）、渗透压正常 275–295！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -1257,11 +1258,11 @@
           "barium_post": "Hydration and laxatives prevent barium impaction and flush out chalky white contrast safely.",
           "perf_red_flag": "Peritoneal signs (rigid abdomen, severe pain, fever) indicate perforation—whereas chalky stool and mild gas passage are expected!"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Colonoscopy prep endpoint = clear/pale yellow liquid (no red/purple Jell-O!).",
           "Step 2: Barium enema rule = Fluids + Laxatives → pass white stools; Severe pain/fever/rigidity = PERFORATION!"
         ],
-        "archer_high_yield": "GI diagnostic pearls: Colonoscopy (clear/yellow prep, NO red/purple liquids, watch for perforation); Barium enema (fluids + laxative, chalky white stool expected 1–3 days!)."
+        "educational_objective": "GI diagnostic pearls: Colonoscopy (clear/yellow prep, NO red/purple liquids, watch for perforation); Barium enema (fluids + laxative, chalky white stool expected 1–3 days!)."
       },
       "zh": {
         "summary": "结肠镜术前需清流质饮食（禁红/紫色饮料以免误认出血！）并服清肠药至排出**清亮或淡黄色液体无粪渣**。钡剂灌肠（Barium enema）术后极易发生钡剂干结粪石梗阻，务必鼓励**多喝水 + 服用缓泻剂**，告知 1–3 天内排出**灰白/粉笔色大便属预期现象**。一旦出现剧烈腹痛、腹肌紧张、发热或停止排气排便，必须高度警惕**肠穿孔或重度梗阻**！",
@@ -1270,14 +1271,14 @@
           "barium_post": "补水加缓泻剂可防止钡剂硬结嵌塞，顺利排出灰白色造影剂。",
           "perf_red_flag": "剧痛、发热、板状腹提示致命肠穿孔；而少量白便与轻微排气属于正常预期反应。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：肠镜合格标准 = 清亮淡黄水样便（避开红紫液体）。",
           "第 2 步：钡灌肠后 = 多水 + 通便（预期排白便）；剧痛发热硬腹 = 肠穿孔急症。"
         ],
-        "archer_high_yield": "下消化道检查对比：肠镜看“淡黄清便禁红紫”；钡灌肠记“补水通便防梗阻，灰白便 1–3 天正常，剧痛发热警惕穿孔”！"
+        "educational_objective": "下消化道检查对比：肠镜看“淡黄清便禁红紫”；钡灌肠记“补水通便防梗阻，灰白便 1–3 天正常，剧痛发热警惕穿孔”！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -1383,11 +1384,11 @@
           "supp_1": "Sudden dyspnea, pleuritic pain, tachycardia, and SpO2 88% reflect acute pulmonary vascular obstruction and V/Q mismatch.",
           "supp_2": "Unilateral warm calf swelling (+4 cm) is a high-scoring Wells DVT cue identifying the embolic source."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Verify the root blank FIRST (Triad rule: wrong root = 0 points total!).",
           "Step 2: Link Virchow's triad (stasis + injury + hypercoagulability) & Wells cues (unilateral DVT + acute hypoxia/pleuritic pain)."
         ],
-        "archer_high_yield": "Virchow's triad = Stasis + Injury + Hypercoagulability. Sudden dyspnea + pleuritic pain + unilateral calf swelling post-ortho = PE! O2 + High Fowler's + Anticoagulate. NEVER massage a DVT!"
+        "educational_objective": "Virchow's triad = Stasis + Injury + Hypercoagulability. Sudden dyspnea + pleuritic pain + unilateral calf swelling post-ortho = PE! O2 + High Fowler's + Anticoagulate. NEVER massage a DVT!"
       },
       "zh": {
         "summary": "Virchow 三联征完美解释血栓形成机制：**血流瘀滞**（骨科术后制动）、**血管内皮损伤**（髋关节置换）及**血液高凝**（口服雌激素避孕药）。高 Wells 评分要素（单侧小腿肿胀差 +4 cm、近期手术、心率 > 100）加上突发呼吸困难、胸膜炎性胸痛及低氧（SpO2 88%），高度锁死**急性肺栓塞（PE）**！急救先予半坐/高半卧位吸氧、紧急汇报、备 CT 肺动脉造影与抗凝（严禁按摩患肢防血栓脱落！）。官方三元题规则：主因必须答对才给支持项分。",
@@ -1396,14 +1397,14 @@
           "supp_1": "突发呼吸困难、胸膜痛、心动过速与 SpO2 88% 反映肺血管栓塞及通气血流比例失调。",
           "supp_2": "单侧小腿肿胀增粗 +4 cm 发热是高权重 Wells 评分线索，直指下肢深静脉血栓（DVT）来源。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：三元关联题（Triad）先死磕主因空——主因错整题直接 0 分！",
           "第 2 步：双证据锁死“急性肺部低氧表现 + 单侧 DVT 血栓源”。"
         ],
-        "archer_high_yield": "Virchow 三联征：瘀滞、内皮伤、高凝！骨科术后突发胸痛气促 = 肺栓塞，先高卧位吸氧，绝不按摩小腿！"
+        "educational_objective": "Virchow 三联征：瘀滞、内皮伤、高凝！骨科术后突发胸痛气促 = 肺栓塞，先高卧位吸氧，绝不按摩小腿！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -1468,11 +1469,11 @@
           "d": "Correct: Never leave an acutely unstable respiratory client alone; continuous cardiopulmonary monitoring tracks rapid decompensation.",
           "e": "Incorrect: Flat positioning worsens dyspnea, and delaying intervention is fatal!"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Read down the trend post-thoracentesis (SpO2 ↓, BP ↓, HR/RR ↑, right absent sounds, trachea shifting LEFT).",
           "Step 2: Tracheal shift away from affected lung + JVD + hypotension = TENSION PNEUMOTHORAX → O2 + High Fowler's + RRT + Needle decompression/chest tube!"
         ],
-        "archer_high_yield": "Tension pneumothorax signs: Absent breath sounds on affected side + JVD + Hypotension + Tracheal deviation AWAY from affected side! Fix: Needle decompression → Chest tube. Thoracentesis limit: ≤ 1–1.5 L!"
+        "educational_objective": "Tension pneumothorax signs: Absent breath sounds on affected side + JVD + Hypotension + Tracheal deviation AWAY from affected side! Fix: Needle decompression → Chest tube. Thoracentesis limit: ≤ 1–1.5 L!"
       },
       "zh": {
         "summary": "右侧胸腔穿刺放液 1,100 mL 后 90 分钟内出现急转直下趋势：血氧暴跌（96→84%）、心率呼吸飙升、血压骤降（124→88 提示阻塞性休克）、右侧呼吸音消失伴鼓音、颈静脉怒张，以及**气管向健侧（左侧）移位**——教科书级**医源性张力性气胸**！立刻给高流量纯氧、高半卧位、呼叫抢救团队，并准备床旁紧急穿刺减压与胸腔闭式引流！（另记：单次胸穿放液一般 ≤ 1–1.5 L 防复张性肺水肿。）",
@@ -1483,14 +1484,14 @@
           "d": "正确：绝不能离开危重患者，持续监护血压、心电、血氧及气管位置。",
           "e": "错误：平卧加剧呼吸窘迫，等到午饭后复查必将导致死亡！"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：竖看胸穿后趋势——氧跌、血压跌、患侧无声、气管向健侧偏。",
           "第 2 步：锁定张力性气胸 → 高流量氧 + 高半卧 + 叫抢救 + 备穿刺减压与胸管。"
         ],
-        "archer_high_yield": "张力性气胸四大特征：患侧无呼吸音/鼓音、低血压、颈静脉怒张、气管向健侧移位！立刻针刺减压再插胸管！"
+        "educational_objective": "张力性气胸四大特征：患侧无呼吸音/鼓音、低血压、颈静脉怒张、气管向健侧移位！立刻针刺减压再插胸管！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   }
 ]

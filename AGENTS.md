@@ -4,8 +4,8 @@
 
 ## 1. 项目定位
 - 面向**老师**与**学员**双角色的 **NCLEX-RN（2026 年 4 月版 Test Plan）**高仿真题库与 CAT 自适应模考系统。
-- 融合 **UWorld**（逐项深度解析）、**Kaplan**（临床决策树解题步骤）、**Archer Review**（高频考点与准备度评估）三大风格。
-- **版权红线**：严禁搬运、爬取或复刻 UWorld / Kaplan / Archer 等商业题库原题，所有内置与扩充题目必须为严格对齐官方考纲的**原创题**。
+- 提供逐项深度解析、临床推理思维导图与知识点总结。
+- **版权红线**：严禁搬运、爬取或复刻任何商业题库原题，所有内置与扩充题目必须为严格对齐官方考纲的**原创题**。
 
 ## 2. 技术栈与目录结构
 ```
@@ -49,7 +49,7 @@ RN考试题库_Anti/
 
 ## 4. 题目 JSON / Excel 规范
 - `stem_en`、`progressive_ehr_json`、`ehr_tabs_json`、`content_json` 必须 **100% 英文**，严禁混入中文。
-- `rationale_json` 必须同时包含 `en` 与 `zh` 两套对象，每套均含 `summary`、`option_rationales`（dict）、`kaplan_decision_tree`（array）、`archer_high_yield`（string）。
+- `rationale_json` 必须同时包含 `en` 与 `zh` 两套对象，每套均含 `summary`、`option_rationales`（dict）、`clinical_decision_steps`（array）、`educational_objective`（string）。
 - **有效 Client Needs 子类代码**：`MOC`、`SIPC`、`HPM`、`PI_PSY`、`BCC`、`PPT`、`RRP`、`PA`。
 - **有效 CJMM 6 步代码**：`recognize_cues`、`analyze_cues`、`prioritize_hypotheses`、`generate_solutions`、`take_actions`、`evaluate_outcomes`。
 - **有效题型（11 种）**：`single_choice`、`sata`、`ordered_response`、`calculation`、`matrix_multiple_choice`、`matrix_multiple_response`、`cloze_dropdown`、`rationale_cloze`、`highlight_text`、`bowtie`、`trend`。

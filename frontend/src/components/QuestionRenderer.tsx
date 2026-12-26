@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowUp, ArrowDown } from 'lucide-react';
+import { NursingTimeText } from './NursingTimeText';
 
 interface QuestionRendererProps {
   itemType: string;
@@ -373,12 +374,18 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
       <div className="p-5 rounded-lg border border-slate-300 bg-white leading-loose text-slate-900">
         {content?.passage_title && (
           <div className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-3">
-            {content.passage_title}
+            <NursingTimeText text={content.passage_title} />
           </div>
         )}
         <p className="text-base">
           {tokens.map((tok) => {
-            if (!tok.selectable) return <span key={tok.id}>{tok.text}</span>;
+            if (!tok.selectable) {
+              return (
+                <span key={tok.id}>
+                  <NursingTimeText text={tok.text} />
+                </span>
+              );
+            }
             const active = selectedTokenIds.includes(tok.id);
             return (
               <button

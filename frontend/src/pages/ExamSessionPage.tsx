@@ -18,6 +18,7 @@ import { apiRequest } from '../api/client';
 import { CalculatorModal } from '../components/CalculatorModal';
 import { DictionaryModal } from '../components/DictionaryModal';
 import { EhrContentRenderer } from '../components/EhrContentRenderer';
+import { NursingTimeText } from '../components/NursingTimeText';
 import { QuestionRenderer } from '../components/QuestionRenderer';
 import { RationalePanel } from '../components/RationalePanel';
 import { SelectionTranslator } from '../components/SelectionTranslator';
@@ -457,7 +458,7 @@ export const ExamSessionPage: React.FC = () => {
                     hlMode ? 'cursor-text' : ''
                   }`}
                 >
-                  {item.stem_en}
+                  <NursingTimeText text={item.stem_en} />
                 </div>
 
                 <QuestionRenderer
@@ -477,6 +478,13 @@ export const ExamSessionPage: React.FC = () => {
                   maxScore={feedback.max_score}
                   isFullyCorrect={feedback.is_fully_correct}
                   scoringRule={feedback.scoring_rule}
+                  itemType={item.item_type}
+                  content={item.content}
+                  answerKey={feedback.answer_key}
+                  userResponse={responseVal}
+                  clientNeedsCode={item.client_needs_code}
+                  specialty={item.specialty}
+                  cjmmStep={item.cjmm_step}
                 />
               )}
             </section>

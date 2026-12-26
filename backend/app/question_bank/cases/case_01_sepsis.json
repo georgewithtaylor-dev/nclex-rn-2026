@@ -180,12 +180,12 @@
             "t12": "Correct: 50 mL in 3 hours (~16.7 mL/hr) is oliguria suggesting acute kidney hypoperfusion from sepsis.",
             "t14": "Incorrect: Remote history of mild hypertension is non-urgent compared with acute hypotension."
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "Step 1: Distinguish acute physiological instability from chronic baseline history.",
             "Step 2: Apply ABCs / organ perfusion priority (brain, heart/BP, kidneys).",
             "Step 3: Select the 4 findings showing active hemodynamic collapse or acute organ dysfunction."
           ],
-          "archer_high_yield": "Sepsis red flags: MAP < 65 mm Hg, urine output < 30 mL/hr, acute confusion, fever + tachycardia."
+          "educational_objective": "Sepsis red flags: MAP < 65 mm Hg, urine output < 30 mL/hr, acute confusion, fever + tachycardia."
         },
         "zh": {
           "summary": "急性意识改变、高热伴显著心动过速、低血压（平均动脉压 MAP < 65 mm Hg）及少尿（< 30 mL/hr）是提示尿源性脓毒症并伴有器官低灌注的四大危急信号。",
@@ -198,15 +198,16 @@
             "t12": "正确：3 小时仅尿 50 mL（约 16.7 mL/hr）属于明显少尿，提示肾脏灌注不足。",
             "t14": "错误：6 个月前轻度血压偏高属于非紧急既往史，与当前的急性休克低血压相比并非首要风险。"
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "第 1 步：区分“慢性既往史”与“急性生理失稳”。",
             "第 2 步：按重要脏器灌注排序（脑→循环血压→肾脏）。",
             "第 3 步：选出代表活动性休克与器官功能障碍的 4 项关键异常。"
           ],
-          "archer_high_yield": "脓毒症四大报警信号：MAP < 65 mm Hg、尿量 < 30 mL/hr、急性意识改变、高热伴心动过速。"
+          "educational_objective": "脓毒症四大报警信号：MAP < 65 mm Hg、尿量 < 30 mL/hr、急性意识改变、高热伴心动过速。"
         }
       },
-      "status": "published"
+      "status": "published",
+      "source_style": "qiyue_original"
     },
     {
       "code": "CASE-SEPSIS-Q2",
@@ -275,11 +276,11 @@
             "r3": "Leukocyte esterase and nitrites specifically localize the infectious source to the urinary tract.",
             "r4": "WBC 19.4 × 10³/µL reflects systemic bacterial infection (urosepsis and septic shock)."
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "Step 1: Match each lab biomarker to its underlying pathophysiology.",
             "Step 2: Remember lactic acid = hypoperfusion; creatinine = kidney function; UA nitrites = urinary source."
           ],
-          "archer_high_yield": "Lactate > 2 mmol/L (and especially > 4 mmol/L) despite fluids is the hallmark of septic shock hypoperfusion."
+          "educational_objective": "Lactate > 2 mmol/L (and especially > 4 mmol/L) despite fluids is the hallmark of septic shock hypoperfusion."
         },
         "zh": {
           "summary": "乳酸明显升高（4.6 mmol/L）提示组织缺氧与脓毒性休克低灌注；肌酐较基线翻倍提示急性肾损伤（AKI）；尿白细胞酯酶和亚硝酸盐阳性锁定泌尿系感染来源；白细胞显著升高同时见于尿源性脓毒症与脓毒性休克。",
@@ -289,14 +290,15 @@
             "r3": "尿白细胞酯酶与亚硝酸盐阳性专门提示感染源位于泌尿系统。",
             "r4": "WBC 19.4 提示严重全身细菌感染，同时支持尿源性脓毒症与脓毒性休克。"
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "第 1 步：把每项化验指标与病理生理机制一一对应。",
             "第 2 步：牢记“乳酸看灌注、肌酐看肾脏、尿亚硝酸盐看尿路来源”。"
           ],
-          "archer_high_yield": "乳酸 > 2 mmol/L（尤其 > 4）是脓毒性休克组织低灌注的标志性指标。"
+          "educational_objective": "乳酸 > 2 mmol/L（尤其 > 4）是脓毒性休克组织低灌注的标志性指标。"
         }
       },
-      "status": "published"
+      "status": "published",
+      "source_style": "qiyue_original"
     },
     {
       "code": "CASE-SEPSIS-Q3",
@@ -377,11 +379,11 @@
             "root": "Septic shock is characterized by infection-induced vasodilation, hypotension, and elevated lactate.",
             "support_1": "MAP < 65 mm Hg plus lactate > 2 mmol/L directly prove cellular hypoperfusion; mild stress hyperglycemia (218 mg/dL) is expected in sepsis and does not indicate DKA alone."
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "Step 1: Identify the most life-threatening condition causing hemodynamic collapse.",
             "Step 2: Pick the quantitative biomarker pair that specifically defines that shock state."
           ],
-          "archer_high_yield": "Dyad tip: Always confirm that the second blank objectively defines or justifies the first blank."
+          "educational_objective": "Dyad tip: Always confirm that the second blank objectively defines or justifies the first blank."
         },
         "zh": {
           "summary": "这道二元关联题（Dyad）要求将最高优先级临床假设“脓毒性休克”与其客观低灌注证据（MAP 60 mm Hg + 乳酸 4.6 mmol/L）配对。官方 Dyad 规则必须两空全对才能得 1 分，对一半记 0 分。",
@@ -389,14 +391,15 @@
             "root": "脓毒性休克表现为感染引发的血管扩张、低血压与乳酸升高。",
             "support_1": "MAP < 65 伴乳酸 > 2 直接证实组织细胞低灌注；218 mg/dL 的应激性高血糖在感染中常见，不能单凭它诊断 DKA。"
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "第 1 步：锁定当前最致命的血流动力学危机。",
             "第 2 步：选择能够定量定义该休克状态的客观指标组合。"
           ],
-          "archer_high_yield": "Dyad 解题窍门：两空必须是严密的因果/证据闭环，少对一个都是 0 分。"
+          "educational_objective": "Dyad 解题窍门：两空必须是严密的因果/证据闭环，少对一个都是 0 分。"
         }
       },
-      "status": "published"
+      "status": "published",
+      "source_style": "qiyue_original"
     },
     {
       "code": "CASE-SEPSIS-Q4",
@@ -464,11 +467,11 @@
             "r3": "Contraindicated: Furosemide depletes intravascular volume and causes fatal hypotension in septic shock.",
             "r4": "Contraindicated: Source control requires removing/replacing an indwelling catheter suspected of causing urosepsis."
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "Step 1: Recall Sepsis Hour-1 Bundle: lactate, cultures, broad-spectrum antibiotics, 30 mL/kg fluid, vasopressors.",
             "Step 2: Eliminate actions that worsen hypotension (diuretics) or leave the infectious source uncontrolled."
           ],
-          "archer_high_yield": "Cultures FIRST, antibiotics RIGHT AFTER, 30 mL/kg crystalloid! Never give diuretics to a hypotensive septic patient."
+          "educational_objective": "Cultures FIRST, antibiotics RIGHT AFTER, 30 mL/kg crystalloid! Never give diuretics to a hypotensive septic patient."
         },
         "zh": {
           "summary": "脓毒症集束化治疗核心为“先留血培养再尽快用广谱抗生素、快速输注 30 mL/kg 等渗晶体液”。此时用利尿剂会加重休克，继续留置已感染 2 周的导尿管会持续放大感染源。",
@@ -478,14 +481,15 @@
             "r3": "禁忌（Contraindicated）：呋塞米会进一步减少循环血量，诱发致命性低血压。",
             "r4": "禁忌（Contraindicated）：感染源控制要求更换或拔除疑似引起尿源性脓毒症的旧导尿管。"
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "第 1 步：紧扣脓毒症 1 小时集束治疗（测乳酸、留培养、上抗生素、补 30 mL/kg 液体、必要时升压药）。",
             "第 2 步：立即排除加重低血压（利尿）或放任感染源不管的错误措施。"
           ],
-          "archer_high_yield": "口诀：先培养、快给药、30 mL/kg 扩容！低血压脓毒症严禁用利尿剂。"
+          "educational_objective": "口诀：先培养、快给药、30 mL/kg 扩容！低血压脓毒症严禁用利尿剂。"
         }
       },
-      "status": "published"
+      "status": "published",
+      "source_style": "qiyue_original"
     },
     {
       "code": "CASE-SEPSIS-Q5",
@@ -560,11 +564,11 @@
             "vasopressor": "Norepinephrine increases systemic vascular resistance via alpha-1 stimulation; beta-blockers and nitroglycerin worsen shock.",
             "line_type": "Central venous access prevents extravasation necrosis and ensures reliable continuous titration."
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "Step 1: Persistent MAP < 65 after 30 mL/kg fluids = fluid-refractory septic shock → start first-line vasopressor.",
             "Step 2: Consider safety of high-alert vasoactive infusions → central venous catheter."
           ],
-          "archer_high_yield": "First-line vasopressor in septic shock = Norepinephrine (Levophed). Target MAP ≥ 65 mm Hg. Antidote for extravasation = Phentolamine."
+          "educational_objective": "First-line vasopressor in septic shock = Norepinephrine (Levophed). Target MAP ≥ 65 mm Hg. Antidote for extravasation = Phentolamine."
         },
         "zh": {
           "summary": "充分液体复苏后仍低血压时，去甲肾上腺素（Norepinephrine）是脓毒性休克一线升压药。因外渗可致严重组织坏死，应优先经中心静脉导管泵入。",
@@ -572,14 +576,15 @@
             "vasopressor": "去甲肾上腺素激动 α1 受体收缩血管维持血压；β 阻滞剂和硝酸甘油会加重休克。",
             "line_type": "中心静脉通路可降低外渗坏死风险并保证持续精确给药。"
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "第 1 步：补液后 MAP 仍 < 65，进入一线升压药阶段。",
             "第 2 步：高警示血管活性药优先考虑中心静脉安全给药。"
           ],
-          "archer_high_yield": "脓毒性休克一线升压药 = 去甲肾上腺素；目标 MAP ≥ 65；外渗解救药 = 酚妥拉明（Phentolamine）。"
+          "educational_objective": "脓毒性休克一线升压药 = 去甲肾上腺素；目标 MAP ≥ 65；外渗解救药 = 酚妥拉明（Phentolamine）。"
         }
       },
-      "status": "published"
+      "status": "published",
+      "source_style": "qiyue_original"
     },
     {
       "code": "CASE-SEPSIS-Q6",
@@ -638,11 +643,11 @@
             "d": "Correct: Improved level of consciousness reflects restored cerebral perfusion.",
             "e": "Incorrect: Blood glucose 162 mg/dL is an ideal sepsis glucose level (target ≤ 180 mg/dL); D50W is only for severe hypoglycemia."
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "Step 1: Compare 1030 data directly against 0800 baseline for end-organ improvement.",
             "Step 2: Watch for trap statements (162 mg/dL glucose is safe, not hypoglycemic!)."
           ],
-          "archer_high_yield": "ICU/Sepsis blood glucose target: 140–180 mg/dL. Signs of recovery: Lactate ↓, MAP ≥ 65, UO ≥ 30 mL/hr, clearer mentation."
+          "educational_objective": "ICU/Sepsis blood glucose target: 140–180 mg/dL. Signs of recovery: Lactate ↓, MAP ≥ 65, UO ≥ 30 mL/hr, clearer mentation."
         },
         "zh": {
           "summary": "乳酸大幅下降、MAP 升至 ≥ 65 mm Hg、尿量恢复至 ≥ 30 mL/hr 以及意识转清，共同证明器官灌注明显改善。血糖 162 mg/dL 恰好处在重症推荐目标（140–180 mg/dL）内，绝不需要推注高糖 D50W。",
@@ -653,14 +658,15 @@
             "d": "正确：意识转清说明脑灌注正在恢复。",
             "e": "错误：脓毒症患者血糖控制目标为 140–180 mg/dL，162 mg/dL 并非低血糖，严禁给 D50W。"
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "第 1 步：拿 1030 数据与 0800 基线逐项对比，看脏器灌注是否好转。",
             "第 2 步：警惕数字陷阱（血糖 162 不是低血糖，不要看到下降就选抢救）。"
           ],
-          "archer_high_yield": "重症脓毒症血糖目标 140–180 mg/dL；好转四看：乳酸降、MAP ≥ 65、尿量 ≥ 30 mL/hr、神志清。"
+          "educational_objective": "重症脓毒症血糖目标 140–180 mg/dL；好转四看：乳酸降、MAP ≥ 65、尿量 ≥ 30 mL/hr、神志清。"
         }
       },
-      "status": "published"
+      "status": "published",
+      "source_style": "qiyue_original"
     }
   ]
 }

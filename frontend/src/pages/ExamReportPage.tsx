@@ -14,6 +14,7 @@ import { ArrowLeft, CheckCircle2, Clock, Printer, Sparkles, XCircle } from 'luci
 import { apiRequest } from '../api/client';
 import { EhrContentRenderer } from '../components/EhrContentRenderer';
 import { Layout } from '../components/Layout';
+import { NursingTimeText } from '../components/NursingTimeText';
 import { RationalePanel } from '../components/RationalePanel';
 import { SelectionTranslator } from '../components/SelectionTranslator';
 import { useAuth } from '../context/AuthContext';
@@ -336,7 +337,9 @@ export const ExamReportPage: React.FC = () => {
                           ))}
                         </div>
                       )}
-                      <p className="text-sm font-medium text-slate-900 leading-relaxed">{it.stem_en}</p>
+                      <p className="text-sm font-medium text-slate-900 leading-relaxed">
+                        <NursingTimeText text={it.stem_en} />
+                      </p>
                       <RationalePanel
                         rationale={it.rationale}
                         earnedScore={it.earned_score}
@@ -344,6 +347,13 @@ export const ExamReportPage: React.FC = () => {
                         isFullyCorrect={it.is_fully_correct}
                         scoringRule={it.scoring_rule}
                         defaultLang={lang}
+                        itemType={it.item_type}
+                        content={it.content}
+                        answerKey={it.answer_key}
+                        userResponse={it.response}
+                        clientNeedsCode={it.client_needs_code}
+                        specialty={it.specialty}
+                        cjmmStep={it.cjmm_step}
                       />
                     </div>
                   )}

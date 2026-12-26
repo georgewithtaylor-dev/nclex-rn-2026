@@ -45,7 +45,7 @@ def seed_demo_if_empty(db: Session) -> dict[str, int]:
     # 2. 从模块化 JSON 题库增量加载病例与题目
     case_defs, question_defs = load_question_bank()
     case_id_by_code = {c.code: c.id for c in db.scalars(select(CaseStudy)).all()}
-    existing_q_codes = set(db.scalars(select(Question.code)).all())
+    existing_questions = {q.code: q for q in db.scalars(select(Question)).all()}
 
     added_cases = 0
     for cs in case_defs:
@@ -70,34 +70,46 @@ def seed_demo_if_empty(db: Session) -> dict[str, int]:
     added_questions = 0
     for qd in question_defs:
         q_code = qd["code"]
-        if q_code in existing_q_codes:
+        target_style = qd.get("source_style", "qiyue_original")
+        existing_q = existing_questions.get(q_code)
+        if existing_q is not None:
+            rat = existing_q.rationale_json if isinstance(existing_q.rationale_json, dict) else {}
+            needs_rat = any(
+                not isinstance(rat.get(lang), dict)
+                or "clinical_decision_steps" not in rat.get(lang, {})
+                or "educational_objective" not in rat.get(lang, {})
+                for lang in ("en", "zh")
+            )
+            if needs_rat:
+                existing_q.rationale_json = qd.get("rationale_json", {})
+            if existing_q.source_style != target_style:
+                existing_q.source_style = target_style
             continue
         case_code = qd.get("case_study_code")
         resolved_case_id = case_id_by_code.get(case_code) if case_code else None
-        db.add(
-            Question(
-                code=q_code,
-                case_study_id=resolved_case_id,
-                case_step=qd.get("case_step"),
-                item_type=qd["item_type"],
-                scoring_rule=qd["scoring_rule"],
-                client_needs_code=qd["client_needs_code"],
-                specialty=qd.get("specialty", "Med-Surg"),
-                cjmm_step=qd.get("cjmm_step"),
-                tags_2026_json=qd.get("tags_2026_json", []),
-                difficulty=float(qd.get("difficulty", 0.0)),
-                max_score=int(qd.get("max_score", 1)),
-                stem_en=qd["stem_en"],
-                ehr_tabs_json=qd.get("ehr_tabs_json", []),
-                content_json=qd.get("content_json", {}),
-                answer_key_json=qd.get("answer_key_json", {}),
-                rationale_json=qd.get("rationale_json", {}),
-                source_style=qd.get("source_style", "hybrid_uworld_kaplan_archer"),
-                status=qd.get("status", "published"),
-                created_by=teacher.id,
-            )
+        q_obj = Question(
+            code=q_code,
+            case_study_id=resolved_case_id,
+            case_step=qd.get("case_step"),
+            item_type=qd["item_type"],
+            scoring_rule=qd["scoring_rule"],
+            client_needs_code=qd["client_needs_code"],
+            specialty=qd.get("specialty", "Med-Surg"),
+            cjmm_step=qd.get("cjmm_step"),
+            tags_2026_json=qd.get("tags_2026_json", []),
+            difficulty=float(qd.get("difficulty", 0.0)),
+            max_score=int(qd.get("max_score", 1)),
+            stem_en=qd["stem_en"],
+            ehr_tabs_json=qd.get("ehr_tabs_json", []),
+            content_json=qd.get("content_json", {}),
+            answer_key_json=qd.get("answer_key_json", {}),
+            rationale_json=qd.get("rationale_json", {}),
+            source_style=target_style,
+            status=qd.get("status", "published"),
+            created_by=teacher.id,
         )
-        existing_q_codes.add(q_code)
+        db.add(q_obj)
+        existing_questions[q_code] = q_obj
         added_questions += 1
 
     db.commit()

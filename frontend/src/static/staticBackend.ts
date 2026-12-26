@@ -20,6 +20,7 @@ import { scoreQuestionStatic } from './staticScoring';
 import type { BlueprintMeta, EhrTab, TeacherQuestion, User } from '../types';
 
 const STORE_KEY = 'nclex_rn_2026_static_store_v1';
+const BANK_VERSION = '2026-12-26-v2';
 const TOKEN_KEY = 'nclex_rn_token';
 
 interface StoredUser extends User {
@@ -87,6 +88,7 @@ interface StoredMistake {
 
 interface StaticStore {
   initialized: boolean;
+  bankVersion?: string;
   blueprint: BlueprintMeta;
   nextIds: { user: number; case: number; question: number; session: number; examItem: number; mistake: number };
   users: StoredUser[];
@@ -148,22 +150,30 @@ async function getStore(): Promise<StaticStore> {
   if (initPromise) return initPromise;
 
   initPromise = (async () => {
+    const baseUrl = import.meta.env.BASE_URL || '/';
+    let existingStore: StaticStore | null = null;
     try {
       const raw = localStorage.getItem(STORE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as StaticStore;
         if (parsed?.initialized && Array.isArray(parsed.questions) && parsed.questions.length > 0) {
-          cachedStore = parsed;
-          return parsed;
+          if (parsed.bankVersion === BANK_VERSION) {
+            cachedStore = parsed;
+            return parsed;
+          }
+          existingStore = parsed;
         }
       }
     } catch {
       // 忽略损坏缓存并重新初始化
     }
 
-    const baseUrl = import.meta.env.BASE_URL || '/';
     const resp = await fetch(`${baseUrl}data/question-bank.json`);
     if (!resp.ok) {
+      if (existingStore) {
+        cachedStore = existingStore;
+        return existingStore;
+      }
       throw new Error(`加载内置题库失败（状态码 ${resp.status}）`);
     }
     const bundle = (await resp.json()) as {
@@ -173,6 +183,87 @@ async function getStore(): Promise<StaticStore> {
     };
 
     const ts = nowIso();
+    if (existingStore) {
+      const caseByCode = new Map<string, StoredCase>();
+      existingStore.cases.forEach((c) => caseByCode.set(c.code, c));
+      const caseIdByCode = new Map<string, number>();
+
+      bundle.case_studies.forEach((c) => {
+        const prev = caseByCode.get(c.code);
+        if (prev) {
+          prev.title = c.title;
+          prev.client_needs_code = c.client_needs_code;
+          prev.specialty = c.specialty || prev.specialty;
+          prev.scenario_summary = c.scenario_summary || prev.scenario_summary;
+          prev.progressive_ehr_json = c.progressive_ehr_json || prev.progressive_ehr_json;
+          caseIdByCode.set(c.code, prev.id);
+        } else {
+          const id = existingStore!.nextIds.case++;
+          const added: StoredCase = {
+            id,
+            code: c.code,
+            title: c.title,
+            client_needs_code: c.client_needs_code,
+            specialty: c.specialty || 'Med-Surg',
+            scenario_summary: c.scenario_summary || '',
+            progressive_ehr_json: c.progressive_ehr_json || {},
+            status: c.status || 'published',
+            created_by: 1,
+            created_at: ts,
+          };
+          existingStore!.cases.push(added);
+          caseIdByCode.set(c.code, id);
+        }
+      });
+
+      const qByCode = new Map<string, TeacherQuestion>();
+      existingStore.questions.forEach((q) => qByCode.set(q.code, q));
+      bundle.questions.forEach((q) => {
+        const prev = qByCode.get(q.code);
+        const caseId = q.case_study_code ? (caseIdByCode.get(q.case_study_code) ?? null) : null;
+        if (prev) {
+          prev.case_study_id = caseId;
+          prev.case_step = q.case_step ?? null;
+          prev.stem_en = q.stem_en;
+          prev.ehr_tabs_json = q.ehr_tabs_json || [];
+          prev.content_json = q.content_json || {};
+          prev.answer_key_json = q.answer_key_json || {};
+          prev.rationale_json = q.rationale_json || {};
+          prev.source_style = q.source_style || 'qiyue_original';
+          prev.updated_at = ts;
+        } else {
+          existingStore!.questions.push({
+            id: existingStore!.nextIds.question++,
+            code: q.code,
+            case_study_id: caseId,
+            case_step: q.case_step ?? null,
+            item_type: q.item_type,
+            scoring_rule: q.scoring_rule,
+            client_needs_code: q.client_needs_code,
+            specialty: q.specialty || 'Med-Surg',
+            cjmm_step: q.cjmm_step ?? null,
+            tags_2026_json: q.tags_2026_json || [],
+            difficulty: Number(q.difficulty ?? 0),
+            max_score: Number(q.max_score ?? 1),
+            stem_en: q.stem_en,
+            ehr_tabs_json: q.ehr_tabs_json || [],
+            content_json: q.content_json || {},
+            answer_key_json: q.answer_key_json || {},
+            rationale_json: q.rationale_json || {},
+            source_style: q.source_style || 'qiyue_original',
+            status: q.status || 'published',
+            created_at: ts,
+            updated_at: ts,
+          });
+        }
+      });
+
+      existingStore.blueprint = bundle.blueprint;
+      existingStore.bankVersion = BANK_VERSION;
+      saveStore(existingStore);
+      return existingStore;
+    }
+
     let caseSeq = 1;
     const caseIdByCode = new Map<string, number>();
     const cases: StoredCase[] = bundle.case_studies.map((c) => {
@@ -214,7 +305,7 @@ async function getStore(): Promise<StaticStore> {
         content_json: q.content_json || {},
         answer_key_json: q.answer_key_json || {},
         rationale_json: q.rationale_json || {},
-        source_style: q.source_style || 'hybrid_uworld_kaplan_archer',
+        source_style: q.source_style || 'qiyue_original',
         status: q.status || 'published',
         created_at: ts,
         updated_at: ts,
@@ -223,6 +314,7 @@ async function getStore(): Promise<StaticStore> {
 
     const store: StaticStore = {
       initialized: true,
+      bankVersion: BANK_VERSION,
       blueprint: bundle.blueprint,
       nextIds: { user: 3, case: caseSeq, question: qSeq, session: 1, examItem: 1, mistake: 1 },
       users: [
@@ -638,7 +730,7 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
         content_json: raw.content_json || {},
         answer_key_json: raw.answer_key_json || {},
         rationale_json: raw.rationale_json || {},
-        source_style: raw.source_style || 'hybrid_uworld_kaplan_archer',
+        source_style: raw.source_style || 'qiyue_original',
         status: raw.status || 'draft',
         created_at: ts,
         updated_at: ts,
@@ -703,7 +795,7 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
       content_json: body.content_json || {},
       answer_key_json: body.answer_key_json || {},
       rationale_json: body.rationale_json || {},
-      source_style: body.source_style || 'hybrid_uworld_kaplan_archer',
+      source_style: body.source_style || 'qiyue_original',
       status: body.status || 'draft',
       created_at: ts,
       updated_at: ts,

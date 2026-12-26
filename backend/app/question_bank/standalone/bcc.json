@@ -60,11 +60,11 @@
           "e": "Incorrect: Unnecessary full exposure compromises dignity and increases chill risk.",
           "f": "Incorrect: Never assume visitors may stay during intimate care without consent."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Recall 2026 Basic Care & Comfort emphasis on dignity/privacy.",
           "Step 2: Remember expressive aphasia ≠ loss of hearing or understanding."
         ],
-        "archer_high_yield": "2026 Update: Privacy curtain + draping + explaining steps + preferred name (no 'sweetie/honey')."
+        "educational_objective": "2026 Update: Privacy curtain + draping + explaining steps + preferred name (no 'sweetie/honey')."
       },
       "zh": {
         "summary": "2026 年版考纲在“基础护理与舒适”中明确新增“在护理过程中维护患者尊严与隐私”。即便患者合并表达性失语，也依然能听懂，因此拉帘、遮盖、先解释再操作以及礼貌称呼缺一不可。",
@@ -76,14 +76,15 @@
           "e": "错误：为了图快掀开整床被单严重侵犯隐私且易导致失温。",
           "f": "错误：未征得患者同意不得留旁人在场观看隐私护理。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：对齐 2026“维护尊严与隐私”新考点。",
           "第 2 步：切记“表达性失语≠听不懂”。"
         ],
-        "archer_high_yield": "隐私尊严四准则：关门拉帘、遮盖保暖、先说再做、正式称呼。"
+        "educational_objective": "隐私尊严四准则：关门拉帘、遮盖保暖、先说再做、正式称呼。"
       }
     },
-    "status": "published"
+    "status": "published",
+    "source_style": "qiyue_original"
   },
   {
     "code": "Q-BCC-002",
@@ -97,7 +98,7 @@
     ],
     "difficulty": -0.4,
     "max_score": 4,
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "stem_en": "A Muslim client dies peacefully on a medical-surgical unit. The family arrives shortly afterward and asks to honor their religious customs during post-mortem care. Which actions by the nurse demonstrate dignified, culturally respectful post-mortem care? Select all that apply.",
     "ehr_tabs_json": [],
     "content_json": {
@@ -147,11 +148,11 @@
           "e": "Incorrect: Shrouding the body before the family has had an opportunity to say goodbye disrespects dignity and cultural rituals.",
           "f": "Incorrect: Place the body flat supine (small pillow under head to prevent pooling), gently close eyelids, and straighten limbs."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Honor dignity/privacy and ask—never assume—cultural/religious death rituals.",
           "Step 2: Recall universal safety rules (check coroner case before removing tubes; accurate ID tags; supine positioning)."
         ],
-        "archer_high_yield": "Post-mortem care: Ask cultural/religious wishes first, keep tubes if coroner case, ID tags on, supine + close eyes, never rush family!"
+        "educational_objective": "Post-mortem care: Ask cultural/religious wishes first, keep tubes if coroner case, ID tags on, supine + close eyes, never rush family!"
       },
       "zh": {
         "summary": "尊重文化与宗教信仰的遗体护理同样体现患者尊严与隐私（2026 BCC 核心重点）。护士应主动询问家属意愿（如伊斯兰教同性协助或家属净体仪式）、先确认是否属法医案件再决定是否拔管、准确佩戴识别腕带，并为哀悼留出安静私密空间。",
@@ -163,11 +164,11 @@
           "e": "错误：在家属告别前就匆忙封入尸袋严重伤害家属感情且侵犯尊严。",
           "f": "错误：遗体应取平卧位（头下可垫小枕防面部淤血变色），轻轻闭合眼睑并整理四肢。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：坚持尊严隐私——先询问家属宗教习俗，绝不擅自套用。",
           "第 2 步：核查法务规范（法医案勿拔管、留准识别标签、平卧闭眼）。"
         ],
-        "archer_high_yield": "遗体护理原则：先问习俗、法医案留管、腕带准确、平卧闭眼、给足私密告别时间。"
+        "educational_objective": "遗体护理原则：先问习俗、法医案留管、腕带准确、平卧闭眼、给足私密告别时间。"
       }
     },
     "status": "published"
@@ -182,7 +183,7 @@
     "tags_2026_json": [],
     "difficulty": 0.2,
     "max_score": 5,
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "stem_en": "For each clinical situation or post-procedure scenario below, select the single MOST appropriate therapeutic position for the client.",
     "ehr_tabs_json": [],
     "content_json": {
@@ -246,11 +247,11 @@
           "r4": "Fowler's/High-Fowler's: Upright posture drops abdominal organs away from the diaphragm to maximize ventilation.",
           "r5": "Semi-Fowler's (30-45 deg): Elevation prevents gastric reflux and pulmonary aspiration during and 30-60 min after tube feeding."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Tie each position to its exact anatomical/mechanical goal (compress liver = right; stretch hip = prone; expand lungs/prevent reflux = Fowler's).",
           "Step 2: Remember post-LP classic exam answer = flat supine."
         ],
-        "archer_high_yield": "Positioning cheat sheet: Liver biopsy -> RIGHT side; Amputation -> PRONE (prevent contracture); LP -> FLAT supine; Tube feed/Dyspnea -> FOWLER'S!"
+        "educational_objective": "Positioning cheat sheet: Liver biopsy -> RIGHT side; Amputation -> PRONE (prevent contracture); LP -> FLAT supine; Tube feed/Dyspnea -> FOWLER'S!"
       },
       "zh": {
         "summary": "精准体位护理能直接预防致命并发症：腰穿后平卧（传统考纲配合补液减少脑脊液漏性头痛）、肝穿刺后右侧卧（压迫右侧肝穿点止血）、截肢后短时俯卧（防髋关节屈曲挛缩），以及呼吸困难和鼻饲防误吸采用半卧/高坡卧位。",
@@ -261,11 +262,11 @@
           "r4": "坡卧位/高坡卧位：利用重力使腹腔脏器下移，增大膈肌活动度与通气量。",
           "r5": "半坡卧位（30°–45°）：鼻饲期间及结束后 30–60 分钟抬高床头以防止反流误吸。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：紧扣解剖力学目的（压肝→右；伸髋→俯；扩肺防反流→半/高卧）。",
           "第 2 步：腰穿经典考点→去枕平卧。"
         ],
-        "archer_high_yield": "体位秒杀口诀：肝穿右侧压止血、截肢俯卧防挛缩、腰穿平卧防头痛、鼻饲气喘抬床头！"
+        "educational_objective": "体位秒杀口诀：肝穿右侧压止血、截肢俯卧防挛缩、腰穿平卧防头痛、鼻饲气喘抬床头！"
       }
     },
     "status": "published"
@@ -280,7 +281,7 @@
     "tags_2026_json": [],
     "difficulty": -0.3,
     "max_score": 3,
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "stem_en": "A client recovering from a left-hemisphere ischemic stroke has dysphagia and right-sided facial weakness. Which 3 nursing actions reduce the risk of aspiration during meals? Select 3.",
     "ehr_tabs_json": [],
     "content_json": {
@@ -330,11 +331,11 @@
           "e": "Incorrect: Tilting the head backward opens the airway and increases aspiration; tuck chin DOWN to chest instead.",
           "f": "Incorrect: Rushing bites causes airway overwhelm; rest before meals and allow ample time between swallows."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Anchor safe swallowing rules: 90 deg upright, STRONG side, chin-TUCK, thickened liquids, check pocketing.",
           "Step 2: Eliminate straws, head-back tilt, and rushing."
         ],
-        "archer_high_yield": "Aspiration precautions: NO straws, chin-TUCK (never tilt back!), feed STRONG side, upright 90 deg + 30-60 min post-meal, check cheeks!"
+        "educational_objective": "Aspiration precautions: NO straws, chin-TUCK (never tilt back!), feed STRONG side, upright 90 deg + 30-60 min post-meal, check cheeks!"
       },
       "zh": {
         "summary": "脑卒中后吞咽困难防误吸关键措施包括：进食时 90° 坐直且餐后保持 30–60 分钟、食物放健侧（本例为左侧）并采用低头收下巴（chin-tuck）吞咽法、按语言治疗师医嘱使用增稠液体，并检查颊部有无食物滞留。",
@@ -346,11 +347,11 @@
           "e": "错误：仰头会让气道敞开加剧呛咳误吸，应改为低头收下巴。",
           "f": "错误：催促喂食极易引发呛噎，应餐前充分休息、慢喂并确认咽下。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：紧盯防误吸金律：90° 直立、喂健侧、收下巴、增稠液、查颊袋。",
           "第 2 步：立即排除吸管、仰头、催促。"
         ],
-        "archer_high_yield": "防误吸禁忌口诀：禁吸管、禁仰头、禁催喂！牢记“健侧放、收下巴、坐 90°、餐后查颊袋”。"
+        "educational_objective": "防误吸禁忌口诀：禁吸管、禁仰头、禁催喂！牢记“健侧放、收下巴、坐 90°、餐后查颊袋”。"
       }
     },
     "status": "published"
@@ -365,7 +366,7 @@
     "tags_2026_json": [],
     "difficulty": 0.1,
     "max_score": 1,
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "stem_en": "A bedbound older adult has a sacral pressure injury measuring 3 cm x 2 cm with full-thickness skin loss. The wound bed clearly reveals yellow subcutaneous adipose tissue across its center with a narrow rim of slough at the edges, and NO muscle, tendon, fascia, or bone is visible. How should the nurse document this stage?",
     "ehr_tabs_json": [],
     "content_json": {
@@ -400,11 +401,11 @@
           "c": "Incorrect: Stage 4 requires full-thickness skin AND tissue loss exposing fascia, muscle, tendon, ligament, cartilage, or bone.",
           "d": "Incorrect: Unstageable applies only when slough or eschar COMPLETELY obscures the wound bed so depth cannot be confirmed."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Determine depth layer visible (epidermis intact = 1; dermis/blister = 2; fat = 3; bone/muscle/tendon = 4).",
           "Step 2: Confirm the base is clearly visible (not completely hidden by eschar/slough)."
         ],
-        "archer_high_yield": "Pressure injury staging: 1 = nonblanchable intact; 2 = pink dermis/blister (no fat); 3 = visible FAT; 4 = BONE/muscle/tendon; Unstageable = base FULLY covered!"
+        "educational_objective": "Pressure injury staging: 1 = nonblanchable intact; 2 = pink dermis/blister (no fat); 3 = visible FAT; 4 = BONE/muscle/tendon; Unstageable = base FULLY covered!"
       },
       "zh": {
         "summary": "根据 NPIAP 分期标准，**3 期压力性损伤**表现为全层皮肤缺损，创面可见皮下脂肪组织，边缘可有少量腐肉或肉芽组织，但**无**筋膜、肌肉、肌腱、韧带、软骨或骨骼外露。",
@@ -414,11 +415,11 @@
           "c": "错误：4 期须有筋膜、肌肉、肌腱或骨骼等深部组织外露。",
           "d": "错误：不可分期仅用于腐肉或焦痂**完全遮盖**创面基底导致无法判断深度时。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：看暴露深度（1 完整红斑；2 真皮浅层/水疱；3 见脂肪；4 见骨/肌/腱）。",
           "第 2 步：确认创面基底未完全被焦痂/腐肉覆盖。"
         ],
-        "archer_high_yield": "压疮分期一眼定：1 期红不退，2 期破表皮，3 期见脂肪，4 期见骨肌，全盖叫不可分！"
+        "educational_objective": "压疮分期一眼定：1 期红不退，2 期破表皮，3 期见脂肪，4 期见骨肌，全盖叫不可分！"
       }
     },
     "status": "published"
@@ -433,7 +434,7 @@
     "tags_2026_json": [],
     "difficulty": 0.4,
     "max_score": 1,
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "stem_en": "An immobilized client has a Braden Scale score of 11 (high risk) and a newly identified area of intact, nonblanchable erythema over the sacrum (Stage 1 pressure injury). Which nursing intervention should the nurse implement to PREVENT progression?",
     "ehr_tabs_json": [],
     "content_json": {
@@ -468,11 +469,11 @@
           "c": "Correct: Addresses pressure, shear (lift sheet), moisture, and heel offloading per NPIAP prevention bundles.",
           "d": "Incorrect: Keeping HOB > 30 degrees causes sliding and severe sacral shear forces; keep HOB <= 30 degrees unless medically required."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Recall Braden rule: LOWER score = HIGHER risk (<= 18 risk; <= 12 high risk).",
           "Step 2: Eliminate classic harmful traps (massage, donut cushion, high HOB shear)."
         ],
-        "archer_high_yield": "Pressure injury traps: LOWER Braden = HIGHER risk! NEVER massage reddened skin, NEVER use donut cushions, keep HOB <= 30 deg!"
+        "educational_objective": "Pressure injury traps: LOWER Braden = HIGHER risk! NEVER massage reddened skin, NEVER use donut cushions, keep HOB <= 30 deg!"
       },
       "zh": {
         "summary": "Braden 评分（6–23 分）**分数越低风险越高**（≤12 分为高危/极高危）。循证预防 1 期压疮进展的核心措施是：至少每 2 小时用移位单翻身（避免拖曳剪切力）、保持皮肤清洁干爽、垫空足跟并使用减压床垫。",
@@ -482,11 +483,11 @@
           "c": "正确：全面阻断压力、剪切力、潮湿与足跟受压，符合 NPIAP 预防规范。",
           "d": "错误：床头长期 >30° 会导致身体下滑产生剧烈骶尾部剪切力，一般应 ≤30°。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：牢记 Braden 分越低风险越高（≤18 有风险，≤12 高危）。",
           "第 2 步：排除三大经典陷阱（按摩红斑、甜甜圈垫、床头过高剪切）。"
         ],
-        "archer_high_yield": "压疮预防三禁：禁按摩红斑、禁甜甜圈圈垫、无特殊医嘱床头禁长期＞30°！"
+        "educational_objective": "压疮预防三禁：禁按摩红斑、禁甜甜圈圈垫、无特殊医嘱床头禁长期＞30°！"
       }
     },
     "status": "published"
@@ -501,7 +502,7 @@
     "tags_2026_json": [],
     "difficulty": 0.5,
     "max_score": 1,
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "stem_en": "A nurse is preparing to administer an intermittent bolus enteral feeding through an existing nasogastric (NG) tube. Place the nursing actions in the correct chronological order from FIRST (top) to LAST (bottom).",
     "ehr_tabs_json": [],
     "content_json": {
@@ -547,11 +548,11 @@
           "s_feed": "4th: Gravity feeding slowly prevents dumping, cramping, nausea, and aspiration; room-temp formula prevents GI spasms.",
           "s_flush_post": "5th: Post-feeding flush clears formula residue to prevent clogging, and upright posture prevents reflux."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Safety before substance (ID/Position -> Verify placement -> Pre-flush patency).",
           "Step 2: Infuse by gravity -> Post-flush + keep HOB up 30-60 min."
         ],
-        "archer_high_yield": "NG bolus order: HOB 30-45 -> Check placement (pH <=5.5) -> Flush 30 mL -> Gravity feed -> Flush 30 mL + HOB up 30-60 min!"
+        "educational_objective": "NG bolus order: HOB 30-45 -> Check placement (pH <=5.5) -> Flush 30 mL -> Gravity feed -> Flush 30 mL + HOB up 30-60 min!"
       },
       "zh": {
         "summary": "安全鼻胃管（NG）分次灌注的标准顺序为：① 核对身份、解释并抬高床头 30°–45°；② 核实胃管位置（外露刻度 + 胃液 pH ≤ 5.5；首次置管金标准仍为 X 线）；③ 冲管 30 mL 确认通畅；④ 常温营养液靠重力缓慢滴入（禁用推注器硬推）；⑤ 喂毕冲管 30 mL 并继续抬高床头 30–60 分钟。",
@@ -562,11 +563,11 @@
           "s_feed": "第 4 步：常温营养液重力缓慢灌注可防倾倒反应、腹绞痛及误吸。",
           "s_flush_post": "第 5 步：喂完冲净防堵管，维持床头抬高 30–60 分钟防反流。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：安全先于给液（核对抬床 → 验位置 → 预冲管）。",
           "第 2 步：重力慢灌 → 后冲管并保持抬高。"
         ],
-        "archer_high_yield": "鼻胃管灌注口诀：抬床→验 pH(≤5.5)→预冲 30→重力慢灌→后冲 30+抬床 30–60 分！"
+        "educational_objective": "鼻胃管灌注口诀：抬床→验 pH(≤5.5)→预冲 30→重力慢灌→后冲 30+抬床 30–60 分！"
       }
     },
     "status": "published"
@@ -581,7 +582,7 @@
     "tags_2026_json": [],
     "difficulty": 0.4,
     "max_score": 1,
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "stem_en": "Two days after creation of a sigmoid colostomy, the nurse empties the ostomy pouch and inspects the stoma. Which finding requires IMMEDIATE notification of the surgeon?",
     "ehr_tabs_json": [],
     "content_json": {
@@ -616,11 +617,11 @@
           "c": "Correct: Dusky purple/black discoloration and coolness signify stoma ischemia/necrosis—a surgical emergency!",
           "d": "Incorrect: Return of flatus and effluent on post-op day 2 indicates recovering bowel function."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Recall expected healthy stoma appearance (moist, pink/beefy red, mild early edema, minor oozing).",
           "Step 2: Spot perfusion emergency (pale, dusky, purple, black = necrosis -> call surgeon NOW)."
         ],
-        "archer_high_yield": "Stoma check: Beefy RED/pink + moist = HAPPY; Pale/dusky/purple/BLACK = ISCHEMIA/NECROSIS (notify surgeon immediately!)."
+        "educational_objective": "Stoma check: Beefy RED/pink + moist = HAPPY; Pale/dusky/purple/BLACK = ISCHEMIA/NECROSIS (notify surgeon immediately!)."
       },
       "zh": {
         "summary": "健康造口因血运丰富，正常呈**鲜红/牛肉红色、湿润**且轻擦易有少量渗血；若出现苍白、暗紫、发黑且皮温发凉，提示**造口缺血/坏死**，属于外科急症，须立即通知医生。",
@@ -630,11 +631,11 @@
           "c": "正确：暗紫或乌黑发凉标志血供中断与组织坏死，必须立刻联系外科医生。",
           "d": "错误：术后第 2 天排气并排出少许粪液提示肠功能正在恢复。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：确认健康造口标准（鲜红湿润、早期轻肿、微渗血）。",
           "第 2 步：锁定缺血危象（苍白/紫暗/发黑发凉 → 立即报医生）。"
         ],
-        "archer_high_yield": "造口颜色口诀：鲜红湿润 = 健康；苍白/紫暗/发黑 = 坏死急症，秒报外科！"
+        "educational_objective": "造口颜色口诀：鲜红湿润 = 健康；苍白/紫暗/发黑 = 坏死急症，秒报外科！"
       }
     },
     "status": "published"
@@ -649,7 +650,7 @@
     "tags_2026_json": [],
     "difficulty": -0.2,
     "max_score": 1,
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "stem_en": "An 86-year-old client with advanced Alzheimer disease is unable to use a numeric pain rating scale on postoperative day 1 after hip repair surgery. Which finding MOST strongly suggests the client is experiencing acute pain?",
     "ehr_tabs_json": [],
     "content_json": {
@@ -684,11 +685,11 @@
           "c": "Correct: Classic nonverbal pain behaviors (grimacing, rigidity, vocalizing, guarding/withdrawal) score high on PAINAD/FLACC.",
           "d": "Incorrect: Exhausted clients can sleep even while experiencing significant pain."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Recognize client cannot self-report -> apply validated behavioral pain tool cues (PAINAD/FLACC).",
           "Step 2: Reject pain myths (normal vitals = no pain; sleeping = no pain)."
         ],
-        "archer_high_yield": "Nonverbal pain (PAINAD/FLACC): Look at face, cry/moan, rigidity, guarding! Normal vitals & sleep DO NOT rule out pain!"
+        "educational_objective": "Nonverbal pain (PAINAD/FLACC): Look at face, cry/moan, rigidity, guarding! Normal vitals & sleep DO NOT rule out pain!"
       },
       "zh": {
         "summary": "对于无法自述疼痛的重度痴呆老人或婴幼儿，应使用经验证的行为疼痛评估量表（老年痴呆 PAINAD；儿童 FLACC），观察面部表情、呻吟、肢体僵硬、蜷缩抵触等线索。切记：**生命体征正常或正在睡觉均不能排除疼痛**。",
@@ -698,11 +699,11 @@
           "c": "正确：皱眉痛苦表情、身体僵硬、翻身呻吟与回缩抵抗是典型非语言疼痛行为线索。",
           "d": "错误：患者因极度疲惫即使剧痛仍可能短暂入睡。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：无法自评 → 立即转向 PAINAD/FLACC 行为指标。",
           "第 2 步：击破误区（体征正常≠不痛，睡着≠不痛）。"
         ],
-        "archer_high_yield": "非语言疼痛评估（FLACC/PAINAD）：看脸、听哼、摸僵硬、看抗拒；体征正常≠不疼！"
+        "educational_objective": "非语言疼痛评估（FLACC/PAINAD）：看脸、听哼、摸僵硬、看抗拒；体征正常≠不疼！"
       }
     },
     "status": "published"
@@ -717,7 +718,7 @@
     "tags_2026_json": [],
     "difficulty": -0.6,
     "max_score": 1,
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "stem_en": "A client with a left tibial fracture in a cast is non-weight-bearing on the left leg and is learning to use axillary crutches. Which action demonstrates CORRECT technique when DESCENDING stairs?",
     "ehr_tabs_json": [],
     "content_json": {
@@ -752,11 +753,11 @@
           "c": "Incorrect: Resting weight in the axillae compresses the brachial plexus, causing nerve damage ('crutch palsy').",
           "d": "Incorrect: Hopping without crutch support risks serious falls."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Recall 'Up with the good, down with the bad.'",
           "Step 2: Confirm weight rests on hands/wrists (2-3 finger widths below axilla), elbows flexed ~30 deg."
         ],
-        "archer_high_yield": "Crutches on stairs: UP with GOOD leg; DOWN with crutches + BAD leg! Keep 2-3 finger widths under axilla—weight on HANDS!"
+        "educational_objective": "Crutches on stairs: UP with GOOD leg; DOWN with crutches + BAD leg! Keep 2-3 finger widths under axilla—weight on HANDS!"
       },
       "zh": {
         "summary": "腋拐上下楼梯遵循经典口诀：“好腿先上，坏腿先下”（Up with the good, down with the bad）！下楼梯时，**双拐与患肢（左腿）先下**，再由健肢（右腿）迈下支撑。且全身重量始终由**手掌**承受，腋窝垫需留 2–3 横指间隙防臂丛神经麻痹。",
@@ -766,11 +767,11 @@
           "c": "错误：腋窝硬压承重会压迫臂丛神经导致“拐杖麻痹”。",
           "d": "错误：单腿悬拐跳跃跌倒风险极大。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：背口诀——“上好下坏”（好腿先上，拐+坏腿先下）。",
           "第 2 步：核对承重点——手掌承重、腋下留 2–3 指、肘屈约 30°。"
         ],
-        "archer_high_yield": "拐杖楼梯金律：上天堂先好腿，下地狱先拐+坏腿！腋下空 2–3 指，手撑不夹腋！"
+        "educational_objective": "拐杖楼梯金律：上天堂先好腿，下地狱先拐+坏腿！腋下空 2–3 指，手撑不夹腋！"
       }
     },
     "status": "published"
@@ -787,7 +788,7 @@
     ],
     "difficulty": 0.6,
     "max_score": 1,
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "stem_en": "A client 6 hours after application of a long-leg fiberglass cast for a tibial fracture reports escalating, deep throbbing pain rated 9/10 that is NOT relieved by IV morphine 4 mg. Pain becomes excruciating with gentle passive flexion of the toes; the toes are cool with capillary refill of 4 seconds. Which nursing action is the PRIORITY?",
     "ehr_tabs_json": [],
     "content_json": {
@@ -822,11 +823,11 @@
           "c": "Incorrect: Masking refractory pain with more opioids misses the hallmark warning sign and causes permanent necrosis/amputation.",
           "d": "Correct: Immediate escalation, preparing for cast splitting (bivalving), and heart-level positioning protect perfusion."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Spot the 6 Ps red flags (Pain unrelieved by opioids + excruciating on passive stretch = earliest signs!).",
           "Step 2: Call provider STAT -> bivalve cast -> position at HEART level (never high above heart!)."
         ],
-        "archer_high_yield": "Compartment syndrome: Earliest clue = pain unrelieved by opioids + passive stretch pain! Keep limb AT HEART LEVEL & notify STAT to bivalve cast!"
+        "educational_objective": "Compartment syndrome: Earliest clue = pain unrelieved by opioids + passive stretch pain! Keep limb AT HEART LEVEL & notify STAT to bivalve cast!"
       },
       "zh": {
         "summary": "骨折石膏固定后出现**吗啡无法缓解的进行性剧痛**以及**被动牵拉足趾剧痛**，伴末梢发凉、毛细血管再充盈延长（4 秒），高度提示**急性骨筋膜室综合征**（可致肢体坏死截肢）。必须立即通知骨科医生准备剖开石膏（bivalving）或切开减压，同时患肢仅保持**心脏水平**（切忌高举过心！）。",
@@ -836,11 +837,11 @@
           "c": "错误：继续加阿片掩盖疼痛会错失挽救肢体的黄金窗口。",
           "d": "正确：立即汇报准备劈开石膏解压，并保持心脏水平位维持灌注。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：识别最早危急征象（止痛药压不住的剧痛 + 被动牵拉痛）。",
           "第 2 步：立即报医生 → 剖开石膏减压 → 患肢放心脏水平（忌高抬）。"
         ],
-        "archer_high_yield": "骨筋膜室综合征必考点：吗啡无效+被动牵拉痛是最早信号！患肢放“心脏水平”，急报医生劈石膏！"
+        "educational_objective": "骨筋膜室综合征必考点：吗啡无效+被动牵拉痛是最早信号！患肢放“心脏水平”，急报医生劈石膏！"
       }
     },
     "status": "published"
@@ -858,7 +859,7 @@
     ],
     "difficulty": -0.5,
     "max_score": 4,
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "stem_en": "A nurse is caring for a hospitalized adult client with an indwelling urinary catheter. Which nursing actions prevent catheter-associated urinary tract infection (CAUTI) while preserving client dignity and privacy? Select all that apply.",
     "ehr_tabs_json": [],
     "content_json": {
@@ -908,11 +909,11 @@
           "e": "Incorrect: Breaking the closed system for routine irrigation drastically increases CAUTI risk.",
           "f": "Incorrect: Publicly displaying urinary tubing violates dignity/privacy and risks reflux above bladder level."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Recall CAUTI bundle (closed system, below bladder on bed frame, daily removal check, soap/water meatus-outward).",
           "Step 2: Apply 2026 dignity/privacy check (draping, curtain, discreet tubing)."
         ],
-        "archer_high_yield": "CAUTI + dignity: Bag below bladder on BED FRAME, closed system (never break!), review DAILY to remove, drape & discreet care!"
+        "educational_objective": "CAUTI + dignity: Bag below bladder on BED FRAME, closed system (never break!), review DAILY to remove, drape & discreet care!"
       },
       "zh": {
         "summary": "导尿管相关尿路感染（CAUTI）防控的核心在于维持密闭引流、尿袋始终低于膀胱并固定于**床架**（严禁挂床栏或拖地）、避免打折反流、每日评估拔管指征，并在拉帘遮盖隐私的前提下轻柔由尿道口向外清洁。",
@@ -924,11 +925,11 @@
           "e": "错误：常规拆开管路冲洗破坏密闭系统，会大幅增加感染率。",
           "f": "错误：将管路挂在病号服外供门外张望既侵犯隐私又易引起高过膀胱反流。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：对齐 CAUTI 集束防控（密闭、低于膀胱挂床架、每日评估拔管、由内向外洁）。",
           "第 2 步：对齐 2026 尊严隐私要求（拉帘、遮盖、隐蔽妥善固定）。"
         ],
-        "archer_high_yield": "CAUTI 必考：尿袋低于膀胱挂床架、禁断管冲洗、每日问“能拔吗”、拉帘遮盖护尊严！"
+        "educational_objective": "CAUTI 必考：尿袋低于膀胱挂床架、禁断管冲洗、每日问“能拔吗”、拉帘遮盖护尊严！"
       }
     },
     "status": "published"
@@ -945,7 +946,7 @@
     ],
     "difficulty": 0.0,
     "max_score": 1,
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "stem_en": "A hospitalized 74-year-old client tells the nurse, \"I am exhausted because I only sleep 3 hours a night here. Please ask the doctor for a strong sleeping pill.\" Before requesting hypnotic medication, which nonpharmacologic sleep-hygiene plan is MOST appropriate?",
     "ehr_tabs_json": [],
     "content_json": {
@@ -980,11 +981,11 @@
           "c": "Incorrect: Bright overhead lighting suppresses melatonin and disrupts circadian rhythm (a soft low nightlight is safe for fall prevention).",
           "d": "Incorrect: Regular black tea contains caffeine, which stimulates wakefulness."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Recall Beers Criteria: avoid jumping straight to sedative-hypnotics in older adults.",
           "Step 2: Select comprehensive nonpharmacologic sleep hygiene + quiet private environment."
         ],
-        "archer_high_yield": "Older adult insomnia: Nonpharmacologic FIRST (cluster care, dim lights, privacy/quiet, no late naps/caffeine); avoid sedative-hypnotics (fall/delirium risk)!"
+        "educational_objective": "Older adult insomnia: Nonpharmacologic FIRST (cluster care, dim lights, privacy/quiet, no late naps/caffeine); avoid sedative-hypnotics (fall/delirium risk)!"
       },
       "zh": {
         "summary": "按 Beers 老年用药标准，镇静催眠药在老年人中极易引发跌倒、谵妄与呼吸抑制。因此应优先实施非药物睡眠卫生及舒适隐私干预：集中夜间护理、调暗灯光、关门拉帘降噪、提供耳塞/轻音乐、午后禁咖啡因及睡前温热无咖啡因饮品。",
@@ -994,11 +995,11 @@
           "c": "错误：整夜开刺眼顶灯会抑制褪黑素打乱生物钟（防跌倒只需柔和低位小夜灯）。",
           "d": "错误：普通红茶含有咖啡因，反而提神妨碍入睡。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：警惕老年 Beers 标准——优先非药物措施，避免轻率用镇静药。",
           "第 2 步：选集中护理 + 调光降噪隐私 + 无咖啡因舒适方案。"
         ],
-        "archer_high_yield": "老年失眠先非药物：集中操作少吵醒、关门拉帘暗光静、午后戒茶咖；慎用安眠药防跌倒谵妄！"
+        "educational_objective": "老年失眠先非药物：集中操作少吵醒、关门拉帘暗光静、午后戒茶咖；慎用安眠药防跌倒谵妄！"
       }
     },
     "status": "published"
@@ -1015,7 +1016,7 @@
     ],
     "difficulty": -0.4,
     "max_score": 1,
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "stem_en": "A 52-year-old client recovering from colorectal surgery with a new colostomy quietly says, \"I am so embarrassed about the smell when visitors are here, and I hate being exposed during pouch changes.\" Which nursing action BEST promotes both client dignity/privacy and nonpharmacologic comfort?",
     "ehr_tabs_json": [],
     "content_json": {
@@ -1050,11 +1051,11 @@
           "c": "Correct: Respects autonomy, physical privacy, odor control dignity, and nonpharmacologic comfort (paced breathing).",
           "d": "Incorrect: Dismisses the client's genuine vulnerability and undermines therapeutic trust."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Anchor 2026 BCC priority: dignity & privacy + nonpharmacologic comfort.",
           "Step 2: Choose the option providing consent, draping, discreet odor control, and relaxation support."
         ],
-        "archer_high_yield": "2026 BCC Update: Always ask before exposing body/allowing observers, close door + curtain + drape, address odor discreetly, add paced breathing!"
+        "educational_objective": "2026 BCC Update: Always ask before exposing body/allowing observers, close door + curtain + drape, address odor discreetly, add paced breathing!"
       },
       "zh": {
         "summary": "2026 年版考纲在“基础护理与舒适”中高度强调维护患者尊严与隐私并结合非药物舒适护理。在更换造口袋前征询谁可在场、关门拉帘遮盖身体、低调使用造口袋除臭滴剂，并在轻柔操作中引导缓慢呼吸放松，可兼顾体象适应与心理舒适。",
@@ -1064,11 +1065,11 @@
           "c": "正确：全面涵盖知情同意、关门拉帘遮盖、体面除臭及节律呼吸放松。",
           "d": "错误：用“我们见多了”否定患者的真实羞耻与脆弱感，破坏信任。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：紧扣 2026 BCC 核心：尊严隐私 + 非药物舒适。",
           "第 2 步：选出“先征同意 + 关门拉帘遮盖 + 低调除臭 + 呼吸放松”的完整方案。"
         ],
-        "archer_high_yield": "2026 尊严隐私必考：暴露或观摩必先征同意；关门拉帘遮盖；体面除臭 + 呼吸放松安抚。"
+        "educational_objective": "2026 尊严隐私必考：暴露或观摩必先征同意；关门拉帘遮盖；体面除臭 + 呼吸放松安抚。"
       }
     },
     "status": "published"

@@ -15,7 +15,86 @@ export type EhrBlock =
 const KNOWN_KEY_RE =
   /^(T|Temp|Temperature|HR|RR|BP|SpO2|Weight|Net I\/O|I\/O|Urine Output|Urine|Drain|Pain|FHR|DTRs|Pediatric GCS|GCS|Pupils|Neuro|CIWA-Ar|CVP|BNP|pH|PaCO2|PaO2|HCO3-|K\+|Mg2\+|Cr|Creatinine|BUN|Na\+|Cl-|AST|ALT|MCV|Platelets|WBC|Hematocrit|Fibrinogen|PT\/INR|INR|Current BAL)\s+(.+)$/i;
 
-const TIME_PREFIX_RE = /^((?:Day\s+\d+\s+\d{3,4}|Next\s+Day\s+\d{3,4}|\d{3,4})(?:\s+[A-Za-z]+)?):\s+(.+)$/;
+const TIME_PREFIX_RE = /^((?:Day\s+\d+\s+\d{3,4}|Next\s+Day\s+\d{3,4}|\d{3,4})(?:\s*\([^)]+\)|\s+[A-Za-z]+)?):\s+(.+)$/;
+
+export interface NursingTimeSegment {
+  text: string;
+  isTime: boolean;
+}
+
+const LEADING_NURSING_TIME_RE =
+  /^(\s*)((?:(?:Day\s+\d+|Next\s+Day)\s+)?(?:[01]\d|2[0-3])[0-5]\d(?:\s*[-–]\s*(?:[01]\d|2[0-3])[0-5]\d)?(?:\s*\([^)]{1,45}\))?:)/i;
+
+const INLINE_NURSING_TIME_RE =
+  /((?:(?:Day\s+\d+|Next\s+Day)\s+)?(?:[01]\d|2[0-3])[0-5]\d(?:\s*[-–]\s*(?:[01]\d|2[0-3])[0-5]\d)?)(?!\d)/gi;
+
+const BEFORE_YEAR_RE =
+  /(?:,\s*|\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+|\b(?:in|since|from|year|by|before|after|until|circa)\s+)$/i;
+
+const AFTER_UNIT_RE =
+  /^\s*(?:mL|mg|mcg|g|kg|L|kcal|cal|units?|U\/L|mm|cm|ft|lb|lbs|%|mEq|mmol|pg|ng|IU|hr|hrs|hours?|min|mins|sec|secs|days?|weeks?|months?|years?)(?![A-Za-z])/i;
+
+function pushSegment(out: NursingTimeSegment[], text: string, isTime: boolean): void {
+  if (!text) return;
+  const last = out[out.length - 1];
+  if (last && last.isTime === isTime) {
+    last.text += text;
+  } else {
+    out.push({ text, isTime });
+  }
+}
+
+/**
+ * 将文本拆分为普通片段与 24 小时制护理时间片段（严格排除年份与常见剂量单位）。
+ */
+export function splitNursingTimeSegments(text: string): NursingTimeSegment[] {
+  if (!text) return [];
+  const out: NursingTimeSegment[] = [];
+  let rest = text;
+
+  const leadMatch = rest.match(LEADING_NURSING_TIME_RE);
+  if (leadMatch) {
+    if (leadMatch[1]) pushSegment(out, leadMatch[1], false);
+    pushSegment(out, leadMatch[2], true);
+    rest = rest.slice(leadMatch[0].length);
+  }
+
+  let cursor = 0;
+  INLINE_NURSING_TIME_RE.lastIndex = 0;
+  let m: RegExpExecArray | null;
+  while ((m = INLINE_NURSING_TIME_RE.exec(rest)) !== null) {
+    const matchStr = m[1];
+    const idx = m.index;
+    const hasDayPrefix = /^(?:Day\s+\d+|Next\s+Day)\s+/i.test(matchStr);
+    let accept = true;
+
+    if (!hasDayPrefix) {
+      const prevChar = idx > 0 ? rest[idx - 1] : '';
+      if (prevChar && /[A-Za-z0-9./]/.test(prevChar)) {
+        accept = false;
+      } else if (prevChar === '-' && idx >= 2 && /\d/.test(rest[idx - 2])) {
+        accept = false;
+      } else {
+        const before = rest.slice(Math.max(0, idx - 24), idx);
+        const after = rest.slice(idx + matchStr.length);
+        if (BEFORE_YEAR_RE.test(before) || AFTER_UNIT_RE.test(after)) {
+          accept = false;
+        }
+      }
+    }
+
+    if (accept) {
+      if (idx > cursor) pushSegment(out, rest.slice(cursor, idx), false);
+      pushSegment(out, matchStr, true);
+      cursor = idx + matchStr.length;
+    }
+  }
+
+  if (cursor < rest.length) {
+    pushSegment(out, rest.slice(cursor), false);
+  }
+  return out;
+}
 
 function isExplicitTableHeader(line: string): boolean {
   if (!line.includes('|')) return false;

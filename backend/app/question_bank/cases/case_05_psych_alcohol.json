@@ -89,34 +89,101 @@
       "client_needs_code": "PI_PSY",
       "specialty": "Mental Health / Safety",
       "cjmm_step": "recognize_cues",
-      "tags_2026_json": ["clinical_trend"],
+      "tags_2026_json": [
+        "clinical_trend"
+      ],
       "difficulty": -0.4,
       "max_score": 4,
-      "source_style": "hybrid_uworld_kaplan_archer",
+      "source_style": "qiyue_original",
       "stem_en": "Review the Day 1 1800 Nurses' Notes and Vital Signs. Click to highlight the 4 cues that MOST strongly indicate active alcohol withdrawal requiring immediate monitoring.",
       "ehr_tabs_json": [],
       "content_json": {
         "passage_title": "Day 1 1800 Bedside Summary",
         "tokens": [
-          {"id": "t1", "text": "49-year-old male is now ", "selectable": false},
-          {"id": "t2", "text": "30 hours since his last alcoholic drink", "selectable": true},
-          {"id": "t3", "text": " following admission for ", "selectable": false},
-          {"id": "t4", "text": "two non-displaced rib fractures", "selectable": true},
-          {"id": "t5", "text": ". On exam, he is ", "selectable": false},
-          {"id": "t6", "text": "visibly diaphoretic with a fine bilateral hand tremor", "selectable": true},
-          {"id": "t7", "text": " and appears ", "selectable": false},
-          {"id": "t8", "text": "restless, anxious, and jumping at normal hallway noises", "selectable": true},
-          {"id": "t9", "text": ". Vital signs show ", "selectable": false},
-          {"id": "t10", "text": "HR 104 beats/min and BP 148/92 mm Hg", "selectable": true},
-          {"id": "t11", "text": ", with ", "selectable": false},
-          {"id": "t12", "text": "SpO2 97% on room air", "selectable": true},
-          {"id": "t13", "text": ". He remains ", "selectable": false},
-          {"id": "t14", "text": "oriented x 3", "selectable": true},
-          {"id": "t15", "text": ".", "selectable": false}
+          {
+            "id": "t1",
+            "text": "49-year-old male is now ",
+            "selectable": false
+          },
+          {
+            "id": "t2",
+            "text": "30 hours since his last alcoholic drink",
+            "selectable": true
+          },
+          {
+            "id": "t3",
+            "text": " following admission for ",
+            "selectable": false
+          },
+          {
+            "id": "t4",
+            "text": "two non-displaced rib fractures",
+            "selectable": true
+          },
+          {
+            "id": "t5",
+            "text": ". On exam, he is ",
+            "selectable": false
+          },
+          {
+            "id": "t6",
+            "text": "visibly diaphoretic with a fine bilateral hand tremor",
+            "selectable": true
+          },
+          {
+            "id": "t7",
+            "text": " and appears ",
+            "selectable": false
+          },
+          {
+            "id": "t8",
+            "text": "restless, anxious, and jumping at normal hallway noises",
+            "selectable": true
+          },
+          {
+            "id": "t9",
+            "text": ". Vital signs show ",
+            "selectable": false
+          },
+          {
+            "id": "t10",
+            "text": "HR 104 beats/min and BP 148/92 mm Hg",
+            "selectable": true
+          },
+          {
+            "id": "t11",
+            "text": ", with ",
+            "selectable": false
+          },
+          {
+            "id": "t12",
+            "text": "SpO2 97% on room air",
+            "selectable": true
+          },
+          {
+            "id": "t13",
+            "text": ". He remains ",
+            "selectable": false
+          },
+          {
+            "id": "t14",
+            "text": "oriented x 3",
+            "selectable": true
+          },
+          {
+            "id": "t15",
+            "text": ".",
+            "selectable": false
+          }
         ]
       },
       "answer_key_json": {
-        "correct_token_ids": ["t2", "t6", "t8", "t10"]
+        "correct_token_ids": [
+          "t2",
+          "t6",
+          "t8",
+          "t10"
+        ]
       },
       "rationale_json": {
         "en": {
@@ -130,11 +197,11 @@
             "t12": "Incorrect: SpO2 97% on room air is normal and reassuring.",
             "t14": "Incorrect: Orientation x 3 is a reassuring baseline finding (disorientation appears later in DTs)."
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "Step 1: Recall the alcohol withdrawal timeline (tremor 6-12h -> hallucinations/seizures 12-48h -> DTs 48-96h).",
             "Step 2: Exclude normal findings (SpO2 97%, oriented x 3) and unrelated baseline injury."
           ],
-          "archer_high_yield": "Alcohol withdrawal cues: 'Shaky, sweaty, tachycardic, anxious, hypertensive' 6-96 hrs after last drink! Seizures peak 12-48h; DTs peak 48-96h."
+          "educational_objective": "Alcohol withdrawal cues: 'Shaky, sweaty, tachycardic, anxious, hypertensive' 6-96 hrs after last drink! Seizures peak 12-48h; DTs peak 48-96h."
         },
         "zh": {
           "summary": "末次饮酒后 24-72 小时随着中枢抑制骤撤与交感亢进，酒精戒断进入高危期。末次饮酒 30 小时、大汗伴手抖、焦虑易惊跳以及心动过速/高血压（HR 104、BP 148/92）是明确的活动性戒断线索。",
@@ -147,11 +214,11 @@
             "t12": "错误：室内空气 SpO2 97% 完全正常。",
             "t14": "错误：定向力完整（x 3）属目前尚正常的基线表现。"
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "第 1 步：紧扣酒精戒断时间轴（手抖 6-12h -> 幻觉/癫痫 12-48h -> 震颤谵妄 48-96h）。",
             "第 2 步：剔除正常值（SpO2 97%、定向力正常）及非戒断外伤。"
           ],
-          "archer_high_yield": "戒断五信号：抖、汗、快（心率）、焦、高（血压）；癫痫 12-48h，震颤谵妄（DTs）48-96h！"
+          "educational_objective": "戒断五信号：抖、汗、快（心率）、焦、高（血压）；癫痫 12-48h，震颤谵妄（DTs）48-96h！"
         }
       },
       "status": "published"
@@ -168,22 +235,49 @@
       "tags_2026_json": [],
       "difficulty": 0.2,
       "max_score": 6,
-      "source_style": "hybrid_uworld_kaplan_archer",
+      "source_style": "qiyue_original",
       "stem_en": "To accurately evaluate progression in alcohol use disorder, match each clinical presentation to the single condition it MOST strongly represents: Mild/Moderate Alcohol Withdrawal, Delirium Tremens (DTs), or Wernicke Encephalopathy.",
       "ehr_tabs_json": [],
       "content_json": {
         "rows": [
-          {"id": "r1", "label": "Anxiety, insomnia, mild nausea, and fine hand tremor 12 hours after last drink"},
-          {"id": "r2", "label": "Severe agitation, disorientation, fever 38.6 °C, BP 174/106 mm Hg, and vivid hallucinations at 52 hours"},
-          {"id": "r3", "label": "Classic triad of confusion, broad-based ataxia, and ophthalmoplegia/nystagmus"},
-          {"id": "r4", "label": "Diaphoresis, mild tachycardia (HR 104 beats/min), and intact orientation"},
-          {"id": "r5", "label": "Acute memory dysfunction and abnormal eye movements caused by severe thiamine deficiency"},
-          {"id": "r6", "label": "Life-threatening autonomic storm with coarse full-body tremor peaking 48-96 hours after last drink"}
+          {
+            "id": "r1",
+            "label": "Anxiety, insomnia, mild nausea, and fine hand tremor 12 hours after last drink"
+          },
+          {
+            "id": "r2",
+            "label": "Severe agitation, disorientation, fever 38.6 °C, BP 174/106 mm Hg, and vivid hallucinations at 52 hours"
+          },
+          {
+            "id": "r3",
+            "label": "Classic triad of confusion, broad-based ataxia, and ophthalmoplegia/nystagmus"
+          },
+          {
+            "id": "r4",
+            "label": "Diaphoresis, mild tachycardia (HR 104 beats/min), and intact orientation"
+          },
+          {
+            "id": "r5",
+            "label": "Acute memory dysfunction and abnormal eye movements caused by severe thiamine deficiency"
+          },
+          {
+            "id": "r6",
+            "label": "Life-threatening autonomic storm with coarse full-body tremor peaking 48-96 hours after last drink"
+          }
         ],
         "columns": [
-          {"id": "mild_withdrawal", "label": "Mild/Moderate Alcohol Withdrawal"},
-          {"id": "delirium_tremens", "label": "Delirium Tremens (DTs)"},
-          {"id": "wernicke", "label": "Wernicke Encephalopathy"}
+          {
+            "id": "mild_withdrawal",
+            "label": "Mild/Moderate Alcohol Withdrawal"
+          },
+          {
+            "id": "delirium_tremens",
+            "label": "Delirium Tremens (DTs)"
+          },
+          {
+            "id": "wernicke",
+            "label": "Wernicke Encephalopathy"
+          }
         ]
       },
       "answer_key_json": {
@@ -207,12 +301,12 @@
             "r5": "Wernicke encephalopathy: Preventable/reversible acute neuro-ocular injury from severe thiamine (B1) depletion.",
             "r6": "Delirium tremens: Peak timing (48-96h) + coarse tremor + autonomic storm pinpoint DTs."
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "Step 1: Orient intact + mild symptoms = Mild/Moderate Withdrawal.",
             "Step 2: Disoriented + hallucinations + fever/autonomic storm (48-96h) = Delirium Tremens (DTs).",
             "Step 3: Ataxia + eye-movement deficits + thiamine deficiency = Wernicke Encephalopathy."
           ],
-          "archer_high_yield": "Wernicke triad = Confusion + Ataxia + Ophthalmoplegia/Nystagmus (treat with IV THIAMINE!). DTs = 48-96h fever, delirium, hallucinations, autonomic storm!"
+          "educational_objective": "Wernicke triad = Confusion + Ataxia + Ophthalmoplegia/Nystagmus (treat with IV THIAMINE!). DTs = 48-96h fever, delirium, hallucinations, autonomic storm!"
         },
         "zh": {
           "summary": "轻中度戒断多在停饮后早期（6-24h）出现手抖、焦虑、轻度恶心出汗且定向力完好；震颤谵妄（DTs）在 48-96h 达峰，表现为严重定向障碍、鲜明幻觉、粗大震颤和自主神经风暴（高热、重度高血压/心动过速）；Wernicke 脑病源于严重维生素 B1（硫胺素）缺乏，呈意识模糊、共济失调、眼肌麻痹/眼球震颤三联征。",
@@ -224,12 +318,12 @@
             "r5": "Wernicke 脑病：严重硫胺素（B1）缺乏所致的急性可逆性神经眼动损伤。",
             "r6": "震颤谵妄（DTs）：48-96 小时高峰期粗大震颤与自主神经风暴。"
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "第 1 步：定向力完好 + 轻度抖汗 -> 轻中度戒断。",
             "第 2 步：48-96h 定向丧失 + 幻觉 + 高热风暴 -> 震颤谵妄。",
             "第 3 步：共济失调 + 眼动异常 + 缺 B1 -> Wernicke 脑病。"
           ],
-          "archer_high_yield": "Wernicke 三联征：糊（意识）、晃（共济失调）、眼（眼肌麻痹/眼震），快补静脉 B1！"
+          "educational_objective": "Wernicke 三联征：糊（意识）、晃（共济失调）、眼（眼肌麻痹/眼震），快补静脉 B1！"
         }
       },
       "status": "published"
@@ -246,7 +340,7 @@
       "tags_2026_json": [],
       "difficulty": 0.2,
       "max_score": 1,
-      "source_style": "hybrid_uworld_kaplan_archer",
+      "source_style": "qiyue_original",
       "stem_en": "Complete the safety prioritization statement using the drop-down menus (Dyad scoring: both selections must be correct for credit).",
       "ehr_tabs_json": [],
       "content_json": {
@@ -256,19 +350,43 @@
           {
             "id": "root",
             "options": [
-              {"id": "seizure_fall_asp", "text": "seizure-related injury, falls, and aspiration"},
-              {"id": "myxedema", "text": "acute myxedema coma"},
-              {"id": "urinary_retention", "text": "chronic urinary retention"},
-              {"id": "dermatitis", "text": "contact dermatitis"}
+              {
+                "id": "seizure_fall_asp",
+                "text": "seizure-related injury, falls, and aspiration"
+              },
+              {
+                "id": "myxedema",
+                "text": "acute myxedema coma"
+              },
+              {
+                "id": "urinary_retention",
+                "text": "chronic urinary retention"
+              },
+              {
+                "id": "dermatitis",
+                "text": "contact dermatitis"
+              }
             ]
           },
           {
             "id": "support_1",
             "options": [
-              {"id": "seizure_fall_bundle", "text": "padded side rails, low bed, floor mats, suction/O2 at bedside, and 1:1 observation"},
-              {"id": "four_point_restraints", "text": "immediate locked four-point restraints in a secluded unmonitored room"},
-              {"id": "haloperidol_alone", "text": "haloperidol monotherapy while holding benzodiazepines"},
-              {"id": "hallway_walking", "text": "unsupervised hallway ambulation to burn off agitation"}
+              {
+                "id": "seizure_fall_bundle",
+                "text": "padded side rails, low bed, floor mats, suction/O2 at bedside, and 1:1 observation"
+              },
+              {
+                "id": "four_point_restraints",
+                "text": "immediate locked four-point restraints in a secluded unmonitored room"
+              },
+              {
+                "id": "haloperidol_alone",
+                "text": "haloperidol monotherapy while holding benzodiazepines"
+              },
+              {
+                "id": "hallway_walking",
+                "text": "unsupervised hallway ambulation to burn off agitation"
+              }
             ]
           }
         ]
@@ -278,7 +396,10 @@
         "root_blank_id": "root",
         "root_correct_id": "seizure_fall_asp",
         "supporting": [
-          {"blank_id": "support_1", "correct_id": "seizure_fall_bundle"}
+          {
+            "blank_id": "support_1",
+            "correct_id": "seizure_fall_bundle"
+          }
         ]
       },
       "rationale_json": {
@@ -288,11 +409,11 @@
             "root": "Seizure injury, falls (especially with existing rib fractures), and aspiration are the highest immediate physical safety threats during escalating withdrawal.",
             "support_1": "Padded rails, low bed, floor mats, airway suction/O2, and 1:1 observation keep the client safe safely. Four-point restraints worsen agitation, hyperthermia, and rhabdomyolysis; haloperidol alone lowers the seizure threshold."
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "Step 1: Prioritize immediate life-safety threats (seizures, aspiration, head-strike falls).",
             "Step 2: Choose least-restrictive proactive protection; reject isolated restraints and antipsychotic monotherapy."
           ],
-          "archer_high_yield": "DTs safety bundle: Suction + O2 at bedside, padded rails, low bed, floor mats, 1:1 observer! Avoid routine restraints & haloperidol monotherapy (lowers seizure threshold!)."
+          "educational_objective": "DTs safety bundle: Suction + O2 at bedside, padded rails, low bed, floor mats, 1:1 observer! Avoid routine restraints & haloperidol monotherapy (lowers seizure threshold!)."
         },
         "zh": {
           "summary": "重度酒精戒断伴高幻觉冲动时，极易发生全身强直阵挛性癫痫、坠床摔伤及误吸。最安全且符合最小限制原则的措施是防癫痫/防跌倒/气道包：护垫床档、低床、防摔地垫、床旁负压吸引及氧气准备，并安排 1 对 1 持续陪护观察。",
@@ -300,11 +421,11 @@
             "root": "癫痫损伤、跌倒（尤其患者本已有肋骨骨折）及误吸是当下最迫切的物理安全威胁。",
             "support_1": "低床+护垫床档+地垫+吸痰吸氧+1:1 陪护既安全又不加重躁动。四点约束会加剧高热与横纹肌溶解；单用氟哌啶醇会降低癫痫阈值。"
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "第 1 步：优先拦截致命物理风险（抽搐、误吸、坠床）。",
             "第 2 步：选最小限制主动防护，坚决淘汰隔离四点约束与单用抗精神病药。"
           ],
-          "archer_high_yield": "DTs 安全包：吸痰吸氧在床旁、护垫床档、低床地垫、1:1 观察！忌单用氟哌啶醇（降癫痫阈值）！"
+          "educational_objective": "DTs 安全包：吸痰吸氧在床旁、护垫床档、低床地垫、1:1 观察！忌单用氟哌啶醇（降癫痫阈值）！"
         }
       },
       "status": "published"
@@ -318,24 +439,49 @@
       "client_needs_code": "BCC",
       "specialty": "Mental Health / Safety",
       "cjmm_step": "generate_solutions",
-      "tags_2026_json": ["dignity_privacy"],
+      "tags_2026_json": [
+        "dignity_privacy"
+      ],
       "difficulty": 0.1,
       "max_score": 4,
-      "source_style": "hybrid_uworld_kaplan_archer",
+      "source_style": "qiyue_original",
       "stem_en": "At Day 2 1600, the client is severely agitated, diaphoretic, and hallucinating. Which nursing actions uphold basic care and comfort, low-stimulation therapy, and dignity/privacy? Select all that apply.",
       "ehr_tabs_json": [],
       "content_json": {
         "options": [
-          {"id": "a", "text": "Place the client in a quiet, private, dimly lit room close to the nurses' station to reduce startling stimuli."},
-          {"id": "b", "text": "Use a calm, reassuring, matter-of-fact tone while protecting privacy during hygiene and frequent reorientation."},
-          {"id": "c", "text": "Offer cool damp cloths for profuse diaphoresis and provide frequent gentle oral care and safe hydration checks."},
-          {"id": "d", "text": "Assign a consistent caregiver or 1:1 safety observer to provide calm presence rather than physical restraints."},
-          {"id": "e", "text": "Turn on bright overhead lights and a loud television to distract the client from visual hallucinations."},
-          {"id": "f", "text": "Leave the door open while announcing the client's admission blood alcohol level so visitors understand the agitation."}
+          {
+            "id": "a",
+            "text": "Place the client in a quiet, private, dimly lit room close to the nurses' station to reduce startling stimuli."
+          },
+          {
+            "id": "b",
+            "text": "Use a calm, reassuring, matter-of-fact tone while protecting privacy during hygiene and frequent reorientation."
+          },
+          {
+            "id": "c",
+            "text": "Offer cool damp cloths for profuse diaphoresis and provide frequent gentle oral care and safe hydration checks."
+          },
+          {
+            "id": "d",
+            "text": "Assign a consistent caregiver or 1:1 safety observer to provide calm presence rather than physical restraints."
+          },
+          {
+            "id": "e",
+            "text": "Turn on bright overhead lights and a loud television to distract the client from visual hallucinations."
+          },
+          {
+            "id": "f",
+            "text": "Leave the door open while announcing the client's admission blood alcohol level so visitors understand the agitation."
+          }
         ]
       },
       "answer_key_json": {
-        "correct_ids": ["a", "b", "c", "d"]
+        "correct_ids": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
       },
       "rationale_json": {
         "en": {
@@ -348,11 +494,11 @@
             "e": "Incorrect: Bright lights and loud TV heighten startle reflexes, confusion, and hallucinations.",
             "f": "Incorrect: Broadcasting a client's BAL violates privacy, HIPAA, and dignity."
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "Step 1: Alcohol withdrawal = hyper-excitable CNS -> choose LOW-stimulation, calm, comforting care.",
             "Step 2: Apply 2026 dignity/privacy standard: eliminate public BAL/stigma disclosures."
           ],
-          "archer_high_yield": "Alcohol withdrawal milieu: Dim light + Quiet private room + Calm voice + 1:1 safety + Respectful privacy (NO bright lights, NO loud TV, NO judgment!)."
+          "educational_objective": "Alcohol withdrawal milieu: Dim light + Quiet private room + Calm voice + 1:1 safety + Respectful privacy (NO bright lights, NO loud TV, NO judgment!)."
         },
         "zh": {
           "summary": "重度酒精戒断的基础舒适与尊严护理核心是：安静昏暗且靠近护士站的单人病房（降低刺激并保护隐私）、温和客观地反复定向、冷湿毛巾擦汗与轻柔口腔护理，以及固定 1:1 陪护代替约束。强光噪音和公开血酒精浓度既加重幻觉又违反隐私法规。",
@@ -364,11 +510,11 @@
             "e": "错误：强光与喧闹电视会剧烈刺激中枢，加重错觉与狂躁。",
             "f": "错误：当众宣扬血酒精浓度严重侵犯患者隐私（HIPAA）与尊严。"
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "第 1 步：戒断患者中枢高度敏感 -> 必须选低刺激与舒适支持措施。",
             "第 2 步：对照尊严隐私标准 -> 剔除公开泄露敏感饮酒信息的行为。"
           ],
-          "archer_high_yield": "戒断环境口诀：暗、静、单间、轻语、1:1 陪护、护隐私（忌强光噪音和歧视）！"
+          "educational_objective": "戒断环境口诀：暗、静、单间、轻语、1:1 陪护、护隐私（忌强光噪音和歧视）！"
         }
       },
       "status": "published"
@@ -385,7 +531,7 @@
       "tags_2026_json": [],
       "difficulty": 0.5,
       "max_score": 5,
-      "source_style": "hybrid_uworld_kaplan_archer",
+      "source_style": "qiyue_original",
       "stem_en": "Review the Day 2 1600-1615 clinical deterioration (52 hours post-drink, fever 38.6 °C, BP 174/106 mm Hg, HR 132 beats/min, CIWA-Ar 26, vivid hallucinations). Complete the Bow-Tie diagram by choosing 1 Condition Most Likely, 2 Actions to Take, and 2 Parameters to Monitor.",
       "ehr_tabs_json": [],
       "content_json": {
@@ -393,28 +539,70 @@
         "actions_prompt": "Actions to Take (Select 2)",
         "parameters_prompt": "Parameters to Monitor (Select 2)",
         "conditions": [
-          {"id": "dts", "text": "Delirium tremens (severe alcohol withdrawal)"},
-          {"id": "opioid_od", "text": "Acute opioid overdose"},
-          {"id": "serotonin", "text": "Serotonin syndrome"},
-          {"id": "nms", "text": "Neuroleptic malignant syndrome"}
+          {
+            "id": "dts",
+            "text": "Delirium tremens (severe alcohol withdrawal)"
+          },
+          {
+            "id": "opioid_od",
+            "text": "Acute opioid overdose"
+          },
+          {
+            "id": "serotonin",
+            "text": "Serotonin syndrome"
+          },
+          {
+            "id": "nms",
+            "text": "Neuroleptic malignant syndrome"
+          }
         ],
         "actions": [
-          {"id": "lorazepam_iv", "text": "Administer symptom-triggered IV lorazepam per CIWA-Ar protocol"},
-          {"id": "thiamine_first", "text": "Administer IV thiamine (vitamin B1) BEFORE any dextrose-containing fluids"},
-          {"id": "dextrose_first", "text": "Infuse D5W bolus immediately before giving vitamins"},
-          {"id": "naloxone", "text": "Administer IV naloxone 0.4 mg push"}
+          {
+            "id": "lorazepam_iv",
+            "text": "Administer symptom-triggered IV lorazepam per CIWA-Ar protocol"
+          },
+          {
+            "id": "thiamine_first",
+            "text": "Administer IV thiamine (vitamin B1) BEFORE any dextrose-containing fluids"
+          },
+          {
+            "id": "dextrose_first",
+            "text": "Infuse D5W bolus immediately before giving vitamins"
+          },
+          {
+            "id": "naloxone",
+            "text": "Administer IV naloxone 0.4 mg push"
+          }
         ],
         "parameters": [
-          {"id": "ciwa_vs", "text": "Serial CIWA-Ar scores, vital signs (HR, BP, temperature), and autonomic storm"},
-          {"id": "resp_neuro", "text": "Respiratory status/SpO2, sedation level, and seizure/hallucination activity"},
-          {"id": "weekly_height", "text": "Weekly standing height measurement"},
-          {"id": "lithium_trough", "text": "Serum lithium trough level every 6 hours"}
+          {
+            "id": "ciwa_vs",
+            "text": "Serial CIWA-Ar scores, vital signs (HR, BP, temperature), and autonomic storm"
+          },
+          {
+            "id": "resp_neuro",
+            "text": "Respiratory status/SpO2, sedation level, and seizure/hallucination activity"
+          },
+          {
+            "id": "weekly_height",
+            "text": "Weekly standing height measurement"
+          },
+          {
+            "id": "lithium_trough",
+            "text": "Serum lithium trough level every 6 hours"
+          }
         ]
       },
       "answer_key_json": {
         "condition_id": "dts",
-        "action_ids": ["lorazepam_iv", "thiamine_first"],
-        "parameter_ids": ["ciwa_vs", "resp_neuro"]
+        "action_ids": [
+          "lorazepam_iv",
+          "thiamine_first"
+        ],
+        "parameter_ids": [
+          "ciwa_vs",
+          "resp_neuro"
+        ]
       },
       "rationale_json": {
         "en": {
@@ -424,12 +612,12 @@
             "actions": "IV lorazepam controls CNS hyperexcitability, prevents seizures, and is safe in liver impairment. IV thiamine BEFORE dextrose prevents catastrophic acute Wernicke encephalopathy. Giving dextrose first depletes residual B1 stores!",
             "parameters": "Serial CIWA-Ar/vitals track autonomic storm reversal; respiratory/sedation checks prevent benzodiazepine-induced respiratory depression while watching for seizures."
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "Step 1: Anchor middle emergency (Delirium tremens).",
             "Step 2: Left actions = GABA support (IV lorazepam—liver-safe LOT!) + B1 protection (thiamine BEFORE dextrose!).",
             "Step 3: Right parameters = CIWA-Ar/autonomic vitals + airway/sedation/seizure monitoring."
           ],
-          "archer_high_yield": "Liver-safe benzos = LOT (Lorazepam, Oxazepam, Temazepam)! ALWAYS give IV THIAMINE (B1) BEFORE DEXTROSE to prevent Wernicke encephalopathy!"
+          "educational_objective": "Liver-safe benzos = LOT (Lorazepam, Oxazepam, Temazepam)! ALWAYS give IV THIAMINE (B1) BEFORE DEXTROSE to prevent Wernicke encephalopathy!"
         },
         "zh": {
           "summary": "停饮 52 小时、CIWA-Ar 26 分伴高热、重度高血压/心动过速、定向障碍及鲜明幻觉，确诊为震颤谵妄（DTs）。一线用药为按评分触发的苯二氮卓类——伴肝损伤（AST 118，AST:ALT >2:1）时首选劳拉西泮（LOT 原则），并务必在任何含糖液体前先给静脉硫胺素（B1）以防诱发急性 Wernicke 脑病。",
@@ -438,12 +626,12 @@
             "actions": "静脉劳拉西泮安全经葡萄糖醛酸代谢、不增加肝负担，可控制躁动并防癫痫；糖前先补 B1 防止残余维生素 B1 耗竭诱发 Wernicke 脑病。",
             "parameters": "连续追踪 CIWA-Ar 和生命体征看风暴缓解，同时严密监测呼吸/镇静程度防止镇静药呼吸抑制并防范抽搐。"
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "第 1 步：锁定中央急症（震颤谵妄）。",
             "第 2 步：左侧双动作——肝安全苯二氮卓（劳拉西泮）+ 糖前静脉 B1。",
             "第 3 步：右侧双监测——CIWA-Ar/自主体征 + 呼吸镇静/抽搐监测。"
           ],
-          "archer_high_yield": "护肝苯二氮卓记 LOT（劳拉西泮、奥沙西泮、替马西泮）；先补 B1 再输糖，防爆 Wernicke 脑病！"
+          "educational_objective": "护肝苯二氮卓记 LOT（劳拉西泮、奥沙西泮、替马西泮）；先补 B1 再输糖，防爆 Wernicke 脑病！"
         }
       },
       "status": "published"
@@ -457,18 +645,32 @@
       "client_needs_code": "MOC",
       "specialty": "Mental Health / Safety",
       "cjmm_step": "evaluate_outcomes",
-      "tags_2026_json": ["unbiased_care"],
+      "tags_2026_json": [
+        "unbiased_care"
+      ],
       "difficulty": -0.2,
       "max_score": 1,
-      "source_style": "hybrid_uworld_kaplan_archer",
+      "source_style": "qiyue_original",
       "stem_en": "On Day 5, the client is stable (CIWA-Ar 3) and asks, 'Am I just going to be lectured and kicked out when I leave?' Which nursing response and discharge action BEST demonstrates unbiased, therapeutic care and interdisciplinary coordination?",
       "ehr_tabs_json": [],
       "content_json": {
         "options": [
-          {"id": "a", "text": "Respond empathetically without judgment, acknowledge his honesty about recent stressors, and coordinate a warm handoff to addiction medicine, social work, and primary care."},
-          {"id": "b", "text": "Remind him firmly that alcohol use caused his rib fractures and tell him simply to use stronger willpower after discharge."},
-          {"id": "c", "text": "Hand him a printed hotline brochure at discharge without initiating referrals or involving the interdisciplinary team."},
-          {"id": "d", "text": "Reassure him that now that his CIWA-Ar score is 3, his alcohol withdrawal risk and cravings are permanently cured."}
+          {
+            "id": "a",
+            "text": "Respond empathetically without judgment, acknowledge his honesty about recent stressors, and coordinate a warm handoff to addiction medicine, social work, and primary care."
+          },
+          {
+            "id": "b",
+            "text": "Remind him firmly that alcohol use caused his rib fractures and tell him simply to use stronger willpower after discharge."
+          },
+          {
+            "id": "c",
+            "text": "Hand him a printed hotline brochure at discharge without initiating referrals or involving the interdisciplinary team."
+          },
+          {
+            "id": "d",
+            "text": "Reassure him that now that his CIWA-Ar score is 3, his alcohol withdrawal risk and cravings are permanently cured."
+          }
         ]
       },
       "answer_key_json": {
@@ -483,11 +685,11 @@
             "c": "Incorrect: Passively handing a brochure without referrals misses coordinated discharge planning.",
             "d": "Incorrect: False reassurance—acute detox does not cure alcohol use disorder or eliminate relapse cravings."
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "Step 1: Eliminate judgmental/shaming language, passive care, and false reassurance.",
             "Step 2: Choose the option demonstrating empathy + unbiased care + active interdisciplinary referral."
           ],
-          "archer_high_yield": "2026 NCLEX Unbiased Care rule: Substance use disorder is a medical illness—respond empathetically, avoid stigma, and build a warm interdisciplinary recovery handoff!"
+          "educational_objective": "2026 NCLEX Unbiased Care rule: Substance use disorder is a medical illness—respond empathetically, avoid stigma, and build a warm interdisciplinary recovery handoff!"
         },
         "zh": {
           "summary": "无偏见与创伤知情护理将酒精使用障碍视为慢性医学疾病而非道德缺陷。充满同理心、去污名化的倾听回应，搭配多学科“无缝转介”（成瘾医学科、社工与基层随访评估药物辅助戒断和心理支持），能最大程度提升康复率并降低再入院。",
@@ -497,11 +699,11 @@
             "c": "错误：仅塞一张宣传单而无实质转介，未履行护理协调职责。",
             "d": "错误：属于虚假安慰——急性脱毒完成并不代表成瘾问题永久根治。"
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "第 1 步：剔除指责说教、敷衍塞纸及虚假保证。",
             "第 2 步：选兼具同理心、去污名化及主动多学科转介的最佳方案。"
           ],
-          "archer_high_yield": "2026 新大纲无偏见护理：物质使用障碍是医学疾病——共情倾听、拒绝污名、无缝衔接多学科康复团队！"
+          "educational_objective": "2026 新大纲无偏见护理：物质使用障碍是医学疾病——共情倾听、拒绝污名、无缝衔接多学科康复团队！"
         }
       },
       "status": "published"

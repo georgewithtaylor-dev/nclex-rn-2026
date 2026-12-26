@@ -32,8 +32,8 @@ export interface BlueprintMeta {
 export interface RationaleLangBlock {
   summary?: string;
   option_rationales?: Record<string, string>;
-  kaplan_decision_tree?: string[];
-  archer_high_yield?: string;
+  clinical_decision_steps?: string[];
+  educational_objective?: string;
 }
 
 export interface BilingualRationale {

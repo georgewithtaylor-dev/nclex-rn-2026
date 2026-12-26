@@ -31,14 +31,14 @@ const DEFAULT_RATIONALE = JSON.stringify(
     en: {
       summary: 'Explain the clinical reasoning clearly.',
       option_rationales: { a: 'Correct: ...', b: 'Incorrect: ...' },
-      kaplan_decision_tree: ['Step 1: ...', 'Step 2: ...'],
-      archer_high_yield: 'One-sentence high-yield takeaway.',
+      clinical_decision_steps: ['Step 1: ...', 'Step 2: ...'],
+      educational_objective: 'One-sentence key takeaway summarizing the core concept.',
     },
     zh: {
       summary: '用中文说明临床推理过程。',
       option_rationales: { a: '正确：...', b: '错误：...' },
-      kaplan_decision_tree: ['第 1 步：...', '第 2 步：...'],
-      archer_high_yield: '一句话高频考点速记。',
+      clinical_decision_steps: ['第 1 步：...', '第 2 步：...'],
+      educational_objective: '一句话知识点总结。',
     },
   },
   null,
@@ -350,7 +350,7 @@ export const QuestionEditorModal: React.FC<QuestionEditorModalProps> = ({
             />
           </div>
           <div>
-            <label className="text-xs text-slate-600">双语三合一解析 rationale_json *</label>
+            <label className="text-xs text-slate-600">双语深度解析 rationale_json *</label>
             <textarea
               rows={6}
               value={rationaleJson}

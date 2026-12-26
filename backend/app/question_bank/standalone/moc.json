@@ -46,11 +46,11 @@
           "c": "Incorrect: Shifting the burden of staff bias onto the vulnerable client violates therapeutic ethics.",
           "d": "Incorrect: Staff personnel issues must never be documented in a patient's medical record."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Identify the 2026 Management of Care principle tested (unbiased care & advocacy).",
           "Step 2: Address staff behavior directly and privately while keeping client dignity central."
         ],
-        "archer_high_yield": "2026 Test Plan Highlight: Always advocate for unbiased care; address staff bias privately, never in the patient's chart."
+        "educational_objective": "2026 Test Plan Highlight: Always advocate for unbiased care; address staff bias privately, never in the patient's chart."
       },
       "zh": {
         "summary": "2026 年 4 月新版考纲在“护理管理”中明确新增：提供无偏见治疗与平等就医权，不因性别认同、性别表达、性取向、文化或种族区别对待患者。护士长应私下沟通并明确专业护理标准。",
@@ -60,14 +60,15 @@
           "c": "错误：让弱势患者去迁就员工偏见违背护理伦理。",
           "d": "错误：员工人事或态度问题严禁写入患者的电子病历。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：识别考点为 2026 新增“无偏见护理与患者倡导”。",
           "第 2 步：对员工私下纠偏、对患者始终维护尊严，绝不把内部纠纷写进病历。"
         ],
-        "archer_high_yield": "2026 新大纲必考点：无偏见平等护理！员工问题私下沟通，绝不记入患者病历。"
+        "educational_objective": "2026 新大纲必考点：无偏见平等护理！员工问题私下沟通，绝不记入患者病历。"
       }
     },
-    "status": "published"
+    "status": "published",
+    "source_style": "qiyue_original"
   },
   {
     "code": "Q-MOC-002",
@@ -120,11 +121,11 @@
           "c_pain": "3rd (Maslow Comfort): Acute expected post-op pain warrants timely treatment after life threats are stabilized.",
           "c_dc": "4th (Stable/Routine): Scheduled discharge education can safely wait."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Rank with ABCs (Airway > Breathing > Circulation).",
           "Step 2: Unstable acute beats expected post-op; expected post-op beats routine discharge."
         ],
-        "archer_high_yield": "Post-thyroidectomy stridor = AIRWAY emergency! Check bedside tracheostomy kit & notify provider immediately."
+        "educational_objective": "Post-thyroidectomy stridor = AIRWAY emergency! Check bedside tracheostomy kit & notify provider immediately."
       },
       "zh": {
         "summary": "遵循 ABC 急救排序法则：气道（甲状腺术后喉鸣）绝对第一，循环/致命心律失常风险（高钾 6.4 伴 T 波高尖）第二，急性中度疼痛第三，常规出院宣教最后。",
@@ -134,14 +135,15 @@
           "c_pain": "第 3 位（舒适）：术后第 1 天切口疼痛属于预期不适，在致命危机之后处理。",
           "c_dc": "第 4 位（稳定/常规）：常规出院用药宣教可安全顺延。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：严格按 ABC（气道→呼吸→循环）排前两位。",
           "第 2 步：后两位遵循“急性不适优先于常规出院”。"
         ],
-        "archer_high_yield": "多患者排序金律：气道梗阻永远第 1，致命电解质/心电异常第 2，预期疼痛第 3，出院宣教最后。"
+        "educational_objective": "多患者排序金律：气道梗阻永远第 1，致命电解质/心电异常第 2，预期疼痛第 3，出院宣教最后。"
       }
     },
-    "status": "published"
+    "status": "published",
+    "source_style": "qiyue_original"
   },
   {
     "code": "Q-MOC-003",
@@ -189,11 +191,11 @@
           "c": "Correct: A neutral statement neither confirms nor denies presence, fully protecting client privacy and dignity.",
           "d": "Incorrect: Date of birth alone does not legally authorize sharing protected health information (PHI) over the telephone."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Determine whether the caller has verified authorization or directory opt-in.",
           "Step 2: Without authorization, protect PHI completely—neither confirm nor deny admission."
         ],
-        "archer_high_yield": "HIPAA phone rule: Never confirm, deny, or share room numbers/diagnoses unless the client authorized it or is opted into the facility directory."
+        "educational_objective": "HIPAA phone rule: Never confirm, deny, or share room numbers/diagnoses unless the client authorized it or is opted into the facility directory."
       },
       "zh": {
         "summary": "根据 HIPAA 隐私保护法规，在患者未签署信息披露授权或未同意加入医院名录时，护士不得向来电者确认或否认患者是否住院，更不得透露房号、诊断或病情。",
@@ -203,14 +205,14 @@
           "c": "正确：中立回应既不确认也不否认，最大限度保护患者隐私与尊严。",
           "d": "错误：仅核对出生日期不能构成电话披露受保护健康信息（PHI）的合法授权。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：核查来电者是否具备书面授权或患者是否在院内名录中同意公开。",
           "第 2 步：无授权时严格保密——不确认、不否认、不透露任何信息。"
         ],
-        "archer_high_yield": "HIPAA 电话铁律：无授权时“既不确认也不否认”患者是否在院。"
+        "educational_objective": "HIPAA 电话铁律：无授权时“既不确认也不否认”患者是否在院。"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -259,11 +261,11 @@
           "c": "Incorrect: Commenting publicly draws further attention and escalates exposure of the client's privacy.",
           "d": "Incorrect: Staff HIPAA violations are reported to the privacy officer/manager, never placed in the client's EHR."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Evaluate whether combined clues (room number + local identity + rare injury) can identify the client → Yes, HIPAA breach.",
           "Step 2: Contain the harm immediately (delete post privately) and follow mandatory reporting policy."
         ],
-        "archer_high_yield": "NCSBN Social Media Rule: Omitting a name/face does NOT make a post HIPAA-safe—room numbers, descriptions, and monitor photos still identify patients!"
+        "educational_objective": "NCSBN Social Media Rule: Omitting a name/face does NOT make a post HIPAA-safe—room numbers, descriptions, and monitor photos still identify patients!"
       },
       "zh": {
         "summary": "即使未出现姓名和正脸，只要组合线索（职业、房号、特殊伤情、监护仪照片）足以让熟人辨认出患者身份，即构成社交媒体 HIPAA 违规。必须立即要求删帖并按医院隐私流程上报。",
@@ -273,14 +275,14 @@
           "c": "错误：公开评论会放大曝光，进一步扩大隐私侵害。",
           "d": "错误：员工违规事件应走合规/管理渠道，严禁写入患者病历。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：判断组合细节（房号 + 特征描述）能否定位患者 → 能，即构成泄密。",
           "第 2 步：立即止损删帖，并按院内流程报告隐私部门。"
         ],
-        "archer_high_yield": "社交媒体红线：没露脸、没写名字 ≠ 合规！房号+特殊病情+环境照片同样违法。"
+        "educational_objective": "社交媒体红线：没露脸、没写名字 ≠ 合规！房号+特殊病情+环境照片同样违法。"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -327,11 +329,11 @@
           "c": "Incorrect: Initial client education and discharge teaching cannot be delegated to UAP.",
           "d": "Incorrect: Newly admitted, unstable septic clients require RN assessment and baseline vital signs."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Apply the EAT rule—RNs never delegate Evaluation, Assessment, or Teaching.",
           "Step 2: Select the stable client with a routine, predictable, measurable task."
         ],
-        "archer_high_yield": "UAP delegation rule: Stable + Routine + Standard = YES! Never delegate E-A-T (Evaluation, Assessment, Teaching) or unstable/new admissions."
+        "educational_objective": "UAP delegation rule: Stable + Routine + Standard = YES! Never delegate E-A-T (Evaluation, Assessment, Teaching) or unstable/new admissions."
       },
       "zh": {
         "summary": "授权给护理助理（UAP）的任务必须满足“患者病情稳定、操作常规可预测、无需临床判断”。评估、评价、健康教育以及新入院/危重患者均须由 RN 亲自完成。",
@@ -341,14 +343,14 @@
           "c": "错误：首次出院宣教（足部护理）不得授权给 UAP。",
           "d": "错误：急诊新转入脓毒症患者不稳定，初始生命体征与皮肤评估须由 RN 完成。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：用“不授权原则”排除所有含评估（A）、评价（E）、宣教（T）的选项。",
           "第 2 步：在剩余项中选“稳定患者 + 常规可预测操作”。"
         ],
-        "archer_high_yield": "UAP 授权口诀：稳定常规可下放，新收/不稳定及 E-A-T（评价、评估、宣教）绝不授权！"
+        "educational_objective": "UAP 授权口诀：稳定常规可下放，新收/不稳定及 E-A-T（评价、评估、宣教）绝不授权！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -420,12 +422,12 @@
           "r4": "RN: Titrating high-alert vasoactive IV infusions requires continuous RN clinical judgment.",
           "r5": "LPN/LVN: LPNs can reinforce teaching previously initiated by the RN (initial teaching stays with RN)."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Reserve RN for Initial assessment, Initial teaching, Unstable clients, and IV vasoactive titration.",
           "Step 2: Give LPN stable PO meds, dressing changes, and Reinforced teaching.",
           "Step 3: Give UAP routine ADLs, hygiene, and ambulation for stable clients."
         ],
-        "archer_high_yield": "Scope split: RN = Initial + Unstable + Titrate; LPN = Stable meds + Reinforce teaching; UAP = Stable ADLs + Routine V/S."
+        "educational_objective": "Scope split: RN = Initial + Unstable + Titrate; LPN = Stable meds + Reinforce teaching; UAP = Stable ADLs + Routine V/S."
       },
       "zh": {
         "summary": "合理分工应遵循“在确保安全前提下匹配最低合规资质”：RN 负责首次评估、首次宣教和危重/滴定操作；LPN 负责稳定患者常规口服用药与巩固宣教；UAP 负责稳定患者基础生活护理。",
@@ -436,15 +438,15 @@
           "r4": "RN：去甲肾上腺素等高警示血管活性药静脉滴定需要 RN 持续临床判断。",
           "r5": "LPN/LVN：LPN 可强化巩固 RN 已开展过的造口宣教（首次宣教仍归 RN）。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：把“首次、不稳定、静脉滴定”全部归给 RN。",
           "第 2 步：把“稳定口服药、强化宣教”归给 LPN。",
           "第 3 步：把“稳定患者日常照护（ADL）”归给 UAP。"
         ],
-        "archer_high_yield": "分工铁律：RN 管首次与滴定，LPN 管稳定用药与强化宣教，UAP 管稳定 ADL。"
+        "educational_objective": "分工铁律：RN 管首次与滴定，LPN 管稳定用药与强化宣教，UAP 管稳定 ADL。"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -505,11 +507,11 @@
           "e": "Incorrect: Creating the initial nursing care plan is an RN-only responsibility.",
           "f": "Incorrect: Initial discharge teaching must be performed by the RN (LPN may only reinforce)."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Screen every option for RN-only red flags (blood initiation, care plan creation, initial teaching).",
           "Step 2: Keep predictable, stable procedures and data-gathering tasks for the LPN."
         ],
-        "archer_high_yield": "LPN can DO: Sterile dressings, Foley catheters, NG/GT feeds, PO/IM/SQ meds, reinforce teaching. LPN CANNOT: Blood start, IV push meds, initial teaching, care plans."
+        "educational_objective": "LPN can DO: Sterile dressings, Foley catheters, NG/GT feeds, PO/IM/SQ meds, reinforce teaching. LPN CANNOT: Blood start, IV push meds, initial teaching, care plans."
       },
       "zh": {
         "summary": "LPN/LVN 可安全承担病情稳定、结果可预测的护理任务，如无菌换药、常规皮下/肌内/口服给药及持续数据收集汇报；但启动输血、制定护理计划和首次出院宣教均须由 RN 完成。",
@@ -521,14 +523,14 @@
           "e": "错误：新入院患者制定初始护理计划属于 RN 专属职责。",
           "f": "错误：华法林首次出院宣教必须由 RN 执行（LPN 只能强化巩固）。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：剔除 RN 专属红线（输血启动、写护理计划、首次宣教）。",
           "第 2 步：保留稳定患者的常规操作与数据收集项。"
         ],
-        "archer_high_yield": "LPN 四不能：不启动输血、不静脉推注、不首次宣教、不制定护理计划。"
+        "educational_objective": "LPN 四不能：不启动输血、不静脉推注、不首次宣教、不制定护理计划。"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -585,11 +587,11 @@
           "d": "Incorrect: Acute postpartum hemorrhage requires specialized obstetric competency and emergency management.",
           "e": "Incorrect: Specialized initial newborn scoring and neonatal resuscitation require NICU/nursery-trained nurses."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Match floated nurse's existing competencies (adult post-op/medical care) to client needs.",
           "Step 2: Exclude unstable obstetric emergencies and specialized neonatal assessments."
         ],
-        "archer_high_yield": "Floating rule: Give the floated nurse the most STABLE clients whose care overlaps their HOME unit specialty!"
+        "educational_objective": "Floating rule: Give the floated nurse the most STABLE clients whose care overlaps their HOME unit specialty!"
       },
       "zh": {
         "summary": "跨科支援（Floating）分床原则：将病情最稳定、护理内容与原科室（内科/外科）技能重合度最高的患者分给支援护士；急性产科出血抢救和新生儿专科评估必须留给本科室资深护士。",
@@ -600,14 +602,14 @@
           "d": "错误：产后大出血及缩宫素滴定需要产科急症专科能力。",
           "e": "错误：新生儿胎龄评分及窒息复苏准备必须由新生儿专科护士负责。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：找“与原科室技能重叠 + 病情稳定”的床位。",
           "第 2 步：立即排除产科危重症与新生儿专科操作。"
         ],
-        "archer_high_yield": "Floating 分床金律：最稳定 + 与原科室技能重合度最高！危重专科绝不给外援。"
+        "educational_objective": "Floating 分床金律：最稳定 + 与原科室技能重合度最高！危重专科绝不给外援。"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -661,11 +663,11 @@
           "c_temp": "3rd (Expected/Subacute): Mild low-grade fever and incisional soreness 48 hours post-op merit assessment/atelectasis prevention after threats to life and limb.",
           "c_htn": "4th (Stable/Routine): Routine discharge medication reconciliation can safely wait."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: ABCs first → tension pneumothorax threatens breathing and cardiac output immediately.",
           "Step 2: Life before limb, limb before expected post-op discomfort, discomfort before routine discharge."
         ],
-        "archer_high_yield": "Priority order: Life (Tension Pneumothorax) > Limb (Compartment Syndrome) > Expected Fever > Routine Discharge."
+        "educational_objective": "Priority order: Life (Tension Pneumothorax) > Limb (Compartment Syndrome) > Expected Fever > Routine Discharge."
       },
       "zh": {
         "summary": "优先级排序：危及生命的气道/呼吸急症（张力性气胸）第 1，危及肢体循环的骨筋膜室综合征第 2，术后预期低热轻微不适第 3，稳定患者常规出院核对最后。",
@@ -675,14 +677,14 @@
           "c_temp": "第 3 位：阑尾术后第 2 天低热 38.1°C 及切口轻痛属于常见术后反应，排在生命/肢体危机后。",
           "c_htn": "第 4 位：血压控制稳定的常规出院药物核对可安全顺延。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：先保命（ABC：气胸）→ 再保肢（循环：骨筋膜室综合征）。",
           "第 2 步：急性异常优先于常规出院宣教/核对。"
         ],
-        "archer_high_yield": "排序口诀：保命（张力气胸）> 保肢（骨筋膜室综合征）> 轻度发热 > 出院流程。"
+        "educational_objective": "排序口诀：保命（张力气胸）> 保肢（骨筋膜室综合征）> 轻度发热 > 出院流程。"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -736,11 +738,11 @@
           "c_abx": "3rd (Timely Treatment): IV antibiotic due soon for active pyelonephritis should be administered promptly after immediate life threats are managed.",
           "c_pt": "4th (Stable/Routine): Scheduled ambulation for osteoarthritis can be safely delayed or delegated to UAP."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Airway/active bleeding ALWAYS beats electrolyte/circulation crises.",
           "Step 2: Lethal electrolyte abnormality on insulin beats routine scheduled antibiotic; antibiotic beats stable mobility."
         ],
-        "archer_high_yield": "Post-tonsillectomy continuous swallowing = active bleed/airway emergency! Hold insulin if DKA K+ < 3.3 mEq/L."
+        "educational_objective": "Post-tonsillectomy continuous swallowing = active bleed/airway emergency! Hold insulin if DKA K+ < 3.3 mEq/L."
       },
       "zh": {
         "summary": "按 ABC 与恶化速度排序：扁桃体术后活动性出血伴喉鸣（气道窒息）第 1；DKA 胰岛素输注中血钾 2.8（致命心律失常风险）第 2；急性肾盂肾炎按时静脉用抗生素第 3；骨关节炎常规活动最后。",
@@ -750,14 +752,14 @@
           "c_abx": "第 3 位：急性感染的按时抗生素治疗很重要，但排在即时致命危机之后。",
           "c_pt": "第 4 位：稳定患者的常规协助行走可延后或授权给 UAP。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：气道/出血永远优先于电解质与循环危急值。",
           "第 2 步：致命低钾优先于常规按时给药，按时给药优先于稳定行走。"
         ],
-        "archer_high_yield": "扁桃体术后不停吞咽 = 活动性出血（气道第 1）！DKA 血钾 < 3.3 先补钾停胰岛素。"
+        "educational_objective": "扁桃体术后不停吞咽 = 活动性出血（气道第 1）！DKA 血钾 < 3.3 先补钾停胰岛素。"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -804,11 +806,11 @@
           "c": "Incorrect: Signing without understanding renders consent legally invalid and unethical.",
           "d": "Incorrect: A competent adult must sign personally; a spouse cannot override or sign for a competent client."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Identify whether the client lacks comprehension of procedure/risks/alternatives.",
           "Step 2: Do NOT sign and do NOT teach surgical risks yourself → stop and call the provider/surgeon."
         ],
-        "archer_high_yield": "Informed Consent: Provider EXPLAINS; Nurse WITNESSES signature & advocates if confused (PAUSE signing, call surgeon)."
+        "educational_objective": "Informed Consent: Provider EXPLAINS; Nurse WITNESSES signature & advocates if confused (PAUSE signing, call surgeon)."
       },
       "zh": {
         "summary": "知情同意必须由实施手术/操作的医生负责解释术式、收益、风险及替代方案。护士的职责仅限于见证患者自愿签字并确认患者是否理解，绝不能替代医生解释或强行催签。",
@@ -818,14 +820,14 @@
           "c": "错误：患者未理解前签字无效且违反伦理法律。",
           "d": "错误：具备决策能力的成年人必须亲自签署，配偶无权代签。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：识别线索——患者对手术原因及风险仍感困惑。",
           "第 2 步：立刻暂缓签字 + 呼叫医生重新解释。"
         ],
-        "archer_high_yield": "知情同意分工：医生负责解释风险与替代方案，护士只负责见证签字；患者有疑问立刻暂停喊医生！"
+        "educational_objective": "知情同意分工：医生负责解释风险与替代方案，护士只负责见证签字；患者有疑问立刻暂停喊医生！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -872,11 +874,11 @@
           "c": "Incorrect: Leaving no order risks unwanted intubation against a competent client's clear refusal.",
           "d": "Incorrect: Declining mechanical ventilation does NOT mean withdrawing oxygen for comfort or pain relief."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Assess client capacity → alert and oriented = competent.",
           "Step 2: DPOA-HC stays inactive while client is competent; follow the client's wishes and obtain aligned medical orders."
         ],
-        "archer_high_yield": "DPOA-HC activates ONLY when the patient loses capacity! Competent patient's voice ALWAYS overrides family."
+        "educational_objective": "DPOA-HC activates ONLY when the patient loses capacity! Competent patient's voice ALWAYS overrides family."
       },
       "zh": {
         "summary": "医疗持久授权书（DPOA-HC）仅在患者丧失决策能力时才生效。只要患者神志清醒、具备自主决策能力，患者的当下意愿永远高于代理人或家属。",
@@ -886,14 +888,14 @@
           "c": "错误：搁置医嘱会导致患者呼吸停止时违背意愿被插管。",
           "d": "错误：拒绝机械通气不等于停止舒适给氧和镇痛护理。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：评估患者是否具备决策能力 → 清醒定向 = 具备。",
           "第 2 步：有能力时 DPOA 不生效，坚决捍卫患者本人意愿并落实医嘱。"
         ],
-        "archer_high_yield": "考点速记：患者清醒时本人说了算，DPOA 仅在患者失能时启动！"
+        "educational_objective": "考点速记：患者清醒时本人说了算，DPOA 仅在患者失能时启动！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -955,11 +957,11 @@
           "e": "Incorrect: A living will guides care, but a separate provider-signed DNR order must be present in the medical record.",
           "f": "Incorrect: DNR does NOT automatically equal comfort-measures-only; active medical care continues as desired."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Separate DNR (no CPR only) from comfort-measures-only (stops curative treatments).",
           "Step 2: Recall legal boundaries: competent client can revoke; provider must write DNR order."
         ],
-        "archer_high_yield": "DNR = No CPR ONLY (keep giving pain meds/care!). A living will requires a written PROVIDER DNR order to stop resuscitation."
+        "educational_objective": "DNR = No CPR ONLY (keep giving pain meds/care!). A living will requires a written PROVIDER DNR order to stop resuscitation."
       },
       "zh": {
         "summary": "预立医疗指示旨在保障自主权：患者清醒时可随时更改；代理人应依据“替代判断”尊重患者意愿；DNR 仅指不实施心肺复苏，镇痛与舒适照护仍继续；医院通常禁止护理人员担任生前遗嘱见证人。生前遗嘱不能自动替代医生的 DNR 医嘱。",
@@ -971,14 +973,14 @@
           "e": "错误：生前遗嘱只是意愿文件，仍需医生在病历中单独开具 DNR 医嘱。",
           "f": "错误：DNR 不等于自动停止抗感染药物和常规监测。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：区分 DNR（仅不做心肺复苏）与临终安宁照护（撤除积极治疗）。",
           "第 2 步：牢记“清醒随时改、DNR 须有医生医嘱”。"
         ],
-        "archer_high_yield": "必考点：DNR ≠ 放弃治疗！生前遗嘱 ≠ 医生 DNR 医嘱！"
+        "educational_objective": "必考点：DNR ≠ 放弃治疗！生前遗嘱 ≠ 医生 DNR 医嘱！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -1025,11 +1027,11 @@
           "c": "Incorrect: Incident reports are internal quality/risk tools and must never enter the patient's chart.",
           "d": "Incorrect: Near misses and medication errors must be reported regardless of whether patient harm occurred."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Priority 1 = Assess client; Priority 2 = Notify provider.",
           "Step 2: Documentation rule = Facts in EHR; Facts in Incident Report; NEVER cross-reference the report in the EHR."
         ],
-        "archer_high_yield": "Incident Report Rule: ALWAYS assess client first, then complete report for QI—NEVER mention it in the chart!"
+        "educational_objective": "Incident Report Rule: ALWAYS assess client first, then complete report for QI—NEVER mention it in the chart!"
       },
       "zh": {
         "summary": "发现给药错误后，首先评估患者并汇报医生；在病历中客观记录实际给药剂量、生命体征及医嘱处置；同时单独填写内部不良事件报告供质控改进，严禁在病历中提及或附入不良事件报告。",
@@ -1039,14 +1041,14 @@
           "c": "错误：不良事件报告绝不能扫描或夹入患者病历。",
           "d": "错误：即使患者无明显损害，给药差错和隐患事件仍必须上报。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：顺序牢记：先评估患者 → 汇报医生 → 记录并上报。",
           "第 2 步：双轨记录：病历只写事实，报告走内部，绝不互提。"
         ],
-        "archer_high_yield": "不良事件报告铁律：先保患者，再报风控，病历里绝对不能出现“incident report”字样！"
+        "educational_objective": "不良事件报告铁律：先保患者，再报风控，病历里绝对不能出现“incident report”字样！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -1093,11 +1095,11 @@
           "c": "Incorrect: Waiting risks lethal medication errors or patient injury during the shift.",
           "d": "Incorrect: Discussing staff impairment with clients violates professional confidentiality and fails to secure safe care."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Protect clients from immediate harm FIRST.",
           "Step 2: Escalate suspected impairment straight up the chain of command (charge nurse/supervisor)—never cover up or confront solo."
         ],
-        "archer_high_yield": "Suspected impaired nurse = Immediate report to Charge Nurse/Supervisor! Never cover up or \"give them a break.\""
+        "educational_objective": "Suspected impaired nurse = Immediate report to Charge Nurse/Supervisor! Never cover up or \"give them a break.\""
       },
       "zh": {
         "summary": "患者安全高于一切。发现同事疑似酒后或药物影响执业能力时，必须立即逐级上报护士长/值班主管，由管理者接管并令其脱离临床照护；掩盖或拖延将危及患者生命安全。",
@@ -1107,14 +1109,14 @@
           "c": "错误：等待观察期间极易发生致命给药差错。",
           "d": "错误：向患者议论员工失职违反专业保密，也不能解决安全隐患。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：首选确保患者免受即时伤害。",
           "第 2 步：立即走指挥链上报护士长/主管，绝不包庇或拖延。"
         ],
-        "archer_high_yield": "怀疑同事涉酒/涉药执业：立刻上报主管，绝不替他顶班隐瞒！"
+        "educational_objective": "怀疑同事涉酒/涉药执业：立刻上报主管，绝不替他顶班隐瞒！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -1161,11 +1163,11 @@
           "c": "Incorrect: Initiating unprescribed IV therapy violates scope of practice unless operating under approved standing/RRT protocols.",
           "d": "Incorrect: Waiting an hour in acute shock risks irreversible organ failure or cardiac arrest."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Client is unstable (BP 82/46, HR 128, confusion) → immediate rescue required.",
           "Step 2: When first provider ignores SBAR, climb the chain of command (charge nurse/attending/RRT)."
         ],
-        "archer_high_yield": "Chain of Command Rule: Charting \"MD notified\" is NOT enough for a crashing patient—escalate immediately to Charge Nurse/Attending/RRT!"
+        "educational_objective": "Chain of Command Rule: Charting \"MD notified\" is NOT enough for a crashing patient—escalate immediately to Charge Nurse/Attending/RRT!"
       },
       "zh": {
         "summary": "当患者出现急性病情恶化且首诊住院医拒绝处置时，护士绝不能仅做“已汇报”记录，而必须履行倡导职责，立即启动指挥链向上级（护士长、主治医师或快速反应团队 RRT）升级求助。",
@@ -1175,14 +1177,14 @@
           "c": "错误：无医嘱或非标准流程授权擅自补液越权违法。",
           "d": "错误：休克状态拖延 1 小时可能导致多器官衰竭或骤停。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：识别危象（BP 82/46、HR 128、意识模糊）= 急性休克。",
           "第 2 步：首诊拒接 → 立刻沿指挥链升级（护士长/主治/RRT）。"
         ],
-        "archer_high_yield": "指挥链铁律：患者恶化但医生不管时，写“已通知医生”没用，必须马上升级找主治/护士长/RRT！"
+        "educational_objective": "指挥链铁律：患者恶化但医生不管时，写“已通知医生”没用，必须马上升级找主治/护士长/RRT！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -1239,11 +1241,11 @@
           "d": "Incorrect (YELLOW - Delayed): Airway, breathing, perfusion, and mental status are all intact; closed fracture waits.",
           "e": "Incorrect (BLACK - Expectant): Apnea persisting after airway repositioning receives a Black tag in mass-casualty triage."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Apply START RPM mnemonic: 30 (RR), 2 (Cap refill), Can do (Commands).",
           "Step 2: Any failed RPM step → RED; all passed (non-walking) → YELLOW; apneic after airway open → BLACK."
         ],
-        "archer_high_yield": "START Triage \"30-2-Can Do\": RR > 30, Cap refill > 2 sec (no radial pulse), or Can't follow commands = RED tag!"
+        "educational_objective": "START Triage \"30-2-Can Do\": RR > 30, Cap refill > 2 sec (no radial pulse), or Can't follow commands = RED tag!"
       },
       "zh": {
         "summary": "START 群死群伤检伤遵循“RPM（呼吸-灌注-意识）”口诀（30-2-听指令）：无法行走者只要符合 RR > 30 次/分、桡动脉搏动消失或毛细血管再充盈 > 2 秒、不能执行简单指令中的任意一条，即标红色（Immediate）。D 为黄色，E 为黑色。",
@@ -1254,14 +1256,14 @@
           "d": "错误（黄标 Delayed）：呼吸、循环、意识均正常，仅闭合性股骨骨折可延后处理。",
           "e": "错误（黑标 Expectant）：开放气道后仍无自主呼吸，在灾难分诊中归为黑标。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：记忆 START 口诀“30-2-听指令”。",
           "第 2 步：任一项异常 = 红；全部正常但不能走 = 黄；开气道仍不喘气 = 黑。"
         ],
-        "archer_high_yield": "START 分诊秒杀口诀：30-2-Can Do！RR>30、再充盈>2s/无桡脉、不能听指令 = 立即红标！"
+        "educational_objective": "START 分诊秒杀口诀：30-2-Can Do！RR>30、再充盈>2s/无桡脉、不能听指令 = 立即红标！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -1308,11 +1310,11 @@
           "c": "Incorrect: Red is reserved for immediate life threats requiring rapid rescue.",
           "d": "Incorrect: Black is reserved for deceased or catastrophically injured victims unlikely to survive despite maximal resources."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: First START question: \"Can the client walk?\"",
           "Step 2: Able to walk with minor controlled injury = Green (Minor)."
         ],
-        "archer_high_yield": "Disaster Triage Step 1: Walking wounded = GREEN! Keep them in a separate minor-care area."
+        "educational_objective": "Disaster Triage Step 1: Walking wounded = GREEN! Keep them in a separate minor-care area."
       },
       "zh": {
         "summary": "灾难检伤分类第一问是“能否自行行走？”。能够行走、仅受轻伤（出血已控、生命体征正常）的伤员统一标记为绿色（Minor / Walking Wounded），将宝贵资源留给红标与黄标伤员。",
@@ -1322,14 +1324,14 @@
           "c": "错误：红标用于危及生命需立即救治者。",
           "d": "错误：黑标用于已死亡或极重伤难以救活者。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：检伤首问——能走吗？",
           "第 2 步：能走且轻伤 = 绿标。"
         ],
-        "archer_high_yield": "灾难分诊第一步：能走路的轻伤员（Walking Wounded）= 绿标！"
+        "educational_objective": "灾难分诊第一步：能走路的轻伤员（Walking Wounded）= 绿标！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -1376,11 +1378,11 @@
           "c": "Incorrect: Fidelity means keeping promises and honoring commitments to the client.",
           "d": "Incorrect: Veracity means truthfulness and honesty in communication."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Identify the core moral action (honoring a competent adult's informed refusal).",
           "Step 2: Match definition: Self-determination / right to refuse = Autonomy."
         ],
-        "archer_high_yield": "Ethics match: Autonomy = Right to choose/refuse; Justice = Fairness; Veracity = Truth; Fidelity = Keep promises."
+        "educational_objective": "Ethics match: Autonomy = Right to choose/refuse; Justice = Fairness; Veracity = Truth; Fidelity = Keep promises."
       },
       "zh": {
         "summary": "自主原则（Autonomy）强调尊重具备决策能力的患者做出自我决定的权利，包括基于宗教或个人信仰拒绝输血等挽救生命的治疗。",
@@ -1390,14 +1392,14 @@
           "c": "错误：诚实守信/忠诚原则（Fidelity）指信守对患者的承诺。",
           "d": "错误：诚实原则（Veracity）指告知真相、不欺骗隐瞒。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：抓住行为核心——尊重清醒患者的拒绝权。",
           "第 2 步：对照定义：自我决定权 = 自主原则（Autonomy）。"
         ],
-        "archer_high_yield": "伦理四大金刚：Autonomy 自主权、Justice 公平分配、Veracity 说真话、Fidelity 守承诺。"
+        "educational_objective": "伦理四大金刚：Autonomy 自主权、Justice 公平分配、Veracity 说真话、Fidelity 守承诺。"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -1444,11 +1446,11 @@
           "c": "Incorrect: Veracity concerns telling the truth.",
           "d": "Incorrect: Paternalism means overriding a client's autonomy \"for their own good.\""
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Recognize the dilemma: scarce resource allocation across unequal socioeconomic statuses.",
           "Step 2: Fair/impartial distribution by clinical need = Justice."
         ],
-        "archer_high_yield": "Whenever a question involves SCARCE resources, waiting lists, or equal access regardless of status → think JUSTICE!"
+        "educational_objective": "Whenever a question involves SCARCE resources, waiting lists, or equal access regardless of status → think JUSTICE!"
       },
       "zh": {
         "summary": "公正原则（Justice）要求在医疗资源紧缺时，严格依据客观临床需求进行公平、无偏私的分配，绝不能受财富、捐赠背景或社会地位影响。",
@@ -1458,14 +1460,14 @@
           "c": "错误：诚实原则（Veracity）指如实告知。",
           "d": "错误：家长式作风（Paternalism）指代替患者做决定，常违背自主原则。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：识别核心冲突——稀缺资源在贫富/身份不同的患者间分配。",
           "第 2 步：不偏不倚按病情分配 = 公正原则（Justice）。"
         ],
-        "archer_high_yield": "看到“稀缺资源分配 / 排队顺序 / 不因贫富歧视” → 秒选 Justice（公正）！"
+        "educational_objective": "看到“稀缺资源分配 / 排队顺序 / 不因贫富歧视” → 秒选 Justice（公正）！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -1527,11 +1529,11 @@
           "e": "Incorrect: The bedside nurse must NOT pressure the family or initiate the formal donation ask; trained OPO staff handle this.",
           "f": "Incorrect: Prematurely stopping ventilation destroys organ viability before brain death determination and family decisions."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Separate nurse duties (support family, call OPO, maintain perfusion) from OPO duties (approaching family for consent).",
           "Step 2: Protect ethics via separate brain-death and transplant teams."
         ],
-        "archer_high_yield": "Organ Donation: Call OPO, maintain perfusion/ventilator, support family; NEVER let the transplant team declare death or nurse pressure family."
+        "educational_objective": "Organ Donation: Call OPO, maintain perfusion/ventilator, support family; NEVER let the transplant team declare death or nurse pressure family."
       },
       "zh": {
         "summary": "潜在器官捐献者的护理要点：及时联系器官获取组织（OPO）、维持氧合/血压/体温保护脏器灌注、确保脑死亡判定医生与移植团队完全独立、给予家属人道哀伤支持。正式征询捐献同意须由受训的 OPO 专员负责，病房护士绝不可自行劝说施压。",
@@ -1543,14 +1545,14 @@
           "e": "错误：床旁护士不得自行劝说家属签捐献同意书，应由专门培训的 OPO 人员沟通。",
           "f": "错误：在正式脑死亡评估及家属决策前关闭呼吸机会导致器官缺血坏死。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：区分护士职责（报 OPO、保灌注、抚慰家属）与 OPO 职责（谈同意书）。",
           "第 2 步：严守伦理红线——判定脑死亡者与移植组绝对分离。"
         ],
-        "archer_high_yield": "器官捐献考点：护士报 OPO、保灌注、支持家属；移植团队不得参与死亡判定！"
+        "educational_objective": "器官捐献考点：护士报 OPO、保灌注、支持家属；移植团队不得参与死亡判定！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -1599,11 +1601,11 @@
           "c": "Incorrect: Giving a placebo violates veracity, ethics, and trust.",
           "d": "Incorrect: Stigmatizing labels such as \"drug-seeking\" introduce bias and compromise future care."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Identify stigmatizing bias affecting a vulnerable client with SUD.",
           "Step 2: Treat acute pain objectively using evidence-based multimodal care; address staff stigma privately."
         ],
-        "archer_high_yield": "2026 Unbiased Care Highlight: Patients with SUD feel REAL pain! Never withhold pain meds, use placebos, or chart \"drug-seeking.\""
+        "educational_objective": "2026 Unbiased Care Highlight: Patients with SUD feel REAL pain! Never withhold pain meds, use placebos, or chart \"drug-seeking.\""
       },
       "zh": {
         "summary": "2026 新考纲突出强调无偏见护理与反对污名化。阿片类物质使用障碍（SUD）患者面对急性开放性骨折同样会承受剧痛（且常伴耐受性升高），应获得客观评估与及时、公平的多模式镇痛。",
@@ -1613,14 +1615,14 @@
           "c": "错误：使用安慰剂欺骗患者严重违背诚实原则与护理伦理。",
           "d": "错误：在病历中贴“骗药（drug-seeking）”标签会强化偏见并影响后续诊疗。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：识别对 SUD 患者的污名化偏见。",
           "第 2 步：客观镇痛维护平等就医权，私下纠正员工言辞。"
         ],
-        "archer_high_yield": "2026 无偏见必考点：SUD 患者也会真痛！绝不拖延镇痛、绝不用安慰剂、绝不写“drug-seeking”。"
+        "educational_objective": "2026 无偏见必考点：SUD 患者也会真痛！绝不拖延镇痛、绝不用安慰剂、绝不写“drug-seeking”。"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -1670,11 +1672,11 @@
           "c": "Incorrect: Ignoring structural barriers reflects bias and perpetuates preventable readmissions.",
           "d": "Incorrect: Abandoning follow-up denies equal access to essential care."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Look past the label \"noncompliant\" to uncover actual structural barriers (cost, storage, transit).",
           "Step 2: Collaborate with social work/case management for realistic, equitable solutions."
         ],
-        "archer_high_yield": "Health Equity Rule: Don't label patients \"noncompliant\"—assess Social Determinants of Health (SDOH) and link to case management!"
+        "educational_objective": "Health Equity Rule: Don't label patients \"noncompliant\"—assess Social Determinants of Health (SDOH) and link to case management!"
       },
       "zh": {
         "summary": "无偏见与平等就医要求护士关注健康社会决定因素（SDOH，如住房、冷藏、交通与费用），而不是用“不依从（noncompliant）”等标签指责患者。联动社工与个案管理师才能真正改善可及性。",
@@ -1684,14 +1686,14 @@
           "c": "错误：忽视结构性困难既体现偏见又会导致反复再入院。",
           "d": "错误：放弃随访侵害患者平等就医权。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：撕掉“不依从”标签，挖掘背后的现实障碍（成本/储存/交通）。",
           "第 2 步：联动多学科资源制定可行、公平的出院衔接方案。"
         ],
-        "archer_high_yield": "2026 平等就医必考：看到“noncompliant”，先查 SDOH（钱、住、行、食），转介社工！"
+        "educational_objective": "2026 平等就医必考：看到“noncompliant”，先查 SDOH（钱、住、行、食），转介社工！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -1756,11 +1758,11 @@
           "e": "Incorrect: Asking selectively based on appearance relies on stereotyping and bias.",
           "f": "Incorrect: Dismissing symptoms solely due to body weight delays diagnosis and exemplifies weight bias."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Choose universal, standardized, respectful practices over appearance-based assumptions.",
           "Step 2: Eliminate options reflecting ageism, ableism, LGBTQ+ stereotyping, or weight stigma."
         ],
-        "archer_high_yield": "Unbiased Care = Ask ALL patients universally + Accommodations (ASL/large print) + Properly sized equipment + Never blame symptoms solely on weight!"
+        "educational_objective": "Unbiased Care = Ask ALL patients universally + Accommodations (ASL/large print) + Properly sized equipment + Never blame symptoms solely on weight!"
       },
       "zh": {
         "summary": "无偏见与平等就医的接诊流程应标准化覆盖所有患者：统一询问偏好称谓/代词、按需配备无障碍沟通工具（如手语翻译/大字材料）、尊重有认知能力的老年人本人、使用尺寸合适的血压袖带和病号服并客观评估症状。",
@@ -1772,14 +1774,14 @@
           "e": "错误：只凭外貌挑选性询问属于刻板印象和偏见。",
           "f": "错误：不经评估就将膝痛一概归咎于体重属于典型的体型污名化。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：选“人人统一标准 + 无障碍公平支持”。",
           "第 2 步：排除年龄歧视、外貌猜测与体型偏见。"
         ],
-        "archer_high_yield": "2026 包容护理金律：统一问所有人、备齐无障碍工具、大袖带护尊严、不把所有病都甩锅体重！"
+        "educational_objective": "2026 包容护理金律：统一问所有人、备齐无障碍工具、大袖带护尊严、不把所有病都甩锅体重！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -1829,11 +1831,11 @@
           "c": "Incorrect: Speaking louder does not overcome a language barrier and is disrespectful.",
           "d": "Incorrect: Non-medical staff without interpreter certification are untrained and violate privacy."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Identify limited English proficiency during critical care/consent teaching.",
           "Step 2: Use ONLY a certified medical interpreter and speak directly to the client (NOT the interpreter)."
         ],
-        "archer_high_yield": "Interpreter Rule: Certified medical interpreter ONLY (NO family, kids, or untrained staff)! Look at and speak directly TO THE PATIENT."
+        "educational_objective": "Interpreter Rule: Certified medical interpreter ONLY (NO family, kids, or untrained staff)! Look at and speak directly TO THE PATIENT."
       },
       "zh": {
         "summary": "对于英语交流受限的患者，术前宣教与知情同意核实必须使用经认证的专业医疗翻译（现场/视频/电话），严禁使用家属、未成年子女或未经培训的其他员工。沟通时应直视并直接对患者本人说话。",
@@ -1843,14 +1845,14 @@
           "c": "错误：提高音量不能消除语言障碍且缺乏尊重。",
           "d": "错误：非医疗翻译资质员工缺乏术语训练并侵犯患者隐私。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：识别语言障碍 + 涉及重要知情同意。",
           "第 2 步：只选持证专业医疗翻译 + 面向患者直接沟通。"
         ],
-        "archer_high_yield": "医疗翻译铁律：绝不用家属/小孩/保洁员！眼睛看着患者本人说话！"
+        "educational_objective": "医疗翻译铁律：绝不用家属/小孩/保洁员！眼睛看着患者本人说话！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -1909,11 +1911,11 @@
           "d": "Incorrect: Assuming every client from a background shares identical practices is cultural stereotyping.",
           "e": "Incorrect: Dismissing safe cultural traditions alienates clients and undermines therapeutic trust."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Cultural competence = Ask individually (never assume) + Check safety + Accommodate when safe.",
           "Step 2: Eliminate rigid generalizations or automatic dismissals."
         ],
-        "archer_high_yield": "Cultural Humility Rule: Ask, DON'T assume! Integrate safe traditional practices after checking interactions."
+        "educational_objective": "Cultural Humility Rule: Ask, DON'T assume! Integrate safe traditional practices after checking interactions."
       },
       "zh": {
         "summary": "文化谦逊（Cultural Humility）的核心是避免刻板印象：通过逐一询问了解患者个人偏好、在核实无药物相互作用后接纳安全的传统习俗，并在病情允许时配合宗教礼仪安排护理时间。",
@@ -1924,14 +1926,14 @@
           "d": "错误：不经询问就替所有中东裔患者预设忌口属于文化刻板印象。",
           "e": "错误：一概排斥传统保健方式会破坏护患信任。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：核心准则：先问不猜 + 核查安全 + 灵活配合。",
           "第 2 步：排除一刀切假设与武断排斥。"
         ],
-        "archer_high_yield": "文化护理口诀：先问不贴标签！安全传统习俗先查相互作用再整合。"
+        "educational_objective": "文化护理口诀：先问不贴标签！安全传统习俗先查相互作用再整合。"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -1978,11 +1980,11 @@
           "c": "Incorrect: Post-stroke exercise fatigue calls for pacing/rest periods, not urgent NPO/SLP.",
           "d": "Incorrect: Difficulty holding utensils indicates occupational therapy (OT) referral for adaptive devices."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Prioritize ABCs / airway safety (aspiration risk) over communication or ADL challenges.",
           "Step 2: Wet/gurgly voice or coughing with water → Keep NPO + urgent SLP swallow referral."
         ],
-        "archer_high_yield": "Post-stroke dysphagia red flag: Wet/gurgly voice + coughing with thin liquids = NPO IMMEDIATELY + SLP swallow consult!"
+        "educational_objective": "Post-stroke dysphagia red flag: Wet/gurgly voice + coughing with thin liquids = NPO IMMEDIATELY + SLP swallow consult!"
       },
       "zh": {
         "summary": "卒中后饮水呛咳伴声音湿润含混（\"gurgly\" voice）是典型吞咽障碍及高误吸风险信号，必须立即暂禁食禁水（NPO，含口服药）并紧急请言语治疗师（SLP）会诊评估吞咽功能，严防误吸窒息与吸入性肺炎。",
@@ -1992,14 +1994,14 @@
           "c": "错误：活动后疲劳需要合理休息安排。",
           "d": "错误：使用餐具困难主要转介作业治疗师（OT）提供辅助具。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：用 ABC 锁定误吸/气道威胁。",
           "第 2 步：卒中 + 呛咳/湿润嗓音 → 立刻 NPO + 急查 SLP。"
         ],
-        "archer_high_yield": "卒中防误吸铁律：喝水呛咳或声音湿浊 = 立即禁食禁水 + 呼叫 SLP！"
+        "educational_objective": "卒中防误吸铁律：喝水呛咳或声音湿浊 = 立即禁食禁水 + 呼叫 SLP！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -2061,11 +2063,11 @@
           "e": "Incorrect: Irrelevant distant history wastes critical rescue time.",
           "f": "Incorrect: Vague subjective impressions and passive timing delay emergency response."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Verify all 4 SBAR components are present, concise, and objective.",
           "Step 2: Eliminate rambling irrelevant history and vague passive requests."
         ],
-        "archer_high_yield": "SBAR = Concise, Objective, Urgent! Always end with a clear, specific Recommendation (\"Come evaluate NOW / order stat labs\")."
+        "educational_objective": "SBAR = Concise, Objective, Urgent! Always end with a clear, specific Recommendation (\"Come evaluate NOW / order stat labs\")."
       },
       "zh": {
         "summary": "SBAR（现状-背景-评估-建议）用于紧急病情汇报，要求简明扼要、数据客观、聚焦相关病史，并在结尾提出明确且有时限的处置请求。",
@@ -2077,14 +2079,14 @@
           "e": "错误：冗长无关的陈年病史会拖延抢救时间。",
           "f": "错误：含糊主观的描述和随意的时间要求无法触发紧急响应。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：核查 S、B、A、R 四要素是否简练客观。",
           "第 2 步：排除无关废话和软弱模糊的建议。"
         ],
-        "archer_high_yield": "SBAR 黄金要求：短、准、客观，结尾必须有明确具体的 R（建议立刻做什么）！"
+        "educational_objective": "SBAR 黄金要求：短、准、客观，结尾必须有明确具体的 R（建议立刻做什么）！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -2131,11 +2133,11 @@
           "c": "Incorrect: RCA focuses on patient safety and quality improvement, not courtroom defense.",
           "d": "Incorrect: Longer consent paperwork does not fix a broken Universal Protocol time-out or site-marking process."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Recall Just Culture & Joint Commission sentinel event principles.",
           "Step 2: Look for \"system/process failures\" + \"prevent recurrence\"—reject blame/punishment."
         ],
-        "archer_high_yield": "Sentinel Event + RCA = Fix the SYSTEM/PROCESS, NOT blame the nurse! (Joint Commission Universal Protocol: verify, mark site, time-out.)"
+        "educational_objective": "Sentinel Event + RCA = Fix the SYSTEM/PROCESS, NOT blame the nurse! (Joint Commission Universal Protocol: verify, mark site, time-out.)"
       },
       "zh": {
         "summary": "警讯事件（Sentinel Event）后的根本原因分析（RCA）秉持公正文化（Just Culture）理念：核心目标是挖掘背后的系统与流程漏洞（如手术核查、标识及 Time-out 失效）并建立制度性防错机制，而非追究惩罚某位员工。",
@@ -2145,14 +2147,14 @@
           "c": "错误：RCA 是质量与安全改进工具，而非诉讼辩护手段。",
           "d": "错误：单纯加长同意书文书不能修复手术部位核查流程漏洞。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：紧扣公正文化与警讯事件质控原则。",
           "第 2 步：选“系统流程 + 预防再发”，排除“找替罪羊/开除”。"
         ],
-        "archer_high_yield": "RCA 核心目的：改进系统与流程，绝不是抓出个人开除背锅！"
+        "educational_objective": "RCA 核心目的：改进系统与流程，绝不是抓出个人开除背锅！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -2228,11 +2230,11 @@
           "e": "Incorrect: Delegating unstable vital/neuro monitoring to UAP and delaying reassessment is dangerously unsafe.",
           "f": "Incorrect: Waiting 1 hour until shift change risks cardiac arrest and violates the nurse's duty to act."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Read the trend vertically across 0800→1000→1200: HR↑, RR↑, Temp↑, O2 need↑, BP↓, Urine↓, LOC↓ = impending septic shock.",
           "Step 2: Manage BOTH the emergency (RRT/bedside RN care) AND the unit workload (charge nurse redistributes stable clients)."
         ],
-        "archer_high_yield": "MOC + Trend mastery: Never pass a crashing patient to the next shift or UAP! Call RRT, stay at bedside, ask Charge RN to offload stable tasks."
+        "educational_objective": "MOC + Trend mastery: Never pass a crashing patient to the next shift or UAP! Call RRT, stay at bedside, ask Charge RN to offload stable tasks."
       },
       "zh": {
         "summary": "4 小时连续趋势高度警示肺炎进展为重度脓毒症/脓毒性休克：体温飙升、心率（86→124）和呼吸（18→28）激增、血压下滑（124→90）、需氧量翻倍仍低氧、意识由清醒变为嗜睡、尿量跌破 30 mL/hr（50→18）。RN 必须立刻启动 RRT/SBAR 上报、亲自床旁留守、请护士长协调其余 3 名稳定患者，并做好客观时间戳记录。",
@@ -2244,14 +2246,14 @@
           "e": "错误：将休克患者的神经与生命体征监测甩给 UAP 且午后复查极度危险。",
           "f": "错误：拖延至 1300 交接班甩锅会导致患者心跳骤停，严重失职。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：纵看趋势：HR↑、RR↑、T↑、吸氧↑、BP↓、尿量↓、意识↓ = 脓毒性休克迫近。",
           "第 2 步：双线作战——既抓危重抢救（叫 RRT + 床旁留守），又抓病区统筹（请护士长接管稳定床位）。"
         ],
-        "archer_high_yield": "趋势+管理综合铁律：绝不把恶化患者甩给 UAP 或下一班！立刻叫 RRT，守住床旁，协调团队兜底稳定患者。"
+        "educational_objective": "趋势+管理综合铁律：绝不把恶化患者甩给 UAP 或下一班！立刻叫 RRT，守住床旁，协调团队兜底稳定患者。"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   }
 ]

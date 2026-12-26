@@ -97,34 +97,101 @@
       "client_needs_code": "HPM",
       "specialty": "Maternal-Newborn (OB)",
       "cjmm_step": "recognize_cues",
-      "tags_2026_json": ["clinical_trend"],
+      "tags_2026_json": [
+        "clinical_trend"
+      ],
       "difficulty": -0.3,
       "max_score": 4,
-      "source_style": "hybrid_uworld_kaplan_archer",
+      "source_style": "qiyue_original",
       "stem_en": "Review the 0900 Nurses' Notes and Vital Signs. Click to highlight the 4 findings that indicate preeclampsia with severe features requiring immediate follow-up.",
       "ehr_tabs_json": [],
       "content_json": {
         "passage_title": "0900 Obstetric Triage Summary",
         "tokens": [
-          {"id": "t1", "text": "32-year-old G2P1 at 34 weeks and 2 days' gestation with a ", "selectable": false},
-          {"id": "t2", "text": "persistent severe throbbing frontal headache unrelieved by acetaminophen", "selectable": true},
-          {"id": "t3", "text": ". Obstetric history notes a ", "selectable": false},
-          {"id": "t4", "text": "prior uncomplicated vaginal delivery at 39 weeks", "selectable": true},
-          {"id": "t5", "text": ". She also reports ", "selectable": false},
-          {"id": "t6", "text": "blurred vision with floating spots", "selectable": true},
-          {"id": "t7", "text": " and ", "selectable": false},
-          {"id": "t8", "text": "epigastric and right upper quadrant aching pain", "selectable": true},
-          {"id": "t9", "text": ". Fetal monitoring shows ", "selectable": false},
-          {"id": "t10", "text": "baseline FHR 142 beats/min with moderate variability", "selectable": true},
-          {"id": "t11", "text": ". Maternal vital signs include ", "selectable": false},
-          {"id": "t12", "text": "BP 168/112 mm Hg (repeat 170/114 mm Hg)", "selectable": true},
-          {"id": "t13", "text": " and ", "selectable": false},
-          {"id": "t14", "text": "temperature 36.9 °C (98.4 °F)", "selectable": true},
-          {"id": "t15", "text": ".", "selectable": false}
+          {
+            "id": "t1",
+            "text": "32-year-old G2P1 at 34 weeks and 2 days' gestation with a ",
+            "selectable": false
+          },
+          {
+            "id": "t2",
+            "text": "persistent severe throbbing frontal headache unrelieved by acetaminophen",
+            "selectable": true
+          },
+          {
+            "id": "t3",
+            "text": ". Obstetric history notes a ",
+            "selectable": false
+          },
+          {
+            "id": "t4",
+            "text": "prior uncomplicated vaginal delivery at 39 weeks",
+            "selectable": true
+          },
+          {
+            "id": "t5",
+            "text": ". She also reports ",
+            "selectable": false
+          },
+          {
+            "id": "t6",
+            "text": "blurred vision with floating spots",
+            "selectable": true
+          },
+          {
+            "id": "t7",
+            "text": " and ",
+            "selectable": false
+          },
+          {
+            "id": "t8",
+            "text": "epigastric and right upper quadrant aching pain",
+            "selectable": true
+          },
+          {
+            "id": "t9",
+            "text": ". Fetal monitoring shows ",
+            "selectable": false
+          },
+          {
+            "id": "t10",
+            "text": "baseline FHR 142 beats/min with moderate variability",
+            "selectable": true
+          },
+          {
+            "id": "t11",
+            "text": ". Maternal vital signs include ",
+            "selectable": false
+          },
+          {
+            "id": "t12",
+            "text": "BP 168/112 mm Hg (repeat 170/114 mm Hg)",
+            "selectable": true
+          },
+          {
+            "id": "t13",
+            "text": " and ",
+            "selectable": false
+          },
+          {
+            "id": "t14",
+            "text": "temperature 36.9 °C (98.4 °F)",
+            "selectable": true
+          },
+          {
+            "id": "t15",
+            "text": ".",
+            "selectable": false
+          }
         ]
       },
       "answer_key_json": {
-        "correct_token_ids": ["t2", "t6", "t8", "t12"]
+        "correct_token_ids": [
+          "t2",
+          "t6",
+          "t8",
+          "t12"
+        ]
       },
       "rationale_json": {
         "en": {
@@ -138,11 +205,11 @@
             "t12": "Correct: Sustained BP >= 160/110 mm Hg confirms severe-range hypertension requiring rapid antihypertensive therapy.",
             "t14": "Incorrect: Temperature 36.9 °C is completely normal."
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "Step 1: Separate normal/reassuring findings (term prior birth, Category I FHR, normothermia) from acute pathology.",
             "Step 2: Apply the severe preeclampsia triad: BP >= 160/110, CNS symptoms (headache/vision), and liver/RUQ pain."
           ],
-          "archer_high_yield": "Severe preeclampsia red flags: BP >= 160/110 mm Hg, unrelieved headache, visual changes (scotomata), epigastric/RUQ pain."
+          "educational_objective": "Severe preeclampsia red flags: BP >= 160/110 mm Hg, unrelieved headache, visual changes (scotomata), epigastric/RUQ pain."
         },
         "zh": {
           "summary": "重度高血压（>=160/110 mm Hg）、对乙酰氨基酚无法缓解的剧烈头痛、视物模糊/暗点以及上腹/右上腹痛是重度子痫前期最具代表性的警报表现，提示脑血管痉挛与肝包膜牵拉。",
@@ -155,11 +222,11 @@
             "t12": "正确：持续 BP >= 160/110 mm Hg 符合重度高血压诊断标准，需尽快降压。",
             "t14": "错误：体温 36.9 °C 属完全正常范围。"
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "第 1 步：剔除正常/安心指标（既往顺产、I 类胎心、正常体温）。",
             "第 2 步：锁定重度子痫前期典型警示：BP >= 160/110、中枢症状（头痛/视力改变）及肝区疼痛。"
           ],
-          "archer_high_yield": "重度子痫前期警报：BP >= 160/110、难治性头痛、视觉暗点、上腹/右上腹痛。"
+          "educational_objective": "重度子痫前期警报：BP >= 160/110、难治性头痛、视觉暗点、上腹/右上腹痛。"
         }
       },
       "status": "published"
@@ -176,21 +243,45 @@
       "tags_2026_json": [],
       "difficulty": 0.2,
       "max_score": 6,
-      "source_style": "hybrid_uworld_kaplan_archer",
+      "source_style": "qiyue_original",
       "stem_en": "Review the 0920 Laboratory Results and obstetric concepts. For each finding, select whether it is characteristic of Normal Third-Trimester Pregnancy, Preeclampsia with Severe Features, and/or HELLP Syndrome. A row may apply to more than one column.",
       "ehr_tabs_json": [],
       "content_json": {
         "rows": [
-          {"id": "r1", "label": "BP 170/114 mm Hg and urine protein/creatinine ratio 0.92"},
-          {"id": "r2", "label": "Microangiopathic hemolysis (schistocytes on smear, LDH 890 U/L)"},
-          {"id": "r3", "label": "Platelets 78 x 10^3/uL (< 100 x 10^3/uL)"},
-          {"id": "r4", "label": "Physiologic hemodilution causing mild decrease in hematocrit without hemolysis"},
-          {"id": "r5", "label": "Persistent frontal headache and visual scotomata"}
+          {
+            "id": "r1",
+            "label": "BP 170/114 mm Hg and urine protein/creatinine ratio 0.92"
+          },
+          {
+            "id": "r2",
+            "label": "Microangiopathic hemolysis (schistocytes on smear, LDH 890 U/L)"
+          },
+          {
+            "id": "r3",
+            "label": "Platelets 78 x 10^3/uL (< 100 x 10^3/uL)"
+          },
+          {
+            "id": "r4",
+            "label": "Physiologic hemodilution causing mild decrease in hematocrit without hemolysis"
+          },
+          {
+            "id": "r5",
+            "label": "Persistent frontal headache and visual scotomata"
+          }
         ],
         "columns": [
-          {"id": "normal", "label": "Normal Third-Trimester Pregnancy"},
-          {"id": "preeclampsia", "label": "Preeclampsia with Severe Features"},
-          {"id": "hellp", "label": "HELLP Syndrome"}
+          {
+            "id": "normal",
+            "label": "Normal Third-Trimester Pregnancy"
+          },
+          {
+            "id": "preeclampsia",
+            "label": "Preeclampsia with Severe Features"
+          },
+          {
+            "id": "hellp",
+            "label": "HELLP Syndrome"
+          }
         ]
       },
       "answer_key_json": {
@@ -213,11 +304,11 @@
             "r4": "Normal third-trimester pregnancy: Plasma volume expands faster than RBC mass, causing mild benign hemodilution without hemolysis.",
             "r5": "Preeclampsia with severe features: Persistent headache and visual scotomata reflect severe-feature cerebral vasospasm."
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "Step 1: Recall the exact acronym H-EL-LP (Hemolysis, Elevated Liver enzymes, Low Platelets).",
             "Step 2: Overlap check: Low platelets (<100k) belong to BOTH severe preeclampsia and HELLP, whereas hemolysis/schistocytes uniquely pinpoint HELLP."
           ],
-          "archer_high_yield": "HELLP = Hemolysis (schistocytes, high LDH) + Elevated Liver enzymes (AST/ALT) + Low Platelets (<100k); up to 15-20% of HELLP cases lack hypertension or proteinuria!"
+          "educational_objective": "HELLP = Hemolysis (schistocytes, high LDH) + Elevated Liver enzymes (AST/ALT) + Low Platelets (<100k); up to 15-20% of HELLP cases lack hypertension or proteinuria!"
         },
         "zh": {
           "summary": "重度子痫前期由重度高血压、蛋白尿或靶器官受累（中枢症状、血小板 <100,000 等）界定；HELLP 综合征则特指溶血（裂红细胞、LDH 升高）、肝酶升高和低血小板三联征；无溶血的轻度生理性血液稀释属于妊娠晚期正常变化。",
@@ -228,11 +319,11 @@
             "r4": "正常孕晚期：血浆容量增长快于红细胞生成，导致良性生理性血液稀释（无溶血）。",
             "r5": "重度子痫前期：持续头痛与视觉暗点反映脑血管痉挛所致重度特征。"
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "第 1 步：紧扣 HELLP 缩写——溶血（Hemolysis）、肝酶升（EL）、低血小板（LP）。",
             "第 2 步：注意交叉项：血小板 <10 万同时属于两者，而裂红细胞/高 LDH 特指 HELLP。"
           ],
-          "archer_high_yield": "HELLP 三联征：溶血（裂红细胞/高 LDH）+ 肝酶升高 + 低血小板（<10 万）；约 15-20% 患者可无明显高血压或蛋白尿！"
+          "educational_objective": "HELLP 三联征：溶血（裂红细胞/高 LDH）+ 肝酶升高 + 低血小板（<10 万）；约 15-20% 患者可无明显高血压或蛋白尿！"
         }
       },
       "status": "published"
@@ -249,7 +340,7 @@
       "tags_2026_json": [],
       "difficulty": 0.1,
       "max_score": 1,
-      "source_style": "hybrid_uworld_kaplan_archer",
+      "source_style": "qiyue_original",
       "stem_en": "Review the EHR entries through 1000. Complete the following clinical statement by selecting from the drop-down lists (Dyad scoring: both selections must be correct for credit).",
       "ehr_tabs_json": [],
       "content_json": {
@@ -259,19 +350,43 @@
           {
             "id": "root",
             "options": [
-              {"id": "eclampsia", "text": "eclamptic seizures"},
-              {"id": "gest_dm", "text": "gestational diabetes mellitus"},
-              {"id": "placenta_previa", "text": "placenta previa"},
-              {"id": "post_blues", "text": "postpartum blues"}
+              {
+                "id": "eclampsia",
+                "text": "eclamptic seizures"
+              },
+              {
+                "id": "gest_dm",
+                "text": "gestational diabetes mellitus"
+              },
+              {
+                "id": "placenta_previa",
+                "text": "placenta previa"
+              },
+              {
+                "id": "post_blues",
+                "text": "postpartum blues"
+              }
             ]
           },
           {
             "id": "support_1",
             "options": [
-              {"id": "severe_cns_bp", "text": "BP 170/114 mm Hg with unrelieved headache and visual scotomata"},
-              {"id": "fhr_142", "text": "baseline FHR 142 beats/min with moderate variability"},
-              {"id": "term_prior", "text": "prior uncomplicated delivery at 39 weeks"},
-              {"id": "temp_369", "text": "oral temperature of 36.9 °C"}
+              {
+                "id": "severe_cns_bp",
+                "text": "BP 170/114 mm Hg with unrelieved headache and visual scotomata"
+              },
+              {
+                "id": "fhr_142",
+                "text": "baseline FHR 142 beats/min with moderate variability"
+              },
+              {
+                "id": "term_prior",
+                "text": "prior uncomplicated delivery at 39 weeks"
+              },
+              {
+                "id": "temp_369",
+                "text": "oral temperature of 36.9 °C"
+              }
             ]
           }
         ]
@@ -281,7 +396,10 @@
         "root_blank_id": "root",
         "root_correct_id": "eclampsia",
         "supporting": [
-          {"blank_id": "support_1", "correct_id": "severe_cns_bp"}
+          {
+            "blank_id": "support_1",
+            "correct_id": "severe_cns_bp"
+          }
         ]
       },
       "rationale_json": {
@@ -291,11 +409,11 @@
             "root": "Eclamptic seizures are the most acute life-threatening complication of severe preeclampsia prior to delivery/stabilization; placenta previa presents with painless bleeding, not severe hypertension.",
             "support_1": "BP 170/114 mm Hg plus headache and scotomata directly signal cerebral hyperperfusion/vasospasm preceding seizure activity; FHR 142 with moderate variability and normal temperature are reassuring."
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "Step 1: Identify the acute life-threatening risk targeted by initiating magnesium sulfate (eclamptic seizure).",
             "Step 2: Pair it with the objective severe hypertension and CNS irritability findings."
           ],
-          "archer_high_yield": "Remember: Magnesium sulfate in preeclampsia prevents SEIZURES (CNS depressant)—it is NOT a primary antihypertensive (use labetalol, hydralazine, or nifedipine for BP)."
+          "educational_objective": "Remember: Magnesium sulfate in preeclampsia prevents SEIZURES (CNS depressant)—it is NOT a primary antihypertensive (use labetalol, hydralazine, or nifedipine for BP)."
         },
         "zh": {
           "summary": "未控制的严重高血压伴持续中枢激惹症状（剧烈头痛与视觉暗点）使孕妇面临迫在眉睫的子痫抽搐风险——这也正是立即启动硫酸镁预防抽搐及抽搐防护的核心指征。",
@@ -303,11 +421,11 @@
             "root": "子痫抽搐是重度子痫前期最危急的急性并发症；前置胎盘表现为无痛性阴道出血。",
             "support_1": "BP 170/114 伴头痛和暗点直接证实脑血管痉挛与脑灌注异常；胎心 142 伴中度变异及正常体温均属 reassuring 正常指标。"
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "第 1 步：锁定硫酸镁预防的核心致命风险（子痫抽搐）。",
             "第 2 步：选择直接体现重度高血压与中枢神经激惹的证据组合。"
           ],
-          "archer_high_yield": "高频提醒：硫酸镁用于预防子痫抽搐，不是主要降压药（降压首选拉贝洛尔、肼屈嗪或硝苯地平）！"
+          "educational_objective": "高频提醒：硫酸镁用于预防子痫抽搐，不是主要降压药（降压首选拉贝洛尔、肼屈嗪或硝苯地平）！"
         }
       },
       "status": "published"
@@ -324,21 +442,45 @@
       "tags_2026_json": [],
       "difficulty": 0.3,
       "max_score": 5,
-      "source_style": "hybrid_uworld_kaplan_archer",
+      "source_style": "qiyue_original",
       "stem_en": "Review the 1400 deterioration findings (serum magnesium 10.4 mEq/L, RR 10 breaths/min, absent DTRs, urine output 20 mL/hr) and the client's history of severe preeclampsia. For each potential intervention, specify whether it is Indicated, Nonessential, or Contraindicated.",
       "ehr_tabs_json": [],
       "content_json": {
         "rows": [
-          {"id": "r1", "label": "Stop the IV magnesium sulfate infusion immediately"},
-          {"id": "r2", "label": "Prepare 10% calcium gluconate 1 g IV for slow administration over 3-5 minutes"},
-          {"id": "r3", "label": "Administer methylergonovine (Methergine) IM if postpartum hemorrhage develops"},
-          {"id": "r4", "label": "Increase magnesium sulfate to 3 g/hr to maintain seizure protection"},
-          {"id": "r5", "label": "Measure abdominal girth once every 24 hours"}
+          {
+            "id": "r1",
+            "label": "Stop the IV magnesium sulfate infusion immediately"
+          },
+          {
+            "id": "r2",
+            "label": "Prepare 10% calcium gluconate 1 g IV for slow administration over 3-5 minutes"
+          },
+          {
+            "id": "r3",
+            "label": "Administer methylergonovine (Methergine) IM if postpartum hemorrhage develops"
+          },
+          {
+            "id": "r4",
+            "label": "Increase magnesium sulfate to 3 g/hr to maintain seizure protection"
+          },
+          {
+            "id": "r5",
+            "label": "Measure abdominal girth once every 24 hours"
+          }
         ],
         "columns": [
-          {"id": "indicated", "label": "Indicated"},
-          {"id": "nonessential", "label": "Nonessential"},
-          {"id": "contraindicated", "label": "Contraindicated"}
+          {
+            "id": "indicated",
+            "label": "Indicated"
+          },
+          {
+            "id": "nonessential",
+            "label": "Nonessential"
+          },
+          {
+            "id": "contraindicated",
+            "label": "Contraindicated"
+          }
         ]
       },
       "answer_key_json": {
@@ -360,12 +502,12 @@
             "r4": "Contraindicated: Increasing magnesium during active toxicity rapidly precipitates respiratory and cardiac arrest.",
             "r5": "Nonessential: Once-daily abdominal girth is irrelevant to reversing acute magnesium toxicity."
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "Step 1: Confirm toxicity threshold (Mg > 7 mEq/L therapeutic limit, absent DTRs, RR < 12, UO < 30 mL/hr).",
             "Step 2: Immediately halt MgSO4 + prepare IV calcium gluconate.",
             "Step 3: Flag OB pharmacology traps (NEVER give Methergine in hypertension/preeclampsia!)."
           ],
-          "archer_high_yield": "MgSO4 toxicity signs: B-U-R-P (BP drop, Urine <30 mL/hr, Reflexes absent, RR <12). Antidote: Calcium gluconate. PPH trap: NO Methergine in HTN!"
+          "educational_objective": "MgSO4 toxicity signs: B-U-R-P (BP drop, Urine <30 mL/hr, Reflexes absent, RR <12). Antidote: Calcium gluconate. PPH trap: NO Methergine in HTN!"
         },
         "zh": {
           "summary": "腱反射消失、呼吸 <12 次/分、少尿（<30 mL/hr）及血镁 10.4 mEq/L 证实急性硫酸镁中毒（多因肾排泄障碍蓄积所致）。必须立即停用硫酸镁并慢推解救药葡萄糖酸钙。此外，甲基麦角新碱（Methergine）会引起严重血管收缩，禁用于高血压/子痫前期产妇。",
@@ -376,12 +518,12 @@
             "r4": "禁忌（Contraindicated）：中毒时加量硫酸镁会直接导致呼吸及心脏骤停。",
             "r5": "非必要（Nonessential）：每 24 小时测腹围对抢救镁中毒毫无意义。"
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "第 1 步：核对中毒指标（血镁远超 4-7 mEq/L 治疗窗、腱反射消失、RR < 12、尿量 < 30）。",
             "第 2 步：立即停药 + 备好静脉葡萄糖酸钙。",
             "第 3 步：牢记产科用药禁忌（高血压/子痫前期禁用甲基麦角新碱！）。"
           ],
-          "archer_high_yield": "镁中毒口诀 BURP：血压降、尿量 <30、反射无、呼吸 <12；解毒药=葡萄糖酸钙；高血压产后出血禁 Methergine！"
+          "educational_objective": "镁中毒口诀 BURP：血压降、尿量 <30、反射无、呼吸 <12；解毒药=葡萄糖酸钙；高血压产后出血禁 Methergine！"
         }
       },
       "status": "published"
@@ -398,7 +540,7 @@
       "tags_2026_json": [],
       "difficulty": 0.2,
       "max_score": 3,
-      "source_style": "hybrid_uworld_kaplan_archer",
+      "source_style": "qiyue_original",
       "stem_en": "Complete the urgent bedside rescue plan for acute magnesium sulfate toxicity at 1415 using the drop-down menus.",
       "ehr_tabs_json": [],
       "content_json": {
@@ -407,28 +549,64 @@
           {
             "id": "action_1",
             "options": [
-              {"id": "stops_mg", "text": "stops the magnesium sulfate infusion"},
-              {"id": "bolus_mg", "text": "gives an extra 2 g magnesium sulfate bolus"},
-              {"id": "trendelenburg", "text": "places the client flat supine with legs elevated"},
-              {"id": "ambulates", "text": "assists the client to ambulate in the hallway"}
+              {
+                "id": "stops_mg",
+                "text": "stops the magnesium sulfate infusion"
+              },
+              {
+                "id": "bolus_mg",
+                "text": "gives an extra 2 g magnesium sulfate bolus"
+              },
+              {
+                "id": "trendelenburg",
+                "text": "places the client flat supine with legs elevated"
+              },
+              {
+                "id": "ambulates",
+                "text": "assists the client to ambulate in the hallway"
+              }
             ]
           },
           {
             "id": "antidote",
             "options": [
-              {"id": "ca_gluconate", "text": "10% calcium gluconate (1 g)"},
-              {"id": "naloxone", "text": "naloxone (0.4 mg)"},
-              {"id": "flumazenil", "text": "flumazenil (0.2 mg)"},
-              {"id": "protamine", "text": "protamine sulfate"}
+              {
+                "id": "ca_gluconate",
+                "text": "10% calcium gluconate (1 g)"
+              },
+              {
+                "id": "naloxone",
+                "text": "naloxone (0.4 mg)"
+              },
+              {
+                "id": "flumazenil",
+                "text": "flumazenil (0.2 mg)"
+              },
+              {
+                "id": "protamine",
+                "text": "protamine sulfate"
+              }
             ]
           },
           {
             "id": "monitor_1",
             "options": [
-              {"id": "rr_spo2_dtr", "text": "respiratory rate, SpO2, and deep tendon reflexes"},
-              {"id": "glucose_only", "text": "fasting capillary blood glucose"},
-              {"id": "bilirubin", "text": "transcutaneous bilirubin level"},
-              {"id": "bowel_sounds", "text": "bowel sounds once every 8 hours"}
+              {
+                "id": "rr_spo2_dtr",
+                "text": "respiratory rate, SpO2, and deep tendon reflexes"
+              },
+              {
+                "id": "glucose_only",
+                "text": "fasting capillary blood glucose"
+              },
+              {
+                "id": "bilirubin",
+                "text": "transcutaneous bilirubin level"
+              },
+              {
+                "id": "bowel_sounds",
+                "text": "bowel sounds once every 8 hours"
+              }
             ]
           }
         ]
@@ -448,12 +626,12 @@
             "antidote": "Calcium gluconate antagonizes magnesium; naloxone reverses opioids, flumazenil reverses benzodiazepines, and protamine reverses heparin.",
             "monitor_1": "Airway/breathing (RR, SpO2) and neuromuscular function (DTRs) directly evaluate reversal of magnesium-induced CNS/respiratory depression."
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "Step 1: Stop the source of toxicity first (turn off MgSO4 pump).",
             "Step 2: Match the exact antidote (magnesium -> calcium gluconate).",
             "Step 3: Monitor ABCs + toxicity markers (RR, SpO2, DTRs)."
           ],
-          "archer_high_yield": "Keep 10% calcium gluconate (1 g/10 mL) AT THE BEDSIDE for every client on IV magnesium sulfate! Give slowly over 3-5 min to avoid arrhythmias."
+          "educational_objective": "Keep 10% calcium gluconate (1 g/10 mL) AT THE BEDSIDE for every client on IV magnesium sulfate! Give slowly over 3-5 min to avoid arrhythmias."
         },
         "zh": {
           "summary": "硫酸镁中毒的床旁急救三部曲：①立刻停止硫酸镁输注；②在心电监护下缓慢静脉推注 10% 葡萄糖酸钙 1 g（3-5 分钟，防心律失常）；③严密监测呼吸频率、血氧饱和度及腱反射恢复情况。",
@@ -462,12 +640,12 @@
             "antidote": "葡萄糖酸钙特异性拮抗镁中毒；纳洛酮解阿片类，氟马西尼解苯二氮卓类，鱼精蛋白解肝素。",
             "monitor_1": "呼吸、SpO2 与腱反射直接反映呼吸抑制与神经肌肉阻滞是否解除。"
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "第 1 步：切断来源（立即停硫酸镁）。",
             "第 2 步：精准匹配解毒剂（镁中毒 -> 葡萄糖酸钙）。",
             "第 3 步：紧盯 ABC 与中毒体征恢复（RR、SpO2、DTR）。"
           ],
-          "archer_high_yield": "使用硫酸镁期间床旁必须常备 10% 葡萄糖酸钙（1 g/10 mL），静脉慢推 3-5 分钟防心动过缓/心律失常！"
+          "educational_objective": "使用硫酸镁期间床旁必须常备 10% 葡萄糖酸钙（1 g/10 mL），静脉慢推 3-5 分钟防心动过缓/心律失常！"
         }
       },
       "status": "published"
@@ -481,24 +659,49 @@
       "client_needs_code": "HPM",
       "specialty": "Maternal-Newborn (OB)",
       "cjmm_step": "evaluate_outcomes",
-      "tags_2026_json": ["clinical_trend"],
+      "tags_2026_json": [
+        "clinical_trend"
+      ],
       "difficulty": 0.1,
       "max_score": 4,
-      "source_style": "hybrid_uworld_kaplan_archer",
+      "source_style": "qiyue_original",
       "stem_en": "Review the 2030 postpartum reassessment entries and repeat labs. Which findings indicate positive recovery and safe newborn/discharge outcomes? Select all that apply.",
       "ehr_tabs_json": [],
       "content_json": {
         "options": [
-          {"id": "a", "text": "Repeat serum magnesium decreased to 5.2 mEq/L with RR 16 breaths/min and 2+ deep tendon reflexes."},
-          {"id": "b", "text": "Uterine fundus is firm, midline, and 1 cm below the umbilicus with scant-to-moderate lochia rubra."},
-          {"id": "c", "text": "Client verbalizes that both magnesium sulfate and labetalol are generally compatible with breastfeeding once stabilized."},
-          {"id": "d", "text": "Client identifies urgent postpartum warning signs, including severe headache, vision changes, shortness of breath, or soaking >= 1 pad per hour."},
-          {"id": "e", "text": "Client plans to pump and discard breast milk for 7 days after receiving magnesium sulfate."},
-          {"id": "f", "text": "Partner states blood pressure checks are unnecessary after discharge because delivery immediately cures preeclampsia."}
+          {
+            "id": "a",
+            "text": "Repeat serum magnesium decreased to 5.2 mEq/L with RR 16 breaths/min and 2+ deep tendon reflexes."
+          },
+          {
+            "id": "b",
+            "text": "Uterine fundus is firm, midline, and 1 cm below the umbilicus with scant-to-moderate lochia rubra."
+          },
+          {
+            "id": "c",
+            "text": "Client verbalizes that both magnesium sulfate and labetalol are generally compatible with breastfeeding once stabilized."
+          },
+          {
+            "id": "d",
+            "text": "Client identifies urgent postpartum warning signs, including severe headache, vision changes, shortness of breath, or soaking >= 1 pad per hour."
+          },
+          {
+            "id": "e",
+            "text": "Client plans to pump and discard breast milk for 7 days after receiving magnesium sulfate."
+          },
+          {
+            "id": "f",
+            "text": "Partner states blood pressure checks are unnecessary after discharge because delivery immediately cures preeclampsia."
+          }
         ]
       },
       "answer_key_json": {
-        "correct_ids": ["a", "b", "c", "d"]
+        "correct_ids": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
       },
       "rationale_json": {
         "en": {
@@ -511,11 +714,11 @@
             "e": "Incorrect: Pumping and discarding breast milk for 7 days after MgSO4 is unnecessary and undermines infant bonding and nutrition.",
             "f": "Incorrect: Postpartum preeclampsia and eclampsia can arise or worsen up to 6 weeks postpartum, requiring ongoing BP surveillance."
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "Step 1: Compare 2030 recovery data against 1400 toxicity and PPH baselines.",
             "Step 2: Verify postpartum safety teaching (lactation compatibility + 6-week postpartum preeclampsia vigilance)."
           ],
-          "archer_high_yield": "Postpartum preeclampsia/eclampsia can occur up to 6 WEEKS after delivery! Breastfeeding is SAFE with magnesium sulfate and labetalol."
+          "educational_objective": "Postpartum preeclampsia/eclampsia can occur up to 6 WEEKS after delivery! Breastfeeding is SAFE with magnesium sulfate and labetalol."
         },
         "zh": {
           "summary": "血镁回到治疗窗（5.2 mEq/L）伴呼吸和腱反射恢复、子宫硬且居中伴恶露可控、准确理解硫酸镁和拉贝洛尔期间通常可安全母乳喂养，以及掌握产后迟发子痫前期和大出血警报信号，共同表明救治有效且出院宣教达标。",
@@ -527,11 +730,11 @@
             "e": "错误：用过硫酸镁后丢弃 7 天母乳毫无必要，反而损害母乳喂养建立。",
             "f": "错误：分娩并非立刻治愈子痫前期，产后 6 周内仍可能发生或加重产后子痫前期/子痫，必须继续监测血压。"
           },
-          "kaplan_decision_tree": [
+          "clinical_decision_steps": [
             "第 1 步：对比 2030 与 1400 的指标变化确认病情稳定。",
             "第 2 步：核对产后安全与喂养知识（母乳相容性 + 警惕产后 6 周子痫前期）。"
           ],
-          "archer_high_yield": "产后子痫前期/子痫可在分娩后 6 周内发生！使用硫酸镁和拉贝洛尔期间通常可以安全母乳喂养。"
+          "educational_objective": "产后子痫前期/子痫可在分娩后 6 周内发生！使用硫酸镁和拉贝洛尔期间通常可以安全母乳喂养。"
         }
       },
       "status": "published"

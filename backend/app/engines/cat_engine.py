@@ -94,7 +94,7 @@ def estimate_ability_eap(scored_records: list[tuple[float, int, int]]) -> tuple[
 
 
 def compute_readiness_level(theta: float, se: float, accuracy_rate: float) -> str:
-    """结合能力值、标准误与得分率给出类似 Archer 的准备度等级。"""
+    """结合能力值、标准误与得分率给出备考准备度等级。"""
     ci_low = theta - _Z_95 * se
     ci_high = theta + _Z_95 * se
     if ci_low > PASSING_LOGIT or (theta >= 0.65 and accuracy_rate >= 0.70):

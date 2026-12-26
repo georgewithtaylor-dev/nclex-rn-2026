@@ -94,12 +94,12 @@
           "actions": "Calcium gluconate protects the heart within minutes (does not lower K+); regular insulin drives K+ into cells (with D50W to prevent hypoglycemia). Spironolactone and KCl worsen fatal hyperkalemia!",
           "parameters": "Telemetry tracks lethal arrhythmia reversal; serial glucose detects delayed hypoglycemia after IV insulin."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Anchor the middle condition first (hyperkalemia).",
           "Step 2: Pick emergency heart protection + acute K+ shift on the left.",
           "Step 3: Pair each action with its monitoring parameter on the right (Calcium/K+ → ECG; Insulin → Blood glucose)."
         ],
-        "archer_high_yield": "Hyperkalemia 1-2-3: 1) Calcium gluconate protects heart; 2) Insulin + D50W shifts K+; 3) Dialysis/binders remove K+."
+        "educational_objective": "Hyperkalemia 1-2-3: 1) Calcium gluconate protects heart; 2) Insulin + D50W shifts K+; 3) Dialysis/binders remove K+."
       },
       "zh": {
         "summary": "漏做血透后血钾飙升至 6.8 mEq/L 并伴 T 波高尖和 QRS 增宽，属危重急性高钾血症。急救先用静脉葡萄糖酸钙“护心”（稳定心肌膜电位），再用普通胰岛素 + D50W 将钾转移入细胞内；监测重点是持续心电监护和指尖血糖。",
@@ -108,15 +108,16 @@
           "actions": "葡萄糖酸钙数分钟内稳定心肌（不直接降钾）；普通胰岛素推动钾进细胞（配 D50W 防低血糖）。螺内酯是保钾药，氯化钾更是致命禁忌！",
           "parameters": "持续心电监测看 QRS/T 波是否恢复；连续监测血糖防范胰岛素引发的低血糖。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：先锁死中间核心诊断（高钾血症）。",
           "第 2 步：左侧挑两大急救动作（护心 + 转钾）。",
           "第 3 步：右侧一一配对监测（高钾看心电、胰岛素看血糖）。"
         ],
-        "archer_high_yield": "高钾急救三部曲：①葡萄糖酸钙护心 ②胰岛素+高糖转钾 ③排钾（血透/利尿/结合剂）。"
+        "educational_objective": "高钾急救三部曲：①葡萄糖酸钙护心 ②胰岛素+高糖转钾 ③排钾（血透/利尿/结合剂）。"
       }
     },
-    "status": "published"
+    "status": "published",
+    "source_style": "qiyue_original"
   },
   {
     "code": "Q-PA-002",
@@ -180,11 +181,11 @@
           "d": "Correct: Checking the dressing/girth detects occult intra-abdominal bleeding and dressing saturation.",
           "e": "Incorrect: Giving opioids masks worsening symptoms and waiting 4 hours is fatal."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Read across time vertically! Look at direction of change (BP ↓, HR ↑, Urine ↓, Bright red drain ↑).",
           "Step 2: Treat this as an active hemorrhage emergency—escalate, position, secure IV/blood, inspect site."
         ],
-        "archer_high_yield": "Trend alert: HR ↑ + BP ↓ + Urine ↓ + Bright red drain ↑ = Hypovolemic/Hemorrhagic Shock! Never wait for next routine check."
+        "educational_objective": "Trend alert: HR ↑ + BP ↓ + Urine ↓ + Bright red drain ↑ = Hypovolemic/Hemorrhagic Shock! Never wait for next routine check."
       },
       "zh": {
         "summary": "观察 4 小时连续趋势：血压持续下跌（122→88）、心率一路飙升（82→126）、呼吸加快、尿量锐减（45→12 mL/hr）且引流液鲜红量猛增（20→140 mL），是典型的术后急性大出血并发展为低血容量性休克！",
@@ -195,14 +196,15 @@
           "d": "正确：立即检查切口敷料渗血和腹围变化，评估内出血。",
           "e": "错误：口服止痛药并等 4 小时复查会延误抢救致命。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：趋势题竖着看变化方向（血压↓、心率↑、尿量↓、鲜红引流↑）。",
           "第 2 步：锁定术后出血休克，立刻汇报 + 扩容体位 + 保通路 + 查伤口。"
         ],
-        "archer_high_yield": "休克趋势黄金公式：心率↑最早出现，随后血压↓、尿量↓、鲜血↑。立即行动绝不等待！"
+        "educational_objective": "休克趋势黄金公式：心率↑最早出现，随后血压↓、尿量↓、鲜血↑。立即行动绝不等待！"
       }
     },
-    "status": "published"
+    "status": "published",
+    "source_style": "qiyue_original"
   },
   {
     "code": "Q-PA-003",
@@ -248,12 +250,12 @@
           "c": "Incorrect: Current AHA guidelines recommend supplemental oxygen only for hypoxia (SpO2 < 90%), heart failure, or respiratory distress. With SpO2 97% on room air, excess oxygen can cause coronary vasoconstriction.",
           "d": "Incorrect: IV beta-blockers decrease myocardial contractility and heart rate, worsening cardiogenic shock and hypotension (contraindicated when SBP < 100 mm Hg or signs of shock/heart failure are present)."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Identify the ECG location (II, III, aVF = inferior STEMI) and abnormal vital signs (BP 86/52, SpO2 97%).",
           "Step 2: Screen MONA-B components for contraindications—hypotension rules out Nitroglycerin and Beta-blockers; normal SpO2 rules out routine Oxygen.",
           "Step 3: Select Chewable Aspirin 325 mg as the safe, mortality-saving immediate intervention."
         ],
-        "archer_high_yield": "Modern STEMI MONA-B trap: Give Aspirin immediately; skip routine O2 if SpO2 >= 90%; hold Nitrates & Beta-blockers in hypotension or inferior/RV STEMI."
+        "educational_objective": "Modern STEMI MONA-B trap: Give Aspirin immediately; skip routine O2 if SpO2 >= 90%; hold Nitrates & Beta-blockers in hypotension or inferior/RV STEMI."
       },
       "zh": {
         "summary": "患者 II、III、aVF 导联 ST 段抬高提示急性下壁 STEMI（常累及右心室），且伴低血压（86/52 mm Hg）。嚼服非肠溶阿司匹林 325 mg 可迅速抗血小板聚集并显著降低死亡率。低血压时禁用硝酸甘油与静脉 β 阻滞剂；SpO2 为 97%（AHA 建议仅 < 90% 时给氧）不需常规吸氧。",
@@ -263,15 +265,15 @@
           "c": "错误：SpO2 97% 属正常范围，AHA 指南不推荐常规吸氧，以免高氧引起冠状动脉收缩反而加重心肌缺血。",
           "d": "错误：静脉美托洛尔减弱心肌收缩力并减慢心率，低血压或疑似心源性休克时严禁使用。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：识别导联（II、III、aVF = 下壁心梗）与生命体征（BP 86/52 偏低、SpO2 97% 正常）。",
           "第 2 步：逐项排查 MONA-B 禁忌证——低血压淘汰硝酸甘油和 β 阻滞剂，血氧正常淘汰吸氧。",
           "第 3 步：锁定安全且直接降低死亡率的嚼服阿司匹林 325 mg。"
         ],
-        "archer_high_yield": "STEMI 口诀别死背 MONA-B：阿司匹林最优先；血氧够不吸氧；低血压/下壁右室心梗禁用硝酸甘油和 β 阻滞剂。"
+        "educational_objective": "STEMI 口诀别死背 MONA-B：阿司匹林最优先；血氧够不吸氧；低血压/下壁右室心梗禁用硝酸甘油和 β 阻滞剂。"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -325,12 +327,12 @@
           "c": "Incorrect: Forceful positive-pressure ventilation before decompression pushes more air into the pleural space, accelerating obstructive shock and cardiovascular collapse.",
           "d": "Incorrect: Taping the chest wall is contraindicated even for flail chest (which causes paradoxical inward movement during inspiration, not tracheal deviation and JVD) because it restricts ventilation."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Compare 1000 vs 1200 cues: abrupt obstructive shock + unilateral absent breath sounds + hyperresonance + contralateral tracheal shift.",
           "Step 2: Confirm tension pneumothorax (vs flail chest, which presents with paradoxical chest wall motion and multiple adjacent rib fractures).",
           "Step 3: Treat immediately at the bedside with needle decompression—never delay for X-ray or force BVM air in."
         ],
-        "archer_high_yield": "Tension pneumothorax = tracheal shift AWAY + JVD + hypotension + absent breath sounds. Treat clinically FIRST with needle decompression, then chest tube; X-ray waits!"
+        "educational_objective": "Tension pneumothorax = tracheal shift AWAY + JVD + hypotension + absent breath sounds. Treat clinically FIRST with needle decompression, then chest tube; X-ray waits!"
       },
       "zh": {
         "summary": "右侧呼吸音消失伴叩诊鼓音、气管向健侧（左侧）移位、颈静脉怒张（JVD）以及急性梗阻性休克表现（血压骤降至 78/46、心率飙升至 138、SpO2 82%），是典型危及生命的右侧张力性气胸。张力性气胸属临床紧急诊断，必须立即行粗针穿刺排气减压（随后置入胸腔闭式引流管），绝不能等待拍片。",
@@ -340,15 +342,15 @@
           "c": "错误：减压前强行球囊正压通气会将更多气体压入胸膜腔，瞬间加重休克与心搏骤停风险。",
           "d": "错误：宽胶带加压包扎固定胸壁即使在连枷胸（吸气时反常内陷、无气管移位及 JVD）中也属禁忌，会严重限制通气导致肺不张。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：对比 1000 与 1200 趋势，锁定突发休克 + 单侧呼吸音消失 + 鼓音 + 气管向健侧移位。",
           "第 2 步：区分张力性气胸与连枷胸（后者特征是多根多处肋骨骨折伴反常呼吸运动）。",
           "第 3 步：立刻床旁粗针穿刺减压，严禁等拍片或先正压通气。"
         ],
-        "archer_high_yield": "张力性气胸 = 气管偏健侧 + JVD + 低血压 + 患侧无呼吸音。临床确诊立即穿刺减压，绝不等 X 线！"
+        "educational_objective": "张力性气胸 = 气管偏健侧 + JVD + 低血压 + 患侧无呼吸音。临床确诊立即穿刺减压，绝不等 X 线！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -469,12 +471,12 @@
           "supp_1": "Both supporting slots accept the same 2 correct findings in either order: PaO2/FiO2 = 67.5 (~68) mm Hg proves severe refractory hypoxemia, and bilateral infiltrates with normal BNP rule out cardiogenic edema.",
           "supp_2": "High BNP/S3 indicates heart failure; elevated HCO3- of 36 mEq/L indicates chronic COPD compensation; bronchodilator-responsive wheezing indicates asthma."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Compute PaO2/FiO2 ratio (54 / 0.80 = 67.5 mm Hg, far below 300 and even <= 100).",
           "Step 2: Check BNP and CVP to distinguish non-cardiogenic ARDS (normal BNP) from cardiogenic HF (high BNP).",
           "Step 3: Lock ARDS as the root hypothesis, then pair both Berlin-criteria supporting findings (order does not matter)."
         ],
-        "archer_high_yield": "Severe ARDS = PaO2/FiO2 <= 100 + bilateral 'white-out' + normal BNP. Ventilator rule: low tidal volume (6 mL/kg), high PEEP, prone early!"
+        "educational_objective": "Severe ARDS = PaO2/FiO2 <= 100 + bilateral 'white-out' + normal BNP. Ventilator rule: low tidal volume (6 mL/kg), high PEEP, prone early!"
       },
       "zh": {
         "summary": "脓毒症是急性呼吸窘迫综合征（ARDS）最常见诱因。计算氧合指数 PaO2/FiO2 = 54 / 0.80 = 67.5 mm Hg（柏林标准 <= 100 mm Hg 属重度 ARDS），提示顽固性低氧血症。双肺弥漫性肺泡浸润伴正常 BNP（82 pg/mL）及正常 CVP（6 mm Hg），证实为非心源性肺水肿而非心衰。机械通气原则：小潮气量（6 mL/kg 理想体重）、高 PEEP、必要时俯卧位通气。",
@@ -483,15 +485,15 @@
           "supp_1": "两个支持槽位顺序无关，正确答案为：PaO2/FiO2 约 68 mm Hg（重度顽固低氧）与双肺弥漫浸润伴正常 BNP 82 pg/mL（排除心源性肺水肿）。",
           "supp_2": "BNP > 1,200 伴 S3 奔马律提示心衰；HCO3- 36 提示慢性呼酸代偿（COPD）；沙丁胺醇迅速缓解喘鸣提示哮喘。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：先算 PaO2/FiO2（54 ÷ 0.80 = 67.5，重度低氧）。",
           "第 2 步：看 BNP 和 CVP 区分非心源性 ARDS（BNP 正常）与心源性肺水肿（BNP 高）。",
           "第 3 步：锁死主因 ARDS（Triad 题主因错则全 0 分），再填入两项无顺序要求的关键客观依据。"
         ],
-        "archer_high_yield": "重度 ARDS：PaO2/FiO2 <= 100 + 双肺“白肺” + 正常 BNP。呼吸机策略：小潮气量 6 mL/kg + 高 PEEP + 尽早俯卧位！"
+        "educational_objective": "重度 ARDS：PaO2/FiO2 <= 100 + 双肺“白肺” + 正常 BNP。呼吸机策略：小潮气量 6 mL/kg + 高 PEEP + 尽早俯卧位！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -538,11 +540,11 @@
           "c": "Incorrect: Transporting an unstabilized, hypoxic client out of the unit before applying oxygen and monitoring is unsafe.",
           "d": "Incorrect: Oral warfarin takes 3–5 days to reach therapeutic INR and cannot treat acute PE immediately (parenteral heparin/enoxaparin is used acutely after stabilization/orders)."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Apply ABCs—SpO2 is 85% on room air (acute breathing/oxygenation emergency).",
           "Step 2: Choose the immediate bedside nursing action that restores oxygenation BEFORE labs, imaging, or oral meds."
         ],
-        "archer_high_yield": "Acute PE after ortho surgery: First action = High Fowler's + Oxygen (ABCs), THEN notify provider, IV access, CTPA, and heparin/anticoagulation."
+        "educational_objective": "Acute PE after ortho surgery: First action = High Fowler's + Oxygen (ABCs), THEN notify provider, IV access, CTPA, and heparin/anticoagulation."
       },
       "zh": {
         "summary": "髋关节置换术后第 3 天突发胸膜炎性胸痛、呼吸困难、心动过速、咯血丝痰伴重度低氧（SpO2 85%），高度怀疑急性肺栓塞（PE）。遵循 ABC 急救原则，护士第一步应立即抬高床头至半坐/端坐位并给予吸氧改善缺氧。",
@@ -552,14 +554,14 @@
           "c": "错误：未吸氧稳定患者就转运外出做 CTPA 极易在途中发生呼吸心跳骤停。",
           "d": "错误：口服华法林起效需 3–5 天，无法急救急性肺栓塞（急性期确诊后通常用肝素/低分子肝素）。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：紧扣 ABC——SpO2 85% 属于紧急氧合危机。",
           "第 2 步：优先执行可立刻改善缺氧的床旁独立护理措施，再做检查或抗凝。"
         ],
-        "archer_high_yield": "术后突发肺栓塞：第一步永远是端坐位 + 吸氧，随后通知医生、建通路、CTPA 与抗凝。"
+        "educational_objective": "术后突发肺栓塞：第一步永远是端坐位 + 吸氧，随后通知医生、建通路、CTPA 与抗凝。"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -626,12 +628,12 @@
           "e": "Incorrect: Dropping BP below 120/80 mm Hg excessively reduces perfusion to viable brain tissue around the infarct (ischemic penumbra). (Permissive hypertension up to 220/120 mm Hg applies only if NOT receiving tPA.)",
           "f": "Incorrect: Invasive procedures such as Foley catheters and NG tubes increase bleeding risk and should be avoided/delayed for at least 24 hours unless strictly unavoidable."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Verify stroke type (non-contrast CT negative = ischemic, NOT hemorrhagic) and time window (90 min <= 4.5 hr).",
           "Step 2: Recall the two exact tPA BP limits: < 185/110 BEFORE, < 180/105 AFTER.",
           "Step 3: Eliminate options causing bleeding (aspirin, invasive tubes) or penumbra hypoperfusion (BP < 120/80)."
         ],
-        "archer_high_yield": "Ischemic stroke tPA rules: CT first (no bleed!), window 3–4.5 hr, BP < 185/110 pre-tPA & < 180/105 post-tPA, NO aspirin/anticoagulants/invasive sticks × 24 hr."
+        "educational_objective": "Ischemic stroke tPA rules: CT first (no bleed!), window 3–4.5 hr, BP < 185/110 pre-tPA & < 180/105 post-tPA, NO aspirin/anticoagulants/invasive sticks × 24 hr."
       },
       "zh": {
         "summary": "头颅平扫 CT 排除出血性卒中，且发病距今（LKW）仅 90 分钟（在 3–4.5 小时溶栓时间窗内），血糖、血小板及 INR 均正常，符合静脉阿替普酶（tPA）溶栓指征。溶栓前血压必须降至 < 185/110 mm Hg，溶栓后 24 小时内维持 < 180/105 mm Hg，并严格执行 24 小时防出血措施。",
@@ -643,15 +645,15 @@
           "e": "错误：把血压骤降至 < 120/80 会严重降低缺血半暗带灌注，加重脑梗死（未溶栓的缺血性卒中甚至允许 BP 最高至 220/120）。",
           "f": "错误：溶栓前应避免常规留置导尿管和胃管等有创操作，减少出血风险。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：确认卒中类型（平扫 CT 无出血 = 缺血性）和时间窗（90 分钟 <= 4.5 小时）。",
           "第 2 步：锁定溶栓两大血压红线：溶栓前 < 185/110，溶栓后 < 180/105。",
           "第 3 步：排除增加出血的措施（合用阿司匹林、有创插管）与过度降压。"
         ],
-        "archer_high_yield": "tPA 溶栓死记：先 CT 排出血；窗 3–4.5 hr；血压前 < 185/110 后 < 180/105；24 hr 内禁抗栓/肌注/有创操作。"
+        "educational_objective": "tPA 溶栓死记：先 CT 排出血；窗 3–4.5 hr；血压前 < 185/110 后 < 180/105；24 hr 内禁抗栓/肌注/有创操作。"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -705,12 +707,12 @@
           "c": "Incorrect: Hypotonic IV fluids (0.45% NaCl, D5W) drive free water into brain cells and dangerously worsen cerebral edema/ICP. Isotonic or hypertonic saline is used instead.",
           "d": "Incorrect: Prolonged suctioning spikes ICP and causes hypoxia; suction ONLY as needed, pre-oxygenate, and limit passes to <= 10–15 seconds."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Spot Cushing triad across the trend (widening pulse pressure + bradycardia + irregular respirations) plus dropping GCS and unilateral blown pupil.",
           "Step 2: Select osmotic therapy (mannitol) with its signature safety check (in-line filter + serum osmolality <= 320 mOsm/kg).",
           "Step 3: Eliminate maneuvers that worsen ICP (flat bed, neck flexion, hypotonic fluid, prolonged suctioning)."
         ],
-        "archer_high_yield": "Cushing triad (LATE ICP sign) = Wide pulse pressure + Bradycardia + Irregular breathing (exact opposite of shock!). Give Mannitol through a FILTER; watch osmolality <= 320."
+        "educational_objective": "Cushing triad (LATE ICP sign) = Wide pulse pressure + Bradycardia + Irregular breathing (exact opposite of shock!). Give Mannitol through a FILTER; watch osmolality <= 320."
       },
       "zh": {
         "summary": "收缩压飙升且脉压差显著拉宽（54→84→120 mm Hg）、心率进行性减慢（78→46 次/分）、呼吸变慢且不规则（16→8 次/分），伴 GCS 骤降及左侧瞳孔散大对光迟钝，属于典型的库欣三联征（Cushing Triad）——提示颅内压急剧升高、脑疝即将发生。甘露醇（渗透性利尿剂）可迅速脱水降低颅内压。",
@@ -720,15 +722,15 @@
           "c": "错误：0.45% 低渗盐水会使水分进入脑细胞，急剧加重脑水肿。",
           "d": "错误：持续吸痰 30 秒会剧烈升高颅内压并诱发缺氧；仅在必要时吸痰，每次 <= 10–15 秒并提前充分给氧。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：趋势中识别库欣三联征（脉压差增宽 + 心动过缓 + 呼吸不规则），与休克表现恰恰相反。",
           "第 2 步：选择降颅压核心药物甘露醇及其安全要点（过滤器 + 渗透压 <= 320）。",
           "第 3 步：排除加重颅高压的操作（平卧、屈颈、低渗液、长时吸痰）。"
         ],
-        "archer_high_yield": "库欣三联征（脑疝晚期）= 脉压增宽 + 慢心率 + 不规则呼吸。甘露醇必须挂过滤器，警惕渗透压 > 320！"
+        "educational_objective": "库欣三联征（脑疝晚期）= 脉压增宽 + 慢心率 + 不规则呼吸。甘露醇必须挂过滤器，警惕渗透压 > 320！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -826,12 +828,12 @@
           "actions": "FIRST sit the client upright (90° high Fowler's) to use orthostatic hypotension to lower cerebral BP, then remove the noxious stimulus (unkink catheter/check bladder & bowel). Lying flat worsens hypertension; waiting 1 hour risks stroke.",
           "parameters": "Recheck BP every 2–5 minutes (give rapid antihypertensives like nifedipine/nitroglycerin if BP stays elevated after removing trigger) and confirm catheter patency/urine drainage."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Anchor the middle diagnosis (T6 or above + HTN + bradycardia + noxious trigger = autonomic dysreflexia).",
           "Step 2: Pick the two immediate life-saving actions: SIT UP 90° first, then REMOVE TRIGGER (bladder before bowel).",
           "Step 3: Pair actions with acute monitoring: frequent BP q2–5 min and catheter/urine flow."
         ],
-        "archer_high_yield": "Autonomic dysreflexia (SCI >= T6): 1) Sit upright 90° & loosen clothing; 2) Find trigger (Bladder → Bowel → Skin); 3) BP q2–5 min; Antihypertensive if persistent!"
+        "educational_objective": "Autonomic dysreflexia (SCI >= T6): 1) Sit upright 90° & loosen clothing; 2) Find trigger (Bladder → Bowel → Skin); 3) BP q2–5 min; Antihypertensive if persistent!"
       },
       "zh": {
         "summary": "自主神经反射异常（Autonomic Dysreflexia）常见于 T6 及以上脊髓损伤患者，属于致命性高血压急症。损伤平面以下的有害刺激（最常见为导尿管扭曲致膀胱充盈，其次为粪便嵌塞或衣物过紧）触发剧烈交感神经反射：平面以下苍白发冷（血管收缩、BP 216/118），平面以上潮红大汗、剧烈搏动性头痛伴反射性心动过缓（48 次/分）。",
@@ -840,15 +842,15 @@
           "actions": "首先立即摇高床头至 90° 端坐位并松开紧身衣物（借直立效应快速降脑压），随即解除诱因（理顺尿管/排查膀胱与肠道）；平卧抬腿会诱发脑出血，口服止痛药等待 1 小时极度危险。",
           "parameters": "每 2–5 分钟复测血压（解除诱因后仍高则按医嘱用快速降压药），并确认导尿管通畅及尿液排出量。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：锁定诊断（T6 以上脊损 + 高血压 + 慢心率 + 尿管打折 = 自主神经反射异常）。",
           "第 2 步：左侧挑两大急救动作：先坐直 90° 降压，再排诱因（先膀胱、后肠道、再皮肤）。",
           "第 3 步：右侧配对高频血压监测（q2–5 min）和尿管通畅性监测。"
         ],
-        "archer_high_yield": "T6 及以上脊损高血压急症：先坐直 90°、松衣物，再查“尿→便→皮”，BP q2–5 min！绝不平卧！"
+        "educational_objective": "T6 及以上脊损高血压急症：先坐直 90°、松衣物，再查“尿→便→皮”，BP q2–5 min！绝不平卧！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -880,12 +882,12 @@
           "delay_trap": "Dividing 5,760 by 8 hours gives 720 mL/hr, which is a classic NCLEX error—the 8-hour clock ALWAYS starts at the TIME OF INJURY, not ED arrival!",
           "clinical_update": "Always titrate IV fluids to urine output (adult thermal burn goal >= 0.5 mL/kg/hr = >= 40 mL/hr here). Note: American Burn Association consensus guidelines also cite a 2 mL/kg/%TBSA modified calculation for adult thermal burns to limit over-resuscitation, so follow the ordered formula."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Sum ONLY partial- and full-thickness burns (18 + 9 + 9 = 36%); throw out 1st-degree erythema!",
           "Step 2: Apply ordered Parkland formula: 4 × 80 × 36 = 11,520 mL → take half (5,760 mL) for first 8 hr.",
           "Step 3: Subtract elapsed time since injury (8 − 2 = 6 hr) → 5,760 ÷ 6 = 960 mL/hr."
         ],
-        "archer_high_yield": "Parkland traps: 1) Exclude 1st-degree burns! 2) Clock starts at TIME OF BURN, not hospital arrival! 3) Adjust rate to urine output (0.5 mL/kg/hr adult)."
+        "educational_objective": "Parkland traps: 1) Exclude 1st-degree burns! 2) Clock starts at TIME OF BURN, not hospital arrival! 3) Adjust rate to urine output (0.5 mL/kg/hr adult)."
       },
       "zh": {
         "summary": "第 1 步算烧伤面积（仅计深二度及三度，绝不计入一度/表浅红斑）：前躯干 18% + 整条右臂 9% + 左腿前侧 9% = 36% TBSA。第 2 步套用帕克兰公式（4 mL × 体重 kg × %TBSA）：4 × 80 × 36 = 11,520 mL（24 小时总量）。第 3 步算前 8 小时（给一半）：11,520 ÷ 2 = 5,760 mL。第 4 步扣除受伤至入院已过去的 2 小时：剩余时间 = 8 − 2 = 6 小时 → 5,760 ÷ 6 = 960 mL/hr。",
@@ -895,15 +897,15 @@
           "delay_trap": "常见陷阱：若忘记减去已过去的 2 小时而直接 ÷ 8，会错算成 720 mL/hr。帕克兰 8 小时计时永远从烧伤发生时刻起算！",
           "clinical_update": "临床实际输速须依据尿量动态滴定（成人热力烧伤目标 >= 0.5 mL/kg/hr，本例 >= 40 mL/hr）。美国烧伤协会亦建议成人热力烧伤可按 2 mL/kg/%TBSA 起始以防液体过负荷，考题按医嘱公式计算。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：只加二度/三度面积（18 + 9 + 9 = 36%），划掉一度红斑！",
           "第 2 步：算总量取一半（4 × 80 × 36 = 11,520 → 一半 = 5,760 mL）。",
           "第 3 步：前 8 小时减去已过去 2 小时（剩 6 hr）→ 5,760 ÷ 6 = 960 mL/hr。"
         ],
-        "archer_high_yield": "帕克兰补液三大坑：①不计一度红斑 ②从受伤时刻起算 8 小时 ③按成人尿量 >= 0.5 mL/kg/hr 滴定！"
+        "educational_objective": "帕克兰补液三大坑：①不计一度红斑 ②从受伤时刻起算 8 小时 ③按成人尿量 >= 0.5 mL/kg/hr 滴定！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -950,12 +952,12 @@
           "c": "Incorrect: Corticosteroids have a delayed onset (hours) and are adjuncts used to help prevent biphasic anaphylactic reactions, not first-line rescue.",
           "d": "Incorrect: Subcutaneous administration causes slower, erratic absorption because of peripheral vasoconstriction in shock; IM anterolateral thigh is the guideline standard."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Recognize multisystem anaphylaxis (airway + breathing + circulation collapse + skin).",
           "Step 2: Stop trigger (done in stem), then immediately give FIRST-line Epinephrine.",
           "Step 3: Double-check route and site (IM vastus lateralis > SubQ)."
         ],
-        "archer_high_yield": "Anaphylaxis rescue order: Stop trigger → IM Epinephrine in outer thigh (repeat q5–15 min as needed) → Airway/O2 + IV fluids → Antihistamines & steroids LAST."
+        "educational_objective": "Anaphylaxis rescue order: Stop trigger → IM Epinephrine in outer thigh (repeat q5–15 min as needed) → Airway/O2 + IV fluids → Antihistamines & steroids LAST."
       },
       "zh": {
         "summary": "输注头孢曲松 5 分钟内出现声音嘶哑、吸气性喉鸣、口唇水肿、全身荨麻疹、喘鸣及低血压（82/46 mm Hg），属于典型重度过敏性休克。立即停输致敏药物后，首选一线救命药是经大腿外侧肌（股外侧肌）肌内注射肾上腺素。",
@@ -965,15 +967,15 @@
           "c": "错误：糖皮质激素起效慢（需数小时），仅作辅助用药预防双相过敏反应。",
           "d": "错误：休克状态下外周血管收缩，皮下注射（上臂）吸收缓慢且不稳定，指南首选大腿前外侧肌注。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：识别多系统过敏性休克（气道水肿 + 喘鸣 + 低血压 + 皮疹）。",
           "第 2 步：停用致敏药后立刻选用一线救命药肾上腺素。",
           "第 3 步：核对给药途径与部位：肌注大腿前外侧肌 > 皮下注射。"
         ],
-        "archer_high_yield": "过敏性休克急救顺序：停药 → 股外侧肌注肾上腺素（可每 5–15 min 重复）→ 气道/吸氧与补液 → 抗组胺/激素。"
+        "educational_objective": "过敏性休克急救顺序：停药 → 股外侧肌注肾上腺素（可每 5–15 min 重复）→ 气道/吸氧与补液 → 抗组胺/激素。"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -1048,11 +1050,11 @@
           "r4": "Hypovolemic and Cardiogenic: Intense sympathetic vasoconstriction raises SVR and shunts blood away from skin (cool, clammy, pale). Neurogenic shock vasodilates (SVR decreases).",
           "r5": "Hypovolemic and Neurogenic: Hypovolemic shock drops preload from actual blood/fluid loss; neurogenic shock drops preload from massive venous pooling inside dilated vessels."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Visualize the triad analogy—Hypovolemic = empty tank (low CVP, high SVR); Cardiogenic = broken pump (high CVP, high SVR); Neurogenic = dilated pipes (low CVP, low SVR, NO sympathetic tone).",
           "Step 2: Test each row independently across all three shock states before moving to the next row."
         ],
-        "archer_high_yield": "Unique shock signature: Bradycardia + warm/dry skin = Neurogenic! High CVP + crackles + JVD = Cardiogenic! Empty tank + high SVR + tachycardia = Hypovolemic!"
+        "educational_objective": "Unique shock signature: Bradycardia + warm/dry skin = Neurogenic! High CVP + crackles + JVD = Cardiogenic! Empty tank + high SVR + tachycardia = Hypovolemic!"
       },
       "zh": {
         "summary": "区分三大休克的关键在于前负荷（CVP）、后负荷（SVR）与交感神经张力：低血容量性（水箱空了）与心源性（水泵坏了）均保留交感代偿（快心率、湿冷皮肤、高 SVR），但前者 CVP 低、后者 CVP 高伴肺水肿/JVD；神经源性（管道松弛）因丧失交感神经张力（迷走相对亢进），出现独有的低血压 + 慢心率 + 温干皮肤 + 低 CVP + 低 SVR。",
@@ -1063,14 +1065,14 @@
           "r4": "低血容量性与心源性：交感强烈收缩血管导致 SVR 升高、皮肤湿冷苍白；神经源性则血管扩张（SVR 下降）。",
           "r5": "低血容量性与神经源性：前者因液体真实丢失致前负荷（CVP）降低；后者因血管床大幅扩张静脉淤血致回心血量/CVP 降低。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：用“水箱—水泵—水管”模型秒记：低血容量=空水箱，心源性=坏水泵，神经源性=松水管。",
           "第 2 步：逐行横向对照三类休克各自勾选，矩阵多选遵循 +/- 记分切忌瞎蒙。"
         ],
-        "archer_high_yield": "休克一眼辨真伪：慢心率+温干皮肤 = 神经源性；高 CVP+肺啰音+JVD = 心源性；低 CVP+湿冷+快心率 = 低血容量！"
+        "educational_objective": "休克一眼辨真伪：慢心率+温干皮肤 = 神经源性；高 CVP+肺啰音+JVD = 心源性；低 CVP+湿冷+快心率 = 低血容量！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -1117,11 +1119,11 @@
           "c": "Incorrect: Restricting fluids and giving loop diuretics to a client with DI triggers catastrophic hypernatremic dehydration and shock.",
           "d": "Incorrect: Giving large volumes of free water or rapid fluids worsens dilutional hyponatremia and cerebral edema in SIADH."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Look at the inverse serum-vs-urine pattern: serum Na+/osmolality LOW + urine SG HIGH = SIADH (too much ADH).",
           "Step 2: Check severity: Na+ 118 + confusion = symptomatic hyponatremia → seizure precautions + fluid restriction + slow 3% NaCl."
         ],
-        "archer_high_yield": "SIADH ('Soaked Inside'): Na+ LOW, Serum Osm LOW, Urine SG HIGH, UO LOW → Restrict fluids! DI ('Dry Inside'): Na+ HIGH, Urine SG LOW, Polyuria → Desmopressin!"
+        "educational_objective": "SIADH ('Soaked Inside'): Na+ LOW, Serum Osm LOW, Urine SG HIGH, UO LOW → Restrict fluids! DI ('Dry Inside'): Na+ HIGH, Urine SG LOW, Polyuria → Desmopressin!"
       },
       "zh": {
         "summary": "小细胞肺癌易异位分泌抗利尿激素（ADH），导致抗利尿激素分泌不当综合征（SIADH）。体内水潴留使血清被稀释（Na+ 118、血浆渗透压 252 均偏低），尿液极度浓缩减少（尿比重 1.032、尿量 25 mL/hr）。出现意识模糊提示症状性重度低钠血症与脑水肿风险，需严格限水（800–1,000 mL/d）、防抽搐，并谨慎缓慢输注 3% 高渗盐水（24 hr 升钠 <= 8–10 mEq/L，防渗透性脱髓鞘综合征）。",
@@ -1131,14 +1133,14 @@
           "c": "错误：对尿崩症患者限水加利尿会引发致命性高渗性脱水与休克。",
           "d": "错误：大量补液及鼓励喝水会加重稀释性低钠血症与脑水肿。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：对比血与尿的方向：血低（Na+/血渗低）+ 尿浓（尿比重高）= SIADH。",
           "第 2 步：评估危重度：Na+ 118 + 意识模糊 = 防抽搐 + 限水 + 缓慢 3% NaCl。"
         ],
-        "archer_high_yield": "SIADH（水太多）：低血钠、低血渗、高尿比重、少尿 → 限水；DI（水太干）：高血钠、低尿比重、多尿 → 去氨加压素！"
+        "educational_objective": "SIADH（水太多）：低血钠、低血渗、高尿比重、少尿 → 限水；DI（水太干）：高血钠、低尿比重、多尿 → 去氨加压素！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -1200,12 +1202,12 @@
           "e": "Incorrect: Aspirin (salicylates) displaces T4 and T3 from thyroid-binding globulin, acutely increasing free active hormone and worsening thyroid storm!",
           "f": "Incorrect: IV levothyroxine treats myxedema coma (severe hypothyroidism), NOT thyroid storm—giving it here can be fatal."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Confirm extreme hypermetabolism (40.4 °C, HR 162, delirium = thyroid storm, opposite of myxedema coma).",
           "Step 2: Apply the 4 pillars: 1) Antithyroid (PTU) first, 2) Iodine >= 1 hr later, 3) Beta-blocker, 4) Safe cooling (acetaminophen + blanket).",
           "Step 3: Reject fatal look-alike traps (aspirin, levothyroxine)."
         ],
-        "archer_high_yield": "Thyroid storm 4-B/C rule: Block synthesis (PTU) → 1 hr later Block release (Iodine) → Beta-block → Cool with Acetaminophen (NO Aspirin!). Myxedema coma = opposite (IV levothyroxine + steroids)."
+        "educational_objective": "Thyroid storm 4-B/C rule: Block synthesis (PTU) → 1 hr later Block release (Iodine) → Beta-block → Cool with Acetaminophen (NO Aspirin!). Myxedema coma = opposite (IV levothyroxine + steroids)."
       },
       "zh": {
         "summary": "甲状腺危象（Thyroid Storm）是危及生命的高代谢急症（高热、极速房颤、高血压、谵妄）。核心治疗为：先阻断合成（PTU/甲巯咪唑）、间隔 >= 1 小时再阻断释放（碘剂）、β 阻滞剂控心率以及对乙酰氨基酚 + 降温毯降温。相反，黏液性水肿昏迷（重度甲减）表现为低温、心动过缓、低通气，需静脉左甲状腺素 + 氢化可的松 + 缓慢被动复温。",
@@ -1217,15 +1219,15 @@
           "e": "错误：阿司匹林会将甲状腺素从结合蛋白上置换出来，使游离激素飙升，急剧加重甲状腺危象！",
           "f": "错误：静脉左甲状腺素用于治疗黏液性水肿昏迷，用于甲状腺危象会致命。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：锁定极端高代谢状态（40.4 °C + HR 162 + 谵妄 = 甲状腺危象）。",
           "第 2 步：对照四大支柱（先 PTU → 1 hr 后碘剂 → β 阻滞剂 → 对乙酰氨基酚降温）。",
           "第 3 步：坚决排除阿司匹林与左甲状腺素。"
         ],
-        "archer_high_yield": "甲状腺危象严禁阿司匹林！顺序：PTU 先上 → 1 小时后上碘剂 → β 阻滞剂 → 降温（对乙酰氨基酚）。"
+        "educational_objective": "甲状腺危象严禁阿司匹林！顺序：PTU 先上 → 1 小时后上碘剂 → β 阻滞剂 → 降温（对乙酰氨基酚）。"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -1272,11 +1274,11 @@
           "c": "Incorrect: Loop diuretics and hypotonic saline worsen shock and hyponatremia; levothyroxine does not treat adrenal crisis.",
           "d": "Incorrect: Delaying IV steroid replacement and restricting sodium in Addisonian crisis is rapidly fatal (clients require stress-dose increases during illness!)."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Link missed steroids + GI illness + BP 74/42 + Na+ 126/Glu 48/K+ 6.2 = Addisonian crisis (exact opposite of Cushing syndrome: high BP, high Na+, high Glu, low K+).",
           "Step 2: Replace ALL three missing elements immediately via IV: Steroids + 0.9% NaCl + Dextrose."
         ],
-        "archer_high_yield": "Addisonian crisis = 3 Lows (BP, Na+, Glucose) & 1 High (K+). Rescue = IV Hydrocortisone + 0.9% NaCl + Dextrose! (Cushing = exact opposite!)"
+        "educational_objective": "Addisonian crisis = 3 Lows (BP, Na+, Glucose) & 1 High (K+). Rescue = IV Hydrocortisone + 0.9% NaCl + Dextrose! (Cushing = exact opposite!)"
       },
       "zh": {
         "summary": "艾迪生病（Addison）患者在感染/呕吐应激期擅自停用激素 3 天，诱发致命性肾上腺危象（Addisonian Crisis）。典型实验室“三低一高”：低血压（74/42）、低钠（126）、低血糖（48）、高钾（6.2）。抢救三件套：立即静脉大剂量氢化可的松 + 快速输注 0.9% 生理盐水 + 静脉高糖/葡萄糖！",
@@ -1286,14 +1288,14 @@
           "c": "错误：呋塞米与低渗盐水加重休克和低钠，左甲状腺素不对症。",
           "d": "错误：肾上腺危象绝不可等待明天恢复口服，应激期反而需遵医嘱增加激素剂量（stress-dose）。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：停激素 + 感染应激 + “三低一高” = 肾上腺危象（与库欣综合征高血压/高钠/高血糖/低钾恰恰相反）。",
           "第 2 步：静脉“三补齐”——补激素（氢化可的松）+ 补盐水（0.9% NaCl）+ 补糖。"
         ],
-        "archer_high_yield": "Addison 危象：三低（BP/Na+/Glu）一高（K+），立刻静脉氢化可的松 + 0.9% NaCl + 葡萄糖！库欣综合征全部反过来。"
+        "educational_objective": "Addison 危象：三低（BP/Na+/Glu）一高（K+），立刻静脉氢化可的松 + 0.9% NaCl + 葡萄糖！库欣综合征全部反过来。"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -1355,11 +1357,11 @@
           "e": "Incorrect: Fat strongly stimulates pancreatic enzyme secretion and worsens autodigestion. Once pain/nausea resolve, advance cautiously to a low-fat diet.",
           "f": "Incorrect: Ca2+ 7.4 mg/dL is significant hypocalcemia requiring immediate neuromuscular/cardiac monitoring and likely IV calcium replacement—NOT waiting for hypercalcemia."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Confirm acute pancreatitis (lipase 1,420 + back pain) and spot the hidden complication (hypocalcemia 7.4 mg/dL).",
           "Step 2: Apply the classic triad: Rest pancreas (NPO) + Fluids (LR) + Pain (IV opioids) + Monitor complications (Ca2+, Cullen/Grey Turner)."
         ],
-        "archer_high_yield": "Acute pancreatitis: Lipase is most specific; treat with NPO + aggressive LR + IV pain meds + side-lying fetal position. Watch for low Ca2+ (tetany) & Cullen/Grey Turner (bleeding)!"
+        "educational_objective": "Acute pancreatitis: Lipase is most specific; treat with NPO + aggressive LR + IV pain meds + side-lying fetal position. Watch for low Ca2+ (tetany) & Cullen/Grey Turner (bleeding)!"
       },
       "zh": {
         "summary": "上腹部持续刀割/钻顶样剧痛向背部放射伴脂肪酶显著飙升（1,420 U/L，特异性优于淀粉酶），确诊急性胰腺炎。急性期治疗核心：禁食让胰腺休息（NPO）、早期积极输注等渗晶体液（首选乳酸林格液 LR 防第三间隙休克与肾衰）、有效静脉镇痛、舒适屈曲卧位，并重点监测低钙血症（脂肪皂化消耗钙，Ca2+ 7.4 mg/dL 易诱发抽搐/QT 延长）及出血征象（Cullen 征：脐周淤斑；Grey Turner 征：腰胁部淤斑）。",
@@ -1371,14 +1373,14 @@
           "e": "错误：高脂饮食会强烈刺激胰酶分泌加重病情，缓解后应逐步过渡为低脂饮食。",
           "f": "错误：当前 7.4 mg/dL 已经是危险的低钙血症，须立即评估监测而非等血钙 > 10.5 mg/dL。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：确诊急性胰腺炎（脂肪酶 1,420 + 放射痛），并抓住隐藏低钙血症（7.4 mg/dL）。",
           "第 2 步：围绕四大原则选择：禁食休胰 + 大量 LR 补液 + 静脉止痛 + 防低钙/出血征象。"
         ],
-        "archer_high_yield": "急性胰腺炎三件套：NPO + LR 大量补液 + 静脉镇痛。警惕低血钙（Trousseau/Chvostek）及脐周/腰部淤斑！"
+        "educational_objective": "急性胰腺炎三件套：NPO + LR 大量补液 + 静脉镇痛。警惕低血钙（Trousseau/Chvostek）及脐周/腰部淤斑！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -1427,11 +1429,11 @@
           "c": "Correct: Validates the client's self-reported pain without bias, delivers prompt safe IV opioids (e.g., morphine or hydromorphone via PCA/scheduled dosing), uses IV hydration to reduce blood viscosity, applies warmth, and screens for acute chest syndrome (fever, chest pain, falling SpO2).",
           "d": "Incorrect: Absence of vital-sign elevation does NOT disprove severe chronic-on-acute pain."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Reject biased assumptions (pain = whatever the experiencing person says it is; phone use = coping).",
           "Step 2: Apply Sickle Cell Crisis 'HOP' + Warmth (Hydration, O2 if hypoxic, Pain via non-meperidine opioid, Warm compresses)."
         ],
-        "archer_high_yield": "Sickle cell VOC = Hydration + Oxygen (if hypoxic) + Pain (scheduled/PCA opioid; NO meperidine, NO ice, NO bias!). Watch for acute chest syndrome!"
+        "educational_objective": "Sickle cell VOC = Hydration + Oxygen (if hypoxic) + Pain (scheduled/PCA opioid; NO meperidine, NO ice, NO bias!). Watch for acute chest syndrome!"
       },
       "zh": {
         "summary": "疼痛是高度主观的体验。镰状细胞病患者在长期慢性疼痛中常通过刷手机等转移注意力来应对，生命体征也可完全正常——绝不能因隐性偏见（unbiased care 2026 核心考点）而质疑或扣押止痛药！镰状细胞血管闭塞危象（VOC）核心原则为 “HOP”：补液水化（Hydration）、缺氧时吸氧（Oxygen）、及时充分镇痛（Pain）加局部热敷扩张血管。",
@@ -1441,14 +1443,14 @@
           "c": "正确：无偏见地相信患者主诉，及时给予安全静脉阿片镇痛（禁用哌替啶）、静脉补液稀释血液黏稠度、热敷并警惕急性胸部综合征（胸痛、发热、SpO2 下降）。",
           "d": "错误：缺乏心率加快、血压升高或痛苦表情绝不能否定重度疼痛的存在。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：消除偏见——患者自述疼痛即真实存在，刷手机是常见分散注意力方式。",
           "第 2 步：套用 VOC 抢救法则：补液 + 缺氧给氧 + 及时阿片止痛（禁哌替啶）+ 热敷（禁冰敷）。"
         ],
-        "archer_high_yield": "镰状细胞危象：无偏见快速止痛 + 补液 + 缺氧给氧 + 热敷；两大禁忌 = 冰敷与哌替啶！"
+        "educational_objective": "镰状细胞危象：无偏见快速止痛 + 补液 + 缺氧给氧 + 热敷；两大禁忌 = 冰敷与哌替啶！"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -1515,11 +1517,11 @@
           "e": "Incorrect: Giving potassium and phosphate to a client with K+ 6.4 and PO4 7.8 is fatal!",
           "f": "Incorrect: Fluid restriction precipitates uric acid nephropathy and complete renal failure."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Spot the post-chemo TLS signature: 3 Highs (K+, PO4, Uric Acid) + 1 Low (Ca2+) + normal coags (excludes DIC).",
           "Step 2: Select aggressive hydration, uric-acid lowering agents, cardiac telemetry, and renal/dialysis surveillance."
         ],
-        "archer_high_yield": "Tumor Lysis = 3 Highs (K+, PO4, Uric acid) + 1 Low (Ca2+) → Hydrate + Allopurinol/Rasburicase + ECG! Contrast DIC = Low platelets/fibrinogen + High PT/aPTT/D-dimer (clots AND bleeds!)."
+        "educational_objective": "Tumor Lysis = 3 Highs (K+, PO4, Uric acid) + 1 Low (Ca2+) → Hydrate + Allopurinol/Rasburicase + ECG! Contrast DIC = Low platelets/fibrinogen + High PT/aPTT/D-dimer (clots AND bleeds!)."
       },
       "zh": {
         "summary": "高侵袭性淋巴瘤化疗后大量肿瘤细胞迅速崩解，细胞内成分涌入血液，引起肿瘤溶解综合征（TLS）经典“三高一低”：高钾（6.4）、高磷（7.8）、高尿酸（13.8）、低钙（6.9），并致急性肾损伤（Cr 2.4、少尿）。注意凝血指标正常可排除弥散性血管内凝血（DIC）——DIC 的特征是血小板/纤维蛋白原降低、PT/aPTT/D-二聚体升高，同时发生微血栓与出血。",
@@ -1531,14 +1533,14 @@
           "e": "错误：当前血钾 6.4、血磷 7.8 已危急升高，额外补钾补磷将致命！",
           "f": "错误：限水会令尿酸迅速结晶堵塞肾小管，导致急性肾衰恶化。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：识别化疗后 TLS（三高一低 + 少尿肌酐升），用正常凝血功能排除 DIC。",
           "第 2 步：锁定四大干预：水化补液 + 降尿酸（别嘌醇/拉布立酶）+ 心电监护 + 监测肾功/备血透。"
         ],
-        "archer_high_yield": "TLS 口诀：三高（K+/PO4/尿酸）一低（Ca2+）→ 水化+降尿酸+监心电！对比 DIC：低血小板/低纤原 + 高 PT/aPTT/D-二聚体（又栓又出血）。"
+        "educational_objective": "TLS 口诀：三高（K+/PO4/尿酸）一低（Ca2+）→ 水化+降尿酸+监心电！对比 DIC：低血小板/低纤原 + 高 PT/aPTT/D-二聚体（又栓又出血）。"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   },
   {
@@ -1585,11 +1587,11 @@
           "c": "Incorrect: Forcing the child supine causes the edematous epiglottis to fall backward and completely block the airway; if a lateral neck X-ray ('thumbprint sign') is obtained later, wait until airway control is assured.",
           "d": "Incorrect: Cool mist and single-dose oral dexamethasone describe mild viral croup management—sending an epiglottitis child home is fatal."
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "Step 1: Distinguish Epiglottitis (bacterial, sudden, HIGH fever, drooling, tripod, muffled voice) from Croup (viral, gradual, barky cough, NO drooling).",
           "Step 2: Apply Airway safety rule—zero throat manipulation, keep child calm & upright, summon anesthesia/ENT airway team immediately."
         ],
-        "archer_high_yield": "Epiglottitis = 4 Ds + High fever + Tripod + Thumbprint sign → NO tongue blade, keep calm/upright, secure airway! Croup = Barky cough + Steeple sign → Cool mist + Dexamethasone + Racemic Epi."
+        "educational_objective": "Epiglottitis = 4 Ds + High fever + Tripod + Thumbprint sign → NO tongue blade, keep calm/upright, secure airway! Croup = Barky cough + Steeple sign → Cool mist + Dexamethasone + Racemic Epi."
       },
       "zh": {
         "summary": "未接种疫苗的 4 岁幼儿突发高热（39.6 °C）、三脚架前倾端坐位及经典“4D”表现（流涎 Drooling、吞咽困难 Dysphagia、声音低闷含糊 Dysphonia、呼吸窘迫 Distress），高度提示急性会厌炎（常由 b 型流感嗜血杆菌 Hib 引起）——属儿科极危气道急症！任何哭闹刺激或压舌板触碰都可瞬间诱发致命性喉痉挛窒息。对比病毒性哮吼（Croup）：起病缓、犬吠样咳嗽、无流涎、X 线见“尖塔征”，治疗用冷雾、地塞米松及雾化消旋肾上腺素。",
@@ -1599,14 +1601,14 @@
           "c": "错误：强迫平卧会让肿胀的会厌向后倒塌彻底堵死气道；“拇指征”侧位颈片绝不能以平卧窒息为代价去拍。",
           "d": "错误：口服地塞米松 + 冷雾居家观察用于轻度病毒性哮吼（Croup），对急性会厌炎患者放回家会致命。"
         },
-        "kaplan_decision_tree": [
+        "clinical_decision_steps": [
           "第 1 步：秒辨会厌炎（细菌性、突发起病、高热、流涎、三脚架位）vs 哮吼（病毒性、渐进、犬吠样咳、不流涎）。",
           "第 2 步：严守会厌炎气道铁律：禁压舌板、防哭闹、保端坐、立即叫气道抢救团队。"
         ],
-        "archer_high_yield": "急性会厌炎 = 4D + 高热 + 三脚架 + 拇指征 → 严禁压舌板！哮吼 = 犬吠咳 + 尖塔征 → 冷雾 + 地塞米松 + 消旋肾上腺素。"
+        "educational_objective": "急性会厌炎 = 4D + 高热 + 三脚架 + 拇指征 → 严禁压舌板！哮吼 = 犬吠咳 + 尖塔征 → 冷雾 + 地塞米松 + 消旋肾上腺素。"
       }
     },
-    "source_style": "hybrid_uworld_kaplan_archer",
+    "source_style": "qiyue_original",
     "status": "published"
   }
 ]
