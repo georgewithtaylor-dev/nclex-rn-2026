@@ -44,6 +44,7 @@ class CaseStudy(Base):
     specialty: Mapped[str] = mapped_column(String(80), nullable=False, default="Med-Surg")
     scenario_summary: Mapped[str] = mapped_column(Text, nullable=False, default="")
     progressive_ehr_json: Mapped[dict] = mapped_column(JSON, nullable=False, default=dict)
+    bank_pool: Mapped[str] = mapped_column(String(20), nullable=False, default="cat", index=True)  # practice | cat
     status: Mapped[str] = mapped_column(String(20), nullable=False, default="draft")  # draft | review | published
     created_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
@@ -72,6 +73,7 @@ class Question(Base):
     answer_key_json: Mapped[dict] = mapped_column(JSON, nullable=False, default=dict)
     rationale_json: Mapped[dict] = mapped_column(JSON, nullable=False, default=dict)
     source_style: Mapped[str] = mapped_column(String(64), nullable=False, default="qiyue_original")
+    bank_pool: Mapped[str] = mapped_column(String(20), nullable=False, default="practice", index=True)  # practice | cat
     status: Mapped[str] = mapped_column(String(20), nullable=False, default="draft", index=True)
     created_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
@@ -94,7 +96,8 @@ class ExamSession(Base):
     scored_answered: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     current_theta: Mapped[float] = mapped_column(Float, nullable=False, default=0.0)
     current_se: Mapped[float] = mapped_column(Float, nullable=False, default=1.25)
-    passing_result: Mapped[str] = mapped_column(String(20), nullable=False, default="pending")  # pass | fail | pending
+    passing_probability: Mapped[float] = mapped_column(Float, nullable=False, default=0.5)
+    passing_result: Mapped[str] = mapped_column(String(20), nullable=False, default="pending")  # pass | fail | practice | pending
     readiness_level: Mapped[str] = mapped_column(
         String(20), nullable=False, default="pending"
     )  # very_high | high | borderline | low | pending
@@ -158,3 +161,18 @@ class BookmarkRecord(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
 
     question: Mapped[Question] = relationship()
+
+
+class VocabularyRecord(Base):
+    __tablename__ = "vocabulary_records"
+    __table_args__ = (UniqueConstraint("user_id", "word_key", name="uq_user_vocab_word"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False, index=True)
+    word: Mapped[str] = mapped_column(String(120), nullable=False)
+    word_key: Mapped[str] = mapped_column(String(120), index=True, nullable=False)
+    phonetic: Mapped[str] = mapped_column(String(120), nullable=False, default="")
+    zh_meaning: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    en_definition: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    is_mastered: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)

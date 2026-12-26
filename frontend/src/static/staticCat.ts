@@ -66,10 +66,23 @@ export function itemFisherInformation(theta: number, difficulty: number, maxScor
   return variance;
 }
 
-export function estimateAbilityEap(
+function erfApprox(x: number): number {
+  const sign = x < 0 ? -1 : 1;
+  const ax = Math.abs(x);
+  const t = 1 / (1 + 0.3275911 * ax);
+  const y =
+    1 -
+    ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t +
+      0.254829592) *
+      t *
+      Math.exp(-ax * ax);
+  return sign * y;
+}
+
+export function estimateAbilityEapFull(
   scoredRecords: Array<[difficulty: number, earned: number, maxScore: number]>
-): [theta: number, se: number] {
-  if (scoredRecords.length === 0) return [0.0, PRIOR_SD];
+): [theta: number, se: number, passProb: number] {
+  if (scoredRecords.length === 0) return [0.0, PRIOR_SD, 0.5];
 
   const logPosteriors = THETA_GRID.map((theta, idx) => {
     let logP = Math.log(Math.max(PRIOR_PROBS[idx], 1e-300));
@@ -92,16 +105,41 @@ export function estimateAbilityEap(
   let variance = 0;
   for (let i = 0; i < THETA_GRID.length; i++) variance += (THETA_GRID[i] - thetaHat) ** 2 * posteriors[i];
   const seHat = Math.sqrt(Math.max(variance, 1e-6));
-  return [Math.round(thetaHat * 10000) / 10000, Math.round(seHat * 10000) / 10000];
+
+  let passProb = 0;
+  for (let i = 0; i < THETA_GRID.length; i++) {
+    const t = THETA_GRID[i];
+    if (t > PASSING_LOGIT + 1e-12) passProb += posteriors[i];
+    else if (Math.abs(t - PASSING_LOGIT) <= 1e-12) passProb += 0.5 * posteriors[i];
+  }
+  passProb = Math.max(0, Math.min(1, passProb));
+
+  return [
+    Math.round(thetaHat * 10000) / 10000,
+    Math.round(seHat * 10000) / 10000,
+    Math.round(passProb * 10000) / 10000,
+  ];
 }
 
-export function computeReadinessLevel(theta: number, se: number, accuracyRate: number): string {
+export function estimateAbilityEap(
+  scoredRecords: Array<[difficulty: number, earned: number, maxScore: number]>
+): [theta: number, se: number] {
+  const [theta, se] = estimateAbilityEapFull(scoredRecords);
+  return [theta, se];
+}
+
+export function computeLikelihoodLevel(theta: number, se: number, passProb: number): string {
   const ciLow = theta - Z_95 * se;
   const ciHigh = theta + Z_95 * se;
-  if (ciLow > PASSING_LOGIT || (theta >= 0.65 && accuracyRate >= 0.7)) return 'very_high';
-  if (theta >= 0.15 && accuracyRate >= 0.58) return 'high';
-  if (ciHigh < PASSING_LOGIT || theta <= -0.45) return 'low';
+  if (ciLow > PASSING_LOGIT || passProb >= 0.85) return 'very_high';
+  if (passProb >= 0.65) return 'high';
+  if (ciHigh < PASSING_LOGIT || passProb < 0.4) return 'low';
   return 'borderline';
+}
+
+export function computeReadinessLevel(theta: number, se: number, _accuracyRate = 0): string {
+  const passProbApprox = 0.5 * (1 + erfApprox((theta - PASSING_LOGIT) / (Math.max(se, 1e-6) * Math.SQRT2)));
+  return computeLikelihoodLevel(theta, se, passProbApprox);
 }
 
 export function evaluateCatStopping(

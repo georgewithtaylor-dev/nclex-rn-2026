@@ -52,6 +52,7 @@ export const TeacherDashboard: React.FC = () => {
   const [blueprint, setBlueprint] = useState<BlueprintMeta | null>(null);
   const [questions, setQuestions] = useState<TeacherQuestion[]>([]);
   const [filterCN, setFilterCN] = useState('');
+  const [filterPool, setFilterPool] = useState('');
   const [filterStatus, setFilterStatus] = useState('');
   const [keyword, setKeyword] = useState('');
   const [inspectQ, setInspectQ] = useState<TeacherQuestion | null>(null);
@@ -92,6 +93,7 @@ export const TeacherDashboard: React.FC = () => {
     try {
       const params = new URLSearchParams();
       if (filterCN) params.set('client_needs_code', filterCN);
+      if (filterPool) params.set('bank_pool', filterPool);
       if (filterStatus) params.set('status', filterStatus);
       if (keyword.trim()) params.set('keyword', keyword.trim());
       const qs = await apiRequest<TeacherQuestion[]>(`/api/questions?${params.toString()}`);
@@ -109,7 +111,7 @@ export const TeacherDashboard: React.FC = () => {
     if (tab === 'questions') {
       loadQuestions();
     }
-  }, [tab, filterCN, filterStatus]);
+  }, [tab, filterCN, filterPool, filterStatus]);
 
   const handleStatusChange = async (qId: number, status: 'draft' | 'review' | 'published') => {
     setError('');
@@ -400,7 +402,7 @@ export const TeacherDashboard: React.FC = () => {
                   </span>
                 </div>
                 <div className="text-xs text-slate-500 mt-1">
-                  已发布 {overview.question_status_counts.published || 0} · 审核中 {overview.question_status_counts.review || 0} · 草稿 {overview.question_status_counts.draft || 0}
+                  练习 {overview.practice_question_count ?? 0} · CAT {overview.cat_question_count ?? 0} · 已发布 {overview.question_status_counts.published || 0}
                 </div>
               </div>
               <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
@@ -415,6 +417,9 @@ export const TeacherDashboard: React.FC = () => {
                 <div className="text-xs text-slate-500">全班模考通过率</div>
                 <div className="text-2xl font-bold text-emerald-700 mt-1">
                   {(overview.class_pass_rate * 100).toFixed(1)}%
+                </div>
+                <div className="text-xs text-slate-500 mt-1">
+                  仅统计 CAT / 评估（{overview.eval_session_count ?? 0} 场）
                 </div>
               </div>
             </div>
@@ -566,6 +571,15 @@ export const TeacherDashboard: React.FC = () => {
                 ))}
               </select>
               <select
+                value={filterPool}
+                onChange={(e) => setFilterPool(e.target.value)}
+                className="px-3 py-1.5 rounded-lg border border-slate-300 text-sm"
+              >
+                <option value="">全部题库池</option>
+                <option value="practice">日常练习池 (practice)</option>
+                <option value="cat">CAT 模考池 (cat)</option>
+              </select>
+              <select
                 value={filterStatus}
                 onChange={(e) => setFilterStatus(e.target.value)}
                 className="px-3 py-1.5 rounded-lg border border-slate-300 text-sm"
@@ -607,7 +621,18 @@ export const TeacherDashboard: React.FC = () => {
                     const badge = STATUS_BADGE[q.status] || STATUS_BADGE.draft;
                     return (
                       <tr key={q.id} className="border-b border-slate-100 hover:bg-slate-50/70">
-                        <td className="py-3 px-4 font-mono text-xs font-semibold text-slate-800">{q.code}</td>
+                        <td className="py-3 px-4 font-mono text-xs font-semibold text-slate-800">
+                          <div>{q.code}</div>
+                          <span
+                            className={`mt-1 inline-block font-sans text-[10px] font-semibold px-1.5 py-0.5 rounded ${
+                              q.bank_pool === 'cat'
+                                ? 'bg-indigo-100 text-indigo-800'
+                                : 'bg-blue-50 text-[#005A9C]'
+                            }`}
+                          >
+                            {q.bank_pool === 'cat' ? 'CAT 模考' : '日常练习'}
+                          </span>
+                        </td>
                         <td className="py-3 px-3">
                           <div className="font-medium text-slate-800">{q.client_needs_code}</div>
                           <div className="text-xs text-slate-500">{q.specialty}</div>

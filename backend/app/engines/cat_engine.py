@@ -64,13 +64,15 @@ def item_fisher_information(theta: float, difficulty: float, max_score: int) -> 
     return variance
 
 
-def estimate_ability_eap(scored_records: list[tuple[float, int, int]]) -> tuple[float, float]:
-    """使用 EAP 方法估计能力值 theta 与标准误 SE。
+def estimate_ability_eap_full(
+    scored_records: list[tuple[float, int, int]],
+) -> tuple[float, float, float]:
+    """使用 EAP 方法估计能力值 theta、标准误 SE 以及后验通过概率 P(theta >= 0)。
 
     scored_records: [(difficulty, earned_score_int, max_score_int), ...]
     """
     if not scored_records:
-        return 0.0, _PRIOR_SD
+        return 0.0, _PRIOR_SD, 0.5
 
     log_posteriors: list[float] = []
     for idx, theta in enumerate(_THETA_GRID):
@@ -90,20 +92,43 @@ def estimate_ability_eap(scored_records: list[tuple[float, int, int]]) -> tuple[
     theta_hat = sum(t * p for t, p in zip(_THETA_GRID, posteriors))
     variance = sum(((t - theta_hat) ** 2) * p for t, p in zip(_THETA_GRID, posteriors))
     se_hat = math.sqrt(max(variance, 1e-6))
-    return round(theta_hat, 4), round(se_hat, 4)
+
+    pass_prob = 0.0
+    for t, p in zip(_THETA_GRID, posteriors):
+        if t > PASSING_LOGIT + 1e-12:
+            pass_prob += p
+        elif abs(t - PASSING_LOGIT) <= 1e-12:
+            pass_prob += 0.5 * p
+    pass_prob = max(0.0, min(1.0, pass_prob))
+    return round(theta_hat, 4), round(se_hat, 4), round(pass_prob, 4)
 
 
-def compute_readiness_level(theta: float, se: float, accuracy_rate: float) -> str:
-    """结合能力值、标准误与得分率给出备考准备度等级。"""
+def estimate_ability_eap(scored_records: list[tuple[float, int, int]]) -> tuple[float, float]:
+    """使用 EAP 方法估计能力值 theta 与标准误 SE。"""
+    theta_hat, se_hat, _ = estimate_ability_eap_full(scored_records)
+    return theta_hat, se_hat
+
+
+def compute_likelihood_level(theta: float, se: float, pass_prob: float) -> str:
+    """依据 NGN IRT 能力值、95% 置信区间及后验通过概率判定四档通过可能性。"""
     ci_low = theta - _Z_95 * se
     ci_high = theta + _Z_95 * se
-    if ci_low > PASSING_LOGIT or (theta >= 0.65 and accuracy_rate >= 0.70):
+    if ci_low > PASSING_LOGIT or pass_prob >= 0.85:
         return "very_high"
-    if theta >= 0.15 and accuracy_rate >= 0.58:
+    if pass_prob >= 0.65:
         return "high"
-    if ci_high < PASSING_LOGIT or theta <= -0.45:
+    if ci_high < PASSING_LOGIT or pass_prob < 0.40:
         return "low"
     return "borderline"
+
+
+def compute_readiness_level(theta: float, se: float, accuracy_rate: float = 0.0) -> str:
+    """兼容旧调用签名：基于正态后验近似 P(theta >= 0) 映射至四档通过把握。"""
+    _ = accuracy_rate
+    pass_prob_approx = 0.5 * (
+        1.0 + math.erf((theta - PASSING_LOGIT) / (max(se, 1e-6) * math.sqrt(2.0)))
+    )
+    return compute_likelihood_level(theta, se, pass_prob_approx)
 
 
 def evaluate_cat_stopping(

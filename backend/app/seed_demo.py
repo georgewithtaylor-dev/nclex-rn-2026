@@ -44,13 +44,17 @@ def seed_demo_if_empty(db: Session) -> dict[str, int]:
 
     # 2. 从模块化 JSON 题库增量加载病例与题目
     case_defs, question_defs = load_question_bank()
-    case_id_by_code = {c.code: c.id for c in db.scalars(select(CaseStudy)).all()}
+    existing_cases = {c.code: c for c in db.scalars(select(CaseStudy)).all()}
+    case_id_by_code = {code: obj.id for code, obj in existing_cases.items()}
     existing_questions = {q.code: q for q in db.scalars(select(Question)).all()}
 
     added_cases = 0
     for cs in case_defs:
         code = cs["code"]
-        if code in case_id_by_code:
+        target_pool = cs.get("bank_pool", "cat")
+        if code in existing_cases:
+            if existing_cases[code].bank_pool != target_pool:
+                existing_cases[code].bank_pool = target_pool
             continue
         case_obj = CaseStudy(
             code=code,
@@ -59,11 +63,13 @@ def seed_demo_if_empty(db: Session) -> dict[str, int]:
             specialty=cs.get("specialty", "Med-Surg"),
             scenario_summary=cs.get("scenario_summary", ""),
             progressive_ehr_json=cs.get("progressive_ehr_json", {}),
+            bank_pool=target_pool,
             status=cs.get("status", "published"),
             created_by=teacher.id,
         )
         db.add(case_obj)
         db.flush()
+        existing_cases[code] = case_obj
         case_id_by_code[code] = case_obj.id
         added_cases += 1
 
@@ -71,6 +77,7 @@ def seed_demo_if_empty(db: Session) -> dict[str, int]:
     for qd in question_defs:
         q_code = qd["code"]
         target_style = qd.get("source_style", "qiyue_original")
+        target_pool = qd.get("bank_pool", "practice")
         existing_q = existing_questions.get(q_code)
         if existing_q is not None:
             rat = existing_q.rationale_json if isinstance(existing_q.rationale_json, dict) else {}
@@ -84,6 +91,8 @@ def seed_demo_if_empty(db: Session) -> dict[str, int]:
                 existing_q.rationale_json = qd.get("rationale_json", {})
             if existing_q.source_style != target_style:
                 existing_q.source_style = target_style
+            if existing_q.bank_pool != target_pool:
+                existing_q.bank_pool = target_pool
             continue
         case_code = qd.get("case_study_code")
         resolved_case_id = case_id_by_code.get(case_code) if case_code else None
@@ -105,6 +114,7 @@ def seed_demo_if_empty(db: Session) -> dict[str, int]:
             answer_key_json=qd.get("answer_key_json", {}),
             rationale_json=qd.get("rationale_json", {}),
             source_style=target_style,
+            bank_pool=target_pool,
             status=qd.get("status", "published"),
             created_by=teacher.id,
         )

@@ -1,6 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { Loader2, Volume2, X } from 'lucide-react';
+import { BookmarkCheck, BookmarkPlus, Loader2, Volume2, X } from 'lucide-react';
 import { lookupWord, normalizeQuery, speakEnglish, type LookupResult } from '../utils/dictionary';
+import {
+  VOCAB_UPDATED_EVENT,
+  loadVocabularyKeys,
+  removeVocabularyByWord,
+  saveVocabularyWord,
+} from '../utils/vocabularyStore';
 
 interface SelectionTranslatorProps {
   enabled: boolean;
@@ -19,6 +25,46 @@ interface PopupState {
  */
 export const SelectionTranslator: React.FC<SelectionTranslatorProps> = ({ enabled }) => {
   const [popup, setPopup] = useState<PopupState | null>(null);
+  const [savedKeys, setSavedKeys] = useState<Set<string>>(new Set());
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    const syncKeys = () => {
+      loadVocabularyKeys(true).then((keys) => setSavedKeys(new Set(keys)));
+    };
+    loadVocabularyKeys().then((keys) => setSavedKeys(new Set(keys)));
+    window.addEventListener(VOCAB_UPDATED_EVENT, syncKeys);
+    return () => window.removeEventListener(VOCAB_UPDATED_EVENT, syncKeys);
+  }, []);
+
+  const isSaved = popup ? savedKeys.has(popup.text.toLowerCase()) : false;
+
+  const handleToggleSave = async () => {
+    if (!popup || saving) return;
+    setSaving(true);
+    try {
+      if (isSaved) {
+        await removeVocabularyByWord(popup.text);
+        setSavedKeys((prev) => {
+          const next = new Set(prev);
+          next.delete(popup.text.toLowerCase());
+          return next;
+        });
+      } else {
+        await saveVocabularyWord({
+          word: popup.text,
+          phonetic: popup.result?.phonetic || '',
+          zh_meaning: popup.result && popup.result.source !== 'error' ? popup.result.zh : '',
+          en_definition: popup.result?.enDefinition || '',
+        });
+        setSavedKeys((prev) => new Set(prev).add(popup.text.toLowerCase()));
+      }
+    } catch {
+      // 忽略未登录状态下的保存错误
+    } finally {
+      setSaving(false);
+    }
+  };
 
   useEffect(() => {
     if (!enabled) {
@@ -85,6 +131,19 @@ export const SelectionTranslator: React.FC<SelectionTranslatorProps> = ({ enable
       <div className="flex items-start justify-between gap-2 mb-1">
         <div className="font-bold text-slate-900 break-words leading-snug">{popup.text}</div>
         <div className="flex items-center gap-1 shrink-0">
+          <button
+            type="button"
+            onClick={handleToggleSave}
+            disabled={saving || popup.loading}
+            className={`p-1 rounded cursor-pointer transition ${
+              isSaved
+                ? 'bg-amber-100 text-amber-700 hover:bg-amber-200'
+                : 'hover:bg-blue-50 text-[#005A9C]'
+            }`}
+            title={isSaved ? 'Saved in Vocabulary Book (click to remove)' : 'Save to Vocabulary Book'}
+          >
+            {isSaved ? <BookmarkCheck className="w-3.5 h-3.5" /> : <BookmarkPlus className="w-3.5 h-3.5" />}
+          </button>
           <button
             type="button"
             onClick={() => speakEnglish(popup.text)}

@@ -16,8 +16,8 @@ import {
   CAT_TIME_LIMIT_SECONDS,
   PASSING_LOGIT,
   TARGET_WEIGHTS,
-  computeReadinessLevel,
-  estimateAbilityEap,
+  computeLikelihoodLevel,
+  estimateAbilityEapFull,
   evaluateCatStopping,
   selectNextCatQuestion,
 } from './staticCat';
@@ -41,6 +41,7 @@ interface StoredCase {
   specialty: string;
   scenario_summary: string;
   progressive_ehr_json: Record<string, any>;
+  bank_pool?: 'practice' | 'cat';
   status: 'draft' | 'review' | 'published';
   created_by: number | null;
   created_at: string;
@@ -72,6 +73,7 @@ interface StoredSession {
   scored_answered: number;
   current_theta: number;
   current_se: number;
+  passing_probability?: number;
   passing_result: string;
   readiness_level: string;
   stop_reason: string | null;
@@ -99,6 +101,18 @@ interface StoredBookmark {
   created_at: string;
 }
 
+interface StoredVocab {
+  id: number;
+  user_id: number;
+  word: string;
+  word_key: string;
+  phonetic: string;
+  zh_meaning: string;
+  en_definition: string;
+  is_mastered: boolean;
+  created_at: string;
+}
+
 interface UserStateV2 {
   version: 2;
   nextIds: {
@@ -109,12 +123,14 @@ interface UserStateV2 {
     examItem: number;
     mistake: number;
     bookmark: number;
+    vocab?: number;
   };
   users: StoredUser[];
   sessions: StoredSession[];
   examItems: StoredExamItem[];
   mistakes: StoredMistake[];
   bookmarks: StoredBookmark[];
+  vocabulary?: StoredVocab[];
   customCases: StoredCase[];
   customQuestions: TeacherQuestion[];
   questionOverrides: Record<string, Partial<TeacherQuestion>>;
@@ -125,6 +141,8 @@ interface BankManifest {
   bank_version: string;
   total_cases: number;
   total_questions: number;
+  practice_total?: number;
+  cat_total?: number;
   blueprint: BlueprintMeta;
   case_chunks: string[];
   question_chunks: string[];
@@ -159,6 +177,7 @@ const READINESS_ZH: Record<string, string> = {
   high: '较高通过把握（High）',
   borderline: '临界水平（Borderline）',
   low: '把握偏低（Low）',
+  practice: '日常练习（不评判通过）',
   pending: '待评估',
 };
 
@@ -190,6 +209,7 @@ function createDefaultUserState(): UserStateV2 {
       examItem: 1,
       mistake: 1,
       bookmark: 1,
+      vocab: 1,
     },
     users: [
       {
@@ -217,6 +237,7 @@ function createDefaultUserState(): UserStateV2 {
     examItems: [],
     mistakes: [],
     bookmarks: [],
+    vocabulary: [],
     customCases: [],
     customQuestions: [],
     questionOverrides: {},
@@ -298,6 +319,7 @@ async function fetchManifestBank(): Promise<{
       specialty: c.specialty || 'Med-Surg',
       scenario_summary: c.scenario_summary || '',
       progressive_ehr_json: c.progressive_ehr_json || {},
+      bank_pool: c.bank_pool === 'practice' ? 'practice' : 'cat',
       status: c.status || 'published',
       created_by: 1,
       created_at: ts,
@@ -329,6 +351,7 @@ async function fetchManifestBank(): Promise<{
       answer_key_json: q.answer_key_json || {},
       rationale_json: q.rationale_json || {},
       source_style: q.source_style || 'qiyue_original',
+      bank_pool: q.bank_pool === 'cat' ? 'cat' : 'practice',
       status: q.status || 'published',
       created_at: ts,
       updated_at: ts,
@@ -438,7 +461,13 @@ async function getStore(): Promise<RuntimeStore> {
           userState = {
             ...createDefaultUserState(),
             ...parsed,
+            nextIds: {
+              ...createDefaultUserState().nextIds,
+              ...(parsed.nextIds || {}),
+              vocab: parsed.nextIds?.vocab ?? 1,
+            },
             bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [],
+            vocabulary: Array.isArray(parsed.vocabulary) ? parsed.vocabulary : [],
             customCases: Array.isArray(parsed.customCases) ? parsed.customCases : [],
             customQuestions: Array.isArray(parsed.customQuestions) ? parsed.customQuestions : [],
             questionOverrides: parsed.questionOverrides || {},
@@ -641,27 +670,41 @@ function finalizeSession(
     (i) => i.session_id === session.id && i.answered_at !== null
   );
   const scored = answered.filter((i) => !i.is_pretest);
-  const earned = scored.reduce((s, i) => s + Number(i.earned_score ?? 0), 0);
-  const possible = scored.reduce((s, i) => s + Number(i.max_score ?? 1), 0);
-  const acc = possible > 0 ? earned / possible : 0;
 
   session.status = 'completed';
   session.stop_reason = stopReason;
   session.completed_at = nowIso();
+  if (session.mode === 'tutor') {
+    session.passing_result = 'practice';
+    session.readiness_level = 'practice';
+    session.passing_probability = 0;
+    return;
+  }
   if (scored.length === 0) {
     session.passing_result = 'fail';
     session.readiness_level = 'low';
+    session.passing_probability = 0;
   } else {
+    const passProb = Number(session.passing_probability ?? 0.5);
     session.passing_result =
       passingResult || (session.current_theta >= PASSING_LOGIT ? 'pass' : 'fail');
-    session.readiness_level = computeReadinessLevel(session.current_theta, session.current_se, acc);
+    session.readiness_level = computeLikelihoodLevel(
+      session.current_theta,
+      session.current_se,
+      passProb
+    );
   }
 }
 
-function toSessionSummary(s: StoredSession) {
+function toSessionSummary(store: RuntimeStore, s: StoredSession) {
+  const fullyCorrectCount = store.userState.examItems.filter(
+    (i) => i.session_id === s.id && i.answered_at !== null && !i.is_pretest && i.is_fully_correct
+  ).length;
   return {
     ...s,
+    passing_probability: s.mode === 'tutor' ? 0 : Number(s.passing_probability ?? 0.5),
     target_count: s.config_json?.target_count ?? null,
+    fully_correct_count: fullyCorrectCount,
   };
 }
 
@@ -846,6 +889,7 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
         answer_key_json: q.answer_key_json,
         rationale_json: q.rationale_json,
         source_style: q.source_style,
+        bank_pool: q.bank_pool || 'practice',
         status: q.status,
       })),
     } as T;
@@ -922,6 +966,7 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
         answer_key_json: raw.answer_key_json || {},
         rationale_json: raw.rationale_json || {},
         source_style: raw.source_style || 'qiyue_original',
+        bank_pool: raw.bank_pool === 'cat' ? 'cat' : 'practice',
         status: raw.status || 'draft',
         created_at: ts,
         updated_at: ts,
@@ -939,6 +984,7 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
     const user = getCurrentUser(store);
     const cn = url.searchParams.get('client_needs_code') || '';
     const it = url.searchParams.get('item_type') || '';
+    const bp = url.searchParams.get('bank_pool') || '';
     const st = url.searchParams.get('status') || '';
     const kw = (url.searchParams.get('keyword') || '').trim().toLowerCase();
 
@@ -950,6 +996,7 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
     }
     if (cn) rows = rows.filter((q) => q.client_needs_code === cn);
     if (it) rows = rows.filter((q) => q.item_type === it);
+    if (bp === 'practice' || bp === 'cat') rows = rows.filter((q) => (q.bank_pool || 'practice') === bp);
     if (kw) {
       rows = rows.filter(
         (q) =>
@@ -997,6 +1044,7 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
       answer_key_json: body.answer_key_json || {},
       rationale_json: body.rationale_json || {},
       source_style: body.source_style || 'qiyue_original',
+      bank_pool: body.bank_pool === 'cat' ? 'cat' : 'practice',
       status: body.status || 'draft',
       created_at: ts,
       updated_at: ts,
@@ -1180,6 +1228,96 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
     }
   }
 
+  // 单词本
+  if (pathname === '/api/vocabulary/keys' && method === 'GET') {
+    const user = getCurrentUser(store);
+    return (state.vocabulary || [])
+      .filter((v) => v.user_id === user.id)
+      .map((v) => v.word_key) as T;
+  }
+
+  if (pathname === '/api/vocabulary/by-word' && method === 'DELETE') {
+    const user = getCurrentUser(store);
+    const wordKey = (url.searchParams.get('word') || '').trim().toLowerCase();
+    const list = state.vocabulary || [];
+    const before = list.length;
+    state.vocabulary = list.filter((v) => !(v.user_id === user.id && v.word_key === wordKey));
+    saveUserState(store);
+    return { removed: state.vocabulary.length < before, word_key: wordKey } as T;
+  }
+
+  if (pathname === '/api/vocabulary' && method === 'GET') {
+    const user = getCurrentUser(store);
+    const masteredFilter = url.searchParams.get('mastered');
+    const kw = (url.searchParams.get('keyword') || '').trim().toLowerCase();
+    let rows = (state.vocabulary || []).filter((v) => v.user_id === user.id);
+    if (masteredFilter === 'true') rows = rows.filter((v) => v.is_mastered);
+    if (masteredFilter === 'false') rows = rows.filter((v) => !v.is_mastered);
+    if (kw) {
+      rows = rows.filter(
+        (v) =>
+          v.word.toLowerCase().includes(kw) ||
+          v.zh_meaning.toLowerCase().includes(kw) ||
+          v.en_definition.toLowerCase().includes(kw)
+      );
+    }
+    return rows.sort((a, b) => b.created_at.localeCompare(a.created_at) || b.id - a.id) as T;
+  }
+
+  if (pathname === '/api/vocabulary' && method === 'POST') {
+    const user = getCurrentUser(store);
+    const cleaned = String(body.word || '').trim();
+    if (!cleaned) throw new Error('单词不能为空');
+    const wordKey = cleaned.toLowerCase();
+    if (!Array.isArray(state.vocabulary)) state.vocabulary = [];
+    if (!state.nextIds.vocab) state.nextIds.vocab = 1;
+    const existing = state.vocabulary.find((v) => v.user_id === user.id && v.word_key === wordKey);
+    if (existing) {
+      if (String(body.phonetic || '').trim()) existing.phonetic = String(body.phonetic).trim();
+      if (String(body.zh_meaning || '').trim()) existing.zh_meaning = String(body.zh_meaning).trim();
+      if (String(body.en_definition || '').trim())
+        existing.en_definition = String(body.en_definition).trim();
+      saveUserState(store);
+      return existing as T;
+    }
+    const rec: StoredVocab = {
+      id: state.nextIds.vocab++,
+      user_id: user.id,
+      word: cleaned,
+      word_key: wordKey,
+      phonetic: String(body.phonetic || '').trim(),
+      zh_meaning: String(body.zh_meaning || '').trim(),
+      en_definition: String(body.en_definition || '').trim(),
+      is_mastered: false,
+      created_at: nowIso(),
+    };
+    state.vocabulary.push(rec);
+    saveUserState(store);
+    return rec as T;
+  }
+
+  const vocabMasteredMatch = pathname.match(/^\/api\/vocabulary\/(\d+)\/mastered$/);
+  if (vocabMasteredMatch && method === 'PATCH') {
+    const user = getCurrentUser(store);
+    const vid = Number(vocabMasteredMatch[1]);
+    const rec = (state.vocabulary || []).find((v) => v.id === vid && v.user_id === user.id);
+    if (!rec) throw new Error('单词记录不存在');
+    rec.is_mastered = Boolean(body.is_mastered);
+    saveUserState(store);
+    return rec as T;
+  }
+
+  const vocabMatch = pathname.match(/^\/api\/vocabulary\/(\d+)$/);
+  if (vocabMatch && method === 'DELETE') {
+    const user = getCurrentUser(store);
+    const vid = Number(vocabMatch[1]);
+    state.vocabulary = (state.vocabulary || []).filter(
+      (v) => !(v.id === vid && v.user_id === user.id)
+    );
+    saveUserState(store);
+    return undefined as T;
+  }
+
   // 考试流程
   if (pathname === '/api/exams' && method === 'POST') {
     const user = getCurrentUser(store);
@@ -1188,6 +1326,8 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
     if (allPublished.length === 0) throw new Error('当前题库中暂无已发布题目');
 
     if (mode === 'cat') {
+      const catPool = allPublished.filter((q) => (q.bank_pool || 'cat') === 'cat');
+      if (catPool.length === 0) throw new Error('CAT 模考题库中暂无已发布题目');
       const session: StoredSession = {
         id: state.nextIds.session++,
         user_id: user.id,
@@ -1195,13 +1335,15 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
         status: 'in_progress',
         config_json: {
           mode: 'cat',
-          target_count: Math.min(CAT_MAX_ITEMS, allPublished.length),
-          initial_pool_size: allPublished.length,
+          bank_pool: 'cat',
+          target_count: Math.min(CAT_MAX_ITEMS, catPool.length),
+          initial_pool_size: catPool.length,
         },
         total_answered: 0,
         scored_answered: 0,
         current_theta: 0,
         current_se: 1.25,
+        passing_probability: 0.5,
         passing_result: 'pending',
         readiness_level: 'pending',
         stop_reason: null,
@@ -1210,12 +1352,12 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
         started_at: nowIso(),
         completed_at: null,
       };
-      const checkpoints = allPublished.length < CAT_MIN_ITEMS ? [3, 18, 36] : [10, 38, 66];
+      const checkpoints = catPool.length < CAT_MIN_ITEMS ? [3, 18, 36] : [10, 38, 66];
       const firstQ = selectNextCatQuestion(
         0,
         new Set(),
         {},
-        allPublished,
+        catPool,
         new Set(),
         0,
         null,
@@ -1239,11 +1381,18 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
         answered_at: null,
       });
       saveUserState(store);
-      return toSessionSummary(session) as T;
+      return toSessionSummary(store, session) as T;
     }
 
     let pool = [...allPublished];
+    let bankPoolUsed = 'practice';
     if (mode === 'tutor') {
+      if (body.mistakes_only || body.bookmarks_only) {
+        bankPoolUsed = 'saved_review';
+      } else {
+        pool = allPublished.filter((q) => (q.bank_pool || 'practice') === 'practice');
+        if (pool.length === 0) throw new Error('日常练习题库中暂无已发布题目');
+      }
       if (body.mistakes_only) {
         const misIds = new Set(
           state.mistakes
@@ -1305,6 +1454,10 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
         pool = pool.filter((q) => q.cjmm_step && set.has(q.cjmm_step));
       }
       if (pool.length === 0) throw new Error('按当前筛选条件未找到已发布题目，请放宽条件重试');
+    } else {
+      bankPoolUsed = 'cat';
+      const catPool = allPublished.filter((q) => (q.bank_pool || 'cat') === 'cat');
+      pool = catPool.length > 0 ? catPool : [...allPublished];
     }
 
     const reqCount = Number(body.question_count || (mode === 'readiness' ? 85 : 10));
@@ -1319,6 +1472,7 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
       status: 'in_progress',
       config_json: {
         mode,
+        bank_pool: bankPoolUsed,
         target_count: chosen.length,
         initial_pool_size: pool.length,
       },
@@ -1326,6 +1480,7 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
       scored_answered: 0,
       current_theta: 0,
       current_se: 1.25,
+      passing_probability: mode === 'tutor' ? 0 : 0.5,
       passing_result: 'pending',
       readiness_level: 'pending',
       stop_reason: null,
@@ -1353,7 +1508,7 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
       });
     });
     saveUserState(store);
-    return toSessionSummary(session) as T;
+    return toSessionSummary(store, session) as T;
   }
 
   if (pathname === '/api/exams/history' && method === 'GET') {
@@ -1367,7 +1522,7 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
     return state.sessions
       .filter((s) => s.user_id === targetUid)
       .sort((a, b) => b.started_at.localeCompare(a.started_at))
-      .map(toSessionSummary) as T;
+      .map((s) => toSessionSummary(store, s)) as T;
   }
 
   const examCurrentMatch = pathname.match(/^\/api\/exams\/(\d+)\/current$/);
@@ -1463,9 +1618,10 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
         const iq = store.questionById.get(i.question_id);
         return [iq?.difficulty ?? 0, Math.round(Number(i.earned_score ?? 0)), Math.max(1, i.max_score)];
       });
-    const [theta, se] = estimateAbilityEap(scoredRecords);
+    const [theta, se, passProb] = estimateAbilityEapFull(scoredRecords);
     session.current_theta = theta;
     session.current_se = se;
+    session.passing_probability = session.mode === 'tutor' ? 0 : passProb;
     currentItem.theta_after = theta;
     currentItem.se_after = se;
 
@@ -1482,7 +1638,9 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
     let stopReason: string | null = null;
 
     if (session.mode === 'cat') {
-      const allPublished = store.questions.filter((x) => x.status === 'published');
+      const catPublished = store.questions.filter(
+        (x) => x.status === 'published' && (x.bank_pool || 'cat') === 'cat'
+      );
       const answeredItems = state.examItems.filter(
         (i) => i.session_id === session.id && i.answered_at !== null
       );
@@ -1498,7 +1656,7 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
 
       let activeCaseId: number | null = null;
       if (q.case_study_id !== null) {
-        const hasMoreInCase = allPublished.some(
+        const hasMoreInCase = catPublished.some(
           (x) => x.case_study_id === q.case_study_id && !answeredIds.has(x.id)
         );
         if (hasMoreInCase) activeCaseId = q.case_study_id;
@@ -1518,12 +1676,12 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
         sessionCompleted = true;
         stopReason = session.stop_reason;
       } else {
-        const checkpoints = allPublished.length < CAT_MIN_ITEMS ? [3, 18, 36] : [10, 38, 66];
+        const checkpoints = catPublished.length < CAT_MIN_ITEMS ? [3, 18, 36] : [10, 38, 66];
         const nextQ = selectNextCatQuestion(
           theta,
           answeredIds,
           catCounts,
-          allPublished,
+          catPublished,
           casesUsed,
           session.total_answered,
           activeCaseId,
@@ -1634,12 +1792,21 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
       .filter((i) => i.session_id === session.id && i.answered_at !== null)
       .sort((a, b) => a.sequence_num - b.sequence_num);
     const scored = answered.filter((i) => !i.is_pretest);
+    const fullyCorrectCount = scored.filter((i) => Boolean(i.is_fully_correct)).length;
     const totalEarned = scored.reduce((s, i) => s + Number(i.earned_score ?? 0), 0);
     const totalPossible = scored.reduce((s, i) => s + Number(i.max_score ?? 1), 0);
     const accuracy =
       totalPossible > 0 ? Math.round((totalEarned / totalPossible) * 10000) / 10000 : 0;
     const totalTime = answered.reduce((s, i) => s + i.time_spent_seconds, 0);
     const avgTime = answered.length > 0 ? Math.round((totalTime / answered.length) * 10) / 10 : 0;
+
+    const isPractice = session.mode === 'tutor';
+    const passProb = isPractice ? 0 : Math.round(Number(session.passing_probability ?? 0) * 10000) / 10000;
+    const likelihoodLevel = isPractice
+      ? 'practice'
+      : ['very_high', 'high', 'borderline', 'low'].includes(session.readiness_level)
+        ? session.readiness_level
+        : computeLikelihoodLevel(session.current_theta, session.current_se, passProb);
 
     const abilityCurve = answered.map((i) => {
       const q = store.questionById.get(i.question_id);
@@ -1686,9 +1853,14 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
         scored_answered: session.scored_answered,
         current_theta: Math.round(session.current_theta * 1000) / 1000,
         current_se: Math.round(session.current_se * 1000) / 1000,
+        passing_probability: passProb,
         passing_result: session.passing_result,
-        readiness_level: session.readiness_level,
-        readiness_label_zh: READINESS_ZH[session.readiness_level] || session.readiness_level,
+        readiness_level: likelihoodLevel,
+        readiness_label_zh: READINESS_ZH[likelihoodLevel] || likelihoodLevel,
+        likelihood_level: likelihoodLevel,
+        likelihood_label_zh: READINESS_ZH[likelihoodLevel] || likelihoodLevel,
+        fully_correct_count: fullyCorrectCount,
+        item_count: scored.length,
         stop_reason: session.stop_reason,
         stop_reason_zh: STOP_REASON_ZH[session.stop_reason || ''] || session.stop_reason || '',
         elapsed_seconds: session.elapsed_seconds,
@@ -1790,16 +1962,72 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
       st.max += Number(i.max_score ?? 1);
     }
     const published = store.questions.filter((q) => q.status === 'published');
+    const practiceBankTotal = published.filter((q) => (q.bank_pool || 'practice') === 'practice').length;
+    const catBankTotal = published.filter((q) => (q.bank_pool || 'practice') === 'cat').length;
+    const tutorSessionIds = new Set(sessions.filter((s) => s.mode === 'tutor').map((s) => s.id));
+    const practiceAnswered = answeredItems.filter((i) => tutorSessionIds.has(i.session_id));
+    const practiceUniqueIds = new Set(
+      practiceAnswered
+        .filter((i) => (store.questionById.get(i.question_id)?.bank_pool || 'practice') === 'practice')
+        .map((i) => i.question_id)
+    );
+    const practiceFullyCorrect = practiceAnswered.filter((i) => Boolean(i.is_fully_correct)).length;
+    const practiceCoverageRate =
+      practiceBankTotal > 0
+        ? Math.round((practiceUniqueIds.size / practiceBankTotal) * 10000) / 10000
+        : 0;
+    const practiceAccuracy =
+      practiceAnswered.length > 0
+        ? Math.round((practiceFullyCorrect / practiceAnswered.length) * 10000) / 10000
+        : 0;
+    const catCompleted = completed.filter((s) => s.mode !== 'tutor' && s.scored_answered > 0);
+    const avgCatPassProb =
+      catCompleted.length > 0
+        ? Math.round(
+            (catCompleted.reduce((acc, s) => acc + Number(s.passing_probability ?? 0), 0) /
+              catCompleted.length) *
+              10000
+          ) / 10000
+        : null;
+    const avgCatLikelihood =
+      avgCatPassProb === null
+        ? 'pending'
+        : avgCatPassProb >= 0.85
+          ? 'very_high'
+          : avgCatPassProb >= 0.65
+            ? 'high'
+            : avgCatPassProb < 0.4
+              ? 'low'
+              : 'borderline';
+    const userVocab = (state.vocabulary || []).filter((v) => v.user_id === user.id);
     const userMistakes = state.mistakes.filter((m) => m.user_id === user.id);
     const unmastered = userMistakes.filter((m) => !m.is_mastered).length;
+    const latestCat = catCompleted[0];
     const latest = completed[0];
     return {
       total_questions_answered: answeredItems.length,
       total_sessions_completed: completed.length,
       overall_accuracy: possible > 0 ? Math.round((earned / possible) * 10000) / 10000 : 0,
-      latest_theta: latest ? Math.round(latest.current_theta * 1000) / 1000 : 0,
-      latest_readiness: latest ? latest.readiness_level : 'pending',
-      latest_readiness_zh: READINESS_ZH[latest ? latest.readiness_level : 'pending'] || '待评估',
+      latest_theta: latestCat
+        ? Math.round(latestCat.current_theta * 1000) / 1000
+        : latest
+          ? Math.round(latest.current_theta * 1000) / 1000
+          : 0,
+      latest_readiness: latestCat ? latestCat.readiness_level : 'pending',
+      latest_readiness_zh: READINESS_ZH[latestCat ? latestCat.readiness_level : 'pending'] || '待评估',
+      practice_bank_total: practiceBankTotal,
+      cat_bank_total: catBankTotal,
+      practice_unique_answered: practiceUniqueIds.size,
+      practice_total_answered: practiceAnswered.length,
+      practice_fully_correct_count: practiceFullyCorrect,
+      practice_coverage_rate: practiceCoverageRate,
+      practice_accuracy: practiceAccuracy,
+      cat_completed_count: catCompleted.length,
+      avg_cat_pass_probability: avgCatPassProb,
+      avg_cat_likelihood: avgCatLikelihood,
+      avg_cat_likelihood_zh: READINESS_ZH[avgCatLikelihood] || '待评估',
+      vocabulary_count: userVocab.length,
+      unmastered_vocabulary: userVocab.filter((v) => !v.is_mastered).length,
       unmastered_mistakes: unmastered,
       total_mistakes: userMistakes.length,
       mastered_mistakes: Math.max(0, userMistakes.length - unmastered),
@@ -1931,10 +2159,18 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
       typeCounts[q.item_type] = (typeCounts[q.item_type] ?? 0) + 1;
     }
 
+    const practiceQuestionCount = store.questions.filter(
+      (q) => (q.bank_pool || 'practice') === 'practice'
+    ).length;
+    const catQuestionCount = store.questions.filter(
+      (q) => (q.bank_pool || 'practice') === 'cat'
+    ).length;
+
     const completed = state.sessions
       .filter((s) => s.status === 'completed')
       .sort((a, b) => (b.completed_at || '').localeCompare(a.completed_at || ''));
-    const passCount = completed.filter((s) => s.passing_result === 'pass').length;
+    const evalSessions = completed.filter((s) => s.mode !== 'tutor');
+    const passCount = evalSessions.filter((s) => s.passing_result === 'pass').length;
 
     const allAnswered = state.examItems.filter((i) => i.answered_at !== null && !i.is_pretest);
     const classCn: Record<string, { earned: number; max: number; count: number }> = {};
@@ -2003,13 +2239,15 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
         theta_sum: 0,
         theta_count: 0,
       };
+      const evalStuSessions = stuSessions.filter((s) => s.mode !== 'tutor');
+      const latestEval = evalStuSessions[0];
       cm.student_count += 1;
-      cm.completed_sessions += stuSessions.length;
-      cm.pass_sessions += stuSessions.filter((s) => s.passing_result === 'pass').length;
+      cm.completed_sessions += evalStuSessions.length;
+      cm.pass_sessions += evalStuSessions.filter((s) => s.passing_result === 'pass').length;
       cm.earned += earned;
       cm.possible += possible;
-      if (latest) {
-        cm.theta_sum += latest.current_theta;
+      if (latestEval) {
+        cm.theta_sum += latestEval.current_theta;
         cm.theta_count += 1;
       }
       cohortMap.set(stu.cohort, cm);
@@ -2031,11 +2269,14 @@ export async function staticApiRequest<T>(path: string, options: RequestInit = {
     return {
       student_count: students.length,
       question_total: store.questions.length,
+      practice_question_count: practiceQuestionCount,
+      cat_question_count: catQuestionCount,
       case_study_total: store.cases.length,
       question_status_counts: statusCounts,
       completed_session_count: completed.length,
+      eval_session_count: evalSessions.length,
       class_pass_rate:
-        completed.length > 0 ? Math.round((passCount / completed.length) * 10000) / 10000 : 0,
+        evalSessions.length > 0 ? Math.round((passCount / evalSessions.length) * 10000) / 10000 : 0,
       client_needs_coverage: coverage,
       cjmm_class_breakdown: cjmmBreakdown,
       weakest_client_needs: coverage

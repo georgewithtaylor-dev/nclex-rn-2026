@@ -114,6 +114,7 @@ export interface ExamSessionSummary {
   scored_answered: number;
   current_theta: number;
   current_se: number;
+  passing_probability?: number;
   passing_result: string;
   readiness_level: string;
   stop_reason: string | null;
@@ -122,6 +123,7 @@ export interface ExamSessionSummary {
   started_at: string;
   completed_at: string | null;
   target_count: number | null;
+  fully_correct_count?: number | null;
 }
 
 export interface ExamReport {
@@ -134,9 +136,14 @@ export interface ExamReport {
     scored_answered: number;
     current_theta: number;
     current_se: number;
+    passing_probability?: number;
     passing_result: string;
     readiness_level: string;
     readiness_label_zh: string;
+    likelihood_level?: string;
+    likelihood_label_zh?: string;
+    fully_correct_count?: number;
+    item_count?: number;
     stop_reason: string | null;
     stop_reason_zh: string;
     elapsed_seconds: number;
@@ -214,6 +221,19 @@ export interface StudentOverview {
   latest_theta: number;
   latest_readiness: string;
   latest_readiness_zh: string;
+  practice_bank_total?: number;
+  cat_bank_total?: number;
+  practice_unique_answered?: number;
+  practice_total_answered?: number;
+  practice_fully_correct_count?: number;
+  practice_coverage_rate?: number;
+  practice_accuracy?: number;
+  cat_completed_count?: number;
+  avg_cat_pass_probability?: number | null;
+  avg_cat_likelihood?: string;
+  avg_cat_likelihood_zh?: string;
+  vocabulary_count?: number;
+  unmastered_vocabulary?: number;
   unmastered_mistakes: number;
   total_mistakes?: number;
   mastered_mistakes?: number;
@@ -287,6 +307,17 @@ export interface StudyQuestionDetail {
   locked_in_active_exam: boolean;
 }
 
+export interface VocabularyItem {
+  id: number;
+  word: string;
+  word_key: string;
+  phonetic: string;
+  zh_meaning: string;
+  en_definition: string;
+  is_mastered: boolean;
+  created_at: string;
+}
+
 export interface TeacherQuestion {
   id: number;
   code: string;
@@ -306,6 +337,7 @@ export interface TeacherQuestion {
   answer_key_json: Record<string, any>;
   rationale_json: BilingualRationale;
   source_style: string;
+  bank_pool?: 'practice' | 'cat';
   status: 'draft' | 'review' | 'published';
   created_at: string;
   updated_at: string;
@@ -314,9 +346,12 @@ export interface TeacherQuestion {
 export interface TeacherOverview {
   student_count: number;
   question_total: number;
+  practice_question_count?: number;
+  cat_question_count?: number;
   case_study_total?: number;
   question_status_counts: Record<string, number>;
   completed_session_count: number;
+  eval_session_count?: number;
   class_pass_rate: number;
   client_needs_coverage: {
     code: string;

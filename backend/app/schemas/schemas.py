@@ -58,6 +58,7 @@ class CaseStudyBase(BaseModel):
     specialty: str = Field(default="Med-Surg", max_length=80)
     scenario_summary: str = ""
     progressive_ehr_json: dict[str, Any] = Field(default_factory=dict)
+    bank_pool: Literal["practice", "cat"] = "cat"
     status: Literal["draft", "review", "published"] = "draft"
 
     @field_validator("client_needs_code")
@@ -99,6 +100,7 @@ class QuestionBase(BaseModel):
     answer_key_json: dict[str, Any] = Field(default_factory=dict)
     rationale_json: dict[str, Any] = Field(default_factory=dict)
     source_style: str = Field(default="qiyue_original", max_length=64)
+    bank_pool: Literal["practice", "cat"] = "practice"
     status: Literal["draft", "review", "published"] = "draft"
 
     @field_validator("client_needs_code")
@@ -151,6 +153,7 @@ class QuestionUpdate(BaseModel):
     answer_key_json: dict[str, Any] | None = None
     rationale_json: dict[str, Any] | None = None
     source_style: str | None = None
+    bank_pool: Literal["practice", "cat"] | None = None
     status: Literal["draft", "review", "published"] | None = None
 
     @field_validator("client_needs_code")
@@ -207,6 +210,7 @@ class QuestionTeacherOut(BaseModel):
     answer_key_json: dict[str, Any]
     rationale_json: dict[str, Any]
     source_style: str
+    bank_pool: str
     status: str
     created_at: datetime
     updated_at: datetime
@@ -228,6 +232,7 @@ class QuestionPublicSummary(BaseModel):
     cjmm_step: str | None
     tags_2026_json: list[str]
     max_score: int
+    bank_pool: str
     status: str
 
 
@@ -271,6 +276,7 @@ class ExamSessionSummary(BaseModel):
     scored_answered: int
     current_theta: float
     current_se: float
+    passing_probability: float = 0.5
     passing_result: str
     readiness_level: str
     stop_reason: str | None
@@ -279,3 +285,4 @@ class ExamSessionSummary(BaseModel):
     started_at: datetime
     completed_at: datetime | None
     target_count: int | None = None
+    fully_correct_count: int | None = None

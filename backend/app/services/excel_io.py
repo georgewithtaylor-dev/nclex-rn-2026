@@ -38,6 +38,7 @@ COLUMNS = [
     "answer_key_json",
     "rationale_json",
     "source_style",
+    "bank_pool",
     "status",
 ]
 
@@ -59,6 +60,7 @@ COLUMN_LABELS = {
     "answer_key_json": "标准答案(JSON)*",
     "rationale_json": "双语深度解析(JSON)*",
     "source_style": "风格标识",
+    "bank_pool": "题库池(practice/cat)",
     "status": "状态(draft/review/published)",
 }
 
@@ -145,6 +147,7 @@ def build_template_xlsx() -> bytes:
             ensure_ascii=False,
         ),
         "qiyue_original",
+        "practice",
         "draft",
     ]
     sample_2 = [
@@ -207,6 +210,7 @@ def build_template_xlsx() -> bytes:
             ensure_ascii=False,
         ),
         "qiyue_original",
+        "cat",
         "draft",
     ]
     ws.append(sample_1)
@@ -274,6 +278,7 @@ def export_questions_xlsx(db: Session) -> bytes:
                 json.dumps(q.answer_key_json or {}, ensure_ascii=False),
                 json.dumps(q.rationale_json or {}, ensure_ascii=False),
                 q.source_style,
+                q.bank_pool,
                 q.status,
             ]
         )
@@ -385,6 +390,7 @@ def import_questions_xlsx(db: Session, file_bytes: bytes, teacher_id: int) -> Bu
                 "answer_key_json": _parse_json_cell(get_val("answer_key_json"), {}, "answer_key_json"),
                 "rationale_json": _parse_json_cell(get_val("rationale_json"), {}, "rationale_json"),
                 "source_style": str(get_val("source_style") or "qiyue_original").strip(),
+                "bank_pool": str(get_val("bank_pool") or "practice").strip() or "practice",
                 "status": str(get_val("status") or "draft").strip() or "draft",
             }
             q_data = QuestionCreate.model_validate(raw_dict)
@@ -425,6 +431,7 @@ def import_questions_xlsx(db: Session, file_bytes: bytes, teacher_id: int) -> Bu
                 answer_key_json=q_data.answer_key_json,
                 rationale_json=q_data.rationale_json,
                 source_style=q_data.source_style,
+                bank_pool=q_data.bank_pool,
                 status=q_data.status,
                 created_by=teacher_id,
             )

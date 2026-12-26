@@ -61,6 +61,7 @@ export const QuestionEditorModal: React.FC<QuestionEditorModalProps> = ({
   const [cjmmStep, setCjmmStep] = useState('');
   const [difficulty, setDifficulty] = useState('0.0');
   const [maxScore, setMaxScore] = useState('1');
+  const [bankPool, setBankPool] = useState<'practice' | 'cat'>('practice');
   const [status, setStatus] = useState<'draft' | 'review' | 'published'>('draft');
   const [tagsText, setTagsText] = useState('');
   const [stemEn, setStemEn] = useState('');
@@ -83,6 +84,7 @@ export const QuestionEditorModal: React.FC<QuestionEditorModalProps> = ({
       setCjmmStep(initialQuestion.cjmm_step || '');
       setDifficulty(String(initialQuestion.difficulty));
       setMaxScore(String(initialQuestion.max_score));
+      setBankPool(initialQuestion.bank_pool === 'cat' ? 'cat' : 'practice');
       setStatus(initialQuestion.status);
       setTagsText((initialQuestion.tags_2026_json || []).join(', '));
       setStemEn(initialQuestion.stem_en);
@@ -99,6 +101,7 @@ export const QuestionEditorModal: React.FC<QuestionEditorModalProps> = ({
       setCjmmStep('take_actions');
       setDifficulty('0.0');
       setMaxScore('1');
+      setBankPool('practice');
       setStatus('draft');
       setTagsText('');
       setStemEn('');
@@ -147,6 +150,7 @@ export const QuestionEditorModal: React.FC<QuestionEditorModalProps> = ({
       content_json: parsedContent,
       answer_key_json: parsedAnswer,
       rationale_json: parsedRationale,
+      bank_pool: bankPool,
       status,
     };
 
@@ -287,6 +291,17 @@ export const QuestionEditorModal: React.FC<QuestionEditorModalProps> = ({
             />
           </div>
           <div>
+            <label className="text-xs text-slate-600">所属题库池</label>
+            <select
+              value={bankPool}
+              onChange={(e) => setBankPool(e.target.value as 'practice' | 'cat')}
+              className="w-full mt-1 px-3 py-1.5 rounded-lg border border-slate-300"
+            >
+              <option value="practice">日常练习题库 (practice)</option>
+              <option value="cat">CAT 模考题库 (cat)</option>
+            </select>
+          </div>
+          <div>
             <label className="text-xs text-slate-600">发布状态</label>
             <select
               value={status}
@@ -298,16 +313,15 @@ export const QuestionEditorModal: React.FC<QuestionEditorModalProps> = ({
               <option value="published">已发布 (published)</option>
             </select>
           </div>
-        </div>
-
-        <div>
-          <label className="text-xs text-slate-600">2026 专项标签（英文代码，逗号分隔）</label>
-          <input
-            value={tagsText}
-            onChange={(e) => setTagsText(e.target.value)}
-            placeholder="例如：unbiased_care, infection_prevention"
-            className="w-full mt-1 px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-mono"
-          />
+          <div>
+            <label className="text-xs text-slate-600">2026 专项标签（英文代码，逗号分隔）</label>
+            <input
+              value={tagsText}
+              onChange={(e) => setTagsText(e.target.value)}
+              placeholder="例如：unbiased_care, infection_prevention"
+              className="w-full mt-1 px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-mono"
+            />
+          </div>
         </div>
 
         <div>

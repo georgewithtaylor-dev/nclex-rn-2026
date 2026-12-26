@@ -84,7 +84,8 @@
       }
     },
     "status": "published",
-    "source_style": "qiyue_original"
+    "source_style": "qiyue_original",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-BCC-002",
@@ -171,7 +172,8 @@
         "educational_objective": "遗体护理原则：先问习俗、法医案留管、腕带准确、平卧闭眼、给足私密告别时间。"
       }
     },
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-BCC-003",
@@ -269,7 +271,8 @@
         "educational_objective": "体位秒杀口诀：肝穿右侧压止血、截肢俯卧防挛缩、腰穿平卧防头痛、鼻饲气喘抬床头！"
       }
     },
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-BCC-004",
@@ -354,7 +357,8 @@
         "educational_objective": "防误吸禁忌口诀：禁吸管、禁仰头、禁催喂！牢记“健侧放、收下巴、坐 90°、餐后查颊袋”。"
       }
     },
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-BCC-005",
@@ -422,7 +426,8 @@
         "educational_objective": "压疮分期一眼定：1 期红不退，2 期破表皮，3 期见脂肪，4 期见骨肌，全盖叫不可分！"
       }
     },
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-BCC-006",
@@ -490,7 +495,8 @@
         "educational_objective": "压疮预防三禁：禁按摩红斑、禁甜甜圈圈垫、无特殊医嘱床头禁长期＞30°！"
       }
     },
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-BCC-007",
@@ -570,7 +576,8 @@
         "educational_objective": "鼻胃管灌注口诀：抬床→验 pH(≤5.5)→预冲 30→重力慢灌→后冲 30+抬床 30–60 分！"
       }
     },
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-BCC-008",
@@ -638,7 +645,8 @@
         "educational_objective": "造口颜色口诀：鲜红湿润 = 健康；苍白/紫暗/发黑 = 坏死急症，秒报外科！"
       }
     },
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-BCC-009",
@@ -706,7 +714,8 @@
         "educational_objective": "非语言疼痛评估（FLACC/PAINAD）：看脸、听哼、摸僵硬、看抗拒；体征正常≠不疼！"
       }
     },
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-BCC-010",
@@ -774,7 +783,8 @@
         "educational_objective": "拐杖楼梯金律：上天堂先好腿，下地狱先拐+坏腿！腋下空 2–3 指，手撑不夹腋！"
       }
     },
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-BCC-011",
@@ -844,7 +854,8 @@
         "educational_objective": "骨筋膜室综合征必考点：吗啡无效+被动牵拉痛是最早信号！患肢放“心脏水平”，急报医生劈石膏！"
       }
     },
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-BCC-012",
@@ -932,7 +943,8 @@
         "educational_objective": "CAUTI 必考：尿袋低于膀胱挂床架、禁断管冲洗、每日问“能拔吗”、拉帘遮盖护尊严！"
       }
     },
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-BCC-013",
@@ -1002,7 +1014,8 @@
         "educational_objective": "老年失眠先非药物：集中操作少吵醒、关门拉帘暗光静、午后戒茶咖；慎用安眠药防跌倒谵妄！"
       }
     },
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-BCC-014",
@@ -1072,6 +1085,7 @@
         "educational_objective": "2026 尊严隐私必考：暴露或观摩必先征同意；关门拉帘遮盖；体面除臭 + 呼吸放松安抚。"
       }
     },
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   }
 ]

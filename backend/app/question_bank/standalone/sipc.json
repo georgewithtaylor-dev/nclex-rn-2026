@@ -78,7 +78,8 @@
       }
     },
     "status": "published",
-    "source_style": "qiyue_original"
+    "source_style": "qiyue_original",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-SIPC-002",
@@ -148,7 +149,8 @@
       }
     },
     "status": "published",
-    "source_style": "qiyue_original"
+    "source_style": "qiyue_original",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-SIPC-003",
@@ -250,7 +252,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-SIPC-004",
@@ -332,7 +335,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-SIPC-005",
@@ -414,7 +418,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-SIPC-006",
@@ -484,7 +489,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-SIPC-007",
@@ -571,7 +577,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-SIPC-008",
@@ -652,7 +659,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-SIPC-009",
@@ -739,7 +747,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-SIPC-010",
@@ -809,7 +818,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-SIPC-011",
@@ -879,7 +889,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-SIPC-012",
@@ -949,7 +960,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-SIPC-013",
@@ -1017,7 +1029,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-SIPC-014",
@@ -1123,7 +1136,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-SIPC-015",
@@ -1208,7 +1222,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-SIPC-016",
@@ -1276,7 +1291,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-SIPC-017",
@@ -1427,7 +1443,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-SIPC-018",
@@ -1495,7 +1512,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-SIPC-019",
@@ -1563,7 +1581,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-SIPC-020",
@@ -1631,7 +1650,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-SIPC-021",
@@ -1716,7 +1736,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-SIPC-022",
@@ -1788,6 +1809,7 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   }
 ]

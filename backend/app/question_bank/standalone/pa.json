@@ -117,7 +117,8 @@
       }
     },
     "status": "published",
-    "source_style": "qiyue_original"
+    "source_style": "qiyue_original",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-PA-002",
@@ -204,7 +205,8 @@
       }
     },
     "status": "published",
-    "source_style": "qiyue_original"
+    "source_style": "qiyue_original",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-PA-003",
@@ -274,7 +276,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-PA-004",
@@ -351,7 +354,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-PA-005",
@@ -494,7 +498,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-PA-006",
@@ -562,7 +567,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-PA-007",
@@ -654,7 +660,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-PA-008",
@@ -731,7 +738,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-PA-009",
@@ -851,7 +859,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-PA-010",
@@ -906,7 +915,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-PA-011",
@@ -976,7 +986,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-PA-012",
@@ -1073,7 +1084,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-PA-013",
@@ -1141,7 +1153,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-PA-014",
@@ -1228,7 +1241,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-PA-015",
@@ -1296,7 +1310,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-PA-016",
@@ -1381,7 +1396,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-PA-017",
@@ -1451,7 +1467,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-PA-018",
@@ -1541,7 +1558,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-PA-019",
@@ -1609,6 +1627,7 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   }
 ]

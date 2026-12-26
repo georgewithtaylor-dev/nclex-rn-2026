@@ -172,34 +172,52 @@ def test_question_bank_scoring_roundtrip_all_items():
 
 
 def test_question_bank_2026_blueprint_ratios_and_difficulty():
-    _, questions = load_question_bank()
-    total = len(questions)
-    counts: dict[str, int] = {}
-    diff_buckets: dict[str, dict[str, int]] = {}
-    for q in questions:
-        cn = q["client_needs_code"]
-        counts[cn] = counts.get(cn, 0) + 1
-        d = q["difficulty"]
-        b = diff_buckets.setdefault(cn, {"easy": 0, "med": 0, "hard": 0})
-        if d < -0.25:
-            b["easy"] += 1
-        elif d <= 0.25:
-            b["med"] += 1
-        else:
-            b["hard"] += 1
+    cases, questions = load_question_bank()
+    assert len(cases) == 5
+    assert len(questions) == 360
 
-    for cn, meta in CLIENT_NEEDS_MAP.items():
-        pct = counts.get(cn, 0) / total
-        assert meta["min_pct"] <= pct <= meta["max_pct"], (
-            f"{cn} ratio {pct:.3f} outside official range [{meta['min_pct']}, {meta['max_pct']}] (count={counts.get(cn, 0)}/{total})"
-        )
-        b = diff_buckets[cn]
-        assert b["easy"] >= 1 and b["med"] >= 1 and b["hard"] >= 1, f"{cn} difficulty missing tier: {b}"
+    practice_qs = [q for q in questions if q.get("bank_pool") == "practice"]
+    cat_qs = [q for q in questions if q.get("bank_pool") == "cat"]
+    assert len(practice_qs) == 180, f"Expected 180 practice questions, got {len(practice_qs)}"
+    assert len(cat_qs) == 180, f"Expected 180 cat questions, got {len(cat_qs)}"
+    assert {q["code"] for q in practice_qs}.isdisjoint({q["code"] for q in cat_qs})
+    assert sum(1 for q in practice_qs if (q.get("content_json") or {}).get("media")) == 12
+    assert sum(1 for q in cat_qs if (q.get("content_json") or {}).get("media")) == 12
+
+    for label, pool in (("all", questions), ("practice", practice_qs), ("cat", cat_qs)):
+        total = len(pool)
+        counts: dict[str, int] = {}
+        diff_buckets: dict[str, dict[str, int]] = {}
+        for q in pool:
+            cn = q["client_needs_code"]
+            counts[cn] = counts.get(cn, 0) + 1
+            d = q["difficulty"]
+            b = diff_buckets.setdefault(cn, {"easy": 0, "med": 0, "hard": 0})
+            if d < -0.25:
+                b["easy"] += 1
+            elif d <= 0.25:
+                b["med"] += 1
+            else:
+                b["hard"] += 1
+
+        for cn, meta in CLIENT_NEEDS_MAP.items():
+            pct = counts.get(cn, 0) / total
+            assert meta["min_pct"] <= pct <= meta["max_pct"], (
+                f"[{label}] {cn} ratio {pct:.3f} outside official range "
+                f"[{meta['min_pct']}, {meta['max_pct']}] (count={counts.get(cn, 0)}/{total})"
+            )
+            b = diff_buckets[cn]
+            assert b["easy"] >= 1 and b["med"] >= 1 and b["hard"] >= 1, (
+                f"[{label}] {cn} difficulty missing tier: {b}"
+            )
 
 
 def _simulate_cat(profile: str, seed: int = 123) -> tuple[int, str, str, int]:
     cases, questions = load_question_bank()
-    case_id_map = {c["code"]: idx + 1 for idx, c in enumerate(cases)}
+    cat_cases = [c for c in cases if c.get("bank_pool") == "cat"]
+    cat_questions = [q for q in questions if q.get("bank_pool") == "cat"]
+    assert len(cat_cases) == 3
+    case_id_map = {c["code"]: idx + 1 for idx, c in enumerate(cat_cases)}
     pool = [
         SimpleNamespace(
             id=idx + 1,
@@ -209,7 +227,7 @@ def _simulate_cat(profile: str, seed: int = 123) -> tuple[int, str, str, int]:
             difficulty=float(q["difficulty"]),
             max_score=int(q["max_score"]),
         )
-        for idx, q in enumerate(questions)
+        for idx, q in enumerate(cat_questions)
     ]
     rng = random.Random(seed)
     answered_ids: set[int] = set()

@@ -46,7 +46,8 @@
       }
     },
     "status": "published",
-    "source_style": "qiyue_original"
+    "source_style": "qiyue_original",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-PPT-002",
@@ -114,7 +115,8 @@
       }
     },
     "status": "published",
-    "source_style": "qiyue_original"
+    "source_style": "qiyue_original",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-PPT-003",
@@ -182,7 +184,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-PPT-004",
@@ -250,7 +253,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-PPT-005",
@@ -318,7 +322,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-PPT-006",
@@ -386,7 +391,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-PPT-007",
@@ -454,7 +460,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-PPT-008",
@@ -522,7 +529,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-PPT-009",
@@ -571,7 +579,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-PPT-010",
@@ -620,7 +629,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-PPT-011",
@@ -667,7 +677,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-PPT-012",
@@ -714,7 +725,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-PPT-013",
@@ -799,7 +811,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-PPT-014",
@@ -884,7 +897,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-PPT-015",
@@ -969,7 +983,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-PPT-016",
@@ -1048,7 +1063,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-PPT-017",
@@ -1135,7 +1151,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-PPT-018",
@@ -1253,7 +1270,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-PPT-019",
@@ -1333,7 +1351,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-PPT-020",
@@ -1433,7 +1452,8 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-PPT-021",
@@ -1520,6 +1540,7 @@
       }
     },
     "source_style": "qiyue_original",
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   }
 ]

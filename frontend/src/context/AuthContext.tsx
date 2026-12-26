@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { apiRequest, getToken, setToken } from '../api/client';
+import { clearVocabularyKeyCache } from '../utils/vocabularyStore';
 import type { User } from '../types';
 
 interface AuthContextValue {
@@ -36,12 +37,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       body: JSON.stringify({ username, password }),
     });
     setToken(res.access_token);
+    clearVocabularyKeyCache();
     setUser(res.user);
     return res.user;
   };
 
   const logout = () => {
     setToken(null);
+    clearVocabularyKeyCache();
     setUser(null);
   };
 

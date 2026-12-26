@@ -89,7 +89,8 @@
         }
       ]
     },
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   "questions": [
     {
@@ -233,7 +234,8 @@
           "educational_objective": "儿童 DKA 三联征：高血糖（>200 mg/dL）+ 代谢性酸中毒（pH <7.3、HCO3 <15）+ 酮症。"
         }
       },
-      "status": "published"
+      "status": "published",
+      "bank_pool": "cat"
     },
     {
       "code": "CASE-PEDS-Q2",
@@ -325,7 +327,8 @@
           "educational_objective": "儿童 DKA 头号死因是脑水肿！盯紧头痛、喷射呕吐、烦躁、GCS 下降与库欣三联征（血压升、心率降）。"
         }
       },
-      "status": "published"
+      "status": "published",
+      "bank_pool": "cat"
     },
     {
       "code": "CASE-PEDS-Q3",
@@ -453,7 +456,8 @@
           "educational_objective": "儿童 DKA 切记一个“慢”字：不推注胰岛素、不常规推碱、不早期过快低渗补液！"
         }
       },
-      "status": "published"
+      "status": "published",
+      "bank_pool": "cat"
     },
     {
       "code": "CASE-PEDS-Q4",
@@ -534,7 +538,8 @@
           "educational_objective": "口诀：先扩容、不推胰岛素、无尿不补钾（有尿且 K+ < 5.0-5.5 立刻补钾）！"
         }
       },
-      "status": "published"
+      "status": "published",
+      "bank_pool": "cat"
     },
     {
       "code": "CASE-PEDS-Q5",
@@ -651,7 +656,8 @@
           "educational_objective": "脑水肿抢救：床头抬高 30° 头居中 + 减慢静脉输液 + 甘露醇（0.5-1 g/kg）或 3% 高渗盐水！"
         }
       },
-      "status": "published"
+      "status": "published",
+      "bank_pool": "cat"
     },
     {
       "code": "CASE-PEDS-Q6",
@@ -740,7 +746,8 @@
           "educational_objective": "1 型糖尿病生病日口诀：基础胰岛素绝不停，2-4 小时查血糖酮体；一针一换不回套！"
         }
       },
-      "status": "published"
+      "status": "published",
+      "bank_pool": "cat"
     }
   ]
 }

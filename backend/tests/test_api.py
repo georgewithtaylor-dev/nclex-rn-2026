@@ -208,13 +208,32 @@ def test_student_tutor_smart_weak_area_and_delete_protection(client: TestClient)
     # 已被作答过的题目删除应返回 409 保护历史成绩
     assert client.delete(f"/api/questions/{first_qid}", headers=t_headers).status_code == 409
 
-    # 生成完整 CPR 考评报告
+    # 生成完整练习总结报告（严禁返回 PASS/FAIL）
     rep = client.get(f"/api/exams/{session_id}/report", headers=s_headers)
     assert rep.status_code == 200
     rdata = rep.json()
+    assert rdata["session"]["passing_result"] == "practice"
+    assert rdata["session"]["likelihood_level"] == "practice"
+    assert rdata["session"]["passing_probability"] == 0.0
+    assert rdata["session"]["fully_correct_count"] == 0
+    assert rdata["session"]["item_count"] == 3
     assert len(rdata["ability_curve"]) == 3
     assert len(rdata["client_needs_breakdown"]) == 8
     assert len(rdata["cjmm_breakdown"]) == 6
+
+    # 校验练习题库隔离与顶部 3 大 KPI
+    ov_stu = client.get("/api/analytics/student/overview", headers=s_headers).json()
+    assert ov_stu["practice_bank_total"] == 180
+    assert ov_stu["cat_bank_total"] == 180
+    assert ov_stu["practice_unique_answered"] == 3
+    assert ov_stu["practice_total_answered"] == 3
+    assert ov_stu["practice_accuracy"] == 0.0
+    assert ov_stu["cat_completed_count"] == 0
+    assert ov_stu["avg_cat_pass_probability"] is None
+
+    # 校验老师查询该题确属 practice 池
+    q_detail = client.get(f"/api/questions/{first_qid}", headers=t_headers).json()
+    assert q_detail["bank_pool"] == "practice"
 
     # 智能补弱专练开考
     weak_start = client.post(
@@ -242,6 +261,8 @@ def test_student_cat_and_teacher_advanced_overview(client: TestClient):
     for _ in range(2):
         cur = client.get(f"/api/exams/{session_id}/current", headers=_auth_header(student_token))
         assert cur.status_code == 200 and cur.json()["item"] is not None
+        qid_cat = cur.json()["item"]["question_id"]
+        assert client.get(f"/api/questions/{qid_cat}", headers=_auth_header(teacher_token)).json()["bank_pool"] == "cat"
         ans = client.post(
             f"/api/exams/{session_id}/answer",
             headers=_auth_header(student_token),
@@ -259,15 +280,27 @@ def test_student_cat_and_teacher_advanced_overview(client: TestClient):
     assert hist.status_code == 200 and len(hist.json()) == 1
 
     rep = client.get(f"/api/exams/{session_id}/report", headers=_auth_header(teacher_token))
-    assert rep.status_code == 200 and rep.json()["session"]["total_answered"] == 2
+    assert rep.status_code == 200
+    r_sess = rep.json()["session"]
+    assert r_sess["total_answered"] == 2
+    assert 0.0 <= r_sess["passing_probability"] <= 1.0
+    assert r_sess["likelihood_level"] in {"low", "borderline", "high", "very_high"}
+    assert r_sess["passing_result"] in {"pass", "fail"}
+
+    ov_stu = client.get("/api/analytics/student/overview", headers=_auth_header(student_token)).json()
+    assert ov_stu["cat_completed_count"] == 1
+    assert ov_stu["avg_cat_pass_probability"] is not None
 
     # 老师看板高级分析字段完整
     ov = client.get("/api/analytics/teacher/overview", headers=_auth_header(teacher_token))
     assert ov.status_code == 200
     data = ov.json()
-    assert data["question_total"] >= 180
+    assert data["question_total"] >= 360
+    assert data["practice_question_count"] >= 180
+    assert data["cat_question_count"] >= 180
     assert data["case_study_total"] >= 5
     assert data["completed_session_count"] == 1
+    assert data["eval_session_count"] == 1
     assert len(data["cjmm_class_breakdown"]) == 6
     assert len(data["cohort_comparison"]) >= 1
 
@@ -348,3 +381,53 @@ def test_bookmarks_mistake_detail_and_abandon_empty_exam(client: TestClient):
     rm = client.delete(f"/api/bookmarks/{qid}", headers=headers)
     assert rm.status_code == 200 and rm.json()["bookmarked"] is False
     assert qid not in client.get("/api/bookmarks/ids", headers=headers).json()["question_ids"]
+
+
+def test_vocabulary_book_crud_and_pool_filter(client: TestClient):
+    student_token = _login(client, "student", "student123")
+    teacher_token = _login(client, "teacher", "teacher123")
+    s_headers = _auth_header(student_token)
+    t_headers = _auth_header(teacher_token)
+
+    # 老师按题库池筛选题目
+    p_list = client.get("/api/questions?bank_pool=practice", headers=t_headers).json()
+    c_list = client.get("/api/questions?bank_pool=cat", headers=t_headers).json()
+    assert len(p_list) == 180 and len(c_list) == 180
+    assert all(q["bank_pool"] == "practice" for q in p_list)
+    assert all(q["bank_pool"] == "cat" for q in c_list)
+
+    # 新增与幂等更新单词
+    w1 = client.post(
+        "/api/vocabulary",
+        headers=s_headers,
+        json={"word": "Orthopnea", "phonetic": "/ˌɔːrθɒpˈniːə/", "zh_meaning": "端坐呼吸"},
+    )
+    assert w1.status_code == 201
+    vid = w1.json()["id"]
+    w1_upd = client.post(
+        "/api/vocabulary",
+        headers=s_headers,
+        json={"word": "orthopnea", "en_definition": "Dyspnea when lying flat."},
+    )
+    assert w1_upd.status_code == 201 and w1_upd.json()["id"] == vid
+    assert w1_upd.json()["zh_meaning"] == "端坐呼吸"
+    assert w1_upd.json()["en_definition"] == "Dyspnea when lying flat."
+    assert "orthopnea" in client.get("/api/vocabulary/keys", headers=s_headers).json()
+
+    # 添加第 2 词并标记掌握
+    w2 = client.post("/api/vocabulary", headers=s_headers, json={"word": "diaphoresis", "zh_meaning": "大汗"})
+    assert w2.status_code == 201
+    assert client.patch(f"/api/vocabulary/{vid}/mastered", headers=s_headers, json={"is_mastered": True}).json()["is_mastered"] is True
+
+    ov = client.get("/api/analytics/student/overview", headers=s_headers).json()
+    assert ov["vocabulary_count"] == 2
+    assert ov["unmastered_vocabulary"] == 1
+
+    assert len(client.get("/api/vocabulary?mastered=false", headers=s_headers).json()) == 1
+    assert len(client.get("/api/vocabulary?keyword=flat", headers=s_headers).json()) == 1
+
+    # 按单词删除与按 ID 删除
+    rm_by_word = client.delete("/api/vocabulary/by-word?word=Orthopnea", headers=s_headers)
+    assert rm_by_word.status_code == 200 and rm_by_word.json()["removed"] is True
+    assert client.delete(f"/api/vocabulary/{w2.json()['id']}", headers=s_headers).status_code == 204
+    assert client.get("/api/vocabulary", headers=s_headers).json() == []

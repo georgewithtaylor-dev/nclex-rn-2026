@@ -10,6 +10,7 @@ import { ExamSessionPage } from './pages/ExamSessionPage';
 import { ExamReportPage } from './pages/ExamReportPage';
 import { MistakeBookPage } from './pages/MistakeBookPage';
 import { BookmarkBookPage } from './pages/BookmarkBookPage';
+import { VocabularyBookPage } from './pages/VocabularyBookPage';
 
 const ProtectedRoute: React.FC<{ role?: 'teacher' | 'student'; children: React.ReactNode }> = ({
   role,
@@ -90,6 +91,14 @@ export const App: React.FC = () => {
             element={
               <ProtectedRoute>
                 <BookmarkBookPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/vocabulary"
+            element={
+              <ProtectedRoute>
+                <VocabularyBookPage />
               </ProtectedRoute>
             }
           />

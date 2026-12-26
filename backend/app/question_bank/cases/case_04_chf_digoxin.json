@@ -61,7 +61,8 @@
         }
       ]
     },
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   },
   "questions": [
     {
@@ -152,7 +153,8 @@
           "educational_objective": "速尿 + 地高辛 = 高频考场陷阱！低钾（<3.5）配肾衰直接引爆地高辛中毒（>2.0 ng/mL）：黄绿视、恶心、心率 <60！"
         }
       },
-      "status": "published"
+      "status": "published",
+      "bank_pool": "practice"
     },
     {
       "code": "CASE-CHF-Q2",
@@ -249,7 +251,8 @@
           "educational_objective": "低钾 + 低镁 + 地高辛中毒 = 致命室性心律失常协同引爆器！"
         }
       },
-      "status": "published"
+      "status": "published",
+      "bank_pool": "practice"
     },
     {
       "code": "CASE-CHF-Q3",
@@ -321,7 +324,8 @@
           "educational_objective": "多患者排序铁律：急性恶化 + 异常心电 + 危急值（K+ 2.7/地高辛 3.2）永远排在宣教和达标化验前面！"
         }
       },
-      "status": "published"
+      "status": "published",
+      "bank_pool": "practice"
     },
     {
       "code": "CASE-CHF-Q4",
@@ -443,7 +447,8 @@
           "educational_objective": "地高辛解毒药 = Digoxin immune Fab！区分：急性过量常高钾，慢性利尿诱发常低钾；避免常规静推钙剂！"
         }
       },
-      "status": "published"
+      "status": "published",
+      "bank_pool": "practice"
     },
     {
       "code": "CASE-CHF-Q5",
@@ -525,7 +530,8 @@
           "educational_objective": "顺序口诀：评 ABC/听 1 分钟心尖搏动 -> 扣药保通路 -> SBAR 汇报 -> 给 Fab/补钾 -> 记录宣教。"
         }
       },
-      "status": "published"
+      "status": "published",
+      "bank_pool": "practice"
     },
     {
       "code": "CASE-CHF-Q6",
@@ -614,7 +620,8 @@
           "educational_objective": "用完 Digoxin immune Fab 后：别信总地高辛浓度（会假性爆表好几天）！看心电、症状、血钾与游离地高辛！"
         }
       },
-      "status": "published"
+      "status": "published",
+      "bank_pool": "practice"
     }
   ]
 }

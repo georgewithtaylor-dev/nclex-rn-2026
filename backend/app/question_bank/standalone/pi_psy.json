@@ -65,7 +65,8 @@
       }
     },
     "status": "published",
-    "source_style": "qiyue_original"
+    "source_style": "qiyue_original",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-PSY-002",
@@ -133,7 +134,8 @@
         "educational_objective": "沟通拿分秘诀：先认情绪再开放提问！见 'why'、'don't worry'、'you should' 直接排除。"
       }
     },
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-PSY-003",
@@ -201,7 +203,8 @@
         "educational_objective": "幻觉妄想铁律：认可情绪不认可内容！面对疑心被下毒，给密封自选饮食最管用。"
       }
     },
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-PSY-004",
@@ -286,7 +289,8 @@
         "educational_objective": "躁狂护理四宝：低刺激、住单间、高热量便携手指食物、简短坚定设界限（禁竞技活动）。"
       }
     },
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-PSY-005",
@@ -380,7 +384,8 @@
         "educational_objective": "三大必考速记：惊恐陪伴慢呼吸；PTSD 着陆+触前告知；OCD 先允许后渐限。"
       }
     },
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-PSY-006",
@@ -450,7 +455,8 @@
         "educational_objective": "NMS 记忆口诀 FEVER：高热、意识模糊、体征不稳、CK 升高、铅管强直！秒停药，解救用丹曲林/溴隐亭。"
       }
     },
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-PSY-007",
@@ -520,7 +526,8 @@
         "educational_objective": "会要命的戒断只有俩：酒精 + 苯二氮䓬（防癫痫/谵妄，必须逐步减量）！阿片戒断极难受但罕见直接致命。"
       }
     },
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-PSY-008",
@@ -620,7 +627,8 @@
         "educational_objective": "阿片中毒三联征 → 纳洛酮！切记纳洛酮药效短，须连续监测防“二次睡过去”。"
       }
     },
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-PSY-009",
@@ -761,7 +769,8 @@
         "educational_objective": "再喂养综合征铁律：补营养“低起步、慢加量”！必查血磷↓（王牌标志）、低钾、低镁、肺水肿与室早。"
       }
     },
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-PSY-010",
@@ -831,7 +840,8 @@
         "educational_objective": "哀伤五阶段（DABDA）非线性！遇愤怒别讲道理、别说“他在天堂更好”，只需接纳与陪伴。"
       }
     },
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-PSY-011",
@@ -901,7 +911,8 @@
         "educational_objective": "强制报告红线：儿童/失能老人一旦“合理怀疑”虐待立即上报 CPS/APS，客观记录，切勿对质！"
       }
     },
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-PSY-012",
@@ -989,7 +1000,8 @@
         "educational_objective": "2026 新大纲必考点：无偏见+创伤知情护理 = 尊重代词、中性提问、门/座选择权、随时可暂停。"
       }
     },
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-PSY-013",
@@ -1059,6 +1071,7 @@
         "educational_objective": "IPV 护理铁律：独自面谈、绝不拉伴侣对质、不强逼当天离开——做好安全计划并转介包容性资源！"
       }
     },
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   }
 ]

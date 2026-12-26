@@ -10,7 +10,16 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { ArrowLeft, Bookmark, CheckCircle2, Clock, Printer, Sparkles, XCircle } from 'lucide-react';
+import {
+  ArrowLeft,
+  Bookmark,
+  BookOpenCheck,
+  CheckCircle2,
+  Clock,
+  Printer,
+  Sparkles,
+  XCircle,
+} from 'lucide-react';
 import { apiRequest } from '../api/client';
 import { EhrContentRenderer } from '../components/EhrContentRenderer';
 import { Layout } from '../components/Layout';
@@ -94,7 +103,19 @@ export const ExamReportPage: React.FC = () => {
   }
 
   const { session, ability_curve, client_needs_breakdown, cjmm_breakdown, items } = report;
+  const isPractice = session.mode === 'tutor';
   const isPass = session.passing_result === 'pass';
+  const passProb = session.passing_probability ?? 0;
+  const likelihoodLevel = session.likelihood_level || session.readiness_level;
+  const fullyCorrectCount =
+    session.fully_correct_count ?? items.filter((it) => !it.is_pretest && it.is_fully_correct).length;
+  const itemCount = session.item_count ?? items.filter((it) => !it.is_pretest).length;
+  const likelihoodTiers = [
+    { key: 'low', labelEn: 'Low', labelZh: '把握偏低', range: '< 40%', activeCls: 'bg-rose-600 text-white border-rose-600' },
+    { key: 'borderline', labelEn: 'Borderline', labelZh: '临界水平', range: '40–64%', activeCls: 'bg-amber-500 text-white border-amber-500' },
+    { key: 'high', labelEn: 'High', labelZh: '较高把握', range: '65–84%', activeCls: 'bg-sky-600 text-white border-sky-600' },
+    { key: 'very_high', labelEn: 'Very High', labelZh: '极高把握', range: '≥ 85%', activeCls: 'bg-emerald-600 text-white border-emerald-600' },
+  ];
   const backPath = user?.role === 'teacher' ? '/teacher' : '/student';
   const backLabel =
     user?.role === 'teacher'
@@ -162,58 +183,138 @@ export const ExamReportPage: React.FC = () => {
           </div>
         </div>
 
-        {/* 结论卡片 */}
-        <div
-          className={`print-card rounded-2xl border p-6 shadow-sm ${
-            isPass ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'
-          }`}
-        >
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              {isPass ? (
-                <CheckCircle2 className="w-10 h-10 text-emerald-600" />
-              ) : (
-                <XCircle className="w-10 h-10 text-rose-600" />
-              )}
-              <div>
-                <h1 className="text-2xl font-bold text-slate-900">
-                  {isPass ? (isZh ? 'PASS（通过）' : 'PASS') : isZh ? 'FAIL（未通过）' : 'FAIL'}
-                </h1>
-                <p className="text-sm text-slate-700 mt-0.5 font-medium">
-                  {isZh
-                    ? session.readiness_label_zh
-                    : READINESS_EN[session.readiness_level] ?? session.readiness_level}
-                </p>
+        {/* 结论卡片：练习模式仅展示做题总结，CAT 模考展示真考 PASS/FAIL 与四档贝叶斯通过概率 */}
+        {isPractice ? (
+          <div className="print-card rounded-2xl border p-6 shadow-sm bg-blue-50/70 border-blue-200">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <BookOpenCheck className="w-10 h-10 text-[#005A9C]" />
+                <div>
+                  <h1 className="text-2xl font-bold text-slate-900">
+                    {isZh ? '日常练习完成总结' : 'Practice Session Summary'}
+                  </h1>
+                  <p className="text-sm text-slate-600 mt-0.5">
+                    {isZh ? '日常练习不评判通过与否，仅记录每题对错' : 'Practice records item accuracy only (no PASS/FAIL)'}
+                  </p>
+                </div>
               </div>
-            </div>
 
-            <div className="flex gap-6 text-center">
-              <div>
-                <div className="text-xs text-slate-500">{isZh ? '得分率' : 'Accuracy'}</div>
-                <div className="text-xl font-bold text-slate-900">
-                  {(session.accuracy * 100).toFixed(1)}%
+              <div className="flex gap-6 text-center">
+                <div>
+                  <div className="text-xs text-slate-500">{isZh ? '全对题数' : 'Fully Correct'}</div>
+                  <div className="text-xl font-bold text-slate-900">
+                    {fullyCorrectCount} / {itemCount}
+                  </div>
+                  <div className="text-xs text-slate-500">
+                    {itemCount > 0 ? `${((fullyCorrectCount / itemCount) * 100).toFixed(1)}%` : '0.0%'}
+                  </div>
                 </div>
-                <div className="text-xs text-slate-500">
-                  {session.total_earned} / {session.total_possible}
+                <div>
+                  <div className="text-xs text-slate-500">{isZh ? 'NGN 部分得分' : 'NGN Points'}</div>
+                  <div className="text-xl font-bold text-slate-900">
+                    {session.total_earned} / {session.total_possible}
+                  </div>
+                  <div className="text-xs text-slate-500">{(session.accuracy * 100).toFixed(1)}%</div>
                 </div>
-              </div>
-              <div>
-                <div className="text-xs text-slate-500">Theta</div>
-                <div className="text-xl font-bold text-slate-900">{session.current_theta.toFixed(2)}</div>
-                <div className="text-xs text-slate-500">±{session.current_se.toFixed(2)}</div>
-              </div>
-              <div>
-                <div className="text-xs text-slate-500">{isZh ? '平均耗时' : 'Avg Time'}</div>
-                <div className="text-xl font-bold text-slate-900">{session.avg_time_seconds}s</div>
-                <div className="text-xs text-slate-500">
-                  {session.total_answered} {isZh ? '题' : 'items'}
+                <div>
+                  <div className="text-xs text-slate-500">{isZh ? '平均耗时' : 'Avg Time'}</div>
+                  <div className="text-xl font-bold text-slate-900">{session.avg_time_seconds}s</div>
+                  <div className="text-xs text-slate-500">
+                    {session.total_answered} {isZh ? '题' : 'items'}
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
+        ) : (
+          <div
+            className={`print-card rounded-2xl border p-6 shadow-sm space-y-5 ${
+              isPass ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'
+            }`}
+          >
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                {isPass ? (
+                  <CheckCircle2 className="w-10 h-10 text-emerald-600" />
+                ) : (
+                  <XCircle className="w-10 h-10 text-rose-600" />
+                )}
+                <div>
+                  <h1 className="text-2xl font-bold text-slate-900">
+                    {isPass ? (isZh ? 'PASS（通过）' : 'PASS') : isZh ? 'FAIL（未通过）' : 'FAIL'}
+                  </h1>
+                  <p className="text-sm text-slate-700 mt-0.5 font-medium">
+                    {isZh
+                      ? session.likelihood_label_zh || session.readiness_label_zh
+                      : READINESS_EN[likelihoodLevel] ?? likelihoodLevel}
+                  </p>
+                  {session.stop_reason_zh && (
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      {isZh ? session.stop_reason_zh : session.stop_reason}
+                    </p>
+                  )}
+                </div>
+              </div>
 
-        {/* 能力波动折线图 */}
+              <div className="flex flex-wrap gap-6 text-center">
+                <div>
+                  <div className="text-xs text-slate-500">{isZh ? '通过概率' : 'Pass Prob'}</div>
+                  <div className="text-xl font-bold text-slate-900">
+                    {(passProb * 100).toFixed(1)}%
+                  </div>
+                  <div className="text-xs text-slate-500">
+                    {isZh ? '后验贝叶斯' : 'Posterior IRT'}
+                  </div>
+                </div>
+                <div>
+                  <div className="text-xs text-slate-500">Theta</div>
+                  <div className="text-xl font-bold text-slate-900">{session.current_theta.toFixed(2)}</div>
+                  <div className="text-xs text-slate-500">±{session.current_se.toFixed(2)}</div>
+                </div>
+                <div>
+                  <div className="text-xs text-slate-500">{isZh ? 'NGN 得分' : 'NGN Points'}</div>
+                  <div className="text-xl font-bold text-slate-900">
+                    {session.total_earned} / {session.total_possible}
+                  </div>
+                  <div className="text-xs text-slate-500">
+                    {isZh ? `全对 ${fullyCorrectCount}/${itemCount}` : `${fullyCorrectCount}/${itemCount} exact`}
+                  </div>
+                </div>
+                <div>
+                  <div className="text-xs text-slate-500">{isZh ? '平均耗时' : 'Avg Time'}</div>
+                  <div className="text-xl font-bold text-slate-900">{session.avg_time_seconds}s</div>
+                  <div className="text-xs text-slate-500">
+                    {session.total_answered} {isZh ? '题' : 'items'}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-4 gap-2">
+              {likelihoodTiers.map((tier) => {
+                const active = likelihoodLevel === tier.key;
+                return (
+                  <div
+                    key={tier.key}
+                    className={`rounded-lg border px-2.5 py-2 text-center text-xs transition ${
+                      active
+                        ? `${tier.activeCls} font-bold shadow-sm`
+                        : 'bg-white/70 border-slate-200 text-slate-500'
+                    }`}
+                  >
+                    <div>{isZh ? tier.labelZh : tier.labelEn}</div>
+                    <div className={`text-[10px] mt-0.5 ${active ? 'text-white/90' : 'text-slate-400'}`}>
+                      {tier.range}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* 能力波动折线图（仅 CAT / 评估模式展示） */}
+        {!isPractice && (
         <div className="print-card bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
           <h2 className="text-base font-bold text-slate-900 mb-3">
             {isZh ? '能力曲线 (Theta / 95% CI)' : 'Ability Curve (Theta / 95% CI)'}
@@ -240,12 +341,19 @@ export const ExamReportPage: React.FC = () => {
             </ResponsiveContainer>
           </div>
         </div>
+        )}
 
         {/* 8 大子类与 CJMM 6 步 */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           <div className="print-card bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
             <h2 className="text-base font-bold text-slate-900 mb-3">
-              {isZh ? '8 大子类表现（CPR）' : 'Client Needs Breakdown (CPR)'}
+              {isPractice
+                ? isZh
+                  ? '8 大子类得分情况'
+                  : 'Client Needs Breakdown'
+                : isZh
+                  ? '8 大子类表现（CPR）'
+                  : 'Client Needs Breakdown (CPR)'}
             </h2>
             <div className="space-y-3">
               {client_needs_breakdown.map((row) => {
@@ -253,11 +361,13 @@ export const ExamReportPage: React.FC = () => {
                 const badgeClass =
                   row.item_count === 0
                     ? 'bg-slate-100 text-slate-500'
-                    : pct >= 72
-                      ? 'bg-emerald-100 text-emerald-800'
-                      : pct >= 55
-                        ? 'bg-amber-100 text-amber-800'
-                        : 'bg-rose-100 text-rose-800';
+                    : isPractice
+                      ? 'bg-blue-50 text-[#005A9C]'
+                      : pct >= 72
+                        ? 'bg-emerald-100 text-emerald-800'
+                        : pct >= 55
+                          ? 'bg-amber-100 text-amber-800'
+                          : 'bg-rose-100 text-rose-800';
                 return (
                   <div key={row.code} className="p-3 rounded-lg border border-slate-100 bg-slate-50/70">
                     <div className="flex items-center justify-between text-sm gap-2">
@@ -267,7 +377,9 @@ export const ExamReportPage: React.FC = () => {
                       </span>
                       <span className={`text-xs px-2 py-0.5 rounded font-semibold shrink-0 ${badgeClass}`}>
                         {row.item_count > 0
-                          ? `${pct}% · ${isZh ? row.rating_zh : row.rating_en}`
+                          ? isPractice
+                            ? `${pct}%`
+                            : `${pct}% · ${isZh ? row.rating_zh : row.rating_en}`
                           : isZh
                             ? '未测到'
                             : 'N/A'}

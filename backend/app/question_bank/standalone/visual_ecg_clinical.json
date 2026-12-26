@@ -6,7 +6,9 @@
     "client_needs_code": "PA",
     "specialty": "Cardiovascular",
     "cjmm_step": "analyze_cues",
-    "tags_2026_json": ["clinical_trend"],
+    "tags_2026_json": [
+      "clinical_trend"
+    ],
     "difficulty": -0.45,
     "max_score": 1,
     "stem_en": "A 68-year-old client arrives at the clinic reporting intermittent palpitations and mild fatigue that began 3 days ago. Vital signs are BP 124/76 mm Hg, RR 16/min, SpO2 97% on room air, and temperature 36.8°C. Based on the rhythm strip shown, which nursing action is the highest priority to prevent this client's most serious potential complication?",
@@ -79,7 +81,8 @@
       }
     },
     "status": "published",
-    "source_style": "qiyue_original"
+    "source_style": "qiyue_original",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-IMG-002",
@@ -88,7 +91,9 @@
     "client_needs_code": "PA",
     "specialty": "Cardiovascular",
     "cjmm_step": "generate_solutions",
-    "tags_2026_json": ["multi_client_prioritization"],
+    "tags_2026_json": [
+      "multi_client_prioritization"
+    ],
     "difficulty": 0.15,
     "max_score": 4,
     "stem_en": "A 61-year-old client with a 72-hour history of mild dyspnea and palpitations is placed on continuous telemetry, showing the Lead II tracing below. The client is alert and oriented with BP 118/74 mm Hg and SpO2 95% on room air. For each potential intervention, click to specify whether it is Indicated or Contraindicated.",
@@ -176,7 +181,8 @@
       }
     },
     "status": "published",
-    "source_style": "qiyue_original"
+    "source_style": "qiyue_original",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-IMG-003",
@@ -185,7 +191,9 @@
     "client_needs_code": "PA",
     "specialty": "Critical Care / Cardiovascular",
     "cjmm_step": "take_actions",
-    "tags_2026_json": ["clinical_trend"],
+    "tags_2026_json": [
+      "clinical_trend"
+    ],
     "difficulty": 0.2,
     "max_score": 1,
     "stem_en": "A telemetry alarm sounds for a 59-year-old client recovering from an inferior myocardial infarction. You enter the room and observe the rhythm strip shown below. On initial contact, the client is lethargic and diaphoretic with a weak palpable carotid pulse and BP 74/46 mm Hg. Place the following nursing actions in the correct priority sequence from first (top) to last (bottom).",
@@ -227,7 +235,13 @@
       ]
     },
     "answer_key_json": {
-      "correct_order": ["s1", "s2", "s3", "s4", "s5"]
+      "correct_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ]
     },
     "rationale_json": {
       "en": {
@@ -264,7 +278,8 @@
       }
     },
     "status": "published",
-    "source_style": "qiyue_original"
+    "source_style": "qiyue_original",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-IMG-004",
@@ -273,7 +288,9 @@
     "client_needs_code": "PA",
     "specialty": "Critical Care / Emergency",
     "cjmm_step": "take_actions",
-    "tags_2026_json": ["multi_client_prioritization"],
+    "tags_2026_json": [
+      "multi_client_prioritization"
+    ],
     "difficulty": -0.35,
     "max_score": 1,
     "stem_en": "A telemetry alarm activates in a client's room, showing the chaotic waveform below. You arrive at the bedside and see the client slumped motionless against the pillow. Place the priority ACLS resuscitation steps in the exact order from first (top) to last (bottom).",
@@ -315,7 +332,13 @@
       ]
     },
     "answer_key_json": {
-      "correct_order": ["v1", "v2", "v3", "v4", "v5"]
+      "correct_order": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5"
+      ]
     },
     "rationale_json": {
       "en": {
@@ -352,7 +375,8 @@
       }
     },
     "status": "published",
-    "source_style": "qiyue_original"
+    "source_style": "qiyue_original",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-IMG-005",
@@ -361,7 +385,9 @@
     "client_needs_code": "PA",
     "specialty": "Critical Care / Pharmacology",
     "cjmm_step": "prioritize_hypotheses",
-    "tags_2026_json": ["clinical_trend"],
+    "tags_2026_json": [
+      "clinical_trend"
+    ],
     "difficulty": 0.45,
     "max_score": 1,
     "stem_en": "A client admitted with pneumonia and severe alcohol use disorder experiences a brief syncopal episode while receiving IV azithromycin and haloperidol. The telemetry strip below was recorded during the event. Between runs, the client is awake with a pulse, BP 102/64 mm Hg, and a baseline QTc of 548 ms. Which IV medication should the nurse anticipate administering FIRST?",
@@ -434,7 +460,8 @@
       }
     },
     "status": "published",
-    "source_style": "qiyue_original"
+    "source_style": "qiyue_original",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-IMG-006",
@@ -443,7 +470,9 @@
     "client_needs_code": "PA",
     "specialty": "Critical Care / Cardiovascular",
     "cjmm_step": "generate_solutions",
-    "tags_2026_json": ["clinical_trend"],
+    "tags_2026_json": [
+      "clinical_trend"
+    ],
     "difficulty": 0.65,
     "max_score": 5,
     "stem_en": "Complete the Bow-Tie diagram for this 72-year-old client presenting with syncope and severe hypotension. Review the EHR and telemetry strip below, then select 1 Condition Most Likely, 2 Actions to Take, and 2 Parameters to Monitor.",
@@ -521,8 +550,14 @@
     },
     "answer_key_json": {
       "condition_id": "chb",
-      "action_ids": ["tcp", "sedation_prep"],
-      "parameter_ids": ["mech_cap", "loc_skin"]
+      "action_ids": [
+        "tcp",
+        "sedation_prep"
+      ],
+      "parameter_ids": [
+        "mech_cap",
+        "loc_skin"
+      ]
     },
     "rationale_json": {
       "en": {
@@ -555,7 +590,8 @@
       }
     },
     "status": "published",
-    "source_style": "qiyue_original"
+    "source_style": "qiyue_original",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-IMG-007",
@@ -564,7 +600,9 @@
     "client_needs_code": "PA",
     "specialty": "Critical Care / Renal",
     "cjmm_step": "take_actions",
-    "tags_2026_json": ["clinical_trend"],
+    "tags_2026_json": [
+      "clinical_trend"
+    ],
     "difficulty": 0.35,
     "max_score": 1,
     "stem_en": "A client with acute kidney injury and oliguria has the Lead V3 tracing shown below and a STAT serum potassium level of 7.1 mEq/L. The provider enters four medication prescriptions simultaneously. Which prescription should the nurse administer FIRST?",
@@ -637,7 +675,8 @@
       }
     },
     "status": "published",
-    "source_style": "qiyue_original"
+    "source_style": "qiyue_original",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-IMG-008",
@@ -646,7 +685,9 @@
     "client_needs_code": "PA",
     "specialty": "Critical Care / Cardiovascular",
     "cjmm_step": "take_actions",
-    "tags_2026_json": ["multi_client_prioritization"],
+    "tags_2026_json": [
+      "multi_client_prioritization"
+    ],
     "difficulty": 0.05,
     "max_score": 4,
     "stem_en": "A 56-year-old client arrives at the emergency department with 30 minutes of crushing substernal chest pressure radiating to the left jaw and diaphoresis. The anterior precordial tracing is displayed below. Which nursing actions should the nurse implement? Select all that apply.",
@@ -692,7 +733,12 @@
       ]
     },
     "answer_key_json": {
-      "correct_ids": ["a", "b", "c", "d"]
+      "correct_ids": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
     },
     "rationale_json": {
       "en": {
@@ -731,7 +777,8 @@
       }
     },
     "status": "published",
-    "source_style": "qiyue_original"
+    "source_style": "qiyue_original",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-IMG-009",
@@ -740,7 +787,9 @@
     "client_needs_code": "PA",
     "specialty": "Cardiovascular",
     "cjmm_step": "analyze_cues",
-    "tags_2026_json": ["clinical_trend"],
+    "tags_2026_json": [
+      "clinical_trend"
+    ],
     "difficulty": -0.3,
     "max_score": 3,
     "stem_en": "A 66-year-old hospitalized client suddenly reports lightheadedness and cold sweats. Telemetry shows the tracing below, with BP 82/50 mm Hg and SpO2 93% on room air. Which nursing actions are appropriate? Select all that apply.",
@@ -782,7 +831,11 @@
       ]
     },
     "answer_key_json": {
-      "correct_ids": ["a", "b", "c"]
+      "correct_ids": [
+        "a",
+        "b",
+        "c"
+      ]
     },
     "rationale_json": {
       "en": {
@@ -819,7 +872,8 @@
       }
     },
     "status": "published",
-    "source_style": "qiyue_original"
+    "source_style": "qiyue_original",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-IMG-010",
@@ -828,7 +882,9 @@
     "client_needs_code": "PA",
     "specialty": "Critical Care / Cardiovascular",
     "cjmm_step": "evaluate_outcomes",
-    "tags_2026_json": ["clinical_trend"],
+    "tags_2026_json": [
+      "clinical_trend"
+    ],
     "difficulty": 0.55,
     "max_score": 5,
     "stem_en": "A 76-year-old client with a permanent ventricular demand (VVI) pacemaker set at 60 pulses/min reports sudden fatigue and lightheadedness. Review the EHR and telemetry tracing below, then complete the Bow-Tie diagram by selecting 1 Condition Most Likely, 2 Actions to Take, and 2 Parameters to Monitor.",
@@ -906,8 +962,14 @@
     },
     "answer_key_json": {
       "condition_id": "ftc",
-      "action_ids": ["assess_tcp", "reposition_notify"],
-      "parameter_ids": ["spike_qrs", "pulse_bp"]
+      "action_ids": [
+        "assess_tcp",
+        "reposition_notify"
+      ],
+      "parameter_ids": [
+        "spike_qrs",
+        "pulse_bp"
+      ]
     },
     "rationale_json": {
       "en": {
@@ -940,7 +1002,8 @@
       }
     },
     "status": "published",
-    "source_style": "qiyue_original"
+    "source_style": "qiyue_original",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-IMG-011",
@@ -949,7 +1012,9 @@
     "client_needs_code": "RRP",
     "specialty": "Cardiovascular / Critical Care",
     "cjmm_step": "recognize_cues",
-    "tags_2026_json": ["clinical_trend"],
+    "tags_2026_json": [
+      "clinical_trend"
+    ],
     "difficulty": 0.1,
     "max_score": 1,
     "stem_en": "A client who experienced an anterior myocardial infarction 18 hours ago reports sudden fluttering palpitations in the chest. Telemetry displays the tracing shown below. Which action should the nurse take FIRST?",
@@ -1022,7 +1087,8 @@
       }
     },
     "status": "published",
-    "source_style": "qiyue_original"
+    "source_style": "qiyue_original",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-IMG-012",
@@ -1031,7 +1097,9 @@
     "client_needs_code": "RRP",
     "specialty": "Pharmacology / Cardiovascular",
     "cjmm_step": "analyze_cues",
-    "tags_2026_json": ["clinical_trend"],
+    "tags_2026_json": [
+      "clinical_trend"
+    ],
     "difficulty": 0.4,
     "max_score": 4,
     "stem_en": "An 80-year-old client taking digoxin and furosemide for chronic heart failure reports nausea, poor appetite, and yellow-green halos around bedside lights. Review the 48-hour trend and Lead II strip below. Which nursing actions are appropriate? Select all that apply.",
@@ -1077,7 +1145,12 @@
       ]
     },
     "answer_key_json": {
-      "correct_ids": ["a", "b", "c", "d"]
+      "correct_ids": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
     },
     "rationale_json": {
       "en": {
@@ -1116,7 +1189,8 @@
       }
     },
     "status": "published",
-    "source_style": "qiyue_original"
+    "source_style": "qiyue_original",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-IMG-013",
@@ -1125,7 +1199,9 @@
     "client_needs_code": "RRP",
     "specialty": "Med-Surg / Respiratory",
     "cjmm_step": "analyze_cues",
-    "tags_2026_json": ["clinical_trend"],
+    "tags_2026_json": [
+      "clinical_trend"
+    ],
     "difficulty": -0.35,
     "max_score": 1,
     "stem_en": "Four hours after chest tube insertion for a spontaneous pneumothorax, the nurse observes the three-chamber drainage system depicted below. Which interpretation and immediate nursing action are correct?",
@@ -1198,7 +1274,8 @@
       }
     },
     "status": "published",
-    "source_style": "qiyue_original"
+    "source_style": "qiyue_original",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-IMG-014",
@@ -1207,7 +1284,9 @@
     "client_needs_code": "RRP",
     "specialty": "Med-Surg / Respiratory",
     "cjmm_step": "generate_solutions",
-    "tags_2026_json": ["infection_prevention"],
+    "tags_2026_json": [
+      "infection_prevention"
+    ],
     "difficulty": 0.55,
     "max_score": 3,
     "stem_en": "Review the same bedside chest tube drainage observation shown below. Which 3 nursing actions should the nurse strictly AVOID because they pose a risk of tension pneumothorax, retrograde infection, or bleeding? Select 3.",
@@ -1254,7 +1333,11 @@
       ]
     },
     "answer_key_json": {
-      "correct_ids": ["a", "b", "c"]
+      "correct_ids": [
+        "a",
+        "b",
+        "c"
+      ]
     },
     "rationale_json": {
       "en": {
@@ -1293,7 +1376,8 @@
       }
     },
     "status": "published",
-    "source_style": "qiyue_original"
+    "source_style": "qiyue_original",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-IMG-015",
@@ -1302,7 +1386,9 @@
     "client_needs_code": "RRP",
     "specialty": "Critical Care / Burn Care",
     "cjmm_step": "take_actions",
-    "tags_2026_json": ["clinical_trend"],
+    "tags_2026_json": [
+      "clinical_trend"
+    ],
     "difficulty": 0.25,
     "max_score": 1,
     "stem_en": "A 70-kg adult arrives in the emergency department immediately after a house fire with deep partial-thickness burns in the shaded areas shown on the Adult Rule of Nines diagram below. Using the Parkland formula (4 mL × weight in kg × %TBSA) with half of the 24-hour Lactated Ringer's volume infused over the first 8 hours, calculate the IV pump infusion rate (mL/hr) for the FIRST 8 hours. Record your answer as a whole number.",
@@ -1356,7 +1442,8 @@
       }
     },
     "status": "published",
-    "source_style": "qiyue_original"
+    "source_style": "qiyue_original",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-IMG-016",
@@ -1365,7 +1452,9 @@
     "client_needs_code": "RRP",
     "specialty": "Maternal-Newborn (OB)",
     "cjmm_step": "take_actions",
-    "tags_2026_json": ["clinical_trend"],
+    "tags_2026_json": [
+      "clinical_trend"
+    ],
     "difficulty": 0.0,
     "max_score": 4,
     "stem_en": "A laboring client at 39 weeks' gestation receiving an IV oxytocin infusion for augmentation develops the electronic fetal monitoring strip shown below. Cervical examination shows 6 cm dilation and 0 station. Which priority nursing interventions should the nurse implement? Select all that apply.",
@@ -1411,7 +1500,12 @@
       ]
     },
     "answer_key_json": {
-      "correct_ids": ["a", "b", "c", "d"]
+      "correct_ids": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
     },
     "rationale_json": {
       "en": {
@@ -1450,7 +1544,8 @@
       }
     },
     "status": "published",
-    "source_style": "qiyue_original"
+    "source_style": "qiyue_original",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-IMG-017",
@@ -1532,7 +1627,8 @@
       }
     },
     "status": "published",
-    "source_style": "qiyue_original"
+    "source_style": "qiyue_original",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-IMG-018",
@@ -1614,7 +1710,8 @@
       }
     },
     "status": "published",
-    "source_style": "qiyue_original"
+    "source_style": "qiyue_original",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-IMG-019",
@@ -1696,7 +1793,8 @@
       }
     },
     "status": "published",
-    "source_style": "qiyue_original"
+    "source_style": "qiyue_original",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-IMG-020",
@@ -1705,7 +1803,10 @@
     "client_needs_code": "HPM",
     "specialty": "Maternal-Newborn (OB)",
     "cjmm_step": "generate_solutions",
-    "tags_2026_json": ["unbiased_care", "dignity_privacy"],
+    "tags_2026_json": [
+      "unbiased_care",
+      "dignity_privacy"
+    ],
     "difficulty": 0.35,
     "max_score": 4,
     "stem_en": "Following completion of the reassuring outpatient NST shown below, the nurse prepares trauma-informed, respectful discharge teaching for the 34-week expectant client regarding home fetal well-being monitoring. Which statements should the nurse include? Select all that apply.",
@@ -1751,7 +1852,12 @@
       ]
     },
     "answer_key_json": {
-      "correct_ids": ["a", "b", "c", "d"]
+      "correct_ids": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
     },
     "rationale_json": {
       "en": {
@@ -1790,7 +1896,8 @@
       }
     },
     "status": "published",
-    "source_style": "qiyue_original"
+    "source_style": "qiyue_original",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-IMG-021",
@@ -1799,7 +1906,9 @@
     "client_needs_code": "BCC",
     "specialty": "Fundamentals / Wound Care",
     "cjmm_step": "generate_solutions",
-    "tags_2026_json": ["infection_prevention"],
+    "tags_2026_json": [
+      "infection_prevention"
+    ],
     "difficulty": -0.4,
     "max_score": 3,
     "stem_en": "Review the cross-sectional sacral wound diagram below for an immobilized older adult, then complete the clinical documentation and care-plan statement by selecting the best option for each dropdown.",
@@ -1822,29 +1931,68 @@
         {
           "id": "b1",
           "options": [
-            {"id": "s1", "text": "Stage 1"},
-            {"id": "s2", "text": "Stage 2"},
-            {"id": "s3", "text": "Stage 3"},
-            {"id": "s4", "text": "Stage 4"},
-            {"id": "unstage", "text": "Unstageable"}
+            {
+              "id": "s1",
+              "text": "Stage 1"
+            },
+            {
+              "id": "s2",
+              "text": "Stage 2"
+            },
+            {
+              "id": "s3",
+              "text": "Stage 3"
+            },
+            {
+              "id": "s4",
+              "text": "Stage 4"
+            },
+            {
+              "id": "unstage",
+              "text": "Unstageable"
+            }
           ]
         },
         {
           "id": "b2",
           "options": [
-            {"id": "dry", "text": "leaving the wound uncovered to dry and form a firm scab"},
-            {"id": "moist", "text": "maintaining moist wound healing with a protective dressing and offloading pressure at least every 2 hours"},
-            {"id": "h2o2", "text": "irrigating twice daily with full-strength hydrogen peroxide"},
-            {"id": "scrape", "text": "vigorous dry gauze scrubbing to remove pink granulation tissue"}
+            {
+              "id": "dry",
+              "text": "leaving the wound uncovered to dry and form a firm scab"
+            },
+            {
+              "id": "moist",
+              "text": "maintaining moist wound healing with a protective dressing and offloading pressure at least every 2 hours"
+            },
+            {
+              "id": "h2o2",
+              "text": "irrigating twice daily with full-strength hydrogen peroxide"
+            },
+            {
+              "id": "scrape",
+              "text": "vigorous dry gauze scrubbing to remove pink granulation tissue"
+            }
           ]
         },
         {
           "id": "b3",
           "options": [
-            {"id": "sugar", "text": "simple refined sugars"},
-            {"id": "satfat", "text": "saturated dietary fats"},
-            {"id": "protein", "text": "protein, calories, vitamin C, and zinc"},
-            {"id": "na_rest", "text": "sodium and strict fluid restriction"}
+            {
+              "id": "sugar",
+              "text": "simple refined sugars"
+            },
+            {
+              "id": "satfat",
+              "text": "saturated dietary fats"
+            },
+            {
+              "id": "protein",
+              "text": "protein, calories, vitamin C, and zinc"
+            },
+            {
+              "id": "na_rest",
+              "text": "sodium and strict fluid restriction"
+            }
           ]
         }
       ]
@@ -1887,7 +2035,8 @@
       }
     },
     "status": "published",
-    "source_style": "qiyue_original"
+    "source_style": "qiyue_original",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-IMG-022",
@@ -1896,7 +2045,10 @@
     "client_needs_code": "BCC",
     "specialty": "Fundamentals / Medication Administration",
     "cjmm_step": "take_actions",
-    "tags_2026_json": ["dignity_privacy", "infection_prevention"],
+    "tags_2026_json": [
+      "dignity_privacy",
+      "infection_prevention"
+    ],
     "difficulty": 0.35,
     "max_score": 4,
     "stem_en": "A nurse prepares to administer 2.5 mL of an irritating intramuscular medication into the client's left hip using the anatomical landmark guide shown below. Which nursing actions reflect safe, respectful technique? Select all that apply.",
@@ -1942,7 +2094,12 @@
       ]
     },
     "answer_key_json": {
-      "correct_ids": ["a", "b", "c", "d"]
+      "correct_ids": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
     },
     "rationale_json": {
       "en": {
@@ -1981,7 +2138,8 @@
       }
     },
     "status": "published",
-    "source_style": "qiyue_original"
+    "source_style": "qiyue_original",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-IMG-023",
@@ -1990,7 +2148,9 @@
     "client_needs_code": "PPT",
     "specialty": "Pharmacology / Critical Care",
     "cjmm_step": "take_actions",
-    "tags_2026_json": ["infection_prevention"],
+    "tags_2026_json": [
+      "infection_prevention"
+    ],
     "difficulty": 0.1,
     "max_score": 5,
     "stem_en": "During morning rounds, a nurse inspects two separate peripheral IV sites in the same client as shown below (Site A: left forearm infusing norepinephrine; Site B: right forearm infusing an IV antibiotic). Match each nursing action to Site A Only, Site B Only, or Both Sites.",
@@ -2089,7 +2249,8 @@
       }
     },
     "status": "published",
-    "source_style": "qiyue_original"
+    "source_style": "qiyue_original",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-IMG-024",
@@ -2098,7 +2259,9 @@
     "client_needs_code": "PPT",
     "specialty": "Pharmacology / Critical Care",
     "cjmm_step": "prioritize_hypotheses",
-    "tags_2026_json": ["clinical_trend"],
+    "tags_2026_json": [
+      "clinical_trend"
+    ],
     "difficulty": 0.6,
     "max_score": 4,
     "stem_en": "A client with acute kidney injury has serum potassium 7.0 mEq/L, blood glucose 118 mg/dL, and the Lead V3 strip shown below. While coordinating emergency orders with the provider, which statements accurately reflect safe high-alert medication therapy for this client? Select all that apply.",
@@ -2144,7 +2307,12 @@
       ]
     },
     "answer_key_json": {
-      "correct_ids": ["a", "b", "c", "d"]
+      "correct_ids": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
     },
     "rationale_json": {
       "en": {
@@ -2183,6 +2351,7 @@
       }
     },
     "status": "published",
-    "source_style": "qiyue_original"
+    "source_style": "qiyue_original",
+    "bank_pool": "cat"
   }
 ]

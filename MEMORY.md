@@ -34,7 +34,13 @@
   - 重排学员首页为 `7:5` + `3 列` 均衡网格，消除大块空白；
   - **仓库与后续上云计划**：已还原为单仓库公开模式 `https://github.com/georgewithtaylor-dev/nclex-rn-2026`（`master` 源码 + `gh-pages` 静态发布）；待题库与页面基本定案后，计划部署完整前后端至**阿里云或腾讯云**（题库锁定在服务器数据库中，按账号单题下发防整库扒题）。
 - **公开网页体验版**：`https://georgewithtaylor-dev.github.io/nclex-rn-2026/`（`VITE_STATIC_MODE=true` + `VITE_BASE_PATH=/nclex-rn-2026/` 分片内存引擎 + `HashRouter`，个人记录存于浏览器 `localStorage`；含 `Dockerfile` 与 `render.yaml` 供日后上云共享数据库）
-- **后端全量测试**：`uv run --directory backend pytest -v` → **24 passed**（含 360 题全量校验、24 道图片存在性、评分回环、CAT 仿真、收藏本、错题详情与 0 题放弃逻辑）
+- **双池隔离、单词本、八维图与最新 NGN 考评升级（2026-12-26）**：
+  - 新增**单词本**（`VocabularyRecord` + `/api/vocabulary` + `/vocabulary` 背词自测页），划词浮窗与词典弹窗均支持一键收藏/取消收藏，首页与错题本/收藏本三本并列；
+  - 题库物理拆分为互不重叠的两池（`bank_pool`: `practice` 180 题含 2 组病例 + `cat` 180 题含 3 组病例，每池各 12 张图片题且完全符合 2026 Test Plan 比例与三档难度），静态打包改为按 `(bank_pool, client_needs)` 分片（`p-*.json` / `c-*.json`，架构支持扩充至练习 3000 + CAT 3000）；
+  - 移除首页**准备度评估（Readiness）**模块与冗余**待攻克错题** KPI；顶部 3 项指标升级为**已刷题数**（占练习池比例）、**正确率**（全对数占已做练习题比例）、**考试通过率均值**（CAT 贝叶斯后验通过概率均值）；
+  - 日常练习（`tutor`）严格不再给出 `PASS`/`FAIL` 结论，只记录每题对错；仅 CAT 模考按最新 NGN 规则（PCM+EAP 后验概率 `P(θ≥0)`、非百分比）输出 `PASS`/`FAIL` + 四档通过可能性（`Low` / `Borderline` / `High` / `Very High`）+ CPR 三档诊断；
+  - 首页“8 大类掌握度体检”升级为 Recharts **八角形八维雷达图**，悬停显示中英文全称、官方占比、得分率与 CPR 评级。
+- **后端全量测试**：`uv run --directory backend pytest -v` → **25 passed**（含双池 180+180 隔离校验、24 道图片存在性、评分回环、纯 CAT 池三档仿真、单词本 CRUD、练习不判 PASS/FAIL 与 CAT 贝叶斯通过概率）
 - 前端静态引擎校验：`verify_static_engine.mjs` → **180/180 满分与 0 分回环通过**，强 85 pass / 弱 85 fail / 临界 150 max_items_reached
 - 前端类型检查与构建：`npx --prefix frontend tsc --noEmit -p frontend/tsconfig.json && npm --prefix frontend run build` → 0 错误
 - 数据库无损升级与单进程托管验证：旧 18 题本地库自动升级至 **180 题 / 5 组病例**；`/` 返回 200，未知 `/api/*` 返回 404

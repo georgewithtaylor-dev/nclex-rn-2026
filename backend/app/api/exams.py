@@ -53,6 +53,9 @@ def list_exam_history(
     for s in sessions:
         dto = ExamSessionSummary.model_validate(s)
         dto.target_count = s.config_json.get("target_count") if s.config_json else None
+        dto.fully_correct_count = sum(
+            1 for it in s.items if it.answered_at is not None and not it.is_pretest and it.is_fully_correct
+        )
         out.append(dto)
     return out
 

@@ -16,8 +16,8 @@ from app.engines.cat_engine import (
     CAT_PRETEST_TARGET,
     CAT_TIME_LIMIT_SECONDS,
     PASSING_LOGIT,
-    compute_readiness_level,
-    estimate_ability_eap,
+    compute_likelihood_level,
+    estimate_ability_eap_full,
     evaluate_cat_stopping,
     select_next_cat_question,
 )
@@ -179,11 +179,18 @@ def create_exam_session(db: Session, user: User, req: ExamCreateRequest) -> Exam
 
     rng = random.Random()
     if req.mode == "cat":
+        cat_pool = [q for q in all_published if (q.bank_pool or "cat") == "cat"]
+        if not cat_pool:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="CAT 模考题库中暂无已发布题目，请联系老师发布题目",
+            )
         default_limit = req.time_limit_seconds or CAT_TIME_LIMIT_SECONDS
         config = {
             "mode": "cat",
-            "target_count": min(CAT_MAX_ITEMS, len(all_published)),
-            "initial_pool_size": len(all_published),
+            "bank_pool": "cat",
+            "target_count": min(CAT_MAX_ITEMS, len(cat_pool)),
+            "initial_pool_size": len(cat_pool),
             "client_needs_codes": [],
             "specialties": [],
             "mistakes_only": False,
@@ -196,6 +203,7 @@ def create_exam_session(db: Session, user: User, req: ExamCreateRequest) -> Exam
             time_limit_seconds=default_limit,
             current_theta=0.0,
             current_se=1.25,
+            passing_probability=0.5,
             passing_result="pending",
             readiness_level="pending",
         )
@@ -203,12 +211,12 @@ def create_exam_session(db: Session, user: User, req: ExamCreateRequest) -> Exam
         db.flush()
 
         # 抽选第 1 题
-        checkpoints = [3, 18, 36] if len(all_published) < CAT_MIN_ITEMS else [10, 38, 66]
+        checkpoints = [3, 18, 36] if len(cat_pool) < CAT_MIN_ITEMS else [10, 38, 66]
         first_q = select_next_cat_question(
             current_theta=0.0,
             answered_ids=set(),
             category_counts={},
-            candidate_questions=all_published,
+            candidate_questions=cat_pool,
             case_studies_used=set(),
             total_answered=0,
             active_case_study_id=None,
@@ -232,7 +240,17 @@ def create_exam_session(db: Session, user: User, req: ExamCreateRequest) -> Exam
 
     # tutor / readiness 模式：预生成题目列表
     pool = list(all_published)
+    bank_pool_used = "practice"
     if req.mode == "tutor":
+        if req.mistakes_only or req.bookmarks_only:
+            bank_pool_used = "saved_review"
+        else:
+            pool = [q for q in all_published if (q.bank_pool or "practice") == "practice"]
+            if not pool:
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail="日常练习题库中暂无已发布题目，请联系老师发布题目",
+                )
         weak_codes_used: list[str] = []
         if req.mistakes_only:
             mistake_q_ids = set(
@@ -320,13 +338,16 @@ def create_exam_session(db: Session, user: User, req: ExamCreateRequest) -> Exam
         default_limit = req.time_limit_seconds or max(1800, target_count * 180)
     else:
         weak_codes_used = []
-        # readiness 模式：按 2026 大纲比例抽题，默认 85 题或题库最大可用数
+        bank_pool_used = "cat"
+        pool = [q for q in all_published if (q.bank_pool or "cat") == "cat"] or list(all_published)
+        # 兼容旧 readiness API：从 CAT 模考池按 2026 大纲比例抽题
         target_count = min(req.question_count or 85, len(pool))
         chosen = _select_balanced_questions(pool, target_count, rng)
         default_limit = req.time_limit_seconds or max(3600, target_count * 150)
 
     config = {
         "mode": req.mode,
+        "bank_pool": bank_pool_used,
         "target_count": len(chosen),
         "initial_pool_size": len(pool),
         "client_needs_codes": req.client_needs_codes,
@@ -345,6 +366,7 @@ def create_exam_session(db: Session, user: User, req: ExamCreateRequest) -> Exam
         time_limit_seconds=default_limit,
         current_theta=0.0,
         current_se=1.25,
+        passing_probability=0.0 if req.mode == "tutor" else 0.5,
         passing_result="pending",
         readiness_level="pending",
     )
@@ -446,19 +468,24 @@ def _finalize_session(
 ) -> None:
     answered_items = [i for i in session.items if i.answered_at is not None]
     scored_items = [i for i in answered_items if not i.is_pretest]
-    total_earned = sum(float(i.earned_score or 0.0) for i in scored_items)
-    total_possible = sum(int(i.max_score or 1) for i in scored_items)
-    accuracy = (total_earned / total_possible) if total_possible > 0 else 0.0
 
     session.status = "completed"
     session.stop_reason = stop_reason
     session.completed_at = _utcnow()
+    if session.mode == "tutor":
+        session.passing_result = "practice"
+        session.readiness_level = "practice"
+        session.passing_probability = 0.0
+        return
     if len(scored_items) == 0:
         session.passing_result = "fail"
         session.readiness_level = "low"
+        session.passing_probability = 0.0
     else:
         session.passing_result = passing_result or ("pass" if session.current_theta >= PASSING_LOGIT else "fail")
-        session.readiness_level = compute_readiness_level(session.current_theta, session.current_se, accuracy)
+        session.readiness_level = compute_likelihood_level(
+            session.current_theta, session.current_se, session.passing_probability
+        )
 
 
 def submit_exam_answer(
@@ -503,9 +530,10 @@ def submit_exam_answer(
         for i in session.items
         if i.answered_at is not None and not i.is_pretest
     ]
-    theta, se = estimate_ability_eap(scored_records)
+    theta, se, pass_prob = estimate_ability_eap_full(scored_records)
     session.current_theta = theta
     session.current_se = se
+    session.passing_probability = 0.0 if session.mode == "tutor" else pass_prob
     current_item.theta_after = theta
     current_item.se_after = se
 
@@ -524,6 +552,7 @@ def submit_exam_answer(
 
     if session.mode == "cat":
         all_published = list(db.scalars(_published_questions_query()).all())
+        cat_published = [q for q in all_published if (q.bank_pool or "cat") == "cat"]
         answered_ids = {i.question_id for i in session.items if i.answered_at is not None}
         category_counts: dict[str, int] = {}
         case_studies_used: set[int] = set()
@@ -539,7 +568,7 @@ def submit_exam_answer(
         if question.case_study_id is not None:
             rem_in_case = [
                 q
-                for q in all_published
+                for q in cat_published
                 if q.case_study_id == question.case_study_id and q.id not in answered_ids
             ]
             if rem_in_case:
@@ -560,12 +589,12 @@ def submit_exam_answer(
             session_completed = True
             stop_reason = session.stop_reason
         else:
-            checkpoints = [3, 18, 36] if len(all_published) < CAT_MIN_ITEMS else [10, 38, 66]
+            checkpoints = [3, 18, 36] if len(cat_published) < CAT_MIN_ITEMS else [10, 38, 66]
             next_q = select_next_cat_question(
                 current_theta=theta,
                 answered_ids=answered_ids,
                 category_counts=category_counts,
-                candidate_questions=all_published,
+                candidate_questions=cat_published,
                 case_studies_used=case_studies_used,
                 total_answered=session.total_answered,
                 active_case_study_id=active_case_id,

@@ -85,7 +85,8 @@
         }
       ]
     },
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   "questions": [
     {
@@ -229,7 +230,8 @@
           "educational_objective": "重度子痫前期警报：BP >= 160/110、难治性头痛、视觉暗点、上腹/右上腹痛。"
         }
       },
-      "status": "published"
+      "status": "published",
+      "bank_pool": "cat"
     },
     {
       "code": "CASE-OB-Q2",
@@ -326,7 +328,8 @@
           "educational_objective": "HELLP 三联征：溶血（裂红细胞/高 LDH）+ 肝酶升高 + 低血小板（<10 万）；约 15-20% 患者可无明显高血压或蛋白尿！"
         }
       },
-      "status": "published"
+      "status": "published",
+      "bank_pool": "cat"
     },
     {
       "code": "CASE-OB-Q3",
@@ -428,7 +431,8 @@
           "educational_objective": "高频提醒：硫酸镁用于预防子痫抽搐，不是主要降压药（降压首选拉贝洛尔、肼屈嗪或硝苯地平）！"
         }
       },
-      "status": "published"
+      "status": "published",
+      "bank_pool": "cat"
     },
     {
       "code": "CASE-OB-Q4",
@@ -526,7 +530,8 @@
           "educational_objective": "镁中毒口诀 BURP：血压降、尿量 <30、反射无、呼吸 <12；解毒药=葡萄糖酸钙；高血压产后出血禁 Methergine！"
         }
       },
-      "status": "published"
+      "status": "published",
+      "bank_pool": "cat"
     },
     {
       "code": "CASE-OB-Q5",
@@ -648,7 +653,8 @@
           "educational_objective": "使用硫酸镁期间床旁必须常备 10% 葡萄糖酸钙（1 g/10 mL），静脉慢推 3-5 分钟防心动过缓/心律失常！"
         }
       },
-      "status": "published"
+      "status": "published",
+      "bank_pool": "cat"
     },
     {
       "code": "CASE-OB-Q6",
@@ -737,7 +743,8 @@
           "educational_objective": "产后子痫前期/子痫可在分娩后 6 周内发生！使用硫酸镁和拉贝洛尔期间通常可以安全母乳喂养。"
         }
       },
-      "status": "published"
+      "status": "published",
+      "bank_pool": "cat"
     }
   ]
 }

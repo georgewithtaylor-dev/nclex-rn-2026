@@ -61,7 +61,8 @@
         }
       ]
     },
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   "questions": [
     {
@@ -207,7 +208,8 @@
         }
       },
       "status": "published",
-      "source_style": "qiyue_original"
+      "source_style": "qiyue_original",
+      "bank_pool": "cat"
     },
     {
       "code": "CASE-SEPSIS-Q2",
@@ -298,7 +300,8 @@
         }
       },
       "status": "published",
-      "source_style": "qiyue_original"
+      "source_style": "qiyue_original",
+      "bank_pool": "cat"
     },
     {
       "code": "CASE-SEPSIS-Q3",
@@ -399,7 +402,8 @@
         }
       },
       "status": "published",
-      "source_style": "qiyue_original"
+      "source_style": "qiyue_original",
+      "bank_pool": "cat"
     },
     {
       "code": "CASE-SEPSIS-Q4",
@@ -489,7 +493,8 @@
         }
       },
       "status": "published",
-      "source_style": "qiyue_original"
+      "source_style": "qiyue_original",
+      "bank_pool": "cat"
     },
     {
       "code": "CASE-SEPSIS-Q5",
@@ -584,7 +589,8 @@
         }
       },
       "status": "published",
-      "source_style": "qiyue_original"
+      "source_style": "qiyue_original",
+      "bank_pool": "cat"
     },
     {
       "code": "CASE-SEPSIS-Q6",
@@ -666,7 +672,8 @@
         }
       },
       "status": "published",
-      "source_style": "qiyue_original"
+      "source_style": "qiyue_original",
+      "bank_pool": "cat"
     }
   ]
 }

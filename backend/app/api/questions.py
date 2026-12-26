@@ -66,6 +66,7 @@ def export_questions_json(
                 "specialty": c.specialty,
                 "scenario_summary": c.scenario_summary,
                 "progressive_ehr_json": c.progressive_ehr_json,
+                "bank_pool": c.bank_pool,
                 "status": c.status,
             }
             for c in cases
@@ -89,6 +90,7 @@ def export_questions_json(
                 "answer_key_json": q.answer_key_json,
                 "rationale_json": q.rationale_json,
                 "source_style": q.source_style,
+                "bank_pool": q.bank_pool,
                 "status": q.status,
             }
             for q in questions
@@ -165,6 +167,7 @@ def import_questions_json(
             specialty=case_data.specialty,
             scenario_summary=case_data.scenario_summary,
             progressive_ehr_json=case_data.progressive_ehr_json,
+            bank_pool=case_data.bank_pool,
             status=case_data.status,
             created_by=teacher.id,
         )
@@ -216,6 +219,7 @@ def import_questions_json(
                 answer_key_json=q_data.answer_key_json,
                 rationale_json=q_data.rationale_json,
                 source_style=q_data.source_style,
+                bank_pool=q_data.bank_pool,
                 status=q_data.status,
                 created_by=teacher.id,
             )
@@ -237,6 +241,7 @@ def list_questions(
     db: Annotated[Session, Depends(get_db)],
     client_needs_code: str | None = Query(default=None),
     item_type: str | None = Query(default=None),
+    bank_pool: str | None = Query(default=None),
     status_filter: str | None = Query(default=None, alias="status"),
     keyword: str | None = Query(default=None),
 ) -> list[dict[str, Any]]:
@@ -249,6 +254,8 @@ def list_questions(
         query = query.where(Question.client_needs_code == client_needs_code)
     if item_type:
         query = query.where(Question.item_type == item_type)
+    if bank_pool in ("practice", "cat"):
+        query = query.where(Question.bank_pool == bank_pool)
     if keyword and keyword.strip():
         kw = f"%{keyword.strip()}%"
         query = query.where(
@@ -307,6 +314,7 @@ def create_question(
         answer_key_json=req.answer_key_json,
         rationale_json=req.rationale_json,
         source_style=req.source_style,
+        bank_pool=req.bank_pool,
         status=req.status,
         created_by=teacher.id,
     )
@@ -394,6 +402,7 @@ def create_case_study(
         specialty=req.specialty,
         scenario_summary=req.scenario_summary,
         progressive_ehr_json=req.progressive_ehr_json,
+        bank_pool=req.bank_pool,
         status=req.status,
         created_by=teacher.id,
     )

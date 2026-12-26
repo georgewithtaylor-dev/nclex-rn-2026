@@ -77,7 +77,8 @@
         }
       ]
     },
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   },
   "questions": [
     {
@@ -221,7 +222,8 @@
           "educational_objective": "戒断五信号：抖、汗、快（心率）、焦、高（血压）；癫痫 12-48h，震颤谵妄（DTs）48-96h！"
         }
       },
-      "status": "published"
+      "status": "published",
+      "bank_pool": "practice"
     },
     {
       "code": "CASE-PSYCH-Q2",
@@ -326,7 +328,8 @@
           "educational_objective": "Wernicke 三联征：糊（意识）、晃（共济失调）、眼（眼肌麻痹/眼震），快补静脉 B1！"
         }
       },
-      "status": "published"
+      "status": "published",
+      "bank_pool": "practice"
     },
     {
       "code": "CASE-PSYCH-Q3",
@@ -428,7 +431,8 @@
           "educational_objective": "DTs 安全包：吸痰吸氧在床旁、护垫床档、低床地垫、1:1 观察！忌单用氟哌啶醇（降癫痫阈值）！"
         }
       },
-      "status": "published"
+      "status": "published",
+      "bank_pool": "practice"
     },
     {
       "code": "CASE-PSYCH-Q4",
@@ -517,7 +521,8 @@
           "educational_objective": "戒断环境口诀：暗、静、单间、轻语、1:1 陪护、护隐私（忌强光噪音和歧视）！"
         }
       },
-      "status": "published"
+      "status": "published",
+      "bank_pool": "practice"
     },
     {
       "code": "CASE-PSYCH-Q5",
@@ -634,7 +639,8 @@
           "educational_objective": "护肝苯二氮卓记 LOT（劳拉西泮、奥沙西泮、替马西泮）；先补 B1 再输糖，防爆 Wernicke 脑病！"
         }
       },
-      "status": "published"
+      "status": "published",
+      "bank_pool": "practice"
     },
     {
       "code": "CASE-PSYCH-Q6",
@@ -706,7 +712,8 @@
           "educational_objective": "2026 新大纲无偏见护理：物质使用障碍是医学疾病——共情倾听、拒绝污名、无缝衔接多学科康复团队！"
         }
       },
-      "status": "published"
+      "status": "published",
+      "bank_pool": "practice"
     }
   ]
 }

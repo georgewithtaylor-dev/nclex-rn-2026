@@ -7,8 +7,17 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.core.blueprint_2026 import CJMM_STEPS, CLIENT_NEEDS_CATEGORIES, ITEM_TYPE_MAP
-from app.engines.cat_engine import PASSING_LOGIT
-from app.models.models import BookmarkRecord, CaseStudy, ExamItem, ExamSession, MistakeRecord, Question, User
+from app.engines.cat_engine import PASSING_LOGIT, compute_likelihood_level
+from app.models.models import (
+    BookmarkRecord,
+    CaseStudy,
+    ExamItem,
+    ExamSession,
+    MistakeRecord,
+    Question,
+    User,
+    VocabularyRecord,
+)
 from app.services.exam_service import _merge_ehr_tabs
 
 _STOP_REASON_ZH = {
@@ -26,6 +35,7 @@ _READINESS_ZH = {
     "high": "较高通过把握（High）",
     "borderline": "临界水平（Borderline）",
     "low": "把握偏低（Low）",
+    "practice": "日常练习（不评判通过）",
     "pending": "待评估",
 }
 
@@ -45,9 +55,22 @@ def build_exam_report(db: Session, session: ExamSession) -> dict[str, Any]:
     scored = [i for i in answered if not i.is_pretest]
     total_earned = sum(float(i.earned_score or 0.0) for i in scored)
     total_possible = sum(int(i.max_score or 1) for i in scored)
+    fully_correct_count = sum(1 for i in scored if i.is_fully_correct)
     accuracy = round(total_earned / total_possible, 4) if total_possible > 0 else 0.0
     total_time = sum(int(i.time_spent_seconds or 0) for i in answered)
     avg_time = round(total_time / len(answered), 1) if answered else 0.0
+
+    is_practice = session.mode == "tutor"
+    pass_prob = 0.0 if is_practice else round(float(session.passing_probability or 0.0), 4)
+    likelihood_level = (
+        "practice"
+        if is_practice
+        else (
+            session.readiness_level
+            if session.readiness_level in ("very_high", "high", "borderline", "low")
+            else compute_likelihood_level(session.current_theta, session.current_se, pass_prob)
+        )
+    )
 
     # 能力变化曲线
     curve = []
@@ -161,9 +184,14 @@ def build_exam_report(db: Session, session: ExamSession) -> dict[str, Any]:
             "scored_answered": session.scored_answered,
             "current_theta": round(session.current_theta, 3),
             "current_se": round(session.current_se, 3),
+            "passing_probability": pass_prob,
             "passing_result": session.passing_result,
-            "readiness_level": session.readiness_level,
-            "readiness_label_zh": _READINESS_ZH.get(session.readiness_level, session.readiness_level),
+            "readiness_level": likelihood_level,
+            "readiness_label_zh": _READINESS_ZH.get(likelihood_level, likelihood_level),
+            "likelihood_level": likelihood_level,
+            "likelihood_label_zh": _READINESS_ZH.get(likelihood_level, likelihood_level),
+            "fully_correct_count": fully_correct_count,
+            "item_count": len(scored),
             "stop_reason": session.stop_reason,
             "stop_reason_zh": _STOP_REASON_ZH.get(session.stop_reason or "", session.stop_reason or ""),
             "elapsed_seconds": session.elapsed_seconds,
@@ -248,8 +276,27 @@ def build_student_overview(db: Session, user: User) -> dict[str, Any]:
     published_count = db.scalar(
         select(func.count(Question.id)).where(Question.status == "published")
     ) or 0
+    practice_bank_total = db.scalar(
+        select(func.count(Question.id)).where(
+            Question.status == "published", Question.bank_pool == "practice"
+        )
+    ) or 0
+    cat_bank_total = db.scalar(
+        select(func.count(Question.id)).where(
+            Question.status == "published", Question.bank_pool == "cat"
+        )
+    ) or 0
     case_study_count = db.scalar(
         select(func.count(CaseStudy.id)).where(CaseStudy.status == "published")
+    ) or 0
+    vocabulary_count = db.scalar(
+        select(func.count(VocabularyRecord.id)).where(VocabularyRecord.user_id == user.id)
+    ) or 0
+    unmastered_vocabulary = db.scalar(
+        select(func.count(VocabularyRecord.id)).where(
+            VocabularyRecord.user_id == user.id,
+            VocabularyRecord.is_mastered.is_(False),
+        )
     ) or 0
     specialties = sorted(
         {
@@ -261,16 +308,62 @@ def build_student_overview(db: Session, user: User) -> dict[str, Any]:
         }
     )
 
+    practice_answered = [i for i in answered_items if i.session.mode == "tutor"]
+    practice_unique_ids = {
+        i.question_id for i in practice_answered if (i.question.bank_pool or "practice") == "practice"
+    }
+    practice_total_answered = len(practice_answered)
+    practice_fully_correct_count = sum(1 for i in practice_answered if i.is_fully_correct)
+    practice_coverage_rate = (
+        round(len(practice_unique_ids) / practice_bank_total, 4) if practice_bank_total > 0 else 0.0
+    )
+    practice_accuracy = (
+        round(practice_fully_correct_count / practice_total_answered, 4)
+        if practice_total_answered > 0
+        else 0.0
+    )
+
+    cat_completed = [s for s in completed if s.mode != "tutor" and s.scored_answered > 0]
+    avg_cat_pass_prob: float | None = (
+        round(sum(float(s.passing_probability or 0.0) for s in cat_completed) / len(cat_completed), 4)
+        if cat_completed
+        else None
+    )
+    if avg_cat_pass_prob is None:
+        avg_cat_likelihood = "pending"
+    elif avg_cat_pass_prob >= 0.85:
+        avg_cat_likelihood = "very_high"
+    elif avg_cat_pass_prob >= 0.65:
+        avg_cat_likelihood = "high"
+    elif avg_cat_pass_prob < 0.40:
+        avg_cat_likelihood = "low"
+    else:
+        avg_cat_likelihood = "borderline"
+
+    latest_cat = cat_completed[0] if cat_completed else None
     latest_completed = completed[0] if completed else None
     return {
         "total_questions_answered": len(answered_items),
         "total_sessions_completed": len(completed),
         "overall_accuracy": overall_accuracy,
-        "latest_theta": round(latest_completed.current_theta, 3) if latest_completed else 0.0,
-        "latest_readiness": latest_completed.readiness_level if latest_completed else "pending",
+        "latest_theta": round(latest_cat.current_theta, 3) if latest_cat else (round(latest_completed.current_theta, 3) if latest_completed else 0.0),
+        "latest_readiness": latest_cat.readiness_level if latest_cat else "pending",
         "latest_readiness_zh": _READINESS_ZH.get(
-            latest_completed.readiness_level if latest_completed else "pending", "待评估"
+            latest_cat.readiness_level if latest_cat else "pending", "待评估"
         ),
+        "practice_bank_total": int(practice_bank_total),
+        "cat_bank_total": int(cat_bank_total),
+        "practice_unique_answered": len(practice_unique_ids),
+        "practice_total_answered": practice_total_answered,
+        "practice_fully_correct_count": practice_fully_correct_count,
+        "practice_coverage_rate": practice_coverage_rate,
+        "practice_accuracy": practice_accuracy,
+        "cat_completed_count": len(cat_completed),
+        "avg_cat_pass_probability": avg_cat_pass_prob,
+        "avg_cat_likelihood": avg_cat_likelihood,
+        "avg_cat_likelihood_zh": _READINESS_ZH.get(avg_cat_likelihood, "待评估"),
+        "vocabulary_count": int(vocabulary_count),
+        "unmastered_vocabulary": int(unmastered_vocabulary),
         "unmastered_mistakes": int(unmastered_mistakes),
         "total_mistakes": int(total_mistakes),
         "mastered_mistakes": int(mastered_mistakes),
@@ -301,6 +394,9 @@ def build_teacher_overview(db: Session) -> dict[str, Any]:
                 cn_counts[q.client_needs_code]["published"] += 1
         type_counts[q.item_type] += 1
 
+    practice_question_count = sum(1 for q in all_questions if (q.bank_pool or "practice") == "practice")
+    cat_question_count = sum(1 for q in all_questions if (q.bank_pool or "practice") == "cat")
+
     completed_sessions = list(
         db.scalars(
             select(ExamSession)
@@ -308,8 +404,9 @@ def build_teacher_overview(db: Session) -> dict[str, Any]:
             .order_by(ExamSession.completed_at.desc())
         ).all()
     )
-    pass_count = sum(1 for s in completed_sessions if s.passing_result == "pass")
-    pass_rate = round(pass_count / len(completed_sessions), 4) if completed_sessions else 0.0
+    eval_sessions = [s for s in completed_sessions if s.mode != "tutor"]
+    pass_count = sum(1 for s in eval_sessions if s.passing_result == "pass")
+    pass_rate = round(pass_count / len(eval_sessions), 4) if eval_sessions else 0.0
 
     # 按子类与 CJMM 6 步统计全班答题正确率找薄弱点
     all_answered = list(
@@ -416,12 +513,14 @@ def build_teacher_overview(db: Session) -> dict[str, Any]:
             },
         )
         cm["student_count"] += 1
-        cm["completed_sessions"] += len(stu_sessions)
-        cm["pass_sessions"] += sum(1 for s in stu_sessions if s.passing_result == "pass")
+        eval_stu_sessions = [s for s in stu_sessions if s.mode != "tutor"]
+        cm["completed_sessions"] += len(eval_stu_sessions)
+        cm["pass_sessions"] += sum(1 for s in eval_stu_sessions if s.passing_result == "pass")
         cm["earned"] += earned
         cm["possible"] += possible
-        if latest is not None:
-            cm["theta_sum"] += latest.current_theta
+        latest_eval = eval_stu_sessions[0] if eval_stu_sessions else None
+        if latest_eval is not None:
+            cm["theta_sum"] += latest_eval.current_theta
             cm["theta_count"] += 1
 
     cohort_comparison = [
@@ -443,9 +542,12 @@ def build_teacher_overview(db: Session) -> dict[str, Any]:
     return {
         "student_count": len(students),
         "question_total": len(all_questions),
+        "practice_question_count": practice_question_count,
+        "cat_question_count": cat_question_count,
         "case_study_total": int(case_study_total),
         "question_status_counts": status_counts,
         "completed_session_count": len(completed_sessions),
+        "eval_session_count": len(eval_sessions),
         "class_pass_rate": pass_rate,
         "client_needs_coverage": coverage,
         "cjmm_class_breakdown": cjmm_class_breakdown,

@@ -79,6 +79,13 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                       <Bookmark className="w-4 h-4" />
                       {lang === 'zh' ? '收藏本' : 'Bookmarks'}
                     </Link>
+                    <Link
+                      to="/vocabulary"
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded bg-white/15 hover:bg-white/25 transition"
+                    >
+                      <BookA className="w-4 h-4" />
+                      {lang === 'zh' ? '单词本' : 'Vocabulary'}
+                    </Link>
                   </>
                 )}
               </nav>

@@ -65,7 +65,8 @@
       }
     },
     "status": "published",
-    "source_style": "qiyue_original"
+    "source_style": "qiyue_original",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-HPM-002",
@@ -133,7 +134,8 @@
         "educational_objective": "Naegele 预产期口诀：末次月经第 1 天，月减 3、日加 7、年加 1（注意 1–3 月不用加年）。"
       }
     },
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-HPM-003",
@@ -220,7 +222,8 @@
         "educational_objective": "产科必报危急信号：出血、破水、胎动少（<10 次/2 小时）、剧烈头痛伴视力改变或右上腹痛。"
       }
     },
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-HPM-004",
@@ -275,7 +278,8 @@
         "educational_objective": "儿科每日维持液量 100-50-20 法则：前 10 kg×100，次 10 kg×50，>20 kg 部分×20。"
       }
     },
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-HPM-005",
@@ -369,7 +373,8 @@
         "educational_objective": "APGAR 易错点：肢端发绀 = 1 分，心率 < 100 = 1 分，打喷嚏/缩脚/大哭 = 2 分！"
       }
     },
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-HPM-006",
@@ -437,7 +442,8 @@
         "educational_objective": "新生儿两宝：维 K 打股外侧肌（防出血症）；红霉素涂下结膜囊（防眼炎，别洗掉）。"
       }
     },
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-HPM-007",
@@ -507,7 +513,8 @@
         "educational_objective": "新生儿低血糖口诀：清醒能吸马上喂，30–60 分钟再复测；冷应激耗糖，严禁先洗澡！"
       }
     },
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-HPM-008",
@@ -592,7 +599,8 @@
         "educational_objective": "12 月龄速记：体重达出生 3 倍、扶站挪步、钳状捏抓、特指叫爸妈、信任感建立。"
       }
     },
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-HPM-009",
@@ -662,7 +670,8 @@
         "educational_objective": "疫苗高频考点：川崎病大剂量 IVIG 后等 11 个月才能打 MMR/水痘！轻微感冒、鸡蛋过敏、家有孕妇照打不误。"
       }
     },
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-HPM-010",
@@ -730,7 +739,8 @@
         "educational_objective": "学龄前必考点：魔术思维会以为生病打针是“惩罚”！切记澄清不是他的错 + 简单二选一。"
       }
     },
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-HPM-011",
@@ -848,7 +858,8 @@
         "educational_objective": "最新三癌筛查口诀（一般风险）：21 宫颈 3 年 Pap，40 乳腺 2 年钼靶，45 肠癌 10 年镜！"
       }
     },
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-HPM-012",
@@ -933,7 +944,8 @@
         "educational_objective": "戒烟药高频陷阱：尼古丁口香糖要“嚼-停”且避开酸性饮料；贴片要轮换部位、绝不能边贴边抽！"
       }
     },
-    "status": "published"
+    "status": "published",
+    "bank_pool": "cat"
   },
   {
     "code": "Q-HPM-013",
@@ -1003,7 +1015,8 @@
         "educational_objective": "老年高频考点：急性意识模糊 = 谵妄（急查尿路感染/缺氧/药物/电解质），绝不是正常衰老！"
       }
     },
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   },
   {
     "code": "Q-HPM-014",
@@ -1071,6 +1084,7 @@
         "educational_objective": "孕前铁律：异维 A 酸强致畸（停药≥1 个月再备孕）；叶酸 400–800 mcg 必须在怀孕前吃上！"
       }
     },
-    "status": "published"
+    "status": "published",
+    "bank_pool": "practice"
   }
 ]

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { BookA, Loader2, Search, Volume2, X } from 'lucide-react';
+import { BookA, BookmarkCheck, BookmarkPlus, Loader2, Search, Volume2, X } from 'lucide-react';
 import {
   getSearchHistory,
   lookupWord,
@@ -7,6 +7,12 @@ import {
   suggestLocalTerms,
   type LookupResult,
 } from '../utils/dictionary';
+import {
+  VOCAB_UPDATED_EVENT,
+  loadVocabularyKeys,
+  removeVocabularyByWord,
+  saveVocabularyWord,
+} from '../utils/vocabularyStore';
 
 interface DictionaryModalProps {
   open: boolean;
@@ -19,14 +25,52 @@ export const DictionaryModal: React.FC<DictionaryModalProps> = ({ open, onClose,
   const [result, setResult] = useState<LookupResult | null>(null);
   const [loading, setLoading] = useState(false);
   const [history, setHistory] = useState<string[]>([]);
+  const [savedKeys, setSavedKeys] = useState<Set<string>>(new Set());
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     if (open) {
       setHistory(getSearchHistory());
+      loadVocabularyKeys(true).then((keys) => setSavedKeys(new Set(keys)));
     }
   }, [open]);
 
+  useEffect(() => {
+    const syncKeys = () => {
+      loadVocabularyKeys(true).then((keys) => setSavedKeys(new Set(keys)));
+    };
+    window.addEventListener(VOCAB_UPDATED_EVENT, syncKeys);
+    return () => window.removeEventListener(VOCAB_UPDATED_EVENT, syncKeys);
+  }, []);
+
   if (!open) return null;
+
+  const currentSaved = result ? savedKeys.has(result.query.toLowerCase()) : false;
+
+  const handleToggleSave = async () => {
+    if (!result || saving) return;
+    setSaving(true);
+    try {
+      if (currentSaved) {
+        await removeVocabularyByWord(result.query);
+        setSavedKeys((prev) => {
+          const next = new Set(prev);
+          next.delete(result.query.toLowerCase());
+          return next;
+        });
+      } else {
+        await saveVocabularyWord({
+          word: result.query,
+          phonetic: result.phonetic || '',
+          zh_meaning: result.source !== 'error' ? result.zh : '',
+          en_definition: result.enDefinition || '',
+        });
+        setSavedKeys((prev) => new Set(prev).add(result.query.toLowerCase()));
+      }
+    } finally {
+      setSaving(false);
+    }
+  };
 
   const suggestions = input.trim().length >= 2 ? suggestLocalTerms(input, 6) : [];
 
@@ -100,14 +144,39 @@ export const DictionaryModal: React.FC<DictionaryModalProps> = ({ open, onClose,
           <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5">
             <div className="flex items-center justify-between gap-2">
               <div className="font-bold text-slate-900 text-sm break-words">{result.query}</div>
-              <button
-                type="button"
-                onClick={() => speakEnglish(result.query)}
-                className="p-1 rounded hover:bg-slate-200 text-[#005A9C] shrink-0 cursor-pointer"
-                title="Pronounce"
-              >
-                <Volume2 className="w-4 h-4" />
-              </button>
+              <div className="flex items-center gap-1 shrink-0">
+                <button
+                  type="button"
+                  onClick={handleToggleSave}
+                  disabled={saving}
+                  className={`inline-flex items-center gap-1 px-2 py-1 rounded text-xs font-medium cursor-pointer transition ${
+                    currentSaved
+                      ? 'bg-amber-100 text-amber-800 hover:bg-amber-200'
+                      : 'bg-blue-50 text-[#005A9C] hover:bg-blue-100'
+                  }`}
+                  title={lang === 'zh' ? '加入单词本' : 'Save to Vocabulary Book'}
+                >
+                  {currentSaved ? (
+                    <>
+                      <BookmarkCheck className="w-3.5 h-3.5" />
+                      {lang === 'zh' ? '已收藏' : 'Saved'}
+                    </>
+                  ) : (
+                    <>
+                      <BookmarkPlus className="w-3.5 h-3.5" />
+                      {lang === 'zh' ? '收藏' : 'Save'}
+                    </>
+                  )}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => speakEnglish(result.query)}
+                  className="p-1 rounded hover:bg-slate-200 text-[#005A9C] shrink-0 cursor-pointer"
+                  title="Pronounce"
+                >
+                  <Volume2 className="w-4 h-4" />
+                </button>
+              </div>
             </div>
             {result.phonetic && <div className="text-xs font-mono text-slate-500">{result.phonetic}</div>}
             <div className={`text-sm font-medium ${result.source === 'error' ? 'text-rose-600' : 'text-[#003e6b]'}`}>
