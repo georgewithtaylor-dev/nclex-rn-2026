@@ -42,11 +42,6 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
     const selectedId = value?.selected_id ?? '';
     return (
       <div className="space-y-2.5">
-        {!disabled && (
-          <p className="text-[11px] text-slate-500">
-            Tip: Right-click an option to cross it out (strikethrough).
-          </p>
-        )}
         {options.map((opt) => {
           const checked = selectedId === opt.id;
           const struck = struckIds.includes(opt.id);
@@ -104,11 +99,6 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
 
     return (
       <div className="space-y-2.5">
-        {!disabled && (
-          <p className="text-[11px] text-slate-500">
-            Tip: Right-click an option to cross it out (strikethrough).
-          </p>
-        )}
         {typeof selectCount === 'number' && (
           <p className="text-xs font-medium text-[#005A9C] bg-blue-50 border border-blue-100 px-3 py-1.5 rounded">
             Selected {selectedIds.length} / {selectCount} required options.
@@ -171,9 +161,6 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
 
     return (
       <div className="space-y-2">
-        <p className="text-xs text-slate-600 mb-2">
-          Use the Up / Down arrows to arrange items from FIRST (1) to LAST ({currentOrder.length}).
-        </p>
         {currentOrder.map((id, idx) => (
           <div
             key={id}

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
+  BookA,
   Calculator,
   ChevronRight,
   Clock,
@@ -8,14 +9,18 @@ import {
   FileText,
   Flag,
   Highlighter,
+  Languages,
   LogOut,
   Pause,
   Play,
 } from 'lucide-react';
 import { apiRequest } from '../api/client';
 import { CalculatorModal } from '../components/CalculatorModal';
+import { DictionaryModal } from '../components/DictionaryModal';
+import { EhrContentRenderer } from '../components/EhrContentRenderer';
 import { QuestionRenderer } from '../components/QuestionRenderer';
 import { RationalePanel } from '../components/RationalePanel';
+import { SelectionTranslator } from '../components/SelectionTranslator';
 import type { AnswerFeedback, ExamAnswerResponse, ExamCurrentResponse } from '../types';
 
 function formatTimer(sec: number): string {
@@ -68,9 +73,11 @@ export const ExamSessionPage: React.FC = () => {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
 
-  // 真考工具状态
+  // 真考工具状态（划词翻译默认开启，与荧光笔互斥避免冲突）
   const [calcOpen, setCalcOpen] = useState(false);
+  const [dictOpen, setDictOpen] = useState(false);
   const [hlMode, setHlMode] = useState(false);
+  const [translateMode, setTranslateMode] = useState(true);
   const [paused, setPaused] = useState(false);
   const [blankConfirmOpen, setBlankConfirmOpen] = useState(false);
 
@@ -95,6 +102,22 @@ export const ExamSessionPage: React.FC = () => {
     });
   };
 
+  const toggleHighlightMode = () => {
+    setHlMode((prev) => {
+      const next = !prev;
+      if (next) setTranslateMode(false);
+      return next;
+    });
+  };
+
+  const toggleTranslateMode = () => {
+    setTranslateMode((prev) => {
+      const next = !prev;
+      if (next) setHlMode(false);
+      return next;
+    });
+  };
+
   const handleTextHighlight = () => {
     if (!hlMode) return;
     const sel = window.getSelection();
@@ -104,7 +127,6 @@ export const ExamSessionPage: React.FC = () => {
     const inEhr = ehrContentRef.current?.contains(common);
     const inStem = stemContentRef.current?.contains(common);
     if (!inEhr && !inStem) return;
-    // 跳过可计分按钮（如 NGN highlight_text token）
     const startEl = common.nodeType === Node.ELEMENT_NODE ? (common as HTMLElement) : common.parentElement;
     if (startEl?.closest('button, input, select')) return;
 
@@ -144,7 +166,7 @@ export const ExamSessionPage: React.FC = () => {
       setRemainingSec(data.remaining_seconds ?? 18000);
       itemStartTimeRef.current = Date.now();
     } catch (err: any) {
-      setError(err.message || '加载题目失败');
+      setError(err.message || 'Failed to load item');
     }
   };
 
@@ -160,7 +182,6 @@ export const ExamSessionPage: React.FC = () => {
     return () => clearInterval(timer);
   }, [paused, feedback, examState?.item?.exam_item_id]);
 
-  // 倒计时归零自动交卷
   useEffect(() => {
     if (
       remainingSec === 0 &&
@@ -215,7 +236,7 @@ export const ExamSessionPage: React.FC = () => {
         await loadCurrent();
       }
     } catch (err: any) {
-      setError(err.message || '提交答案失败');
+      setError(err.message || 'Submit failed');
     } finally {
       setSubmitting(false);
     }
@@ -239,22 +260,23 @@ export const ExamSessionPage: React.FC = () => {
   };
 
   const handleEndExam = async () => {
-    if (!window.confirm('确定提前交卷并生成考评分析报告吗？')) return;
+    if (!window.confirm('End exam now and generate your score report?')) return;
     try {
       await apiRequest(`/api/exams/${sessionId}/finish`, { method: 'POST' });
       navigate(`/report/${sessionId}`, { replace: true });
     } catch (err: any) {
-      setError(err.message || '交卷失败');
+      setError(err.message || 'Finish failed');
     }
   };
 
   const item = examState?.item;
   const ehrTabs = item?.ehr_tabs || [];
   const hasEhr = ehrTabs.length > 0;
+  const activeTab = ehrTabs[activeTabIdx];
 
   return (
     <div className="min-h-screen flex flex-col bg-[#f3f6f9]">
-      {/* Pearson VUE 仿真蓝色顶栏（100% 英文真考风格） */}
+      {/* 顶栏 */}
       <header className="bg-[#005A9C] text-white px-5 h-13 flex items-center justify-between shadow-sm">
         <div className="flex items-center gap-3 text-sm font-medium">
           <span className="font-bold tracking-wide">NCLEX-RN Examination</span>
@@ -274,7 +296,7 @@ export const ExamSessionPage: React.FC = () => {
         <div className="flex items-center gap-3 sm:gap-4 text-sm">
           <div className={`flex items-center gap-1.5 font-mono ${remainingSec <= 300 ? 'text-amber-300 font-bold' : ''}`}>
             <Clock className="w-4 h-4" />
-            <span>Time Remaining: {formatTimer(remainingSec)}</span>
+            <span>{formatTimer(remainingSec)}</span>
           </div>
           <button
             type="button"
@@ -296,12 +318,15 @@ export const ExamSessionPage: React.FC = () => {
         </div>
       </header>
 
-      {/* 二级工具栏：真考计算器 / 划词荧光笔 / 题型信息 */}
+      {/* 工具栏 */}
       <div className="bg-[#003e6b] text-blue-100 px-5 py-1.5 text-xs flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
-            onClick={() => setCalcOpen((v) => !v)}
+            onClick={() => {
+              setCalcOpen((v) => !v);
+              setDictOpen(false);
+            }}
             className={`inline-flex items-center gap-1 px-2.5 py-1 rounded transition cursor-pointer ${
               calcOpen ? 'bg-white text-[#003e6b] font-semibold' : 'bg-white/15 hover:bg-white/25 text-white'
             }`}
@@ -311,11 +336,33 @@ export const ExamSessionPage: React.FC = () => {
           </button>
           <button
             type="button"
-            onClick={() => setHlMode((v) => !v)}
+            onClick={() => {
+              setDictOpen((v) => !v);
+              setCalcOpen(false);
+            }}
+            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded transition cursor-pointer ${
+              dictOpen ? 'bg-white text-[#003e6b] font-semibold' : 'bg-white/15 hover:bg-white/25 text-white'
+            }`}
+          >
+            <BookA className="w-3.5 h-3.5" />
+            Dictionary
+          </button>
+          <button
+            type="button"
+            onClick={toggleTranslateMode}
+            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded transition cursor-pointer ${
+              translateMode ? 'bg-emerald-400 text-slate-950 font-semibold' : 'bg-white/15 hover:bg-white/25 text-white'
+            }`}
+          >
+            <Languages className="w-3.5 h-3.5" />
+            {translateMode ? 'Translate: ON' : 'Translate'}
+          </button>
+          <button
+            type="button"
+            onClick={toggleHighlightMode}
             className={`inline-flex items-center gap-1 px-2.5 py-1 rounded transition cursor-pointer ${
               hlMode ? 'bg-yellow-300 text-slate-900 font-semibold' : 'bg-white/15 hover:bg-white/25 text-white'
             }`}
-            title="Select text in the chart or question stem to highlight"
           >
             <Highlighter className="w-3.5 h-3.5" />
             {hlMode ? 'Highlight: ON' : 'Highlight'}
@@ -326,7 +373,7 @@ export const ExamSessionPage: React.FC = () => {
             className="inline-flex items-center gap-1 px-2 py-1 rounded bg-white/10 hover:bg-white/20 text-blue-100 cursor-pointer"
           >
             <Eraser className="w-3.5 h-3.5" />
-            Clear Highlights
+            Clear
           </button>
         </div>
 
@@ -336,8 +383,8 @@ export const ExamSessionPage: React.FC = () => {
               Case Study ({item.case_step}/6): {item.case_study_title}
             </span>
           )}
-          {item && <span>Type: {item.item_type.replace(/_/g, ' ')}</span>}
-          {item && <span>Max Points: {item.max_score}</span>}
+          {item && <span>{item.item_type.replace(/_/g, ' ')}</span>}
+          {item && <span>Max: {item.max_score}</span>}
           {item && (
             <span className="text-blue-200">{RULE_BADGE_EN[item.scoring_rule] || item.scoring_rule}</span>
           )}
@@ -356,9 +403,6 @@ export const ExamSessionPage: React.FC = () => {
           <div className="py-24 bg-white rounded-2xl border border-slate-300 shadow-sm max-w-xl mx-auto text-center px-6 space-y-4">
             <Pause className="w-12 h-12 text-[#005A9C] mx-auto" />
             <h2 className="text-xl font-bold text-slate-900">Examination Paused</h2>
-            <p className="text-sm text-slate-600">
-              Timer is paused and item content is hidden. Click below when you are ready to resume.
-            </p>
             <button
               type="button"
               onClick={togglePause}
@@ -369,11 +413,11 @@ export const ExamSessionPage: React.FC = () => {
             </button>
           </div>
         ) : !item ? (
-          <div className="py-20 text-center text-slate-500">Loading examination item...</div>
+          <div className="py-20 text-center text-slate-500">Loading...</div>
         ) : (
           <div className={`grid gap-5 ${hasEhr ? 'grid-cols-1 lg:grid-cols-2' : 'grid-cols-1 max-w-4xl mx-auto'}`}>
             {hasEhr && (
-              <section className="bg-white rounded-xl border border-slate-300 shadow-sm overflow-hidden flex flex-col">
+              <section className="min-w-0 bg-white rounded-xl border border-slate-300 shadow-sm overflow-hidden flex flex-col">
                 <div className="flex flex-wrap border-b border-slate-300 bg-slate-100">
                   {ehrTabs.map((tab, idx) => (
                     <button
@@ -394,16 +438,17 @@ export const ExamSessionPage: React.FC = () => {
                 <div
                   ref={ehrContentRef}
                   onMouseUp={handleTextHighlight}
-                  className={`p-5 flex-1 text-sm leading-relaxed text-slate-800 whitespace-pre-wrap font-sans ${
-                    hlMode ? 'cursor-text bg-yellow-50/20' : ''
-                  }`}
+                  className={`p-5 flex-1 overflow-x-auto ${hlMode ? 'cursor-text bg-yellow-50/20' : ''}`}
                 >
-                  {ehrTabs[activeTabIdx]?.content}
+                  <EhrContentRenderer
+                    content={activeTab?.content || ''}
+                    table={(activeTab as any)?.table}
+                  />
                 </div>
               </section>
             )}
 
-            <section className="flex flex-col">
+            <section className="min-w-0 flex flex-col">
               <div className="bg-white rounded-xl border border-slate-300 shadow-sm p-6 flex-1">
                 <div
                   ref={stemContentRef}
@@ -440,36 +485,34 @@ export const ExamSessionPage: React.FC = () => {
       </main>
 
       <CalculatorModal open={calcOpen} onClose={() => setCalcOpen(false)} />
+      <DictionaryModal open={dictOpen} onClose={() => setDictOpen(false)} lang="en" />
+      <SelectionTranslator enabled={translateMode && !paused} />
 
-      {/* 空答案防误触弹窗 */}
       {blankConfirmOpen && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
           <div className="bg-white rounded-xl max-w-md w-full p-6 shadow-2xl space-y-4">
-            <h3 className="text-base font-bold text-slate-900">Unanswered Item Warning</h3>
-            <p className="text-sm text-slate-600">
-              You have not entered or selected an answer for this item. Once submitted, you cannot return. Are you sure you want to continue?
-            </p>
+            <h3 className="text-base font-bold text-slate-900">Unanswered Item</h3>
+            <p className="text-sm text-slate-600">Submit without an answer?</p>
             <div className="flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setBlankConfirmOpen(false)}
                 className="px-4 py-2 rounded-lg border border-slate-300 text-sm font-medium cursor-pointer"
               >
-                Return to Item
+                Cancel
               </button>
               <button
                 type="button"
                 onClick={performSubmitAnswer}
                 className="px-4 py-2 rounded-lg bg-[#005A9C] text-white text-sm font-semibold cursor-pointer"
               >
-                Submit Blank
+                Submit
               </button>
             </div>
           </div>
         </div>
       )}
 
-      {/* 底部考试控制栏 */}
       <footer className="bg-[#005A9C] text-white px-6 py-3 flex items-center justify-between shadow-inner">
         <button
           type="button"
@@ -486,7 +529,7 @@ export const ExamSessionPage: React.FC = () => {
             onClick={handleNextAfterTutor}
             className="inline-flex items-center gap-1.5 px-6 py-2 rounded bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold shadow cursor-pointer"
           >
-            {sessionCompletedAfterSubmit ? 'View Score Report' : 'Next'}
+            {sessionCompletedAfterSubmit ? 'View Report' : 'Next'}
             <ChevronRight className="w-4 h-4" />
           </button>
         ) : (

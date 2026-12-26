@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter, HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { IS_STATIC_MODE } from './api/client';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { LanguageProvider } from './context/LanguageContext';
 import { LoginPage } from './pages/LoginPage';
 import { StudentDashboard } from './pages/StudentDashboard';
 import { TeacherDashboard } from './pages/TeacherDashboard';
@@ -38,8 +39,9 @@ export const App: React.FC = () => {
   const Router = IS_STATIC_MODE ? HashRouter : BrowserRouter;
   return (
     <AuthProvider>
-      <Router>
-        <Routes>
+      <LanguageProvider>
+        <Router>
+          <Routes>
           <Route path="/login" element={<LoginPage />} />
           <Route
             path="/student"
@@ -74,8 +76,9 @@ export const App: React.FC = () => {
             }
           />
           <Route path="*" element={<RootRedirect />} />
-        </Routes>
-      </Router>
+          </Routes>
+        </Router>
+      </LanguageProvider>
     </AuthProvider>
   );
 };

@@ -1,0 +1,128 @@
+import React, { useEffect, useState } from 'react';
+import { Loader2, Volume2, X } from 'lucide-react';
+import { lookupWord, normalizeQuery, speakEnglish, type LookupResult } from '../utils/dictionary';
+
+interface SelectionTranslatorProps {
+  enabled: boolean;
+}
+
+interface PopupState {
+  x: number;
+  y: number;
+  text: string;
+  loading: boolean;
+  result: LookupResult | null;
+}
+
+/**
+ * 划词翻译浮窗：在页面选中任意英文单词或短语时弹出中文医学释义与发音按钮。
+ */
+export const SelectionTranslator: React.FC<SelectionTranslatorProps> = ({ enabled }) => {
+  const [popup, setPopup] = useState<PopupState | null>(null);
+
+  useEffect(() => {
+    if (!enabled) {
+      setPopup(null);
+      return;
+    }
+
+    const handleMouseUp = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target?.closest('[data-dict-popup="true"]')) return;
+      if (target?.closest('input, textarea, select')) return;
+
+      // 延时一帧确保选区状态更新
+      window.setTimeout(async () => {
+        const sel = window.getSelection();
+        const raw = sel ? sel.toString() : '';
+        const cleaned = normalizeQuery(raw);
+        if (!cleaned || cleaned.length < 2 || cleaned.length > 160) {
+          return;
+        }
+        // 仅翻译包含英文字母的文本
+        if (!/[A-Za-z]/.test(cleaned)) return;
+
+        let rect: DOMRect | null = null;
+        if (sel && sel.rangeCount > 0) {
+          rect = sel.getRangeAt(0).getBoundingClientRect();
+        }
+        const rawX = rect ? rect.left + rect.width / 2 : e.clientX;
+        const rawY = rect ? rect.bottom + 8 : e.clientY + 12;
+        const x = Math.max(16, Math.min(window.innerWidth - 300, rawX - 130));
+        const y = Math.max(16, Math.min(window.innerHeight - 160, rawY));
+
+        setPopup({ x, y, text: cleaned, loading: true, result: null });
+        const res = await lookupWord(cleaned);
+        setPopup((cur) =>
+          cur && cur.text === cleaned ? { ...cur, loading: false, result: res } : cur
+        );
+      }, 10);
+    };
+
+    const handleMouseDown = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (!target?.closest('[data-dict-popup="true"]')) {
+        setPopup(null);
+      }
+    };
+
+    document.addEventListener('mouseup', handleMouseUp);
+    document.addEventListener('mousedown', handleMouseDown);
+    return () => {
+      document.removeEventListener('mouseup', handleMouseUp);
+      document.removeEventListener('mousedown', handleMouseDown);
+    };
+  }, [enabled]);
+
+  if (!enabled || !popup) return null;
+
+  return (
+    <div
+      data-dict-popup="true"
+      style={{ left: popup.x, top: popup.y }}
+      className="fixed z-50 w-72 rounded-xl border border-[#005A9C]/30 bg-white shadow-2xl p-3 text-sm no-print"
+    >
+      <div className="flex items-start justify-between gap-2 mb-1">
+        <div className="font-bold text-slate-900 break-words leading-snug">{popup.text}</div>
+        <div className="flex items-center gap-1 shrink-0">
+          <button
+            type="button"
+            onClick={() => speakEnglish(popup.text)}
+            className="p-1 rounded hover:bg-blue-50 text-[#005A9C] cursor-pointer"
+            title="Pronounce"
+          >
+            <Volume2 className="w-3.5 h-3.5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setPopup(null)}
+            className="p-1 rounded hover:bg-slate-100 text-slate-500 cursor-pointer"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      </div>
+
+      {popup.loading ? (
+        <div className="flex items-center gap-1.5 text-xs text-slate-500 py-1">
+          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+          Translating...
+        </div>
+      ) : popup.result ? (
+        <div className="space-y-1">
+          {popup.result.phonetic && (
+            <div className="text-[11px] font-mono text-slate-500">{popup.result.phonetic}</div>
+          )}
+          <div className={`text-sm font-medium ${popup.result.source === 'error' ? 'text-rose-600' : 'text-[#003e6b]'}`}>
+            {popup.result.zh}
+          </div>
+          {popup.result.enDefinition && (
+            <div className="text-xs text-slate-600 pt-1 border-t border-slate-100 leading-snug">
+              {popup.result.enDefinition}
+            </div>
+          )}
+        </div>
+      ) : null}
+    </div>
+  );
+};

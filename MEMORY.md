@@ -22,6 +22,8 @@
 - 2026 新标签：`infection_prevention` 19、`unbiased_care` 10、`dignity_privacy` 16、`clinical_trend` 21、`multi_client_prioritization` 5
 
 ## 5. 验证记录、在线地址与默认配置
+- **品牌名称**：`启悦国际NCLEX-RN 考试模拟题库与CAT考评系统`（EN：`Qiyue International NCLEX-RN Exam QBank & CAT Assessment System`）
+- **界面优化（2026-12-26）**：学员端默认全英文并支持顶栏一键切换 `中文 / EN`；清理全部解释性文字与商业品牌字样；`日常练习专区` + `按考试大纲test plan子类筛选`；新增 `EhrContentRenderer` 自动将电子病历管道符趋势/体征渲染为可横向滚动 HTML `<table>`（含 10 列 `CASE-CHF-04`）；新增 **630 词条**护理医学词库 + MyMemory 在线兜底 + `dictionaryapi.dev` 音标 + `speechSynthesis` 发音 + `DictionaryModal` + 默认开启的 `SelectionTranslator` 划词翻译浮窗。
 - **GitHub 仓库**：`https://github.com/georgewithtaylor-dev/nclex-rn-2026`（公开仓库，`master` 分支源码，`gh-pages` 分支静态发布）
 - **公开网页体验版**：`https://georgewithtaylor-dev.github.io/nclex-rn-2026/`（`VITE_STATIC_MODE=true` 浏览器端内置引擎 + `HashRouter`，含 180 题/5 病例/CAT/双语解析/JSON 导入导出，数据存于浏览器 `localStorage`；含 `Dockerfile` 与 `render.yaml` 供日后上云共享数据库）
 - 后端全量测试：`uv run --directory backend pytest -v` → **23 passed**（含 180 题全量评分回环与强/弱/临界全长 CAT 仿真）

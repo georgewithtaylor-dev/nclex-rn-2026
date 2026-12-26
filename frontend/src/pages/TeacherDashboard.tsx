@@ -295,12 +295,7 @@ export const TeacherDashboard: React.FC = () => {
     <Layout>
       <div className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <h1 className="text-2xl font-bold text-slate-900">老师教研管理后台</h1>
-            <p className="text-sm text-slate-600 mt-1">
-              2026 年 4 月大纲题库管理、可视化编题、Excel/JSON 批量导入导出、班级对比与学情追踪。
-            </p>
-          </div>
+          <h1 className="text-2xl font-bold text-slate-900">老师教研管理后台</h1>
           <div className="flex flex-wrap gap-2">
             <button
               onClick={() => {
@@ -444,7 +439,7 @@ export const TeacherDashboard: React.FC = () => {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
               <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
                 <h2 className="text-base font-bold text-slate-900 mb-3">
-                  2026 大纲 8 子类发布量 vs 官方目标配比
+                  8 子类发布量 vs 目标配比
                 </h2>
                 <div className="h-64 w-full">
                   <ResponsiveContainer width="100%" height="100%">
@@ -518,7 +513,7 @@ export const TeacherDashboard: React.FC = () => {
 
             <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm overflow-x-auto">
               <h2 className="text-base font-bold text-slate-900 mb-3">
-                2026 年 4 月大纲 8 大子类题库覆盖明细
+                8 大子类题库覆盖明细
               </h2>
               <table className="w-full text-sm text-left border-collapse">
                 <thead>
@@ -562,7 +557,7 @@ export const TeacherDashboard: React.FC = () => {
                 onChange={(e) => setFilterCN(e.target.value)}
                 className="px-3 py-1.5 rounded-lg border border-slate-300 text-sm"
               >
-                <option value="">全部 2026 子类</option>
+                <option value="">全部子类</option>
                 {blueprint?.client_needs.map((c) => (
                   <option key={c.code} value={c.code}>{c.name_zh}</option>
                 ))}
@@ -876,9 +871,6 @@ export const TeacherDashboard: React.FC = () => {
               <h3 className="text-lg font-bold text-slate-900">批量导入题库 JSON</h3>
               <button onClick={() => setImportOpen(false)} className="cursor-pointer"><X className="w-5 h-5" /></button>
             </div>
-            <p className="text-xs text-slate-600">
-              粘贴符合 2026 大纲规范的 JSON（可先点击右上角“导出 JSON”参考标准字段格式）。
-            </p>
             <textarea
               value={importText}
               onChange={(e) => setImportText(e.target.value)}

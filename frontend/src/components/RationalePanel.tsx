@@ -12,10 +12,10 @@ interface RationalePanelProps {
 }
 
 const RULE_LABEL: Record<string, string> = {
-  dichotomous: '0/1 记分制',
-  plus_minus: '+/- 加减分制（最低 0 分）',
-  zero_one_partial: '0/1 部分给分制（不倒扣）',
-  rationale_dyad_triad: '关联给分制（Dyad/Triad）',
+  dichotomous: '0/1',
+  plus_minus: '+/-',
+  zero_one_partial: '0/1 Partial',
+  rationale_dyad_triad: 'Rationale',
 };
 
 export const RationalePanel: React.FC<RationalePanelProps> = ({
@@ -75,7 +75,7 @@ export const RationalePanel: React.FC<RationalePanelProps> = ({
           <div>
             <div className="flex items-center gap-1.5 font-semibold text-[#005A9C] mb-1.5">
               <BookText className="w-4 h-4" />
-              {lang === 'zh' ? '深度解析（UWorld 风格）' : 'Clinical Rationale (UWorld Style)'}
+              {lang === 'zh' ? '临床解析' : 'Clinical Rationale'}
             </div>
             <p className="text-slate-700 bg-blue-50/60 border border-blue-100 rounded-lg p-3.5">
               {block.summary}
@@ -106,7 +106,7 @@ export const RationalePanel: React.FC<RationalePanelProps> = ({
           <div>
             <div className="flex items-center gap-1.5 font-semibold text-indigo-700 mb-2">
               <GitBranch className="w-4 h-4" />
-              {lang === 'zh' ? '解题决策树（Kaplan 风格）' : 'Decision Tree Strategy (Kaplan Style)'}
+              {lang === 'zh' ? '解题决策树' : 'Decision Tree Strategy'}
             </div>
             <ul className="space-y-1.5 bg-indigo-50/60 border border-indigo-100 rounded-lg p-3.5">
               {block.kaplan_decision_tree.map((step, idx) => (
@@ -124,7 +124,7 @@ export const RationalePanel: React.FC<RationalePanelProps> = ({
             <Zap className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
             <div>
               <div className="font-semibold text-amber-900 mb-0.5">
-                {lang === 'zh' ? '高频速记（Archer High-Yield）' : 'High-Yield Takeaway (Archer Style)'}
+                {lang === 'zh' ? '高频考点' : 'High-Yield Takeaway'}
               </div>
               <p className="text-amber-900/90">{block.archer_high_yield}</p>
             </div>
